@@ -487,25 +487,25 @@ export default function GPUBenchmarkPage() {
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2">Volume Shader GPU Benchmark</h1>
           <div className="max-w-4xl">
-            <p className="text-lg text-muted-foreground mb-4">
+            <p className="text-sm text-muted-foreground mb-3">
               Welcome to Volume Shader BM (Benchmark) - a browser-based GPU performance testing tool that measures your graphics card capabilities through real-time 3D volumetric rendering.
             </p>
             <Accordion type="single" collapsible className="bg-muted/50 rounded-lg border border-border">
-              <AccordionItem value="item-1" className="px-4">
-                <AccordionTrigger className="text-sm font-semibold">What is "BM"?</AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground">
+              <AccordionItem value="item-1" className="px-3">
+                <AccordionTrigger className="text-xs font-semibold py-3">What is "BM"?</AccordionTrigger>
+                <AccordionContent className="text-xs text-muted-foreground">
                   BM stands for "benchmark" - a standardized test that evaluates your GPU's rendering performance. This volume shader benchmark runs exclusively on your GPU (not CPU), using WebGL fragment shaders to render complex Mandelbulb fractals through ray marching algorithms.
                 </AccordionContent>
               </AccordionItem>
-              <AccordionItem value="item-2" className="px-4">
-                <AccordionTrigger className="text-sm font-semibold">How it works</AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground">
+              <AccordionItem value="item-2" className="px-3">
+                <AccordionTrigger className="text-xs font-semibold py-3">How it works</AccordionTrigger>
+                <AccordionContent className="text-xs text-muted-foreground">
                   Each pixel on your screen traces a ray through 3D space, evaluating mathematical functions to detect surface intersections. This GPU-intensive process stress-tests your graphics card's parallel processing capabilities, providing real-time FPS metrics and frame time measurements.
                 </AccordionContent>
               </AccordionItem>
-              <AccordionItem value="item-3" className="px-4 border-b-0">
-                <AccordionTrigger className="text-sm font-semibold">GPU vs CPU rendering</AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground">
+              <AccordionItem value="item-3" className="px-3 border-b-0">
+                <AccordionTrigger className="text-xs font-semibold py-3">GPU vs CPU rendering</AccordionTrigger>
+                <AccordionContent className="text-xs text-muted-foreground">
                   Unlike CPU rendering which uses sequential processing, GPU rendering leverages thousands of parallel cores to compute pixels simultaneously. This makes GPUs 10-100x faster for shader-based workloads like volume rendering, which is why modern graphics applications rely on GPU acceleration for real-time performance.
                 </AccordionContent>
               </AccordionItem>
@@ -520,17 +520,17 @@ export default function GPUBenchmarkPage() {
                 ref={canvasRef}
                 width={1024}
                 height={1024}
-                className="w-full border border-border rounded cursor-grab active:cursor-grabbing"
+                className="w-full rounded cursor-grab active:cursor-grabbing"
                 style={{ aspectRatio: "1/1" }}
               />
               {isRunning && (
                 <>
-                  <div className="absolute top-8 left-8 bg-black/80 p-4 rounded border border-border">
-                    <div className="text-sm space-y-1">
+                  <div className="absolute top-6 left-6 bg-black/80 p-3 rounded">
+                    <div className="text-xs space-y-0.5">
                       <div className="font-mono">FPS avg: <span className="text-primary font-bold">{fps}</span></div>
                       <div className="font-mono">Frame ms: <span className="text-primary font-bold">{frameTime}</span></div>
-                      <div className="font-mono text-xs">FPS min/max: {fpsMin} / {fpsMax}</div>
-                      <div className="font-mono text-xs truncate max-w-[280px]" title={gpuInfo}>GPU: {gpuInfo}</div>
+                      <div className="font-mono">FPS min/max: {fpsMin} / {fpsMax}</div>
+                      <div className="font-mono truncate max-w-[280px]" title={gpuInfo}>GPU: {gpuInfo}</div>
                     </div>
                   </div>
                   <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded text-xs text-muted-foreground">
@@ -543,9 +543,16 @@ export default function GPUBenchmarkPage() {
 
           <div>
             <Card className="p-6">
-              <div className="mb-6">
-                <h3 className="font-semibold mb-3 text-sm">Share Your Results</h3>
-                <div className="flex gap-2 justify-center">
+              <div className="mb-6 space-y-2">
+                {!isRunning ? (
+                  <Button onClick={startBenchmark} className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200">Start Benchmark</Button>
+                ) : (
+                  <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">Stop</Button>
+                )}
+              </div>
+
+              <div className="mb-6 flex gap-2 items-center">
+                <div className="flex gap-2">
                   <Button
                     variant="outline"
                     size="icon"
@@ -585,27 +592,19 @@ export default function GPUBenchmarkPage() {
                     <Share2 className="h-4 w-4" />
                   </Button>
                 </div>
-              </div>
-
-              <div className="mb-6 space-y-2">
-                {!isRunning ? (
-                  <Button onClick={startBenchmark} className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200">Start Benchmark</Button>
-                ) : (
-                  <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">Stop</Button>
-                )}
-                <Button onClick={exportResults} variant="outline" className="w-full cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200" disabled={!isRunning && fps === 0}>
-                  Export Results
+                <Button onClick={exportResults} variant="outline" className="ml-auto cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200" disabled={!isRunning && fps === 0}>
+                  Export
                 </Button>
               </div>
 
               <div className="mb-6 p-4 bg-muted rounded-lg">
                 <h3 className="font-semibold mb-2">GPU Stats</h3>
-                <div className="space-y-1 text-sm">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                   <div>FPS (avg): <span className="font-mono">{fps}</span></div>
                   <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
                   <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
                   <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
-                  <div className="pt-2 border-t border-border">
+                  <div className="col-span-2 pt-2 border-t border-border">
                     <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
                   </div>
                 </div>
