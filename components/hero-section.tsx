@@ -1,0 +1,47 @@
+"use client"
+
+import { Button } from "@/components/ui/button"
+import { AlertTriangle, Play } from "lucide-react"
+
+export function HeroSection() {
+  return (
+    <section className="relative py-20 md:py-32 overflow-hidden">
+      <div className="absolute inset-0 grid-pattern opacity-20" />
+
+      <div className="container relative">
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="mb-8 inline-flex items-center rounded-full border border-border bg-card px-4 py-2 text-sm">
+            <AlertTriangle className="mr-2 h-4 w-4 text-yellow-500" />
+            <span className="text-muted-foreground">Warning: May cause freezes on low-performance devices</span>
+          </div>
+
+          <h1 className="mb-6 text-4xl font-bold tracking-tight text-balance md:text-6xl lg:text-7xl">
+            GPU Performance Test with <span className="gradient-text">3D Visualization</span>
+          </h1>
+
+          <p className="mb-8 text-xl text-muted-foreground text-balance max-w-2xl mx-auto leading-relaxed">
+            Test your graphics card performance while experiencing visual effects. Browser-based GPU benchmarking with
+            real-time 3D volume rendering.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <button
+              onClick={() => window.open("/gpu-test", "_blank", "width=1200,height=800")}
+              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 text-lg py-6 glow-effect"
+            >
+              <Play className="mr-2 h-5 w-5" />
+              Start GPU Test
+            </button>
+            <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
+              Learn More
+            </Button>
+          </div>
+
+          <div className="mt-12 text-sm text-muted-foreground">
+            <p>Compatible with WebGL-enabled browsers • No installation required</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
