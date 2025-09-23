@@ -1,5 +1,6 @@
 "use client"
 import { Play } from "lucide-react"
+import Link from "next/link"
 
 export function CTASection() {
   return (
@@ -11,13 +12,13 @@ export function CTASection() {
             Try Volume Shader to see how your graphics card performs with 3D rendering.
           </p>
 
-          <button
-            onClick={() => window.open("/gpu-test", "_blank", "width=1200,height=800")}
+          <Link
+            href="/gpu-test"
             className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 text-lg py-6 glow-effect"
           >
             <Play className="mr-2 h-5 w-5" />
             Start GPU Test Now
-          </button>
+          </Link>
         </div>
       </div>
     </section>

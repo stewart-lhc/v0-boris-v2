@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import { Cpu, Menu } from "lucide-react"
+import Link from "next/link"
 
 export function Header() {
   return (
@@ -33,12 +34,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center space-x-4">
-          <button
-            onClick={() => window.open("/gpu-test", "_blank", "width=1200,height=800")}
+          <Link
+            href="/gpu-test"
             className="hidden md:inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 glow-effect"
           >
             Start GPU Test
-          </button>
+          </Link>
           <Button variant="ghost" size="icon" className="md:hidden">
             <Menu className="h-5 w-5" />
           </Button>

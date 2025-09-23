@@ -1,696 +1,678 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 
-export default function GPUTestPage() {
+type PresetConfig = {
+  name: string
+  kernelIterations: number
+  stepSize: number
+  resolutionScale: number
+}
+
+const PRESETS: PresetConfig[] = [
+  { name: "Ultra Low", kernelIterations: 2, stepSize: 0.008, resolutionScale: 0.25 },
+  { name: "Low", kernelIterations: 4, stepSize: 0.004, resolutionScale: 0.75 },
+  { name: "Balanced", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
+  { name: "High", kernelIterations: 7, stepSize: 0.001, resolutionScale: 1.3 },
+  { name: "Very High", kernelIterations: 10, stepSize: 0.0008, resolutionScale: 1.6 },
+]
+
+export default function GPUBenchmarkPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const configRef = useRef<HTMLDivElement>(null)
-  const kernelRef = useRef<HTMLTextAreaElement>(null)
-  const btnRef = useRef<HTMLButtonElement>(null)
+  const [isRunning, setIsRunning] = useState(false)
+  const [fps, setFps] = useState(0)
+  const [frameTime, setFrameTime] = useState(0)
+  const [fpsMin, setFpsMin] = useState(0)
+  const [fpsMax, setFpsMax] = useState(0)
+  const [gpuInfo, setGpuInfo] = useState("")
+  const [kernelIterations, setKernelIterations] = useState(2)
+  const [stepSize, setStepSize] = useState(0.008)
+  const [resolutionScale, setResolutionScale] = useState(0.25)
+  const [zoom, setZoom] = useState(1.6)
+  const [glReady, setGlReady] = useState(false)
+  
+  const zoomRef = useRef(1.6)
 
-  let cx: number, cy: number
-  let glposition: WebGLUniformLocation | null
-  let glright: WebGLUniformLocation | null
-  let glforward: WebGLUniformLocation | null
-  let glup: WebGLUniformLocation | null
-  let glorigin: WebGLUniformLocation | null
-  let glx: WebGLUniformLocation | null
-  let gly: WebGLUniformLocation | null
-  let gllen: WebGLUniformLocation | null
-  let canvas: HTMLCanvasElement
-  let gl: WebGLRenderingContext
-  let date = new Date()
-  let md = 0,
-    mx: number,
-    my: number
-  let t2: number,
-    t1 = date.getTime()
-  const mx1 = 0,
-    my1 = 0,
-    lasttimen = 0
-  let ml = 0,
-    mr = 0,
-    mm = 0
-  let len = 1.6
-  let ang1 = 2.8
-  let ang2 = 0.4
-  let cenx = 0.0
-  let ceny = 0.0
-  let cenz = 0.0
-  let KERNEL = `float kernal(vec3 ver){
-   vec3 a;
-float b,c,d,e;
-   a=ver;
-   for(int i=0;i<5;i++){
-       b=length(a);
-       c=atan(a.y,a.x)*8.0;
-       e=1.0/b;
-       d=acos(a.z/b)*8.0;
-       b=pow(b,8.0);
-       a=vec3(b*sin(d)*cos(c),b*sin(d)*sin(c),b*cos(d))+ver;
-       if(b>6.0){
-           break;
-       }
-   }
-   return 4.0-a.x*a.x-a.y*a.y-a.z*a.z;
-}`
-  let vertshader: WebGLShader
-  let fragshader: WebGLShader
-  let shaderProgram: WebGLProgram
-  let animationId: number
+  const glRef = useRef<WebGLRenderingContext | null>(null)
+  const shaderProgramRef = useRef<WebGLProgram | null>(null)
+  const animationIdRef = useRef<number>(0)
+  const ang1Ref = useRef(2.8)
+  const ang2Ref = useRef(0.4)
+  const frameTimesRef = useRef<number[]>([])
+  const lastFrameTimeRef = useRef(performance.now())
+  const mouseDownRef = useRef(false)
+  const lastMouseXRef = useRef(0)
+  const lastMouseYRef = useRef(0)
+  const touchStartDistRef = useRef(0)
 
   useEffect(() => {
-    console.log("[v0] GPU Test page loaded, initializing WebGL...")
-
-    let gl: WebGLRenderingContext | null = null
-    let shaderProgram: WebGLProgram | null = null
-    let glposition: WebGLUniformLocation | null = null
-    let glright: WebGLUniformLocation | null = null
-    let glforward: WebGLUniformLocation | null = null
-    let glup: WebGLUniformLocation | null = null
-    let glorigin: WebGLUniformLocation | null = null
-    let glx: WebGLUniformLocation | null = null
-    let gly: WebGLUniformLocation | null = null
-    let gllen: WebGLUniformLocation | null = null
-
-    function ontimer() {
-      ang1 += 0.01
-      draw()
-      animationId = window.requestAnimationFrame(ontimer)
+    console.log("Initializing WebGL...")
+    if (!canvasRef.current) {
+      console.error("Canvas ref not available")
+      return
     }
 
-    function draw() {
-      if (!gl || !shaderProgram) return
+    const canvas = canvasRef.current
+    glRef.current = canvas.getContext("webgl")
 
-      date = new Date()
-      t2 = date.getTime()
-      t1 = t2
-
-      gl.uniform1f(glx!, (cx * 2.0) / (cx + cy))
-      gl.uniform1f(gly!, (cy * 2.0) / (cx + cy))
-      gl.uniform1f(gllen!, len)
-      gl.uniform3f(
-        glorigin!,
-        len * Math.cos(ang1) * Math.cos(ang2) + cenx,
-        len * Math.sin(ang2) + ceny,
-        len * Math.sin(ang1) * Math.cos(ang2) + cenz,
-      )
-      gl.uniform3f(glright!, Math.sin(ang1), 0, -Math.cos(ang1))
-      gl.uniform3f(glup!, -Math.sin(ang2) * Math.cos(ang1), Math.cos(ang2), -Math.sin(ang2) * Math.sin(ang1))
-      gl.uniform3f(glforward!, -Math.cos(ang1) * Math.cos(ang2), -Math.sin(ang2), -Math.sin(ang1) * Math.cos(ang2))
-      gl.drawArrays(gl.TRIANGLES, 0, 6)
-      gl.finish()
+    if (!glRef.current) {
+      alert("WebGL not supported")
+      console.error("WebGL not supported")
+      return
     }
 
-    function handleResize() {
-      cx = window.innerWidth
-      cy = window.innerHeight
-      if (cx > cy) {
-        cx = cy
-      } else {
-        cy = cx
+    console.log("WebGL context created successfully")
+    const debugInfo = glRef.current.getExtension("WEBGL_debug_renderer_info")
+    if (debugInfo) {
+      const renderer = glRef.current.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+      console.log("GPU:", renderer)
+      setGpuInfo(renderer)
+    }
+    
+    setGlReady(true)
+
+    const handleMouseDown = (e: MouseEvent) => {
+      if (e.button === 0) {
+        mouseDownRef.current = true
+        lastMouseXRef.current = e.clientX
+        lastMouseYRef.current = e.clientY
       }
-      if (canvas) {
-        canvas.width = 1024
-        canvas.height = 1024
-        canvas.style.width = `${cx}px`
-        canvas.style.height = `${cy}px`
-        if (gl) {
-          gl.viewport(0, 0, 1024, 1024)
+    }
+
+    const handleMouseUp = () => {
+      mouseDownRef.current = false
+    }
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (mouseDownRef.current) {
+        const deltaX = e.clientX - lastMouseXRef.current
+        const deltaY = e.clientY - lastMouseYRef.current
+        ang1Ref.current += deltaX * 0.01
+        ang2Ref.current += deltaY * 0.01
+        ang2Ref.current = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, ang2Ref.current))
+        lastMouseXRef.current = e.clientX
+        lastMouseYRef.current = e.clientY
+      }
+    }
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      const newZoom = zoomRef.current * Math.exp(-0.001 * e.deltaY)
+      const clampedZoom = Math.max(0.5, Math.min(3.0, newZoom))
+      setZoom(clampedZoom)
+      zoomRef.current = clampedZoom
+    }
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        mouseDownRef.current = true
+        lastMouseXRef.current = e.touches[0].clientX
+        lastMouseYRef.current = e.touches[0].clientY
+      } else if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX
+        const dy = e.touches[0].clientY - e.touches[1].clientY
+        touchStartDistRef.current = Math.sqrt(dx * dx + dy * dy)
+      }
+    }
+
+    const handleTouchMove = (e: TouchEvent) => {
+      e.preventDefault()
+      if (e.touches.length === 1 && mouseDownRef.current) {
+        const deltaX = e.touches[0].clientX - lastMouseXRef.current
+        const deltaY = e.touches[0].clientY - lastMouseYRef.current
+        ang1Ref.current += deltaX * 0.01
+        ang2Ref.current += deltaY * 0.01
+        ang2Ref.current = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, ang2Ref.current))
+        lastMouseXRef.current = e.touches[0].clientX
+        lastMouseYRef.current = e.touches[0].clientY
+      } else if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX
+        const dy = e.touches[0].clientY - e.touches[1].clientY
+        const dist = Math.sqrt(dx * dx + dy * dy)
+        if (touchStartDistRef.current > 0) {
+          const newZoom = zoomRef.current * (touchStartDistRef.current / dist)
+          const clampedZoom = Math.max(0.5, Math.min(3.0, newZoom))
+          setZoom(clampedZoom)
+          zoomRef.current = clampedZoom
         }
+        touchStartDistRef.current = dist
       }
     }
 
-    function initWebGL() {
-      console.log("[v0] Initializing WebGL...")
-
-      alert("trigonometric and inverse trigonometric functions test.\ncreated by cznull@bilibili")
-
-      canvas = canvasRef.current!
-      if (!canvas) {
-        console.error("[v0] Canvas not found!")
-        return
-      }
-
-      gl = canvas.getContext("webgl")
-      if (!gl) {
-        console.error("[v0] WebGL not supported!")
-        return
-      }
-
-      console.log("[v0] WebGL context created successfully")
-
-      const positions = [-1.0, -1.0, 0.0, 1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, -1.0, 0.0, 1.0, 1.0, 0.0, -1.0, 1.0, 0.0]
-
-      const VSHADER_SOURCE = `#version 100 
-precision highp float;
-attribute vec4 position;
-varying vec3 dir, localdir;
-uniform vec3 right, forward, up, origin;
-uniform float x,y;
-void main() {
-   gl_Position = position; 
-   dir = forward + right * position.x*x + up * position.y*y;
-   localdir.x = position.x*x;
-   localdir.y = position.y*y;
-   localdir.z = -1.0;
-} `
-
-      const FSHADER_SOURCE =
-        `#version 100 
-#define PI 3.14159265358979324
-#define M_L 0.3819660113
-#define M_R 0.6180339887
-#define MAXR 8
-#define SOLVER 8
-precision highp float;
-float kernal(vec3 ver);
-uniform vec3 right, forward, up, origin;
-varying vec3 dir, localdir;
-uniform float len;
-vec3 ver;
-int sign;
-float v, v1, v2;
-float r1, r2, r3, r4, m1, m2, m3, m4;
-vec3 n, reflect;
-const float step = 0.002;
-vec3 color;
-void main() {
-   color.r=0.0;
-   color.g=0.0;
-   color.b=0.0;
-   sign=0;
-   v1 = kernal(origin + dir * (step*len));
-   v2 = kernal(origin);
-   for (int k = 2; k < 1002; k++) {
-      ver = origin + dir * (step*len*float(k));
-      v = kernal(ver);
-      if (v > 0.0 && v1 < 0.0) {
-         r1 = step * len*float(k - 1);
-         r2 = step * len*float(k);
-         m1 = kernal(origin + dir * r1);
-         m2 = kernal(origin + dir * r2);
-         for (int l = 0; l < SOLVER; l++) {
-            r3 = r1 * 0.5 + r2 * 0.5;
-            m3 = kernal(origin + dir * r3);
-            if (m3 > 0.0) {
-               r2 = r3;
-               m2 = m3;
-            }
-            else {
-               r1 = r3;
-               m1 = m3;
-            }
-         }
-         if (r3 < 2.0 * len) {
-               sign=1;
-            break;
-         }
-      }
-      if (v < v1&&v1>v2&&v1 < 0.0 && (v1*2.0 > v || v1 * 2.0 > v2)) {
-         r1 = step * len*float(k - 2);
-         r2 = step * len*(float(k) - 2.0 + 2.0*M_L);
-         r3 = step * len*(float(k) - 2.0 + 2.0*M_R);
-         r4 = step * len*float(k);
-         m2 = kernal(origin + dir * r2);
-         m3 = kernal(origin + dir * r3);
-         for (int l = 0; l < MAXR; l++) {
-            if (m2 > m3) {
-               r4 = r3;
-               r3 = r2;
-               r2 = r4 * M_L + r1 * M_R;
-               m3 = m2;
-               m2 = kernal(origin + dir * r2);
-            }
-            else {
-               r1 = r2;
-               r2 = r3;
-               r3 = r4 * M_R + r1 * M_L;
-               m2 = m3;
-               m3 = kernal(origin + dir * r3);
-            }
-         }
-         if (m2 > 0.0) {
-            r1 = step * len*float(k - 2);
-            r2 = r2;
-            m1 = kernal(origin + dir * r1);
-            m2 = kernal(origin + dir * r2);
-            for (int l = 0; l < SOLVER; l++) {
-               r3 = r1 * 0.5 + r2 * 0.5;
-               m3 = kernal(origin + dir * r3);
-               if (m3 > 0.0) {
-                  r2 = r3;
-                  m2 = m3;
-               }
-               else {
-                  r1 = r3;
-                  m1 = m3;
-               }
-            }
-            if (r3 < 2.0 * len&&r3> step*len) {
-                   sign=1;
-               break;
-            }
-         }
-         else if (m3 > 0.0) {
-            r1 = step * len*float(k - 2);
-            r2 = r3;
-            m1 = kernal(origin + dir * r1);
-            m2 = kernal(origin + dir * r2);
-            for (int l = 0; l < SOLVER; l++) {
-               r3 = r1 * 0.5 + r2 * 0.5;
-               m3 = kernal(origin + dir * r3);
-               if (m3 > 0.0) {
-                  r2 = r3;
-                  m2 = m3;
-               }
-               else {
-                  r1 = r3;
-                  m1 = m3;
-               }
-            }
-            if (r3 < 2.0 * len&&r3> step*len) {
-                   sign=1;
-               break;
-            }
-         }
-      }
-      v2 = v1;
-      v1 = v;
-   }
-   if (sign==1) {
-      ver = origin + dir*r3 ;
-       r1=ver.x*ver.x+ver.y*ver.y+ver.z*ver.z;
-      n.x = kernal(ver - right * (r3*0.00025)) - kernal(ver + right * (r3*0.00025));
-      n.y = kernal(ver - up * (r3*0.00025)) - kernal(ver + up * (r3*0.00025));
-      n.z = kernal(ver + forward * (r3*0.00025)) - kernal(ver - forward * (r3*0.00025));
-      r3 = n.x*n.x+n.y*n.y+n.z*n.z;
-      n = n * (1.0 / sqrt(r3));
-      ver = localdir;
-      r3 = ver.x*ver.x+ver.y*ver.y+ver.z*ver.z;
-      ver = ver * (1.0 / sqrt(r3));
-      reflect = n * (-2.0*dot(ver, n)) + ver;
-      r3 = reflect.x*0.276+reflect.y*0.920+reflect.z*0.276;
-      r4 = n.x*0.276+n.y*0.920+n.z*0.276;
-      r3 = max(0.0,r3);
-      r3 = r3 * r3*r3*r3;
-      r3 = r3 * 0.45 + r4 * 0.25 + 0.3;
-      n.x = sin(r1*10.0)*0.5+0.5;
-      n.y = sin(r1*10.0+2.05)*0.5+0.5;
-      n.z = sin(r1*10.0-2.05)*0.5+0.5;
-      color = n*r3;
-   }
-   gl_FragColor = vec4(color.x, color.y, color.z, 1.0);
-}` + KERNEL
-
-      const vertshader = gl.createShader(gl.VERTEX_SHADER)!
-      const fragshader = gl.createShader(gl.FRAGMENT_SHADER)!
-      shaderProgram = gl.createProgram()!
-
-      gl.shaderSource(vertshader, VSHADER_SOURCE)
-      gl.compileShader(vertshader)
-      const infov = gl.getShaderInfoLog(vertshader)
-
-      gl.shaderSource(fragshader, FSHADER_SOURCE + KERNEL)
-      gl.compileShader(fragshader)
-      const infof = gl.getShaderInfoLog(fragshader)
-
-      gl.attachShader(shaderProgram, vertshader)
-      gl.attachShader(shaderProgram, fragshader)
-      gl.linkProgram(shaderProgram)
-
-      if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-        const info = gl.getProgramInfoLog(shaderProgram)
-        throw new Error("Could not compile WebGL program. \n\n" + infov + infof + info)
-      }
-
-      console.log("[v0] Shaders compiled and linked successfully")
-
-      glposition = gl.getAttribLocation(shaderProgram, "position")
-      glright = gl.getUniformLocation(shaderProgram, "right")
-      glforward = gl.getUniformLocation(shaderProgram, "forward")
-      glup = gl.getUniformLocation(shaderProgram, "up")
-      glorigin = gl.getUniformLocation(shaderProgram, "origin")
-      glx = gl.getUniformLocation(shaderProgram, "x")
-      gly = gl.getUniformLocation(shaderProgram, "y")
-      gllen = gl.getUniformLocation(shaderProgram, "len")
-
-      const buffer = gl.createBuffer()
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW)
-      gl.vertexAttribPointer(glposition, 3, gl.FLOAT, false, 0, 0)
-      gl.enableVertexAttribArray(glposition)
-
-      if (kernelRef.current) {
-        kernelRef.current.value = KERNEL
-      }
-
-      console.log("[v0] WebGL initialization complete, starting render loop")
-      handleResize()
-      draw()
-      animationId = window.requestAnimationFrame(ontimer)
+    const handleTouchEnd = () => {
+      mouseDownRef.current = false
+      touchStartDistRef.current = 0
     }
 
-    const handleMouseDown = (ev: MouseEvent) => {
-      if (ev.button === 0) {
-        ml = 1
-        mm = 0
-      }
-      if (ev.button === 2) {
-        mr = 1
-        mm = 0
-      }
-      mx = ev.clientX
-      my = ev.clientY
-    }
-
-    const handleMouseUp = (ev: MouseEvent) => {
-      if (ev.button === 0) {
-        ml = 0
-      }
-      if (ev.button === 2) {
-        mr = 0
-      }
-    }
-
-    const handleMouseMove = (ev: MouseEvent) => {
-      if (ml === 1) {
-        ang1 += (ev.clientX - mx) * 0.002
-        ang2 += (ev.clientY - my) * 0.002
-        if (ev.clientX !== mx || ev.clientY !== my) {
-          mm = 1
-        }
-      }
-      if (mr === 1) {
-        const l = (len * 4.0) / (cx + cy)
-        cenx += l * (-(ev.clientX - mx) * Math.sin(ang1) - (ev.clientY - my) * Math.sin(ang2) * Math.cos(ang1))
-        ceny += l * ((ev.clientY - my) * Math.cos(ang2))
-        cenz += l * ((ev.clientX - mx) * Math.cos(ang1) - (ev.clientY - my) * Math.sin(ang2) * Math.sin(ang1))
-        if (ev.clientX !== mx || ev.clientY !== my) {
-          mm = 1
-        }
-      }
-      mx = ev.clientX
-      my = ev.clientY
-    }
-
-    const handleWheel = (ev: WheelEvent) => {
-      ev.preventDefault()
-      len *= Math.exp(-0.001 * ev.deltaY)
-    }
-
-    const handleContextMenu = (ev: MouseEvent) => {
-      if (mm === 1) {
-        ev.preventDefault()
-      }
-    }
-
-    const handleConfigToggle = () => {
-      if (btnRef.current && configRef.current) {
-        const isConfig = btnRef.current.innerText === "CONFIG"
-        btnRef.current.innerText = isConfig ? "HIDE" : "CONFIG"
-        configRef.current.style.display = isConfig ? "block" : "none"
-      }
-    }
-
-    const handleApply = () => {
-      if (!kernelRef.current) return
-
-      KERNEL = kernelRef.current.value
-      const fragshader = gl.createShader(gl.FRAGMENT_SHADER)!
-      gl.shaderSource(
-        fragshader,
-        `#version 100 
-#define PI 3.14159265358979324
-#define M_L 0.3819660113
-#define M_R 0.6180339887
-#define MAXR 8
-#define SOLVER 8
-precision highp float;
-float kernal(vec3 ver);
-uniform vec3 right, forward, up, origin;
-varying vec3 dir, localdir;
-uniform float len;
-vec3 ver;
-int sign;
-float v, v1, v2;
-float r1, r2, r3, r4, m1, m2, m3, m4;
-vec3 n, reflect;
-const float step = 0.002;
-vec3 color;
-void main() {
-   color.r=0.0;
-   color.g=0.0;
-   color.b=0.0;
-   sign=0;
-   v1 = kernal(origin + dir * (step*len));
-   v2 = kernal(origin);
-   for (int k = 2; k < 1002; k++) {
-      ver = origin + dir * (step*len*float(k));
-      v = kernal(ver);
-      if (v > 0.0 && v1 < 0.0) {
-         r1 = step * len*float(k - 1);
-         r2 = step * len*float(k);
-         m1 = kernal(origin + dir * r1);
-         m2 = kernal(origin + dir * r2);
-         for (int l = 0; l < SOLVER; l++) {
-            r3 = r1 * 0.5 + r2 * 0.5;
-            m3 = kernal(origin + dir * r3);
-            if (m3 > 0.0) {
-               r2 = r3;
-               m2 = m3;
-            }
-            else {
-               r1 = r3;
-               m1 = m3;
-            }
-         }
-         if (r3 < 2.0 * len) {
-               sign=1;
-            break;
-         }
-      }
-      if (v < v1&&v1>v2&&v1 < 0.0 && (v1*2.0 > v || v1 * 2.0 > v2)) {
-         r1 = step * len*float(k - 2);
-         r2 = step * len*(float(k) - 2.0 + 2.0*M_L);
-         r3 = step * len*(float(k) - 2.0 + 2.0*M_R);
-         r4 = step * len*float(k);
-         m2 = kernal(origin + dir * r2);
-         m3 = kernal(origin + dir * r3);
-         for (int l = 0; l < MAXR; l++) {
-            if (m2 > m3) {
-               r4 = r3;
-               r3 = r2;
-               r2 = r4 * M_L + r1 * M_R;
-               m3 = m2;
-               m2 = kernal(origin + dir * r2);
-            }
-            else {
-               r1 = r2;
-               r2 = r3;
-               r3 = r4 * M_R + r1 * M_L;
-               m2 = m3;
-               m3 = kernal(origin + dir * r3);
-            }
-         }
-         if (m2 > 0.0) {
-            r1 = step * len*float(k - 2);
-            r2 = r2;
-            m1 = kernal(origin + dir * r1);
-            m2 = kernal(origin + dir * r2);
-            for (int l = 0; l < SOLVER; l++) {
-               r3 = r1 * 0.5 + r2 * 0.5;
-               m3 = kernal(origin + dir * r3);
-               if (m3 > 0.0) {
-                  r2 = r3;
-                  m2 = m3;
-               }
-               else {
-                  r1 = r3;
-                  m1 = m3;
-               }
-            }
-            if (r3 < 2.0 * len&&r3> step*len) {
-                   sign=1;
-               break;
-            }
-         }
-         else if (m3 > 0.0) {
-            r1 = step * len*float(k - 2);
-            r2 = r3;
-            m1 = kernal(origin + dir * r1);
-            m2 = kernal(origin + dir * r2);
-            for (int l = 0; l < SOLVER; l++) {
-               r3 = r1 * 0.5 + r2 * 0.5;
-               m3 = kernal(origin + dir * r3);
-               if (m3 > 0.0) {
-                  r2 = r3;
-                  m2 = m3;
-               }
-               else {
-                  r1 = r3;
-                  m1 = m3;
-               }
-            }
-            if (r3 < 2.0 * len&&r3> step*len) {
-                   sign=1;
-               break;
-            }
-         }
-      }
-      v2 = v1;
-      v1 = v;
-   }
-   if (sign==1) {
-      ver = origin + dir*r3 ;
-       r1=ver.x*ver.x+ver.y*ver.y+ver.z*ver.z;
-      n.x = kernal(ver - right * (r3*0.00025)) - kernal(ver + right * (r3*0.00025));
-      n.y = kernal(ver - up * (r3*0.00025)) - kernal(ver + up * (r3*0.00025));
-      n.z = kernal(ver + forward * (r3*0.00025)) - kernal(ver - forward * (r3*0.00025));
-      r3 = n.x*n.x+n.y*n.y+n.z*n.z;
-      n = n * (1.0 / sqrt(r3));
-      ver = localdir;
-      r3 = ver.x*ver.x+ver.y*ver.y+ver.z*ver.z;
-      ver = ver * (1.0 / sqrt(r3));
-      reflect = n * (-2.0*dot(ver, n)) + ver;
-      r3 = reflect.x*0.276+reflect.y*0.920+reflect.z*0.276;
-      r4 = n.x*0.276+n.y*0.920+n.z*0.276;
-      r3 = max(0.0,r3);
-      r3 = r3 * r3*r3*r3;
-      r3 = r3 * 0.45 + r4 * 0.25 + 0.3;
-      n.x = sin(r1*10.0)*0.5+0.5;
-      n.y = sin(r1*10.0+2.05)*0.5+0.5;
-      n.z = sin(r1*10.0-2.05)*0.5+0.5;
-      color = n*r3;
-   }
-   gl_FragColor = vec4(color.x, color.y, color.z, 1.0);
-}` + KERNEL,
-      )
-      gl.compileShader(fragshader)
-      const infof = gl.getShaderInfoLog(fragshader)
-      gl.attachShader(shaderProgram, fragshader)
-      gl.linkProgram(shaderProgram)
-
-      if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-        const info = gl.getProgramInfoLog(shaderProgram)
-        alert(infof + info)
-      }
-
-      glposition = gl.getAttribLocation(shaderProgram, "position")
-      glright = gl.getUniformLocation(shaderProgram, "right")
-      glforward = gl.getUniformLocation(shaderProgram, "forward")
-      glup = gl.getUniformLocation(shaderProgram, "up")
-      glorigin = gl.getUniformLocation(shaderProgram, "origin")
-      glx = gl.getUniformLocation(shaderProgram, "x")
-      gly = gl.getUniformLocation(shaderProgram, "y")
-      gllen = gl.getUniformLocation(shaderProgram, "len")
-    }
-
-    const handleCancel = () => {
-      if (kernelRef.current) {
-        kernelRef.current.value = KERNEL
-      }
-    }
-
-    setTimeout(() => {
-      handleResize()
-      initWebGL()
-    }, 100)
-
-    window.addEventListener("resize", handleResize)
-    document.addEventListener("mousedown", handleMouseDown)
-    document.addEventListener("mouseup", handleMouseUp)
-    document.addEventListener("mousemove", handleMouseMove)
-    document.addEventListener("wheel", handleWheel)
-    document.addEventListener("contextmenu", handleContextMenu)
-
-    if (btnRef.current) {
-      btnRef.current.addEventListener("click", handleConfigToggle)
-    }
+    canvas.addEventListener('mousedown', handleMouseDown)
+    canvas.addEventListener('mouseup', handleMouseUp)
+    canvas.addEventListener('mousemove', handleMouseMove)
+    canvas.addEventListener('wheel', handleWheel)
+    canvas.addEventListener('touchstart', handleTouchStart)
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: false })
+    canvas.addEventListener('touchend', handleTouchEnd)
+    document.addEventListener('mouseup', handleMouseUp)
 
     return () => {
-      console.log("[v0] Cleaning up GPU test...")
-      if (animationId) {
-        cancelAnimationFrame(animationId)
+      if (animationIdRef.current) {
+        cancelAnimationFrame(animationIdRef.current)
       }
-      window.removeEventListener("resize", handleResize)
-      document.removeEventListener("mousedown", handleMouseDown)
-      document.removeEventListener("mouseup", handleMouseUp)
-      document.removeEventListener("mousemove", handleMouseMove)
-      document.removeEventListener("wheel", handleWheel)
-      document.removeEventListener("contextmenu", handleContextMenu)
+      canvas.removeEventListener('mousedown', handleMouseDown)
+      canvas.removeEventListener('mouseup', handleMouseUp)
+      canvas.removeEventListener('mousemove', handleMouseMove)
+      canvas.removeEventListener('wheel', handleWheel)
+      canvas.removeEventListener('touchstart', handleTouchStart)
+      canvas.removeEventListener('touchmove', handleTouchMove)
+      canvas.removeEventListener('touchend', handleTouchEnd)
+      document.removeEventListener('mouseup', handleMouseUp)
     }
   }, [])
+  
+  useEffect(() => {
+    // Auto-start benchmark with Ultra Low preset after WebGL is ready
+    if (glReady && !isRunning) {
+      setTimeout(() => {
+        console.log("Auto-starting benchmark...")
+        startBenchmark()
+      }, 100)
+    }
+  }, [glReady])
+
+  const applyPreset = (preset: PresetConfig) => {
+    const needsRestart = isRunning
+    if (needsRestart) {
+      stopBenchmark()
+    }
+    setKernelIterations(preset.kernelIterations)
+    setStepSize(preset.stepSize)
+    setResolutionScale(preset.resolutionScale)
+    if (needsRestart) {
+      setTimeout(() => startBenchmark(), 100)
+    }
+  }
+  
+  const handleZoomChange = (value: number) => {
+    setZoom(value)
+    zoomRef.current = value
+  }
+
+  const startBenchmark = () => {
+    console.log("Starting benchmark...")
+    if (!glRef.current || !canvasRef.current) {
+      console.error("GL or canvas not available")
+      return
+    }
+
+    const gl = glRef.current
+    const canvas = canvasRef.current
+    const size = Math.floor(1024 * resolutionScale)
+    console.log("Canvas size:", size)
+    canvas.width = size
+    canvas.height = size
+    gl.viewport(0, 0, size, size)
+
+    const VSHADER_SOURCE = `
+      precision mediump float;
+      attribute vec4 position;
+      varying vec3 dir;
+      uniform vec3 right, forward, up;
+      uniform float aspectX, aspectY;
+      void main() {
+        gl_Position = position;
+        dir = forward + right * position.x * aspectX + up * position.y * aspectY;
+      }
+    `
+
+    const generateKernel = (iterations: number) => `
+      float kernal(vec3 ver) {
+        vec3 a = ver;
+        float b, c, d;
+        
+        for(int i = 0; i < ${iterations}; i++) {
+          b = length(a);
+          c = atan(a.y, a.x) * 8.0;
+          d = acos(a.z / b) * 8.0;
+          b = pow(b, 8.0);
+          a = vec3(b * sin(d) * cos(c), b * sin(d) * sin(c), b * cos(d)) + ver;
+          if(b > 6.0) {
+            break;
+          }
+        }
+        
+        return 4.0 - a.x * a.x - a.y * a.y - a.z * a.z;
+      }
+    `
+
+    const stepSizeValue = stepSize;
+    const FSHADER_SOURCE = `
+      precision mediump float;
+      float kernal(vec3 ver);
+      uniform vec3 right, forward, up, origin;
+      uniform float len;
+      varying vec3 dir;
+      const float step = ${stepSizeValue};
+      
+      void main() {
+        vec3 color = vec3(0.0);
+        float v1 = kernal(origin + dir * (step * len));
+        float v2 = kernal(origin);
+        int sign = 0;
+        float r1, r2, r3, m1, m2, m3;
+        vec3 ver, n;
+        
+        for (int k = 2; k < 1002; k++) {
+          ver = origin + dir * (step * len * float(k));
+          float v = kernal(ver);
+          
+          if (v > 0.0 && v1 < 0.0) {
+            r1 = step * len * float(k - 1);
+            r2 = step * len * float(k);
+            m1 = kernal(origin + dir * r1);
+            m2 = kernal(origin + dir * r2);
+            
+            for (int l = 0; l < 8; l++) {
+              r3 = r1 * 0.5 + r2 * 0.5;
+              m3 = kernal(origin + dir * r3);
+              if (m3 > 0.0) {
+                r2 = r3;
+                m2 = m3;
+              } else {
+                r1 = r3;
+                m1 = m3;
+              }
+            }
+            
+            if (r3 < 2.0 * len) {
+              sign = 1;
+              break;
+            }
+          }
+          
+          v2 = v1;
+          v1 = v;
+        }
+        
+        if (sign == 1) {
+          ver = origin + dir * r3;
+          r1 = ver.x * ver.x + ver.y * ver.y + ver.z * ver.z;
+          
+          n.x = kernal(ver - right * (r3 * 0.00025)) - kernal(ver + right * (r3 * 0.00025));
+          n.y = kernal(ver - up * (r3 * 0.00025)) - kernal(ver + up * (r3 * 0.00025));
+          n.z = kernal(ver + dir * (r3 * 0.00025)) - kernal(ver - dir * (r3 * 0.00025));
+          n = normalize(n);
+          
+          vec3 lightDir = normalize(vec3(0.276, 0.920, 0.276));
+          float diffuse = max(0.0, dot(n, lightDir));
+          diffuse = diffuse * diffuse * diffuse * diffuse;
+          diffuse = diffuse * 0.45 + dot(n, lightDir) * 0.25 + 0.3;
+          
+          color.r = (sin(r1 * 10.0) * 0.5 + 0.5) * diffuse;
+          color.g = (sin(r1 * 10.0 + 2.05) * 0.5 + 0.5) * diffuse;
+          color.b = (sin(r1 * 10.0 - 2.05) * 0.5 + 0.5) * diffuse;
+        }
+        
+        gl_FragColor = vec4(color, 1.0);
+      }
+    ` + generateKernel(kernelIterations)
+
+    const vertShader = gl.createShader(gl.VERTEX_SHADER)!
+    gl.shaderSource(vertShader, VSHADER_SOURCE)
+    gl.compileShader(vertShader)
+    
+    if (!gl.getShaderParameter(vertShader, gl.COMPILE_STATUS)) {
+      console.error("Vertex shader error:", gl.getShaderInfoLog(vertShader))
+      return
+    }
+
+    const fragShader = gl.createShader(gl.FRAGMENT_SHADER)!
+    console.log("Fragment shader source:", FSHADER_SOURCE.substring(0, 500))
+    gl.shaderSource(fragShader, FSHADER_SOURCE)
+    gl.compileShader(fragShader)
+    
+    if (!gl.getShaderParameter(fragShader, gl.COMPILE_STATUS)) {
+      console.error("Fragment shader error:", gl.getShaderInfoLog(fragShader))
+      console.error("Shader source:", FSHADER_SOURCE)
+      return
+    }
+
+    shaderProgramRef.current = gl.createProgram()!
+    gl.attachShader(shaderProgramRef.current, vertShader)
+    gl.attachShader(shaderProgramRef.current, fragShader)
+    gl.linkProgram(shaderProgramRef.current)
+
+    if (!gl.getProgramParameter(shaderProgramRef.current, gl.LINK_STATUS)) {
+      console.error("Shader link error:", gl.getProgramInfoLog(shaderProgramRef.current))
+      return
+    }
+
+    gl.useProgram(shaderProgramRef.current)
+    console.log("Shader program linked and active")
+
+    const positions = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0]
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW)
+
+    const positionLoc = gl.getAttribLocation(shaderProgramRef.current, "position")
+    gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0)
+    gl.enableVertexAttribArray(positionLoc)
+
+    const rightLoc = gl.getUniformLocation(shaderProgramRef.current, "right")
+    const forwardLoc = gl.getUniformLocation(shaderProgramRef.current, "forward")
+    const upLoc = gl.getUniformLocation(shaderProgramRef.current, "up")
+    const originLoc = gl.getUniformLocation(shaderProgramRef.current, "origin")
+    const aspectXLoc = gl.getUniformLocation(shaderProgramRef.current, "aspectX")
+    const aspectYLoc = gl.getUniformLocation(shaderProgramRef.current, "aspectY")
+    const lenLoc = gl.getUniformLocation(shaderProgramRef.current, "len")
+
+    frameTimesRef.current = []
+    lastFrameTimeRef.current = performance.now()
+
+    const render = () => {
+      if (!glRef.current || !shaderProgramRef.current) return
+
+      const currentTime = performance.now()
+      const deltaTime = currentTime - lastFrameTimeRef.current
+      lastFrameTimeRef.current = currentTime
+
+      frameTimesRef.current.push(deltaTime)
+      if (frameTimesRef.current.length > 60) {
+        frameTimesRef.current.shift()
+      }
+
+      if (frameTimesRef.current.length > 10) {
+        const avgFrameTime = frameTimesRef.current.reduce((a, b) => a + b, 0) / frameTimesRef.current.length
+        const currentFps = 1000 / avgFrameTime
+        const minFps = 1000 / Math.max(...frameTimesRef.current)
+        const maxFps = 1000 / Math.min(...frameTimesRef.current)
+
+        setFps(parseFloat(currentFps.toFixed(1)))
+        setFrameTime(parseFloat(avgFrameTime.toFixed(2)))
+        setFpsMin(parseFloat(minFps.toFixed(1)))
+        setFpsMax(parseFloat(maxFps.toFixed(1)))
+      }
+
+      if (!mouseDownRef.current) {
+        ang1Ref.current += 0.01
+      }
+
+      const len = zoomRef.current
+      const cenx = 0.0
+      const ceny = 0.0
+      const cenz = 0.0
+      glRef.current.uniform1f(aspectXLoc, 1.0)
+      glRef.current.uniform1f(aspectYLoc, 1.0)
+      glRef.current.uniform1f(lenLoc, len)
+      glRef.current.uniform3f(originLoc, len * Math.cos(ang1Ref.current) * Math.cos(ang2Ref.current) + cenx, len * Math.sin(ang2Ref.current) + ceny, len * Math.sin(ang1Ref.current) * Math.cos(ang2Ref.current) + cenz)
+      glRef.current.uniform3f(rightLoc, Math.sin(ang1Ref.current), 0, -Math.cos(ang1Ref.current))
+      glRef.current.uniform3f(upLoc, -Math.sin(ang2Ref.current) * Math.cos(ang1Ref.current), Math.cos(ang2Ref.current), -Math.sin(ang2Ref.current) * Math.sin(ang1Ref.current))
+      glRef.current.uniform3f(forwardLoc, -Math.cos(ang1Ref.current) * Math.cos(ang2Ref.current), -Math.sin(ang2Ref.current), -Math.sin(ang1Ref.current) * Math.cos(ang2Ref.current))
+
+      glRef.current.drawArrays(glRef.current.TRIANGLES, 0, 6)
+
+      animationIdRef.current = requestAnimationFrame(render)
+    }
+
+    setIsRunning(true)
+    console.log("Starting render loop...")
+    render()
+  }
+
+  const stopBenchmark = () => {
+    if (animationIdRef.current) {
+      cancelAnimationFrame(animationIdRef.current)
+    }
+    setIsRunning(false)
+  }
+
+  const exportResults = () => {
+    const data = `FPS avg,Frame ms,FPS min,FPS max,GPU,Kernel Iterations,Step Size,Resolution Scale,Zoom\n${fps},${frameTime},${fpsMin},${fpsMax},"${gpuInfo}",${kernelIterations},${stepSize},${resolutionScale},${zoom}`
+    const blob = new Blob([data], { type: "text/csv" })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = "gpu-benchmark-results.csv"
+    a.click()
+  }
 
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden">
-      <div className="absolute top-4 left-4 z-10">
-        <h1 className="text-2xl font-bold text-white">Volume Shader GPU Test</h1>
-        <p className="text-sm text-gray-300">Use mouse to rotate, wheel to zoom, right-click to pan</p>
-      </div>
+    <>
+      <Header />
+      <div className="min-h-screen bg-background text-foreground">
+        <div className="container mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">Volume Shader GPU Benchmark</h1>
+          <p className="text-muted-foreground">
+            Real-time 3D visualization performance test. Ray-march a Mandelbulb fractal and measure GPU performance.
+          </p>
+        </div>
 
-      <div className="absolute top-4 right-4 z-10">
-        <button ref={btnRef} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded mr-2">
-          CONFIG
-        </button>
-        <button onClick={() => window.close()} className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded">
-          Close
-        </button>
-      </div>
+        <div className="grid lg:grid-cols-3 gap-6 mb-8">
+          <div className="lg:col-span-2">
+            <Card className="p-4 bg-black relative">
+              <canvas
+                ref={canvasRef}
+                width={1024}
+                height={1024}
+                className="w-full border border-border rounded cursor-grab active:cursor-grabbing"
+                style={{ aspectRatio: "1/1" }}
+              />
+              {isRunning && (
+                <>
+                  <div className="absolute top-8 left-8 bg-black/80 p-4 rounded border border-border">
+                    <div className="text-sm space-y-1">
+                      <div className="font-mono">FPS avg: <span className="text-primary font-bold">{fps}</span></div>
+                      <div className="font-mono">Frame ms: <span className="text-primary font-bold">{frameTime}</span></div>
+                      <div className="font-mono text-xs">FPS min/max: {fpsMin} / {fpsMax}</div>
+                      <div className="font-mono text-xs truncate max-w-[280px]" title={gpuInfo}>GPU: {gpuInfo}</div>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded text-xs text-muted-foreground">
+                    拖动旋转 • 滚轮缩放
+                  </div>
+                </>
+              )}
+            </Card>
+          </div>
 
-      <div id="main" className="flex items-center justify-center min-h-screen">
-        <canvas ref={canvasRef} id="c1" width="1024" height="1024" className="max-w-full max-h-full" />
-      </div>
+          <div>
+            <Card className="p-6">
+              <h2 className="text-xl font-semibold mb-4">Rendering Controls</h2>
+              
+              <div className="mb-6">
+                <h3 className="text-sm font-medium mb-3">Presets</h3>
+                <div className="grid grid-cols-3 gap-2">
+                  {PRESETS.map((preset) => (
+                    <Button
+                      key={preset.name}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => applyPreset(preset)}
+                      className="text-xs"
+                    >
+                      {preset.name}
+                    </Button>
+                  ))}
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => applyPreset(PRESETS[2])}
+                    className="text-xs col-span-3"
+                  >
+                    Reset to Default
+                  </Button>
+                </div>
+              </div>
 
-      <div ref={configRef} id="config" className="absolute bottom-4 left-4 right-4 bg-gray-900 p-4 rounded hidden">
-        <h3 className="text-lg font-semibold mb-2">Shader Configuration</h3>
-        <textarea
-          ref={kernelRef}
-          id="kernel"
-          className="w-full h-32 bg-gray-800 text-white p-2 rounded font-mono text-sm"
-          placeholder="Shader kernel code..."
-        />
-        <div className="mt-2 flex gap-2">
-          <button
-            onClick={() => {
-              if (kernelRef.current) {
-                const KERNEL = kernelRef.current.value
-                // Apply logic here - simplified for now
-                console.log("[v0] Applying new kernel:", KERNEL)
-              }
-            }}
-            className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
-          >
-            Apply
-          </button>
-          <button
-            onClick={() => {
-              if (kernelRef.current) {
-                kernelRef.current.value = `float kernal(vec3 ver){
-   vec3 a;
-float b,c,d,e;
-   a=ver;
-   for(int i=0;i<5;i++){
-       b=length(a);
-       c=atan(a.y,a.x)*8.0;
-       e=1.0/b;
-       d=acos(a.z/b)*8.0;
-       b=pow(b,8.0);
-       a=vec3(b*sin(d)*cos(c),b*sin(d)*sin(c),b*cos(d))+ver;
-       if(b>6.0){
-           break;
-       }
-   }
-   return 4.0-a.x*a.x-a.y*a.y-a.z*a.z;
-}`
-              }
-            }}
-            className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded"
-          >
-            Cancel
-          </button>
+              <div className="space-y-4">
+                <div>
+                  <label className="text-sm font-medium">Kernel Iterations: {kernelIterations}</label>
+                  <input
+                    type="range"
+                    min="1"
+                    max="15"
+                    value={kernelIterations}
+                    onChange={(e) => setKernelIterations(parseInt(e.target.value))}
+                    className="w-full"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">Higher = more detail but lower FPS</p>
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium">Step Size: {stepSize.toFixed(4)}</label>
+                  <input
+                    type="range"
+                    min="0.0005"
+                    max="0.01"
+                    step="0.0005"
+                    value={stepSize}
+                    onChange={(e) => setStepSize(parseFloat(e.target.value))}
+                    className="w-full"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">Lower = more accurate but slower</p>
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium">Resolution Scale: {resolutionScale.toFixed(2)}x</label>
+                  <input
+                    type="range"
+                    min="0.25"
+                    max="2.0"
+                    step="0.05"
+                    value={resolutionScale}
+                    onChange={(e) => setResolutionScale(parseFloat(e.target.value))}
+                    className="w-full"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">Higher = sharper but heavier</p>
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium">Zoom: {zoom.toFixed(2)}x</label>
+                  <input
+                    type="range"
+                    min="0.5"
+                    max="3.0"
+                    step="0.1"
+                    value={zoom}
+                    onChange={(e) => handleZoomChange(parseFloat(e.target.value))}
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-6 space-y-2">
+                {!isRunning ? (
+                  <Button onClick={startBenchmark} className="w-full">Start Benchmark</Button>
+                ) : (
+                  <Button onClick={stopBenchmark} variant="destructive" className="w-full">Stop</Button>
+                )}
+                <Button onClick={exportResults} variant="outline" className="w-full" disabled={!isRunning && fps === 0}>
+                  Export Results
+                </Button>
+              </div>
+
+              <div className="mt-6 p-4 bg-muted rounded-lg">
+                <h3 className="font-semibold mb-2">GPU Stats</h3>
+                <div className="space-y-1 text-sm">
+                  <div>FPS (avg): <span className="font-mono">{fps}</span></div>
+                  <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
+                  <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
+                  <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
+                  <div className="pt-2 border-t border-border">
+                    <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <Card className="p-6">
+            <h2 className="text-2xl font-semibold mb-4">How to Use</h2>
+            <ul className="space-y-3 text-sm">
+              <li className="flex gap-2">
+                <span className="text-primary">•</span>
+                <span>Select a preset (start with Ultra Low on modest devices)</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary">•</span>
+                <span>Adjust Iterations, Step Size, and Resolution to target steady frame time</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary">•</span>
+                <span>View GPU stats in the canvas overlay or the Controls panel</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary">•</span>
+                <span>Export results to CSV for comparison</span>
+              </li>
+              <li className="flex gap-2">
+                <span className="text-primary">•</span>
+                <span>Close other applications for accurate results</span>
+              </li>
+            </ul>
+          </Card>
+
+          <Card className="p-6">
+            <h2 className="text-2xl font-semibold mb-4">Understanding Your Results</h2>
+            <div className="space-y-3 text-sm">
+              <div>
+                <h3 className="font-semibold text-primary">FPS (Average)</h3>
+                <p className="text-muted-foreground">Higher is better. Average frames per second.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-primary">Frame Time (ms)</h3>
+                <p className="text-muted-foreground">Lower is better. Time to render each frame.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-primary">FPS Min/Max</h3>
+                <p className="text-muted-foreground">Stability indicator. Closer together = steadier performance.</p>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <Card className="p-6 mb-8">
+          <h2 className="text-2xl font-semibold mb-4">How the Volume Shader Benchmark Works</h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            This benchmark ray-marches a Mandelbulb fractal in a WebGL fragment shader. Each pixel traces a ray through 3D space
+            and evaluates the fractal kernel to detect surface intersections. The camera continuously orbits to provide a consistent
+            workload.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <h3 className="font-semibold mb-2">Kernel Iterations</h3>
+              <p className="text-muted-foreground">Controls fractal detail. Higher = more detail but slower.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-2">Step Size</h3>
+              <p className="text-muted-foreground">Sampling stride along the ray. Higher = faster but coarser.</p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-2">Resolution Scale</h3>
+              <p className="text-muted-foreground">Renders at scaled resolution. Higher = sharper but heavier.</p>
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-6">
+          <h2 className="text-2xl font-semibold mb-4">Important Notes</h2>
+          <ul className="space-y-2 text-sm text-muted-foreground">
+            <li>• Close other applications for accurate results</li>
+            <li>• Ensure your GPU drivers are up to date</li>
+            <li>• The test may cause your GPU to heat up</li>
+            <li>• Results may vary based on system configuration</li>
+            <li>• Use the same preset across devices for fair comparison</li>
+          </ul>
+        </Card>
         </div>
       </div>
-    </div>
+      <Footer />
+    </>
   )
 }
