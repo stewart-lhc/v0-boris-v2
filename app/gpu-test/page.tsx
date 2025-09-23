@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Facebook, Twitter, Instagram, Share2 } from "lucide-react"
+import Link from "next/link"
 
 type PresetConfig = {
   name: string
