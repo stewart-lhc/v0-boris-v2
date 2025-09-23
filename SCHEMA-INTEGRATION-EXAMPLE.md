@@ -125,7 +125,7 @@ export default function HomePage() {
 
 ```
 Volume Shader BM - GPU Test & WebGL Benchmark Tool
-https://volume-shader-clone.vercel.app
+https://volumeshader.dev
 ★★★★☆ 4.8 (127) · Free · Web Application
 Free volume shader GPU test with real-time 3D rendering. 
 Benchmark your graphics card using WebGL volume shader BM test...
@@ -177,13 +177,13 @@ export function BreadcrumbSchema() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://volume-shader-clone.vercel.app"
+        "item": "https://volumeshader.dev"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "GPU Benchmark",
-        "item": "https://volume-shader-clone.vercel.app/gpu-test"
+        "item": "https://volumeshader.dev/gpu-test"
       }
     ]
   }

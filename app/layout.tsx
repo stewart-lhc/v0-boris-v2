@@ -8,7 +8,7 @@ import { SchemaMarkup } from "@/components/schema-markup"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://volume-shader-clone.vercel.app'),
+  metadataBase: new URL('https://volumeshader.dev'),
   
   title: {
     default: "Volume Shader BM - GPU Test & WebGL Benchmark Tool",

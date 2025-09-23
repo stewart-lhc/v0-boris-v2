@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://volume-shader-clone.vercel.app'
+  const baseUrl = 'https://volumeshader.dev'
   
   return [
     {

@@ -1,22 +1,89 @@
 import { Cpu } from "lucide-react"
+import Link from "next/link"
 
 export function Footer() {
   return (
     <footer className="border-t border-border/40 py-12">
       <div className="container">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <div className="flex items-center space-x-2">
-            <Cpu className="h-5 w-5 text-primary" />
-            <span className="font-semibold gradient-text">Volume Shader</span>
+        <div className="flex flex-col md:flex-row justify-between gap-8 mb-8">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center space-x-2">
+              <Cpu className="h-5 w-5 text-primary" />
+              <span className="font-semibold gradient-text">Volume Shader BM</span>
+            </div>
+            <p className="text-sm text-muted-foreground max-w-xs">
+              Free browser-based GPU benchmark tool with WebGL 3D volume rendering
+            </p>
           </div>
 
-          <div className="flex items-center space-x-6 text-sm text-muted-foreground">
-            <span>© 2025 Volume Shader. All rights reserved.</span>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+            <div>
+              <h3 className="font-semibold mb-3 text-sm">Product</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <Link href="/gpu-test" className="hover:text-foreground transition-colors">
+                    GPU Test
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/how-to-use" className="hover:text-foreground transition-colors">
+                    How to Use
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/devices" className="hover:text-foreground transition-colors">
+                    Device Results
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold mb-3 text-sm">Resources</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <a href="/#features" className="hover:text-foreground transition-colors">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a href="/#how-it-works" className="hover:text-foreground transition-colors">
+                    How it Works
+                  </a>
+                </li>
+                <li>
+                  <a href="/#faq" className="hover:text-foreground transition-colors">
+                    FAQ
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold mb-3 text-sm">Quick Links</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>
+                  <Link href="/" className="hover:text-foreground transition-colors">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <a href="https://github.com/stewart-lhc/v0-volume-shader-clone" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+                    GitHub
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-border/40 text-center text-sm text-muted-foreground">
-          <p>GPU Performance Test with 3D Visualization • WebGL Compatible • Browser-based Benchmarking</p>
+        <div className="pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-sm text-muted-foreground">
+            © 2025 Volume Shader BM. All rights reserved.
+          </div>
+          <div className="text-sm text-muted-foreground text-center md:text-right">
+            GPU Performance Test • WebGL Compatible • Browser-based Benchmarking
+          </div>
         </div>
       </div>
     </footer>

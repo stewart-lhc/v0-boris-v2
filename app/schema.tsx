@@ -9,7 +9,7 @@ export function WebApplicationSchema() {
     "@type": "WebApplication",
     "name": "Volume Shader BM",
     "applicationCategory": "UtilitiesApplication",
-    "url": "https://volume-shader-clone.vercel.app",
+    "url": "https://volumeshader.dev",
     "description": "Free GPU benchmark tool with real-time WebGL volume shader testing and 3D rendering performance analysis",
     "browserRequirements": "Requires WebGL support",
     "operatingSystem": "Cross-platform (Any browser)",
@@ -25,7 +25,7 @@ export function WebApplicationSchema() {
       "Performance metrics export",
       "Social sharing integration"
     ],
-    "screenshot": "https://volume-shader-clone.vercel.app/og-image.png"
+    "screenshot": "https://volumeshader.dev/og-image.png"
   }
 
   return (
@@ -42,7 +42,7 @@ export function SoftwareApplicationSchema() {
     "@type": "SoftwareApplication",
     "name": "Volume Shader GPU Benchmark",
     "applicationCategory": "BrowserApplication",
-    "url": "https://volume-shader-clone.vercel.app/gpu-test",
+    "url": "https://volumeshader.dev/gpu-test",
     "description": "Browser-based GPU benchmark using WebGL volume shader rendering with Mandelbulb fractal ray marching",
     "operatingSystem": "Any browser with WebGL support",
     "softwareVersion": "1.0",
@@ -120,8 +120,8 @@ export function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Volume Shader",
-    "url": "https://volume-shader-clone.vercel.app",
-    "logo": "https://volume-shader-clone.vercel.app/logo.png",
+    "url": "https://volumeshader.dev",
+    "logo": "https://volumeshader.dev/logo.png",
     "sameAs": [
       "https://github.com/volumeshader",
       "https://twitter.com/volumeshader"
@@ -129,7 +129,7 @@ export function OrganizationSchema() {
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "Technical Support",
-      "url": "https://volume-shader-clone.vercel.app"
+      "url": "https://volumeshader.dev"
     }
   }
 

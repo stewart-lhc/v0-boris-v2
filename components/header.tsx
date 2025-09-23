@@ -29,6 +29,18 @@ export function Header() {
           >
             How it Works
           </a>
+          <Link
+            href="/how-to-use"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            How to Use
+          </Link>
+          <Link
+            href="/devices"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            Devices
+          </Link>
           <a href="/#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
             FAQ
           </a>
@@ -70,6 +82,20 @@ export function Header() {
             >
               How it Works
             </a>
+            <Link
+              href="/how-to-use"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              How to Use
+            </Link>
+            <Link
+              href="/devices"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Devices
+            </Link>
             <a 
               href="/#faq" 
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"

@@ -84,7 +84,7 @@
 
 ### Metadata Base URL
 ```typescript
-metadataBase: new URL('https://volume-shader-clone.vercel.app')
+metadataBase: new URL('https://volumeshader.dev')
 ```
 **Action Required**: Update this URL to your production domain
 
