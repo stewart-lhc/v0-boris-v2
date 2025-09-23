@@ -9,7 +9,7 @@ export function HeroSection() {
     <section className="relative py-20 md:py-32 overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-20" />
 
-      <div className="container relative">
+      <div className="container mx-auto px-4 relative">
         <div className="mx-auto max-w-4xl text-center">
           <div className="mb-8 inline-flex items-center rounded-full border border-border bg-card px-4 py-2 text-sm">
             <AlertTriangle className="mr-2 h-4 w-4 text-yellow-500" />

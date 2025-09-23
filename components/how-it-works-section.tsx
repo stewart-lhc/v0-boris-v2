@@ -25,7 +25,7 @@ const steps = [
 export function HowItWorksSection() {
   return (
     <section id="how-it-works" className="py-20 md:py-32 bg-muted/20">
-      <div className="container">
+      <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl mb-4">How to Test Your GPU</h2>
           <p className="text-lg text-muted-foreground text-balance">

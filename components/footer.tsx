@@ -4,7 +4,7 @@ import Link from "next/link"
 export function Footer() {
   return (
     <footer className="border-t border-border/40 py-12">
-      <div className="container">
+      <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between gap-8 mb-8">
           <div className="flex flex-col gap-4">
             <div className="flex items-center space-x-2">

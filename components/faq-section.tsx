@@ -75,7 +75,7 @@ const faqs = [
 export function FAQSection() {
   return (
     <section id="faq" className="py-20 md:py-32">
-      <div className="container">
+      <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl mb-4">Frequently Asked Questions</h2>
           <p className="text-lg text-muted-foreground text-balance">

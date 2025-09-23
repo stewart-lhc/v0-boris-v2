@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 export function CTASection() {
   return (
     <section className="py-20 md:py-32 bg-muted/20">
-      <div className="container">
+      <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl mb-4">Test Your GPU Performance</h2>
           <p className="text-lg text-muted-foreground text-balance mb-8">

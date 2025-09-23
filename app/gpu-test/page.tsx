@@ -7,6 +7,12 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Facebook, Twitter, Instagram, Share2 } from "lucide-react"
 import Link from "next/link"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 type PresetConfig = {
   name: string
@@ -484,17 +490,26 @@ export default function GPUBenchmarkPage() {
             <p className="text-lg text-muted-foreground mb-4">
               Welcome to Volume Shader BM (Benchmark) - a browser-based GPU performance testing tool that measures your graphics card capabilities through real-time 3D volumetric rendering.
             </p>
-            <div className="text-sm text-muted-foreground space-y-2 bg-muted/50 p-4 rounded-lg border border-border">
-              <p>
-                <strong className="text-foreground">What is "BM"?</strong> BM stands for "benchmark" - a standardized test that evaluates your GPU's rendering performance. This volume shader benchmark runs exclusively on your GPU (not CPU), using WebGL fragment shaders to render complex Mandelbulb fractals through ray marching algorithms.
-              </p>
-              <p>
-                <strong className="text-foreground">How it works:</strong> Each pixel on your screen traces a ray through 3D space, evaluating mathematical functions to detect surface intersections. This GPU-intensive process stress-tests your graphics card's parallel processing capabilities, providing real-time FPS metrics and frame time measurements.
-              </p>
-              <p>
-                <strong className="text-foreground">GPU vs CPU rendering:</strong> Unlike CPU rendering which uses sequential processing, GPU rendering leverages thousands of parallel cores to compute pixels simultaneously. This makes GPUs 10-100x faster for shader-based workloads like volume rendering, which is why modern graphics applications rely on GPU acceleration for real-time performance.
-              </p>
-            </div>
+            <Accordion type="single" collapsible className="bg-muted/50 rounded-lg border border-border">
+              <AccordionItem value="item-1" className="px-4">
+                <AccordionTrigger className="text-sm font-semibold">What is "BM"?</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">
+                  BM stands for "benchmark" - a standardized test that evaluates your GPU's rendering performance. This volume shader benchmark runs exclusively on your GPU (not CPU), using WebGL fragment shaders to render complex Mandelbulb fractals through ray marching algorithms.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-2" className="px-4">
+                <AccordionTrigger className="text-sm font-semibold">How it works</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">
+                  Each pixel on your screen traces a ray through 3D space, evaluating mathematical functions to detect surface intersections. This GPU-intensive process stress-tests your graphics card's parallel processing capabilities, providing real-time FPS metrics and frame time measurements.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="item-3" className="px-4 border-b-0">
+                <AccordionTrigger className="text-sm font-semibold">GPU vs CPU rendering</AccordionTrigger>
+                <AccordionContent className="text-sm text-muted-foreground">
+                  Unlike CPU rendering which uses sequential processing, GPU rendering leverages thousands of parallel cores to compute pixels simultaneously. This makes GPUs 10-100x faster for shader-based workloads like volume rendering, which is why modern graphics applications rely on GPU acceleration for real-time performance.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
 
