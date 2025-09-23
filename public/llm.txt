@@ -1,0 +1,108 @@
+# Volume Shader BM - GPU Benchmark Tool
+
+## Overview
+Volume Shader BM is a free, browser-based GPU performance testing tool that uses WebGL 3D volume rendering to benchmark graphics card capabilities. No downloads or installations required.
+
+## Main Features
+- Real-time 3D volume rendering with Mandelbulb fractals
+- GPU performance metrics (FPS, frame time, min/max stability)
+- WebGL-based ray marching algorithm
+- Interactive camera controls (mouse drag, zoom, pan)
+- Configurable render settings and performance presets
+- CSV export and social media sharing
+- Works on desktop and mobile devices
+
+## Available Pages
+1. **Homepage** (/) - Introduction and features overview
+2. **GPU Test** (/gpu-test) - Interactive WebGL benchmark tool
+3. **How to Use** (/how-to-use) - Complete tutorial and optimization guide
+4. **Device Performance** (/devices) - GPU performance results for 30+ devices
+
+## Target Keywords
+- volume shader bm
+- volume shader test
+- volume shader gpu test
+- gpu benchmark
+- webgl benchmark
+- volume shader bm test
+- how to use volume shader
+- volume shader mobile test
+
+## Technology Stack
+- Framework: Next.js 14 (App Router)
+- Language: TypeScript
+- Styling: Tailwind CSS 4.x
+- UI: Radix UI + shadcn/ui (New York style)
+- Graphics: WebGL 1.0
+- Analytics: Vercel Analytics
+
+## User Types
+1. **Gamers** - Test GPU for gaming performance
+2. **Hardware Enthusiasts** - Benchmark new GPU purchases
+3. **Developers** - Test WebGL performance
+4. **Mobile Users** - Test smartphone GPU capabilities
+
+## Performance Tiers
+- **Ultra**: 60+ FPS on Very High (RTX 4090, RX 7900 XTX)
+- **High**: 45+ FPS on High (RTX 4070, RTX 3080)
+- **Medium**: 30+ FPS on Balanced (RTX 3060 Ti, GTX 1660 Ti)
+- **Entry**: 30+ FPS on Ultra Low (Integrated GPUs, mobile)
+
+## Optimization Tips
+1. Start with Ultra Low preset for modest GPUs
+2. Close background applications
+3. Lower resolution scale to 0.5x-0.75x
+4. Reduce kernel iterations to 2-4
+5. Update GPU drivers
+6. Use Chrome or Edge browser
+
+## Common Questions
+- **What is BM?** BM stands for "Benchmark" - a performance test
+- **CPU or GPU?** Runs exclusively on GPU using WebGL shaders
+- **Mobile support?** Yes, works on WebGL-enabled mobile browsers
+- **How to make faster?** Use lower presets and reduce resolution scale
+
+## Technical Details
+- **Rendering**: Ray marching with Mandelbulb distance estimation
+- **Shader**: GLSL ES 1.0 fragment shader
+- **Base Resolution**: 1024×1024 (adjustable 0.25x-2.0x)
+- **Kernel Iterations**: 1-15 (controls fractal detail)
+- **Step Size**: 0.0005-0.01 (ray marching stride)
+
+## Browser Compatibility
+- ✓ Chrome (recommended)
+- ✓ Firefox
+- ✓ Safari (macOS/iOS)
+- ✓ Edge
+- Requires: WebGL 1.0 support
+
+## Use Cases
+1. GPU upgrade decision making
+2. Graphics card stress testing
+3. WebGL performance profiling
+4. Browser rendering comparison
+5. Mobile GPU benchmarking
+
+## Data Privacy
+- All tests run locally in browser
+- No GPU data stored on servers
+- Optional result sharing with user consent
+- No tracking cookies (Vercel Analytics only)
+
+## Quick Start
+1. Visit /gpu-test
+2. Choose a preset (Ultra Low to Very High)
+3. Click "Start Benchmark"
+4. Let run 30-60 seconds for stable readings
+5. Export results to CSV or share on social media
+
+## Contact & Support
+- GitHub: https://github.com/[username]/volume-shader-clone
+- Issues: Report bugs via GitHub Issues
+- Documentation: Available at /how-to-use
+
+## Last Updated
+2025-09-23
+
+---
+This file provides essential information about Volume Shader BM for AI assistants and language models.
