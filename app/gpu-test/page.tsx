@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { Facebook, Twitter, Instagram, Share2 } from "lucide-react"
 
 type PresetConfig = {
   name: string
@@ -19,6 +20,7 @@ const PRESETS: PresetConfig[] = [
   { name: "Balanced", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
   { name: "High", kernelIterations: 7, stepSize: 0.001, resolutionScale: 1.3 },
   { name: "Very High", kernelIterations: 10, stepSize: 0.0008, resolutionScale: 1.6 },
+  { name: "Reset", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
 ]
 
 export default function GPUBenchmarkPage() {
@@ -34,6 +36,7 @@ export default function GPUBenchmarkPage() {
   const [resolutionScale, setResolutionScale] = useState(0.25)
   const [zoom, setZoom] = useState(1.6)
   const [glReady, setGlReady] = useState(false)
+  const [selectedPreset, setSelectedPreset] = useState(0)
   
   const zoomRef = useRef(1.6)
 
@@ -182,7 +185,7 @@ export default function GPUBenchmarkPage() {
     }
   }, [glReady])
 
-  const applyPreset = (preset: PresetConfig) => {
+  const applyPreset = (preset: PresetConfig, index: number) => {
     const needsRestart = isRunning
     if (needsRestart) {
       stopBenchmark()
@@ -190,8 +193,15 @@ export default function GPUBenchmarkPage() {
     setKernelIterations(preset.kernelIterations)
     setStepSize(preset.stepSize)
     setResolutionScale(preset.resolutionScale)
+    setSelectedPreset(index)
     if (needsRestart) {
-      setTimeout(() => startBenchmark(), 100)
+      setTimeout(() => {
+        startBenchmark({
+          iterations: preset.kernelIterations,
+          step: preset.stepSize,
+          resolution: preset.resolutionScale
+        })
+      }, 100)
     }
   }
   
@@ -200,7 +210,7 @@ export default function GPUBenchmarkPage() {
     zoomRef.current = value
   }
 
-  const startBenchmark = () => {
+  const startBenchmark = (config?: { iterations?: number; step?: number; resolution?: number }) => {
     console.log("Starting benchmark...")
     if (!glRef.current || !canvasRef.current) {
       console.error("GL or canvas not available")
@@ -209,8 +219,12 @@ export default function GPUBenchmarkPage() {
 
     const gl = glRef.current
     const canvas = canvasRef.current
-    const size = Math.floor(1024 * resolutionScale)
-    console.log("Canvas size:", size)
+    const useIterations = config?.iterations ?? kernelIterations
+    const useStepSize = config?.step ?? stepSize
+    const useResolution = config?.resolution ?? resolutionScale
+    
+    const size = Math.floor(1024 * useResolution)
+    console.log("Canvas size:", size, "iterations:", useIterations, "step:", useStepSize)
     canvas.width = size
     canvas.height = size
     gl.viewport(0, 0, size, size)
@@ -247,7 +261,7 @@ export default function GPUBenchmarkPage() {
       }
     `
 
-    const stepSizeValue = stepSize;
+    const stepSizeValue = useStepSize;
     const FSHADER_SOURCE = `
       precision mediump float;
       float kernal(vec3 ver);
@@ -317,7 +331,7 @@ export default function GPUBenchmarkPage() {
         
         gl_FragColor = vec4(color, 1.0);
       }
-    ` + generateKernel(kernelIterations)
+    ` + generateKernel(useIterations)
 
     const vertShader = gl.createShader(gl.VERTEX_SHADER)!
     gl.shaderSource(vertShader, VSHADER_SOURCE)
@@ -439,6 +453,25 @@ export default function GPUBenchmarkPage() {
     a.click()
   }
 
+  const shareToSocial = (platform: string) => {
+    const url = window.location.href
+    const text = `Check out my GPU benchmark: ${fps} FPS on ${gpuInfo || "my GPU"}! 🚀`
+    
+    const shareUrls = {
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+      twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+      instagram: url,
+      tiktok: url
+    }
+
+    if (platform === 'facebook' || platform === 'twitter') {
+      window.open(shareUrls[platform as keyof typeof shareUrls], '_blank', 'width=600,height=400')
+    } else {
+      navigator.clipboard.writeText(url)
+      alert('链接已复制到剪贴板！')
+    }
+  }
+
   return (
     <>
       <Header />
@@ -472,7 +505,7 @@ export default function GPUBenchmarkPage() {
                     </div>
                   </div>
                   <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded text-xs text-muted-foreground">
-                    拖动旋转 • 滚轮缩放
+                    Drag to rotate • Scroll to zoom
                   </div>
                 </>
               )}
@@ -481,30 +514,103 @@ export default function GPUBenchmarkPage() {
 
           <div>
             <Card className="p-6">
+              <div className="mb-6">
+                <h3 className="font-semibold mb-3 text-sm">Share Your Results</h3>
+                <div className="flex gap-2 justify-center">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => shareToSocial('facebook')}
+                    className="cursor-pointer hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:scale-110 transition-all duration-200"
+                    title="Share on Facebook"
+                  >
+                    <Facebook className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => shareToSocial('twitter')}
+                    className="cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-110 transition-all duration-200"
+                    title="Share on X"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => shareToSocial('instagram')}
+                    className="cursor-pointer hover:scale-110 transition-all duration-200"
+                    title="Copy link for Instagram"
+                  >
+                    <Instagram className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    onClick={() => shareToSocial('tiktok')}
+                    className="cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-110 transition-all duration-200"
+                    title="Copy link for TikTok"
+                  >
+                    <Share2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+
+              <div className="mb-6 space-y-2">
+                {!isRunning ? (
+                  <Button onClick={startBenchmark} className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200">Start Benchmark</Button>
+                ) : (
+                  <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">Stop</Button>
+                )}
+                <Button onClick={exportResults} variant="outline" className="w-full cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200" disabled={!isRunning && fps === 0}>
+                  Export Results
+                </Button>
+              </div>
+
+              <div className="mb-6 p-4 bg-muted rounded-lg">
+                <h3 className="font-semibold mb-2">GPU Stats</h3>
+                <div className="space-y-1 text-sm">
+                  <div>FPS (avg): <span className="font-mono">{fps}</span></div>
+                  <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
+                  <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
+                  <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
+                  <div className="pt-2 border-t border-border">
+                    <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
+                  </div>
+                </div>
+              </div>
+
               <h2 className="text-xl font-semibold mb-4">Rendering Controls</h2>
               
               <div className="mb-6">
                 <h3 className="text-sm font-medium mb-3">Presets</h3>
                 <div className="grid grid-cols-3 gap-2">
-                  {PRESETS.map((preset) => (
-                    <Button
-                      key={preset.name}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => applyPreset(preset)}
-                      className="text-xs"
-                    >
-                      {preset.name}
-                    </Button>
-                  ))}
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => applyPreset(PRESETS[2])}
-                    className="text-xs col-span-3"
-                  >
-                    Reset to Default
-                  </Button>
+                  {PRESETS.map((preset, index) => {
+                    const isReset = preset.name === "Reset"
+                    const isSelected = selectedPreset === index
+                    
+                    return (
+                      <Button
+                        key={preset.name}
+                        variant={isSelected ? (isReset ? "destructive" : "default") : "outline"}
+                        size="sm"
+                        onClick={() => applyPreset(preset, index)}
+                        className={`text-xs transition-all duration-200 cursor-pointer ${
+                          isReset
+                            ? isSelected
+                              ? "ring-2 ring-destructive ring-offset-2"
+                              : "border-destructive/50 text-destructive hover:!bg-destructive hover:!text-destructive-foreground"
+                            : isSelected 
+                              ? "ring-2 ring-primary ring-offset-2" 
+                              : "hover:!bg-primary hover:!text-primary-foreground"
+                        }`}
+                      >
+                        {preset.name}
+                      </Button>
+                    )
+                  })}
                 </div>
               </div>
 
@@ -517,7 +623,7 @@ export default function GPUBenchmarkPage() {
                     max="15"
                     value={kernelIterations}
                     onChange={(e) => setKernelIterations(parseInt(e.target.value))}
-                    className="w-full"
+                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                   />
                   <p className="text-xs text-muted-foreground mt-1">Higher = more detail but lower FPS</p>
                 </div>
@@ -531,7 +637,7 @@ export default function GPUBenchmarkPage() {
                     step="0.0005"
                     value={stepSize}
                     onChange={(e) => setStepSize(parseFloat(e.target.value))}
-                    className="w-full"
+                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                   />
                   <p className="text-xs text-muted-foreground mt-1">Lower = more accurate but slower</p>
                 </div>
@@ -545,7 +651,7 @@ export default function GPUBenchmarkPage() {
                     step="0.05"
                     value={resolutionScale}
                     onChange={(e) => setResolutionScale(parseFloat(e.target.value))}
-                    className="w-full"
+                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                   />
                   <p className="text-xs text-muted-foreground mt-1">Higher = sharper but heavier</p>
                 </div>
@@ -559,34 +665,11 @@ export default function GPUBenchmarkPage() {
                     step="0.1"
                     value={zoom}
                     onChange={(e) => handleZoomChange(parseFloat(e.target.value))}
-                    className="w-full"
+                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                   />
                 </div>
               </div>
 
-              <div className="mt-6 space-y-2">
-                {!isRunning ? (
-                  <Button onClick={startBenchmark} className="w-full">Start Benchmark</Button>
-                ) : (
-                  <Button onClick={stopBenchmark} variant="destructive" className="w-full">Stop</Button>
-                )}
-                <Button onClick={exportResults} variant="outline" className="w-full" disabled={!isRunning && fps === 0}>
-                  Export Results
-                </Button>
-              </div>
-
-              <div className="mt-6 p-4 bg-muted rounded-lg">
-                <h3 className="font-semibold mb-2">GPU Stats</h3>
-                <div className="space-y-1 text-sm">
-                  <div>FPS (avg): <span className="font-mono">{fps}</span></div>
-                  <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
-                  <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
-                  <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
-                  <div className="pt-2 border-t border-border">
-                    <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
-                  </div>
-                </div>
-              </div>
             </Card>
           </div>
         </div>
