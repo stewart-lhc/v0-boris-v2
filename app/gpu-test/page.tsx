@@ -479,9 +479,22 @@ export default function GPUBenchmarkPage() {
         <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2">Volume Shader GPU Benchmark</h1>
-          <p className="text-muted-foreground">
-            Real-time 3D visualization performance test. Ray-march a Mandelbulb fractal and measure GPU performance.
-          </p>
+          <div className="max-w-4xl">
+            <p className="text-lg text-muted-foreground mb-4">
+              Welcome to Volume Shader BM (Benchmark) - a browser-based GPU performance testing tool that measures your graphics card capabilities through real-time 3D volumetric rendering.
+            </p>
+            <div className="text-sm text-muted-foreground space-y-2 bg-muted/50 p-4 rounded-lg border border-border">
+              <p>
+                <strong className="text-foreground">What is "BM"?</strong> BM stands for "benchmark" - a standardized test that evaluates your GPU's rendering performance. This volume shader benchmark runs exclusively on your GPU (not CPU), using WebGL fragment shaders to render complex Mandelbulb fractals through ray marching algorithms.
+              </p>
+              <p>
+                <strong className="text-foreground">How it works:</strong> Each pixel on your screen traces a ray through 3D space, evaluating mathematical functions to detect surface intersections. This GPU-intensive process stress-tests your graphics card's parallel processing capabilities, providing real-time FPS metrics and frame time measurements.
+              </p>
+              <p>
+                <strong className="text-foreground">GPU vs CPU rendering:</strong> Unlike CPU rendering which uses sequential processing, GPU rendering leverages thousands of parallel cores to compute pixels simultaneously. This makes GPUs 10-100x faster for shader-based workloads like volume rendering, which is why modern graphics applications rely on GPU acceleration for real-time performance.
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-6 mb-8">
