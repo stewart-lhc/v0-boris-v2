@@ -50,9 +50,11 @@ export function HeroSection() {
               <Play className="mr-2 h-5 w-5" />
               Start GPU Test
             </Link>
-            <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
-              Learn More
-            </Button>
+            <Link href="/how-to-use">
+              <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
+                Learn More
+              </Button>
+            </Link>
           </div>
 
           <div className="mt-12 text-sm text-muted-foreground">
