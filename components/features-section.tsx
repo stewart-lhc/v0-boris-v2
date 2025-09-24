@@ -1,5 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Section, SectionContainer, SectionHeader } from "@/components/ui/section"
 import { Box, BarChart3, Globe, Monitor, Download, Eye } from "lucide-react"
+import { grid, card } from "@/lib/design-tokens"
 
 const features = [
   {
@@ -36,18 +38,16 @@ const features = [
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="py-20 md:py-32">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl mb-4">Key Features</h2>
-          <p className="text-lg text-muted-foreground text-balance">
-            Essential features for GPU performance testing with 3D visualization.
-          </p>
-        </div>
+    <Section id="features">
+      <SectionContainer>
+        <SectionHeader 
+          title="Key Features"
+          description="Essential features for GPU performance testing with 3D visualization."
+        />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className={grid.features}>
           {features.map((feature, index) => (
-            <Card key={index} className="border-border/50 bg-card/50 backdrop-blur">
+            <Card key={index} className={card.default}>
               <CardHeader>
                 <div className="flex items-center space-x-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
@@ -62,7 +62,7 @@ export function FeaturesSection() {
             </Card>
           ))}
         </div>
-      </div>
-    </section>
+      </SectionContainer>
+    </Section>
   )
 }
