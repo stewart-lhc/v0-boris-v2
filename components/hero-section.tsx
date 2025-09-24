@@ -43,18 +43,17 @@ export function HeroSection() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              href="/gpu-test"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-11 px-8 text-lg py-6 glow-effect"
-            >
-              <Play className="mr-2 h-5 w-5" />
-              Start GPU Test
-            </Link>
-            <Link href="/how-to-use">
-              <Button variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
+            <Button asChild size="lg" className="text-lg px-8 py-6 glow-effect">
+              <Link href="/gpu-test">
+                <Play className="mr-2 h-5 w-5" />
+                Start GPU Test
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="text-lg px-8 py-6 bg-transparent">
+              <Link href="/how-to-use">
                 Learn More
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           <div className="mt-12 text-sm text-muted-foreground">

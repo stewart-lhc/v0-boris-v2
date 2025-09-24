@@ -122,6 +122,24 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  /* 统一交互元素 cursor 样式 */
+  a,
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  select,
+  label[for] {
+    @apply cursor-pointer;
+  }
+  
+  /* 禁用状态不显示 pointer */
+  button:disabled,
+  [disabled] {
+    @apply cursor-not-allowed;
+  }
 }
 
 .gradient-text {
