@@ -181,16 +181,6 @@ export default function GPUBenchmarkPage() {
       document.removeEventListener('mouseup', handleMouseUp)
     }
   }, [])
-  
-  useEffect(() => {
-    // Auto-start benchmark with Ultra Low preset after WebGL is ready
-    if (glReady && !isRunning) {
-      setTimeout(() => {
-        console.log("Auto-starting benchmark...")
-        startBenchmark()
-      }, 100)
-    }
-  }, [glReady])
 
   const applyPreset = (preset: PresetConfig, index: number) => {
     const needsRestart = isRunning
@@ -525,12 +515,12 @@ export default function GPUBenchmarkPage() {
               />
               {isRunning && (
                 <>
-                  <div className="absolute top-6 left-6 bg-black/80 p-3 rounded">
-                    <div className="text-xs space-y-0.5">
-                      <div className="font-mono">FPS avg: <span className="text-primary font-bold">{fps}</span></div>
-                      <div className="font-mono">Frame ms: <span className="text-primary font-bold">{frameTime}</span></div>
-                      <div className="font-mono">FPS min/max: {fpsMin} / {fpsMax}</div>
-                      <div className="font-mono truncate max-w-[280px]" title={gpuInfo}>GPU: {gpuInfo}</div>
+                  <div className="absolute top-2 left-2">
+                    <div className="text-[10px] leading-tight space-y-0 text-white/90">
+                      <div className="font-mono">FPS: <span className="text-primary font-bold">{fps}</span></div>
+                      <div className="font-mono">Frame: <span className="text-primary font-bold">{frameTime}</span>ms</div>
+                      <div className="font-mono text-[9px]">Min/Max: {fpsMin}/{fpsMax}</div>
+                      <div className="font-mono text-[9px] truncate max-w-[200px]" title={gpuInfo}>GPU: {gpuInfo}</div>
                     </div>
                   </div>
                   <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded text-xs text-muted-foreground">
@@ -551,7 +541,113 @@ export default function GPUBenchmarkPage() {
                 )}
               </div>
 
-              <div className="mb-6 flex gap-2 items-center">
+              <div className="mb-6">
+                <h3 className="text-sm font-medium mb-3">Presets</h3>
+                <div className="grid grid-cols-3 gap-2">
+                  {PRESETS.map((preset, index) => {
+                    const isReset = preset.name === "Reset"
+                    const isSelected = selectedPreset === index
+                    
+                    return (
+                      <Button
+                        key={preset.name}
+                        variant={isSelected ? (isReset ? "destructive" : "default") : "outline"}
+                        size="sm"
+                        onClick={() => applyPreset(preset, index)}
+                        className={`text-xs transition-all duration-200 cursor-pointer ${
+                          isReset
+                            ? isSelected
+                              ? "ring-2 ring-destructive ring-offset-2"
+                              : "border-destructive/50 text-destructive hover:!bg-destructive hover:!text-destructive-foreground"
+                            : isSelected 
+                              ? "ring-2 ring-primary ring-offset-2" 
+                              : "hover:!bg-primary hover:!text-primary-foreground"
+                        }`}
+                      >
+                        {preset.name}
+                      </Button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <Accordion type="single" collapsible className="mb-6">
+                <AccordionItem value="advanced" className="border-0">
+                  <AccordionTrigger className="text-sm py-3">Advanced Settings</AccordionTrigger>
+                  <AccordionContent>
+                    <div className="space-y-4 pt-2">
+                      <div>
+                        <label className="text-sm font-medium">Kernel Iterations: {kernelIterations}</label>
+                        <input
+                          type="range"
+                          min="1"
+                          max="15"
+                          value={kernelIterations}
+                          onChange={(e) => setKernelIterations(parseInt(e.target.value))}
+                          className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">Higher = more detail but lower FPS</p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium">Step Size: {stepSize.toFixed(4)}</label>
+                        <input
+                          type="range"
+                          min="0.0005"
+                          max="0.01"
+                          step="0.0005"
+                          value={stepSize}
+                          onChange={(e) => setStepSize(parseFloat(e.target.value))}
+                          className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">Lower = more accurate but slower</p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium">Resolution Scale: {resolutionScale.toFixed(2)}x</label>
+                        <input
+                          type="range"
+                          min="0.25"
+                          max="2.0"
+                          step="0.05"
+                          value={resolutionScale}
+                          onChange={(e) => setResolutionScale(parseFloat(e.target.value))}
+                          className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">Higher = sharper but heavier</p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium">Zoom: {zoom.toFixed(2)}x</label>
+                        <input
+                          type="range"
+                          min="0.5"
+                          max="3.0"
+                          step="0.1"
+                          value={zoom}
+                          onChange={(e) => handleZoomChange(parseFloat(e.target.value))}
+                          className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                        />
+                      </div>
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+
+              <div className="mb-6 p-4 bg-muted rounded-lg">
+                <h3 className="font-semibold mb-2">GPU Stats</h3>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+                  <div>FPS (avg): <span className="font-mono">{fps}</span></div>
+                  <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
+                  <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
+                  <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
+                  <div className="col-span-2 pt-2 border-t border-border">
+                    <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex gap-2 items-center">
                 <div className="flex gap-2">
                   <Button
                     variant="outline"
@@ -595,107 +691,6 @@ export default function GPUBenchmarkPage() {
                 <Button onClick={exportResults} variant="outline" className="ml-auto cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200" disabled={!isRunning && fps === 0}>
                   Export
                 </Button>
-              </div>
-
-              <div className="mb-6 p-4 bg-muted rounded-lg">
-                <h3 className="font-semibold mb-2">GPU Stats</h3>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-                  <div>FPS (avg): <span className="font-mono">{fps}</span></div>
-                  <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
-                  <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
-                  <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
-                  <div className="col-span-2 pt-2 border-t border-border">
-                    <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
-                  </div>
-                </div>
-              </div>
-
-              <h2 className="text-xl font-semibold mb-4">Rendering Controls</h2>
-              
-              <div className="mb-6">
-                <h3 className="text-sm font-medium mb-3">Presets</h3>
-                <div className="grid grid-cols-3 gap-2">
-                  {PRESETS.map((preset, index) => {
-                    const isReset = preset.name === "Reset"
-                    const isSelected = selectedPreset === index
-                    
-                    return (
-                      <Button
-                        key={preset.name}
-                        variant={isSelected ? (isReset ? "destructive" : "default") : "outline"}
-                        size="sm"
-                        onClick={() => applyPreset(preset, index)}
-                        className={`text-xs transition-all duration-200 cursor-pointer ${
-                          isReset
-                            ? isSelected
-                              ? "ring-2 ring-destructive ring-offset-2"
-                              : "border-destructive/50 text-destructive hover:!bg-destructive hover:!text-destructive-foreground"
-                            : isSelected 
-                              ? "ring-2 ring-primary ring-offset-2" 
-                              : "hover:!bg-primary hover:!text-primary-foreground"
-                        }`}
-                      >
-                        {preset.name}
-                      </Button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium">Kernel Iterations: {kernelIterations}</label>
-                  <input
-                    type="range"
-                    min="1"
-                    max="15"
-                    value={kernelIterations}
-                    onChange={(e) => setKernelIterations(parseInt(e.target.value))}
-                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">Higher = more detail but lower FPS</p>
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium">Step Size: {stepSize.toFixed(4)}</label>
-                  <input
-                    type="range"
-                    min="0.0005"
-                    max="0.01"
-                    step="0.0005"
-                    value={stepSize}
-                    onChange={(e) => setStepSize(parseFloat(e.target.value))}
-                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">Lower = more accurate but slower</p>
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium">Resolution Scale: {resolutionScale.toFixed(2)}x</label>
-                  <input
-                    type="range"
-                    min="0.25"
-                    max="2.0"
-                    step="0.05"
-                    value={resolutionScale}
-                    onChange={(e) => setResolutionScale(parseFloat(e.target.value))}
-                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">Higher = sharper but heavier</p>
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium">Zoom: {zoom.toFixed(2)}x</label>
-                  <input
-                    type="range"
-                    min="0.5"
-                    max="3.0"
-                    step="0.1"
-                    value={zoom}
-                    onChange={(e) => handleZoomChange(parseFloat(e.target.value))}
-                    className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
-                  />
-                </div>
               </div>
 
             </Card>
