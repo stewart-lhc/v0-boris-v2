@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between gap-8 mb-8">
           <div className="flex flex-col gap-4">
             <div className="flex items-center space-x-2">
-              <Cpu className="h-5 w-5 text-primary" />
+              <img src="/logo.png" alt="Volume Shader Logo" className="h-6 w-6" />
               <span className="font-semibold gradient-text">Volume Shader BM</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">

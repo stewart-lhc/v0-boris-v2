@@ -15,6 +15,11 @@ export const metadata: Metadata = {
     template: "%s | Volume Shader BM"
   },
   
+  icons: {
+    icon: '/logo.png',
+    apple: '/apple-touch-icon.png',
+  },
+  
   description:
     "Free volume shader GPU test with real-time 3D rendering. Benchmark graphics card using WebGL volume shader. Browser-based performance test tool ✓",
   
