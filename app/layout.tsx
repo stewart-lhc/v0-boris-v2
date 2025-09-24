@@ -95,6 +95,11 @@ export default function RootLayout({
     <html lang="en" className="dark">
       <head>
         <SchemaMarkup />
+        <script 
+          async 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2180978564190653"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <Suspense fallback={null}>{children}</Suspense>
