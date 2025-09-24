@@ -7,20 +7,20 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: "How to Use Volume Shader BM - Complete GPU Benchmark Guide",
-  description: "Learn how to use Volume Shader BM for GPU testing. Step-by-step tutorial on benchmarking your graphics card, optimizing performance, and understanding results. Master volume shader GPU test.",
+  title: "How to Use Volume Shader - Complete Guide",
+  description: "Learn how to use Volume Shader for testing. Step-by-step tutorial on benchmarking graphics card, optimizing performance & understanding results.",
   keywords: [
-    "how to use volume shader",
-    "volume shader tutorial", 
-    "gpu benchmark guide",
-    "how to make volume shader fast",
-    "volume shader bm guide",
-    "webgl benchmark tutorial"
+    "volume shader",
+    "volume shader tutorial",
+    "webgl guide"
   ],
   openGraph: {
-    title: "How to Use Volume Shader BM - GPU Benchmark Tutorial",
-    description: "Complete guide to GPU benchmarking with Volume Shader BM. Learn optimization tips and troubleshooting.",
+    title: "How to Use Volume Shader - Complete Guide",
+    description: "Complete guide to Volume Shader. Learn optimization tips and troubleshooting.",
     url: "/how-to-use",
+  },
+  alternates: {
+    canonical: "https://www.volumeshader.dev/how-to-use",
   }
 }
 
@@ -55,7 +55,7 @@ export default function HowToUsePage() {
                   <p className="text-muted-foreground">
                     Navigate to the GPU test page. No installation required - runs directly in your browser with WebGL support.
                   </p>
-                  <Link href="/gpu-test" className="inline-block mt-4">
+                  <Link href="/gpu-test" className="inline-block mt-4" title="Go to Volume Shader Test">
                     <Button variant="outline" size="sm">Go to Test →</Button>
                   </Link>
                 </Card>
@@ -447,12 +447,12 @@ export default function HowToUsePage() {
                 Put your knowledge to practice and benchmark your graphics card now
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/gpu-test">
+                <Link href="/gpu-test" title="Start Volume Shader Test">
                   <Button size="lg" className="text-lg px-8">
                     Start GPU Test →
                   </Button>
                 </Link>
-                <Link href="/#faq">
+                <Link href="/#faq" title="View Frequently Asked Questions">
                   <Button size="lg" variant="outline" className="text-lg px-8">
                     View FAQ
                   </Button>

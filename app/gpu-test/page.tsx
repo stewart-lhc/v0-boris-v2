@@ -892,7 +892,7 @@ export default function GPUBenchmarkPage() {
                 <span>Close other applications for accurate results</span>
               </li>
             </ul>
-            <Link href="/how-to-use" className="mt-4 inline-block">
+            <Link href="/how-to-use" className="mt-4 inline-block" title="View Full Tutorial">
               <Button variant="outline" size="sm">View Full Tutorial →</Button>
             </Link>
           </Card>
@@ -913,7 +913,7 @@ export default function GPUBenchmarkPage() {
                 <p className="text-muted-foreground">Stability indicator. Closer together = steadier performance.</p>
               </div>
             </div>
-            <Link href="/devices" className="mt-4 inline-block">
+            <Link href="/devices" className="mt-4 inline-block" title="Compare GPU Results">
               <Button variant="outline" size="sm">Compare GPU Results →</Button>
             </Link>
           </Card>

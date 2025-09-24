@@ -8,28 +8,22 @@ import { SchemaMarkup } from "@/components/schema-markup"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://volumeshader.dev'),
+  metadataBase: new URL('https://www.volumeshader.dev'),
   
   title: {
-    default: "Volume Shader BM - GPU Test & WebGL Benchmark Tool",
+    default: "Volume Shader BM - GPU Test & 3D Benchmark",
     template: "%s | Volume Shader BM"
   },
   
   description:
-    "Free volume shader GPU test with real-time 3D rendering. Benchmark your graphics card using WebGL volume shader BM test. Browser-based GPU performance analyzer ✓",
+    "Free volume shader GPU test with real-time 3D rendering. Benchmark graphics card using WebGL volume shader. Browser-based performance test tool ✓",
   
   keywords: [
+    "volume shader",
     "volume shader bm",
-    "volume shader test", 
-    "volume shader gpu test",
-    "volume shader bm test",
-    "gpu benchmark",
+    "volume shader test",
     "webgl benchmark",
-    "gpu performance test",
-    "graphics card test",
-    "3d rendering benchmark",
-    "browser gpu test",
-    "volume shader github"
+    "3d rendering"
   ],
   
   authors: [{ name: "Volume Shader Team" }],
@@ -41,13 +35,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Volume Shader BM",
-    title: "Volume Shader BM - GPU Test & WebGL Benchmark Tool",
-    description: "Free volume shader GPU test with real-time 3D rendering. Benchmark your graphics card using WebGL volume shader BM test. Browser-based GPU performance analyzer ✓",
+    title: "Volume Shader BM - GPU Test & 3D Benchmark",
+    description: "Free volume shader GPU test with real-time 3D rendering. Benchmark graphics card using WebGL volume shader. Browser-based performance test ✓",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/android-chrome-512x512.png",
+        width: 512,
+        height: 512,
         alt: "Volume Shader GPU Benchmark Test",
         type: "image/png",
       }
@@ -56,9 +50,9 @@ export const metadata: Metadata = {
   
   twitter: {
     card: "summary_large_image",
-    title: "Volume Shader BM - GPU Test & WebGL Benchmark Tool",
-    description: "Free volume shader GPU test with real-time 3D rendering. Benchmark your graphics card performance now ✓",
-    images: ["/twitter-image.png"],
+    title: "Volume Shader BM - GPU Test & 3D Benchmark",
+    description: "Free volume shader test with real-time 3D rendering. Benchmark your graphics card performance now ✓",
+    images: ["/android-chrome-512x512.png"],
     creator: "@volumeshader",
   },
   
@@ -80,7 +74,7 @@ export const metadata: Metadata = {
   },
   
   alternates: {
-    canonical: "/",
+    canonical: "https://www.volumeshader.dev/",
   },
   
   generator: "Next.js",
@@ -94,6 +88,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="manifest" href="/site.webmanifest" />
         <SchemaMarkup />
         <script 
           async 

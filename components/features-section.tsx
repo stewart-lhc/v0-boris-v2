@@ -7,12 +7,12 @@ const features = [
   {
     icon: Box,
     title: "3D Volume Rendering",
-    description: "Real-time 3D volume shader effects that stress test your GPU while providing visual feedback.",
+    description: "Real-time 3D volume shader effects that test your graphics card while providing visual feedback.",
   },
   {
     icon: BarChart3,
     title: "Performance Metrics",
-    description: "Basic performance data including FPS, frame times, and GPU utilization during testing.",
+    description: "Performance data including FPS, frame times, and utilization metrics during volume shader testing.",
   },
   {
     icon: Globe,
@@ -42,7 +42,7 @@ export function FeaturesSection() {
       <SectionContainer>
         <SectionHeader 
           title="Key Features"
-          description="Essential features for GPU performance testing with 3D visualization."
+          description="Essential features for volume shader performance testing with 3D visualization."
         />
 
         <div className={grid.features}>

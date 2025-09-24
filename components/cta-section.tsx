@@ -20,6 +20,7 @@ export function CTASection() {
             href="/gpu-test"
             className={cn(button.size.lg, button.effect.glow)}
             icon={<Play className="h-5 w-5" />}
+            title="Start Volume Shader Test"
           >
             Start GPU Test
           </LinkButton>
@@ -29,6 +30,7 @@ export function CTASection() {
             variant="outline"
             className={button.size.lg}
             icon={<BookOpen className="h-5 w-5" />}
+            title="Learn How to Use Volume Shader"
           >
             How to Use
           </LinkButton>
@@ -38,6 +40,7 @@ export function CTASection() {
             variant="outline"
             className={button.size.lg}
             icon={<Smartphone className="h-5 w-5" />}
+            title="View Device Performance Results"
           >
             Device Results
           </LinkButton>

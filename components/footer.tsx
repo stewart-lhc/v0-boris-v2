@@ -21,17 +21,17 @@ export function Footer() {
               <h3 className="font-semibold mb-3 text-sm">Product</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <Link href="/gpu-test" className="hover:text-foreground transition-colors">
+                  <Link href="/gpu-test" className="hover:text-foreground transition-colors" title="Volume Shader Test">
                     GPU Test
                   </Link>
                 </li>
                 <li>
-                  <Link href="/how-to-use" className="hover:text-foreground transition-colors">
+                  <Link href="/how-to-use" className="hover:text-foreground transition-colors" title="How to Use Volume Shader">
                     How to Use
                   </Link>
                 </li>
                 <li>
-                  <Link href="/devices" className="hover:text-foreground transition-colors">
+                  <Link href="/devices" className="hover:text-foreground transition-colors" title="Device Performance Results">
                     Device Results
                   </Link>
                 </li>
@@ -42,17 +42,17 @@ export function Footer() {
               <h3 className="font-semibold mb-3 text-sm">Resources</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="/#features" className="hover:text-foreground transition-colors">
+                  <a href="/#features" className="hover:text-foreground transition-colors" title="Volume Shader Features">
                     Features
                   </a>
                 </li>
                 <li>
-                  <a href="/#how-it-works" className="hover:text-foreground transition-colors">
+                  <a href="/#how-it-works" className="hover:text-foreground transition-colors" title="How Volume Shader Works">
                     How it Works
                   </a>
                 </li>
                 <li>
-                  <a href="/#faq" className="hover:text-foreground transition-colors">
+                  <a href="/#faq" className="hover:text-foreground transition-colors" title="Frequently Asked Questions">
                     FAQ
                   </a>
                 </li>
@@ -63,12 +63,12 @@ export function Footer() {
               <h3 className="font-semibold mb-3 text-sm">Quick Links</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <Link href="/" className="hover:text-foreground transition-colors">
+                  <Link href="/" className="hover:text-foreground transition-colors" title="Volume Shader Homepage">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <a href="https://github.com/stewart-lhc/v0-volume-shader-clone" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+                  <a href="https://github.com/stewart-lhc/v0-volume-shader-clone" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" title="Volume Shader GitHub Repository">
                     GitHub
                   </a>
                 </li>

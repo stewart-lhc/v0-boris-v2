@@ -9,6 +9,7 @@ interface LinkButtonProps extends VariantProps<typeof buttonVariants> {
   children: React.ReactNode
   className?: string
   icon?: React.ReactNode
+  title?: string
 }
 
 /**
@@ -21,11 +22,12 @@ export function LinkButton({
   variant, 
   size = 'lg',
   className,
-  icon
+  icon,
+  title
 }: LinkButtonProps) {
   return (
     <Button asChild variant={variant} size={size} className={className}>
-      <Link href={href}>
+      <Link href={href} title={title}>
         {icon && <span className="mr-2">{icon}</span>}
         {children}
       </Link>

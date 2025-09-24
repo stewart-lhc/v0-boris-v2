@@ -7,7 +7,7 @@ import { spacing, typography, button } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 
 const benefits = [
-  "100% GPU Rendering",
+  "WebGL Volume Rendering",
   "Real-time FPS Metrics", 
   "Export & Share Results"
 ]
@@ -27,13 +27,13 @@ export function HeroSection() {
 
           {/* Main Heading */}
           <h1 className={cn(typography.heading.h1, spacing.margin.md, typography.balance)}>
-            <span className="gradient-text">Volume Shader BM</span> - GPU Performance Test with 3D Rendering
+            <span className="gradient-text">Volume Shader BM</span> - Performance Test with 3D Rendering
           </h1>
 
           {/* Description */}
           <p className={cn(typography.body.large, typography.muted, typography.balance, spacing.margin.md, spacing.content.maxWidthNarrow)}>
-            Run a comprehensive volume shader BM test to benchmark your graphics card online. Browser-based WebGL GPU test with
-            real-time 3D volume rendering - no download required.
+            Run a comprehensive volume shader test to benchmark your graphics card online. Browser-based WebGL test with
+            real-time 3D volume shader rendering - no download required.
           </p>
 
           {/* Benefits Grid */}
@@ -54,6 +54,7 @@ export function HeroSection() {
               href="/gpu-test" 
               className={cn(button.size.lg, button.effect.glow)}
               icon={<Play className="h-5 w-5" />}
+              title="Start Volume Shader Test"
             >
               Start GPU Test
             </LinkButton>
@@ -61,6 +62,7 @@ export function HeroSection() {
               href="/how-to-use" 
               variant="outline"
               className={cn(button.size.lg, "bg-transparent")}
+              title="Learn How to Use Volume Shader"
             >
               Learn More
             </LinkButton>

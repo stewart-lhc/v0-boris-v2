@@ -8,20 +8,20 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 export const metadata: Metadata = {
-  title: "GPU Performance Results - Volume Shader BM Device Compatibility",
-  description: "Volume Shader BM performance results for RTX 4090, RTX 4080, Dimensity 9400, Snapdragon 8 Gen 3, and more. Compare GPU benchmarks across desktop and mobile devices.",
+  title: "Performance Results - Volume Shader Devices",
+  description: "Volume Shader results for RTX 4090, RTX 4080, Dimensity 9400, Snapdragon 8 Gen 3. Compare benchmarks across desktop & mobile devices.",
   keywords: [
-    "volume shader bm rtx 4090",
-    "volume shader bm dimensity 9400",
-    "volume shader test phone",
-    "volume shader test mobile",
-    "gpu benchmark results",
-    "graphics card comparison"
+    "volume shader",
+    "volume shader rtx",
+    "volume shader mobile"
   ],
   openGraph: {
-    title: "GPU Performance Results - Volume Shader BM Compatibility",
-    description: "Compare GPU performance across 30+ devices. Find the best settings for your graphics card.",
+    title: "Performance Results - Volume Shader Devices",
+    description: "Compare performance across 30+ devices. Find best settings for your graphics card.",
     url: "/devices",
+  },
+  alternates: {
+    canonical: "https://www.volumeshader.dev/devices",
   }
 }
 
@@ -420,12 +420,12 @@ export default function DevicesPage() {
                 Find out how your graphics card performs with Volume Shader BM
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/gpu-test">
+                <Link href="/gpu-test" title="Start Volume Shader Test">
                   <Button size="lg" className="text-lg px-8">
                     Start Benchmark →
                   </Button>
                 </Link>
-                <Link href="/how-to-use">
+                <Link href="/how-to-use" title="How to Use Volume Shader Guide">
                   <Button size="lg" variant="outline" className="text-lg px-8">
                     How to Use Guide
                   </Button>
