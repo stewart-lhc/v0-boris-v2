@@ -97,6 +97,20 @@ export default function RootLayout({
         <SchemaMarkup />
         <script 
           async 
+          src="https://www.googletagmanager.com/gtag/js?id=G-PJ20HF4HQS"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-PJ20HF4HQS');
+            `,
+          }}
+        />
+        <script 
+          async 
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2180978564190653"
           crossOrigin="anonymous"
         />
