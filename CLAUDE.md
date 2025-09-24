@@ -71,3 +71,85 @@ shadcn/ui configuration in `components.json`:
 - CSS variables enabled
 - Icon library: lucide-react
 - Components use Radix UI primitives with custom styling
+
+## GEO (Generative Engine Optimization)
+
+### Overview
+The site is optimized for AI-powered search engines and LLM crawlers following GEO best practices.
+
+### Key Implementations
+
+#### 1. /llms.txt (Markdown Navigation for LLMs)
+- **Location**: `/public/llms.txt` (plural form)
+- **Purpose**: Provides LLMs with curated links to key resources in Markdown format
+- **Structure**:
+  - Core Tool (GPU Test, Homepage)
+  - Guides (How to Use, Device Performance)
+  - FAQs
+  - Technical Information
+  - Performance Optimization
+  - Optional resources
+- **UTM Tracking**: All links include `?utm_source=llms-txt` for analytics
+
+#### 2. Markdown Mirrors
+- **Page Routes**: Direct `.md` file access
+- **Available Pages**:
+  - `/home.md` - Homepage content in Markdown
+  - `/faq.md` - FAQ content in Markdown
+  - `/gpu-test.md` - GPU test guide in Markdown
+  - `/how-to-use.md` - Tutorial in Markdown
+- **Implementation**: Next.js route handlers in `app/{page}.md/route.ts`
+- **Purpose**: Provides clean, parseable text versions for LLM consumption
+- **Headers**: Served with `text/markdown` content type
+
+#### 3. Structured Data (JSON-LD)
+- **Component**: `components/schema-markup.tsx`
+- **Schemas Implemented**:
+  - **SoftwareApplication**: App details, features, version info
+  - **FAQPage**: 8 comprehensive Q&A pairs covering common queries
+  - **WebApplication**: Browser app categorization
+  - **Organization**: Brand identity and social links
+- **Integration**: Automatically included in all pages via root layout
+
+#### 4. robots.txt Strategy
+- **Location**: `/public/robots.txt`
+- **AI Crawler Policy**:
+  - ✅ **Allow Retrieval**: Claude-Search, Perplexity-User, ChatGPT-User (user-triggered)
+  - ❌ **Block Training**: GPTBot, ClaudeBot, Google-Extended, CCBot (model training)
+  - ✅ **Traditional Search**: Googlebot, Bingbot (fully allowed)
+- **Sitemap**: References `/sitemap.xml`
+
+#### 5. Content Optimization
+- **H1 Tags**: Clear, keyword-rich headings on all pages
+- **TL;DR Elements**: Key benefits displayed upfront in Hero section
+- **FAQ Structure**: 
+  - Comprehensive Q&A section with accordion UI
+  - JSON-LD structured data for rich snippets
+  - Covers: "What is BM?", "CPU vs GPU", "How to optimize", "Why GPU heats up", etc.
+- **Information Atomicity**: Each page focuses on single topic
+
+### Analytics & Monitoring
+
+**Tracking Implementation**:
+- All `/llms.txt` links tagged with `utm_source=llms-txt`
+- Monitor AI crawler traffic in server logs by User-Agent
+- Track conversion from LLM referrals
+
+**Key Metrics to Monitor**:
+- Citation Rate: How often AI answers include our links
+- Answer Coverage: % of core questions covered in AI responses
+- LLM Referral Traffic: Visits from `utm_source=llms-txt`
+
+### Maintenance
+
+**Regular Updates**:
+- Update `/llms.txt` when adding new pages or major features
+- Keep FAQ schema in sync with actual FAQ content
+- Monitor AI crawler logs for new user agents
+- Refresh Markdown mirrors when content changes significantly
+
+**Best Practices**:
+- Maintain clean, parseable Markdown versions
+- Keep JSON-LD schemas accurate and complete
+- Update robots.txt for new AI crawlers as they emerge
+- Ensure all key content is accessible via Markdown API

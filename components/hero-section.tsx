@@ -20,10 +20,27 @@ export function HeroSection() {
             <span className="gradient-text">Volume Shader BM</span> - GPU Performance Test with 3D Rendering
           </h1>
 
-          <p className="mb-8 text-xl text-muted-foreground text-balance max-w-2xl mx-auto leading-relaxed">
+          <p className="mb-6 text-xl text-muted-foreground text-balance max-w-2xl mx-auto leading-relaxed">
             Run a comprehensive volume shader BM test to benchmark your graphics card online. Browser-based WebGL GPU test with
             real-time 3D volume rendering - no download required.
           </p>
+
+          <div className="mb-8 max-w-2xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+              <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                <span className="text-primary">✓</span>
+                <span>100% GPU Rendering</span>
+              </div>
+              <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                <span className="text-primary">✓</span>
+                <span>Real-time FPS Metrics</span>
+              </div>
+              <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                <span className="text-primary">✓</span>
+                <span>Export & Share Results</span>
+              </div>
+            </div>
+          </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link

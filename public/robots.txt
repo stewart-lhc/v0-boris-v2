@@ -1,0 +1,54 @@
+# Volume Shader BM - Robots.txt
+# AI Crawler Policy: Allow retrieval, limit training
+
+# Traditional Search - Allow all
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Google AI - Allow retrieval, block training
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# OpenAI - Block training
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic (Claude) - Allow retrieval, block training
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Search
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Perplexity - Allow user-triggered retrieval, block crawlers
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Other AI crawlers
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+# Default - Allow all
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://volumeshader.dev/sitemap.xml
