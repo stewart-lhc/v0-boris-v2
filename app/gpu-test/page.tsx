@@ -644,9 +644,9 @@ export default function GPUBenchmarkPage() {
       <Header />
       <div className="min-h-screen bg-background text-foreground">
         <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
+        <div className="mb-8 text-center">
           <h1 className="text-4xl font-bold mb-2">Volume Shader GPU Benchmark</h1>
-          <div className="max-w-4xl">
+          <div className="max-w-4xl mx-auto">
             <p className="text-sm text-muted-foreground mb-3">
               Welcome to Volume Shader BM (Benchmark) - a browser-based GPU performance testing tool that measures your graphics card capabilities through real-time 3D volumetric rendering.
             </p>
@@ -673,8 +673,8 @@ export default function GPUBenchmarkPage() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6 mb-8">
-          <div className="lg:col-span-2">
+        <div className="grid lg:grid-cols-2 gap-6 mb-8 max-w-6xl mx-auto">
+          <div>
             <Card className="p-4 bg-black relative">
               <canvas
                 ref={canvasRef}
@@ -867,7 +867,7 @@ export default function GPUBenchmarkPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="grid md:grid-cols-2 gap-6 mb-8 max-w-6xl mx-auto">
           <Card className="p-6">
             <h2 className="text-2xl font-semibold mb-4">How to Use</h2>
             <ul className="space-y-3 text-sm">
@@ -919,7 +919,7 @@ export default function GPUBenchmarkPage() {
           </Card>
         </div>
 
-        <Card className="p-6 mb-8">
+        <Card className="p-6 mb-8 max-w-6xl mx-auto">
           <h2 className="text-2xl font-semibold mb-4">How the Volume Shader Benchmark Works</h2>
           <p className="text-sm text-muted-foreground mb-4">
             This benchmark ray-marches a Mandelbulb fractal in a WebGL fragment shader. Each pixel traces a ray through 3D space
@@ -942,7 +942,7 @@ export default function GPUBenchmarkPage() {
           </div>
         </Card>
 
-        <Card className="p-6">
+        <Card className="p-6 max-w-6xl mx-auto">
           <h2 className="text-2xl font-semibold mb-4">Important Notes</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>• Close other applications for accurate results</li>
