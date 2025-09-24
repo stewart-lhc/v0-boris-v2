@@ -181,6 +181,176 @@ export default function GPUBenchmarkPage() {
       document.removeEventListener('mouseup', handleMouseUp)
     }
   }, [])
+  
+  useEffect(() => {
+    // Render single static frame on WebGL ready (no animation)
+    if (glReady && !isRunning) {
+      setTimeout(() => {
+        console.log("Rendering initial static frame...")
+        renderSingleFrame()
+      }, 100)
+    }
+  }, [glReady])
+
+  const renderSingleFrame = () => {
+    if (!glRef.current || !canvasRef.current) return
+
+    const gl = glRef.current
+    const canvas = canvasRef.current
+    
+    const size = Math.floor(1024 * resolutionScale)
+    canvas.width = size
+    canvas.height = size
+    gl.viewport(0, 0, size, size)
+
+    const VSHADER_SOURCE = `
+      precision mediump float;
+      attribute vec4 position;
+      varying vec3 dir;
+      uniform vec3 right, forward, up;
+      uniform float aspectX, aspectY;
+      void main() {
+        gl_Position = position;
+        dir = forward + right * position.x * aspectX + up * position.y * aspectY;
+      }
+    `
+
+    const generateKernel = (iterations: number) => `
+      float kernal(vec3 ver) {
+        vec3 a = ver;
+        float b, c, d;
+        
+        for(int i = 0; i < ${iterations}; i++) {
+          b = length(a);
+          c = atan(a.y, a.x) * 8.0;
+          d = acos(a.z / b) * 8.0;
+          b = pow(b, 8.0);
+          a = vec3(b * sin(d) * cos(c), b * sin(d) * sin(c), b * cos(d)) + ver;
+          if(b > 6.0) {
+            break;
+          }
+        }
+        
+        return 4.0 - a.x * a.x - a.y * a.y - a.z * a.z;
+      }
+    `
+
+    const FSHADER_SOURCE = `
+      precision mediump float;
+      float kernal(vec3 ver);
+      uniform vec3 right, forward, up, origin;
+      uniform float len;
+      varying vec3 dir;
+      const float step = ${stepSize};
+      
+      void main() {
+        vec3 color = vec3(0.0);
+        float v1 = kernal(origin + dir * (step * len));
+        float v2 = kernal(origin);
+        int sign = 0;
+        float r1, r2, r3, m1, m2, m3;
+        vec3 ver, n;
+        
+        for (int k = 2; k < 1002; k++) {
+          ver = origin + dir * (step * len * float(k));
+          float v = kernal(ver);
+          
+          if (v > 0.0 && v1 < 0.0) {
+            r1 = step * len * float(k - 1);
+            r2 = step * len * float(k);
+            m1 = kernal(origin + dir * r1);
+            m2 = kernal(origin + dir * r2);
+            
+            for (int l = 0; l < 8; l++) {
+              r3 = r1 * 0.5 + r2 * 0.5;
+              m3 = kernal(origin + dir * r3);
+              if (m3 > 0.0) {
+                r2 = r3;
+                m2 = m3;
+              } else {
+                r1 = r3;
+                m1 = m3;
+              }
+            }
+            
+            if (r3 < 2.0 * len) {
+              sign = 1;
+              break;
+            }
+          }
+          
+          v2 = v1;
+          v1 = v;
+        }
+        
+        if (sign == 1) {
+          ver = origin + dir * r3;
+          r1 = ver.x * ver.x + ver.y * ver.y + ver.z * ver.z;
+          
+          n.x = kernal(ver - right * (r3 * 0.00025)) - kernal(ver + right * (r3 * 0.00025));
+          n.y = kernal(ver - up * (r3 * 0.00025)) - kernal(ver + up * (r3 * 0.00025));
+          n.z = kernal(ver + dir * (r3 * 0.00025)) - kernal(ver - dir * (r3 * 0.00025));
+          n = normalize(n);
+          
+          vec3 lightDir = normalize(vec3(0.276, 0.920, 0.276));
+          float diffuse = max(0.0, dot(n, lightDir));
+          diffuse = diffuse * diffuse * diffuse * diffuse;
+          diffuse = diffuse * 0.45 + dot(n, lightDir) * 0.25 + 0.3;
+          
+          color.r = (sin(r1 * 10.0) * 0.5 + 0.5) * diffuse;
+          color.g = (sin(r1 * 10.0 + 2.05) * 0.5 + 0.5) * diffuse;
+          color.b = (sin(r1 * 10.0 - 2.05) * 0.5 + 0.5) * diffuse;
+        }
+        
+        gl_FragColor = vec4(color, 1.0);
+      }
+    ` + generateKernel(kernelIterations)
+
+    const vertShader = gl.createShader(gl.VERTEX_SHADER)!
+    gl.shaderSource(vertShader, VSHADER_SOURCE)
+    gl.compileShader(vertShader)
+    
+    const fragShader = gl.createShader(gl.FRAGMENT_SHADER)!
+    gl.shaderSource(fragShader, FSHADER_SOURCE)
+    gl.compileShader(fragShader)
+    
+    const program = gl.createProgram()!
+    gl.attachShader(program, vertShader)
+    gl.attachShader(program, fragShader)
+    gl.linkProgram(program)
+    gl.useProgram(program)
+
+    const positions = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, 1, 0, -1, 1, 0]
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW)
+
+    const positionLoc = gl.getAttribLocation(program, "position")
+    gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0)
+    gl.enableVertexAttribArray(positionLoc)
+
+    const rightLoc = gl.getUniformLocation(program, "right")
+    const forwardLoc = gl.getUniformLocation(program, "forward")
+    const upLoc = gl.getUniformLocation(program, "up")
+    const originLoc = gl.getUniformLocation(program, "origin")
+    const aspectXLoc = gl.getUniformLocation(program, "aspectX")
+    const aspectYLoc = gl.getUniformLocation(program, "aspectY")
+    const lenLoc = gl.getUniformLocation(program, "len")
+
+    const len = zoomRef.current
+    const ang1 = ang1Ref.current
+    const ang2 = ang2Ref.current
+    
+    gl.uniform1f(aspectXLoc, 1.0)
+    gl.uniform1f(aspectYLoc, 1.0)
+    gl.uniform1f(lenLoc, len)
+    gl.uniform3f(originLoc, len * Math.cos(ang1) * Math.cos(ang2), len * Math.sin(ang2), len * Math.sin(ang1) * Math.cos(ang2))
+    gl.uniform3f(rightLoc, Math.sin(ang1), 0, -Math.cos(ang1))
+    gl.uniform3f(upLoc, -Math.sin(ang2) * Math.cos(ang1), Math.cos(ang2), -Math.sin(ang2) * Math.sin(ang1))
+    gl.uniform3f(forwardLoc, -Math.cos(ang1) * Math.cos(ang2), -Math.sin(ang2), -Math.sin(ang1) * Math.cos(ang2))
+
+    gl.drawArrays(gl.TRIANGLES, 0, 6)
+  }
 
   const applyPreset = (preset: PresetConfig, index: number) => {
     const needsRestart = isRunning
