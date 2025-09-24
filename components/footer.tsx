@@ -1,5 +1,6 @@
 import { Cpu } from "lucide-react"
 import Link from "next/link"
+import { OptimizedLogo } from "@/components/optimized-logo"
 
 export function Footer() {
   return (
@@ -8,7 +9,7 @@ export function Footer() {
         <div className="flex flex-col md:flex-row justify-between gap-8 mb-8">
           <div className="flex flex-col gap-4">
             <div className="flex items-center space-x-2">
-              <img src="/logo.png" alt="Volume Shader Logo" className="h-6 w-6" />
+              <OptimizedLogo size="small" className="h-6 w-6" />
               <span className="font-semibold gradient-text">Volume Shader BM</span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">

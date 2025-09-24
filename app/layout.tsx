@@ -98,11 +98,13 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <SchemaMarkup />
-        <script 
-          async 
+        {/* Defer Google Analytics to avoid render blocking */}
+        <script
+          defer
           src="https://www.googletagmanager.com/gtag/js?id=G-PJ20HF4HQS"
         />
         <script
+          defer
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -112,8 +114,9 @@ export default function RootLayout({
             `,
           }}
         />
-        <script 
-          async 
+        {/* Defer Google AdSense to avoid render blocking */}
+        <script
+          defer
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2180978564190653"
           crossOrigin="anonymous"
         />

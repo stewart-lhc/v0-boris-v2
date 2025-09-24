@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Cpu, Menu, X } from "lucide-react"
 import Link from "next/link"
+import { OptimizedLogo } from "@/components/optimized-logo"
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -12,7 +13,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center space-x-2" title="Volume Shader">
-          <img src="/logo.png" alt="Volume Shader Logo" className="h-8 w-8" />
+          <OptimizedLogo size="medium" className="h-8 w-8" />
           <span className="text-xl font-bold gradient-text">Volume Shader</span>
         </Link>
 

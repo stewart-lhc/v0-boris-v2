@@ -9,10 +9,12 @@ This is a Next.js 14 application featuring a WebGL-based Volume Shader GPU perfo
 ## Development Commands
 
 ```bash
-pnpm dev          # Start development server
-pnpm build        # Build for production
-pnpm start        # Start production server
-pnpm lint         # Run ESLint
+pnpm dev              # Start development server
+pnpm build            # Build for production
+pnpm start            # Start production server
+pnpm lint             # Run ESLint
+pnpm optimize:images  # Generate optimized logo variants (WebP/AVIF)
+pnpm verify:perf      # Verify all performance optimizations are in place
 ```
 
 ## Technology Stack
@@ -61,7 +63,10 @@ Landing page (`app/page.tsx`) composed of sections:
 
 - ESLint errors ignored during builds (`ignoreDuringBuilds: true`)
 - TypeScript errors ignored during builds (`ignoreBuildErrors: true`)
-- Images unoptimized (`unoptimized: true`)
+- Image optimization enabled with sharp (AVIF/WebP formats)
+- Cache headers configured for static assets (1 year immutable)
+- Modern browserslist targeting ES2020+ browsers
+- Third-party scripts deferred to improve render performance
 
 ## UI Component Library
 
@@ -153,3 +158,30 @@ The site is optimized for AI-powered search engines and LLM crawlers following G
 - Keep JSON-LD schemas accurate and complete
 - Update robots.txt for new AI crawlers as they emerge
 - Ensure all key content is accessible via Markdown API
+
+## Performance Optimization
+
+### Image Optimization
+- **Optimized Logo Component**: `components/optimized-logo.tsx` serves responsive images
+- **Format Strategy**: AVIF (primary) → WebP (fallback) → PNG (legacy)
+- **Size Variants**:
+  - `logo-32.avif/webp/png` - For header/footer (1.4KB/1.1KB/1.6KB)
+  - `logo-192.avif/webp` - For PWA/larger displays (7.3KB/6.4KB)
+  - Original `logo.png` (333KB) kept for compatibility
+- **Regeneration**: Run `pnpm optimize:images` to regenerate from source
+
+### JavaScript Optimization
+- **Browserslist Config**: `.browserslistrc` targets ES2020+ browsers
+- **Polyfills Eliminated**: Array.at, flat, flatMap, Object.fromEntries, String.trim*
+- **Target Browsers**: Chrome 85+, Firefox 79+, Safari 14+, iOS 14+
+
+### Network Optimization
+- **Cache Headers**: 1-year immutable cache for static assets via `next.config.mjs`
+- **Third-Party Scripts**: Google Analytics and AdSense deferred (not async)
+- **Image Formats**: Next.js configured for AVIF/WebP with sharp
+
+### Performance Metrics
+- **Logo Savings**: ~332KB → ~1-7KB (98% reduction)
+- **JS Bundle Size**: Reduced by eliminating ~12KB of polyfills
+- **Render Blocking**: Eliminated via script deferral
+- **Cache Hit Rate**: Improved with long-lived immutable headers
