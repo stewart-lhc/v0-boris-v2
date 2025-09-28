@@ -51,7 +51,7 @@ export default function Home() {
 **Action:** Add JSON-LD schema markup in the head section
 
 ```tsx
-import seoSchema from './seo-schema.json'
+// Schema now consolidated in components/schema-markup.tsx
 
 export default function RootLayout({
   children,

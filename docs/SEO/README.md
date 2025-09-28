@@ -398,7 +398,7 @@ import { FeaturedSnippetsSection } from "@/components/seo/featured-snippets-sect
 **2. Inject Schema in Layout**
 ```tsx
 // app/layout.tsx
-import seoSchema from './seo-schema.json'
+// Schema now consolidated in components/schema-markup.tsx
 
 <head>
   <script

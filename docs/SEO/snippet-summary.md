@@ -65,7 +65,7 @@ import { FeaturedSnippetsSection } from "@/components/seo/featured-snippets-sect
 ### Step 2: Add Schema to Layout
 ```tsx
 // File: app/layout.tsx
-import seoSchema from './seo-schema.json'
+// Schema now consolidated in components/schema-markup.tsx
 
 <head>
   <script

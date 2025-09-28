@@ -102,19 +102,6 @@ export function SchemaMarkup() {
     ]
   }
 
-  const webApplicationSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Volume Shader GPU Benchmark",
-    "url": "https://www.volumeshader.dev",
-    "description": "Browser-based WebGL GPU performance testing tool with real-time 3D volume rendering and FPS metrics.",
-    "applicationCategory": "BrowserApplication",
-    "operatingSystem": "Any (Web-based)",
-    "offers": {
-      "@type": "Offer",
-      "price": "0"
-    }
-  }
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -136,10 +123,6 @@ export function SchemaMarkup() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationSchema) }}
       />
       <script
         type="application/ld+json"

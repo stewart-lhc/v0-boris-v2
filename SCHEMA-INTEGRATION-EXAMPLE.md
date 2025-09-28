@@ -7,7 +7,7 @@
 Add these imports and components to your root layout:
 
 ```typescript
-import { WebApplicationSchema, OrganizationSchema } from "@/app/schema"
+// All schemas are now consolidated in SchemaMarkup component
 
 export default function RootLayout({
   children,
@@ -17,8 +17,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <WebApplicationSchema />
-        <OrganizationSchema />
+        {/* All schemas included in SchemaMarkup */}
+        <SchemaMarkup />
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <Suspense fallback={null}>{children}</Suspense>
@@ -34,7 +34,7 @@ export default function RootLayout({
 Add the software application schema:
 
 ```typescript
-import { SoftwareApplicationSchema } from "@/app/schema"
+// SoftwareApplication schema is included in SchemaMarkup component
 
 export default function GPUTestLayout({
   children,
