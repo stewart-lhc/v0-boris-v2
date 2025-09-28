@@ -17,8 +17,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        {/* All schemas included in SchemaMarkup */}
-        <SchemaMarkup />
+        {/* Schema markup now inlined directly in layout.tsx to prevent duplication */}
       </head>
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <Suspense fallback={null}>{children}</Suspense>
