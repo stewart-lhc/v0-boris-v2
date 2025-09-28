@@ -1,6 +1,13 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
-const faqs = [
+type FaqItem = {
+  question: string
+  answer: string
+}
+
+const SITE_ORIGIN = "https://www.volumeshader.dev"
+
+const faqs: FaqItem[] = [
   {
     question: "What is Volume Shader?",
     answer:
@@ -72,9 +79,28 @@ const faqs = [
   },
 ]
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${SITE_ORIGIN}/#faq`,
+  mainEntity: faqs.map((faq, index) => ({
+    "@type": "Question",
+    "@id": `${SITE_ORIGIN}/#faq-q${index + 1}`,
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+} as const
+
 export function FAQSection() {
   return (
     <section id="faq" className="py-20 md:py-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl mb-4">Frequently Asked Questions</h2>
