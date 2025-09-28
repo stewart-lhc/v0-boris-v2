@@ -162,7 +162,7 @@ Browser-based WebGL GPU test with real-time 3D volume rendering - no download re
 
 **访问地址：** 
 ```
-https://volumeshader.dev/sitemap.xml
+https://www.volumeshader.dev/sitemap.xml
 ```
 
 #### 5.2 Robots.txt
@@ -175,12 +175,12 @@ Allow: /
 Disallow: /api/
 Disallow: /_next/
 
-Sitemap: https://volumeshader.dev/sitemap.xml
+Sitemap: https://www.volumeshader.dev/sitemap.xml
 ```
 
 **访问地址：**
 ```
-https://volumeshader.dev/robots.txt
+https://www.volumeshader.dev/robots.txt
 ```
 
 ---
@@ -274,7 +274,7 @@ https://volumeshader.dev/robots.txt
 https://search.google.com/test/rich-results
 
 # 2. 输入URL或粘贴代码
-https://volumeshader.dev
+https://www.volumeshader.dev
 
 # 3. 检查以下Schema是否被识别：
 □ SoftwareApplication
@@ -286,7 +286,7 @@ https://volumeshader.dev
 ### Sitemap验证
 ```bash
 # 访问sitemap
-https://volumeshader.dev/sitemap.xml
+https://www.volumeshader.dev/sitemap.xml
 
 # 确认包含：
 □ 首页 (/)
@@ -298,7 +298,7 @@ https://volumeshader.dev/sitemap.xml
 ### Robots验证
 ```bash
 # 访问robots.txt
-https://volumeshader.dev/robots.txt
+https://www.volumeshader.dev/robots.txt
 
 # 确认包含：
 □ User-agent: *

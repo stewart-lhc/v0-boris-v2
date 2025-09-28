@@ -21,7 +21,7 @@ pnpm build
 ---
 
 ### 2. Sitemap验证
-访问：`https://volumeshader.dev/sitemap.xml`
+访问：`https://www.volumeshader.dev/sitemap.xml`
 
 **检查清单：**
 - [ ] ✅ 文件可访问（200状态码）
@@ -36,13 +36,13 @@ pnpm build
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://volumeshader.dev</loc>
+    <loc>https://www.volumeshader.dev</loc>
     <lastmod>2025-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://volumeshader.dev/gpu-test</loc>
+    <loc>https://www.volumeshader.dev/gpu-test</loc>
     <lastmod>2025-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -53,7 +53,7 @@ pnpm build
 ---
 
 ### 3. Robots.txt验证
-访问：`https://volumeshader.dev/robots.txt`
+访问：`https://www.volumeshader.dev/robots.txt`
 
 **检查清单：**
 - [ ] ✅ 文件可访问
@@ -69,7 +69,7 @@ Allow: /
 Disallow: /api/
 Disallow: /_next/
 
-Sitemap: https://volumeshader.dev/sitemap.xml
+Sitemap: https://www.volumeshader.dev/sitemap.xml
 ```
 
 ---
@@ -101,7 +101,7 @@ document.querySelectorAll('meta[property^="og:"]').length >= 3
 访问：https://search.google.com/test/rich-results
 
 **步骤：**
-1. 输入URL: `https://volumeshader.dev`
+1. 输入URL: `https://www.volumeshader.dev`
 2. 点击"测试URL"
 3. 等待加载完成
 
@@ -130,7 +130,7 @@ document.querySelectorAll('meta[property^="og:"]').length >= 3
 
 **步骤：**
 1. 选择"通过URL获取"标签
-2. 输入: `https://volumeshader.dev`
+2. 输入: `https://www.volumeshader.dev`
 3. 点击"运行测试"
 
 **检查清单：**
@@ -184,7 +184,7 @@ document.querySelectorAll('[data-state="closed"], [data-state="open"]').length
 访问：https://www.seoreviewtools.com/keyword-density-checker/
 
 **步骤：**
-1. 输入URL: `https://volumeshader.dev`
+1. 输入URL: `https://www.volumeshader.dev`
 2. 点击"Check"
 
 **目标密度：**
@@ -232,7 +232,7 @@ document.querySelectorAll('[data-state="closed"], [data-state="open"]').length
 访问：https://pagespeed.web.dev/
 
 **步骤：**
-1. 输入URL: `https://volumeshader.dev`
+1. 输入URL: `https://www.volumeshader.dev`
 2. 点击"分析"
 3. 等待移动端和桌面端测试完成
 

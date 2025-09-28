@@ -58,7 +58,7 @@ Volume Shader works in modern browsers that support WebGL, including:
 Volume Shader works with most modern GPUs that support WebGL. The tool adjusts complexity based on your hardware capabilities. Even integrated GPUs can run the Ultra Low preset.
 
 ---
-For interactive GPU testing, visit: https://volumeshader.dev/gpu-test
+For interactive GPU testing, visit: https://www.volumeshader.dev/gpu-test
 `
 
 export async function GET() {

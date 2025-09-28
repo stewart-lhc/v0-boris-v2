@@ -19,7 +19,7 @@
 - ✅ 所有链接包含 `utm_source=llms-txt` 追踪参数
 - ✅ 精简导览，避免冗余
 
-**访问地址**: `https://volumeshader.dev/llms.txt`
+**访问地址**: `https://www.volumeshader.dev/llms.txt`
 
 ---
 
@@ -28,10 +28,10 @@
 **实现方式**: 直接页面路由（符合 GEO guide 标准）
 
 **可用页面**:
-- `https://volumeshader.dev/home.md` - 首页 Markdown 版本
-- `https://volumeshader.dev/faq.md` - FAQ Markdown 版本
-- `https://volumeshader.dev/gpu-test.md` - GPU 测试指南 Markdown 版本
-- `https://volumeshader.dev/how-to-use.md` - 使用教程 Markdown 版本
+- `https://www.volumeshader.dev/home.md` - 首页 Markdown 版本
+- `https://www.volumeshader.dev/faq.md` - FAQ Markdown 版本
+- `https://www.volumeshader.dev/gpu-test.md` - GPU 测试指南 Markdown 版本
+- `https://www.volumeshader.dev/how-to-use.md` - 使用教程 Markdown 版本
 
 **技术实现**:
 - Next.js route handlers: `app/{page}.md/route.ts`
@@ -107,7 +107,7 @@
 - `Googlebot`
 - `Bingbot`
 
-**Sitemap**: 引用 `https://volumeshader.dev/sitemap.xml`
+**Sitemap**: 引用 `https://www.volumeshader.dev/sitemap.xml`
 
 ---
 
@@ -171,12 +171,12 @@
 ## 🔍 验证清单
 
 ### 可访问性测试
-- [ ] 访问 `https://volumeshader.dev/llms.txt` 查看 LLM 导览
-- [ ] 访问 `https://volumeshader.dev/home.md` 查看首页 Markdown 镜像
-- [ ] 访问 `https://volumeshader.dev/faq.md` 验证 FAQ Markdown
-- [ ] 访问 `https://volumeshader.dev/gpu-test.md` 验证测试指南 Markdown
-- [ ] 访问 `https://volumeshader.dev/how-to-use.md` 验证教程 Markdown
-- [ ] 访问 `https://volumeshader.dev/robots.txt` 检查爬虫策略
+- [ ] 访问 `https://www.volumeshader.dev/llms.txt` 查看 LLM 导览
+- [ ] 访问 `https://www.volumeshader.dev/home.md` 查看首页 Markdown 镜像
+- [ ] 访问 `https://www.volumeshader.dev/faq.md` 验证 FAQ Markdown
+- [ ] 访问 `https://www.volumeshader.dev/gpu-test.md` 验证测试指南 Markdown
+- [ ] 访问 `https://www.volumeshader.dev/how-to-use.md` 验证教程 Markdown
+- [ ] 访问 `https://www.volumeshader.dev/robots.txt` 检查爬虫策略
 
 ### Schema 验证
 - [ ] 使用 Google Rich Results Test 验证结构化数据

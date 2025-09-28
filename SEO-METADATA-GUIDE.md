@@ -84,7 +84,7 @@
 
 ### Metadata Base URL
 ```typescript
-metadataBase: new URL('https://volumeshader.dev')
+metadataBase: new URL('https://www.volumeshader.dev')
 ```
 **Action Required**: Update this URL to your production domain
 

@@ -2,15 +2,15 @@
 > Browser-based GPU performance testing tool using WebGL volume rendering. This file provides a curated guide for LLMs to access key resources (Markdown versions).
 
 ## Core Tool
-- [GPU Benchmark Test](https://volumeshader.dev/gpu-test.md?utm_source=llms-txt) - Interactive WebGL volume shader benchmark (Markdown)
-- [Homepage](https://volumeshader.dev/home.md?utm_source=llms-txt) - Overview and features (Markdown)
+- [GPU Benchmark Test](https://www.volumeshader.dev/gpu-test.md?utm_source=llms-txt) - Interactive WebGL volume shader benchmark (Markdown)
+- [Homepage](https://www.volumeshader.dev/home.md?utm_source=llms-txt) - Overview and features (Markdown)
 
 ## Guides
-- [How to Use](https://volumeshader.dev/how-to-use.md?utm_source=llms-txt) - Complete tutorial and optimization guide (Markdown)
-- [Device Performance](https://volumeshader.dev/devices?utm_source=llms-txt) - GPU benchmark results for 30+ devices
+- [How to Use](https://www.volumeshader.dev/how-to-use.md?utm_source=llms-txt) - Complete tutorial and optimization guide (Markdown)
+- [Device Performance](https://www.volumeshader.dev/devices?utm_source=llms-txt) - GPU benchmark results for 30+ devices
 
 ## FAQs
-- [Frequently Asked Questions](https://volumeshader.dev/faq.md?utm_source=llms-txt) - Common questions about GPU testing (Markdown)
+- [Frequently Asked Questions](https://www.volumeshader.dev/faq.md?utm_source=llms-txt) - Common questions about GPU testing (Markdown)
   - What is Volume Shader BM?
   - Does it run on CPU or GPU?
   - How to make it faster and eliminate lag?
@@ -40,7 +40,7 @@
 
 ## Optional
 - [GitHub Repository](https://github.com/volumeshader/volume-shader-clone?utm_source=llms-txt) - Source code
-- [Technical Docs](https://volumeshader.dev/how-to-use#technical?utm_source=llms-txt) - WebGL implementation details
+- [Technical Docs](https://www.volumeshader.dev/how-to-use#technical?utm_source=llms-txt) - WebGL implementation details
 
 ---
 Last updated: 2025-09-24

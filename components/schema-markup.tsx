@@ -11,8 +11,8 @@ export function SchemaMarkup() {
       "priceCurrency": "USD"
     },
     "description": "Free browser-based GPU performance test using WebGL volume rendering. Benchmark your graphics card with real-time 3D Mandelbulb fractal rendering and detailed FPS metrics.",
-    "url": "https://volumeshader.dev",
-    "screenshot": "https://volumeshader.dev/og-image.png",
+    "url": "https://www.volumeshader.dev",
+    "screenshot": "https://www.volumeshader.dev/og-image.png",
     "featureList": [
       "Real-time 3D Volume Rendering",
       "GPU Performance Metrics (FPS, Frame Time)",
@@ -106,7 +106,7 @@ export function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Volume Shader GPU Benchmark",
-    "url": "https://volumeshader.dev",
+    "url": "https://www.volumeshader.dev",
     "description": "Browser-based WebGL GPU performance testing tool with real-time 3D volume rendering and FPS metrics.",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Any (Web-based)",
@@ -120,8 +120,8 @@ export function SchemaMarkup() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Volume Shader",
-    "url": "https://volumeshader.dev",
-    "logo": "https://volumeshader.dev/og-image.png",
+    "url": "https://www.volumeshader.dev",
+    "logo": "https://www.volumeshader.dev/og-image.png",
     "sameAs": [
       "https://github.com/yourusername/volume-shader"
     ]

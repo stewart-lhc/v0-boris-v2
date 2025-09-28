@@ -40,15 +40,15 @@
 
 ```bash
 # 1. Sitemap
-https://volumeshader.dev/sitemap.xml
+https://www.volumeshader.dev/sitemap.xml
 应该看到: 2个URL (/, /gpu-test)
 
 # 2. Robots
-https://volumeshader.dev/robots.txt  
+https://www.volumeshader.dev/robots.txt  
 应该看到: User-agent: * 和 Sitemap URL
 
 # 3. 首页
-https://volumeshader.dev
+https://www.volumeshader.dev
 检查: H1包含"Volume Shader BM"
 ```
 
@@ -56,7 +56,7 @@ https://volumeshader.dev
 
 访问：https://search.google.com/test/rich-results
 
-1. 输入: `https://volumeshader.dev`
+1. 输入: `https://www.volumeshader.dev`
 2. 点击"测试URL"
 3. 应该显示: ✓ 4个Schema类型被识别
 

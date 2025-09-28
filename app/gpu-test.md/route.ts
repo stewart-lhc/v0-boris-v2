@@ -137,8 +137,8 @@ Click "Export" to download CSV with:
 - Try different browser
 
 ---
-View FAQ: https://volumeshader.dev/faq.md
-Compare devices: https://volumeshader.dev/devices
+View FAQ: https://www.volumeshader.dev/faq.md
+Compare devices: https://www.volumeshader.dev/devices
 `
 
 export async function GET() {
