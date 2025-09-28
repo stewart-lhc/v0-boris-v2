@@ -55,12 +55,12 @@ export default function GPUTestLayout({
 If you have an FAQ section, add the FAQ schema:
 
 ```typescript
-import { FAQSchema } from "@/app/schema"
+// FAQSchema is included in SchemaMarkup component
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-background">
-      <FAQSchema />
+      {/* FAQ Schema is included in SchemaMarkup component */}
       <Header />
       <HeroSection />
       {/* ... rest of your components */}
@@ -83,11 +83,12 @@ export default function HomePage() {
 - ✅ Rating stars (if you add reviews)
 - ✅ Browser requirement badge
 
-### 3. FAQSchema
+### 3. FAQ Schema (Included in SchemaMarkup)
 - ✅ **Featured snippets** in Google
 - ✅ **People Also Ask** box appearance
 - ✅ Expanded search result real estate
 - ✅ Higher CTR from rich results
+- ✅ 8 comprehensive Q&A pairs covering all user queries
 
 ### 4. OrganizationSchema
 - ✅ Knowledge Graph eligibility
