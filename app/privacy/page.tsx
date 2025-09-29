@@ -216,7 +216,6 @@ export default function PrivacyPage() {
                   <div className="space-y-2 text-muted-foreground">
                     <p><strong>Website:</strong> volumeshader.dev</p>
                     <p><strong>Email:</strong> privacy@volumeshader.dev</p>
-                    <p><strong>Address:</strong> 🔧 Your Company/Operator Name, Address, City, Country</p>
                   </div>
                 </section>
               </div>
