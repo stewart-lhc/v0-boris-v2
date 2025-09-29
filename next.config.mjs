@@ -19,7 +19,7 @@ const nextConfig = {
     return [
       {
         source: '/ads.txt',
-        destination: 'https://srv.adstxtmanager.com/19390/www.volumeshader.dev',
+        destination: 'https://srv.adstxtmanager.com/19390/volumeshader.dev',
         permanent: true,
       },
     ];
