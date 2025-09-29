@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card"
 import { CheckCircle2, Zap, Settings, Download, AlertCircle } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
 
 export const metadata: Metadata = {
   title: "How to Use Volume Shader - Complete Guide",
@@ -27,20 +28,26 @@ export const metadata: Metadata = {
 export default function HowToUsePage() {
   return (
     <>
+      {/* Multiple ads handled in single call for better performance */}
+      <EzoicMultiAd placementIds={[102, 103]} />
+
       <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
-          
+
           {/* Hero Section */}
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               How to Use <span className="gradient-text">Volume Shader BM</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Complete guide to GPU benchmarking with WebGL volume rendering. 
+              Complete guide to GPU benchmarking with WebGL volume rendering.
               Learn how to test your graphics card performance and optimize settings.
             </p>
           </div>
+
+          {/* Ad 102 - after title */}
+          <EzoicAd placementId={102} />
 
           {/* Quick Start Guide */}
           <section className="mb-20">
@@ -463,6 +470,10 @@ export default function HowToUsePage() {
 
         </div>
       </main>
+
+      {/* Ad 103 - before footer */}
+      <EzoicAd placementId={103} />
+
       <Footer />
     </>
   )

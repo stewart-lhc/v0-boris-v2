@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { EzoicAd } from "@/components/ezoic-ad"
 import { Facebook, Twitter, Instagram, Share2 } from "lucide-react"
 import Link from "next/link"
 import {
@@ -705,7 +706,7 @@ export default function GPUBenchmarkPage() {
             <Card className="p-6">
               <div className="mb-6 space-y-2">
                 {!isRunning ? (
-                  <Button onClick={startBenchmark} className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200">Start Benchmark</Button>
+                  <Button onClick={() => startBenchmark()} className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200">Start Benchmark</Button>
                 ) : (
                   <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">Stop</Button>
                 )}
@@ -954,6 +955,10 @@ export default function GPUBenchmarkPage() {
         </Card>
         </div>
       </div>
+
+      {/* Ad 103 - before footer */}
+      <EzoicAd placementId={103} />
+
       <Footer />
     </>
   )

@@ -1,0 +1,44 @@
+Title: Volume Shader BM — Benchmark Quick Reference (Knowledge)
+
+OVERVIEW
+Volume Shader BM is a browser-based GPU benchmark using WebGL real-time volume rendering. No installation required; runs on WebGL-enabled browsers across Windows/macOS/Linux. Heavy load warning on low-performance devices. :contentReference[oaicite:0]{index=0}
+
+HOW IT WORKS
+The benchmark ray-marches a Mandelbulb fractal in a WebGL fragment shader. Each pixel traces a ray and evaluates the fractal kernel as the camera orbits, producing a consistent workload. Key controls:
+• Kernel Iterations — more detail, slower
+• Step Size — larger is faster but coarser
+• Resolution Scale — higher is sharper/heavier
+Presets available: Ultra Low, Low, Balanced, High, Very High. :contentReference[oaicite:1]{index=1}
+
+QUICK START
+1) Open the GPU Test page (Start Benchmark). 
+2) Pick a preset (start Ultra Low on modest devices; High for enthusiast GPUs). 
+3) Let it run 30–60s for stable readings; then export results to CSV. :contentReference[oaicite:2]{index=2}
+
+METRICS & INTERPRETATION
+• FPS (Average): higher is better; general guide—60+ Excellent, 30–60 Good, <30 Needs optimization. 
+• Frame Time (ms): lower is better; <16.6ms ≈ 60+ FPS, 16.6–33ms ≈ 30–60 FPS, >33ms <30 FPS.
+• FPS Min/Max: stability indicator—closer numbers mean steadier delivery. :contentReference[oaicite:3]{index=3}
+
+DEVICE TIERS (AT 1024×1024 BASELINE)
+• Ultra: 60+ FPS on Very High (e.g., RTX 4090, RTX 4080, RX 7900 XTX)
+• High: 45+ FPS on High (e.g., RTX 4070, RTX 3080, RX 7800 XT)
+• Medium: 30+ FPS on Balanced (e.g., RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT)
+• Entry/Low: ~30+ FPS on Ultra Low (integrated/older GPUs)
+Notes: results vary with browser, drivers, system config. :contentReference[oaicite:4]{index=4}
+
+RECOMMENDED SETTINGS BY TIER (GUIDE)
+• Ultra GPUs (4090/4080/7900 XTX): Preset Very High; Iterations 10–15; Step ~0.0008; Res Scale 1.6–2.0×; Expect ~120–165 FPS.
+• High GPUs (4070/3080/7800 XT): Preset High; Iterations 7–10; Step ~0.001; Res Scale 1.0–1.3×; Expect ~85–125 FPS.
+• Medium GPUs (3060 Ti/1660 Ti/6700 XT): Preset Balanced; Iterations 5–7; Step ~0.002; Res Scale 0.75–0.95×; Expect ~40–75 FPS. :contentReference[oaicite:5]{index=5}
+
+FAIR COMPARISON CHECKLIST
+✓ Use the same preset across devices
+✓ Close background apps; run ≥60s
+✓ Same browser (Chrome recommended)
+✓ Latest GPU drivers
+✗ Don’t compare across different presets/browsers
+✗ Avoid testing on battery or while throttling :contentReference[oaicite:6]{index=6}
+
+BROWSER & MOBILE NOTES
+Works on WebGL-enabled browsers; Chrome/Edge recommended on desktop. On mobile, use Chrome or Safari; expect thermal throttling after 2–3 minutes and 20–30% swings between battery vs plugged-in. :contentReference[oaicite:7]{index=7}

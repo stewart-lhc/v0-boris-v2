@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Cpu, Smartphone, Trophy, Zap, TrendingUp } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
 
 export const metadata: Metadata = {
   title: "Performance Results - Volume Shader Devices",
@@ -77,20 +78,26 @@ export default function DevicesPage() {
 
   return (
     <>
+      {/* Multiple ads handled in single call for better performance */}
+      <EzoicMultiAd placementIds={[102, 103]} />
+
       <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
-          
+
           {/* Hero Section */}
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               <span className="gradient-text">GPU Performance</span> Results
             </h1>
             <p className="text-xl text-muted-foreground">
-              Volume Shader BM performance across 30+ desktop and mobile GPUs. 
+              Volume Shader BM performance across 30+ desktop and mobile GPUs.
               Find the best preset for your device.
             </p>
           </div>
+
+          {/* Ad 102 - after title */}
+          <EzoicAd placementId={102} />
 
           {/* Performance Tiers */}
           <section className="mb-20">
@@ -436,6 +443,10 @@ export default function DevicesPage() {
 
         </div>
       </main>
+
+      {/* Ad 103 - before footer */}
+      <EzoicAd placementId={103} />
+
       <Footer />
     </>
   )
