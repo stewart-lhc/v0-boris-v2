@@ -96,27 +96,71 @@ export default function PrivacyPage() {
                     We partner with Ezoic to manage advertising on this Site. Ezoic may set cookies and collect data for ad personalization, frequency capping, fraud prevention, and measurement. Depending on your region, we (and Ezoic and its partners) rely on your consent or legitimate interests for advertising.
                   </p>
 
-                  <div className="bg-muted/50 p-4 rounded-lg">
-                    <p className="text-sm text-muted-foreground mb-2">
-                      <strong>Insert Ezoic-required text/snippet here:</strong>
-                    </p>
-                    <p className="text-xs text-muted-foreground mb-4">
-                      🔧 In your Ezoic Dashboard → Settings → Privacy → Privacy Policy, copy the provided Ezoic policy text or HTML embed and paste it below this line. Do not alter their text.
-                    </p>
+                  <div className="bg-muted/50 p-6 rounded-lg mb-6">
+                    <h3 className="text-lg font-semibold mb-4">Ezoic Services Privacy Disclosure</h3>
 
-                    {/* Placeholder for Ezoic snippet */}
-                    <div className="border border-dashed border-muted-foreground/30 p-4 rounded">
-                      <p className="text-xs text-muted-foreground text-center">
-                        {/* 🔧 PASTE EZOIC-PROVIDED HTML/TEXT SNIPPET BELOW */}
-                        {/* Ezoic snippet start */}
-                        {/* Ezoic snippet end */}
-                        [Ezoic Privacy Snippet Placeholder - To be replaced with actual Ezoic content]
+                    <div className="space-y-4 text-sm text-muted-foreground">
+                      <p>
+                        This website uses Ezoic to provide personalization and analytic services on this website, as such Ezoic's privacy policy is in effect and can be reviewed <a href="https://ezoic.com/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">here</a>.
                       </p>
+
+                      <p>
+                        Ezoic may employ a variety of technologies on this website, including tools to serve content, display advertisements, and enable advertising for third parties. These technologies may include the use of cookies and similar tracking mechanisms.
+                      </p>
+
+                      <h4 className="font-semibold text-foreground mt-4 mb-2">Information Collected</h4>
+                      <p>
+                        When you use this website, information that may be collected includes but is not limited to:
+                      </p>
+                      <ul className="list-disc list-inside space-y-1 ml-4">
+                        <li>IP address</li>
+                        <li>Operating system type</li>
+                        <li>Device type</li>
+                        <li>Language preferences</li>
+                        <li>Web browser type</li>
+                        <li>Hashed or encrypted email address (when provided)</li>
+                        <li>Information about your interaction with the website</li>
+                      </ul>
+
+                      <h4 className="font-semibold text-foreground mt-4 mb-2">How Information is Used</h4>
+                      <p>
+                        The information collected may be used to:
+                      </p>
+                      <ul className="list-disc list-inside space-y-1 ml-4">
+                        <li>Personalize advertising content</li>
+                        <li>Create audience segments across platforms and devices</li>
+                        <li>Track user interactions and measure advertising effectiveness</li>
+                        <li>Improve website functionality and user experience</li>
+                      </ul>
+
+                      <h4 className="font-semibold text-foreground mt-4 mb-2">Cookie Management</h4>
+                      <p>
+                        Please note that disabling cookies on your browser may limit your ability to access certain areas of this website. If you reject the use of cookies, you will still be able to use the website, but you may see non-personalized advertisements.
+                      </p>
+
+                      <h4 className="font-semibold text-foreground mt-4 mb-2">Additional Resources</h4>
+                      <div className="space-y-2">
+                        <p>
+                          <strong>Ezoic Privacy Policy:</strong> <a href="https://ezoic.com/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">https://ezoic.com/privacy/</a>
+                        </p>
+                        <p>
+                          <strong>Ezoic Advertising Partners:</strong> <a href="https://www.ezoic.com/privacy-policy/advertising-partners/" target="_blank" rel="noopener noreferrer" className="text-primary underline">https://www.ezoic.com/privacy-policy/advertising-partners/</a>
+                        </p>
+                        <p>
+                          <strong>Cookie Management Information:</strong> <a href="https://allaboutcookies.org/" target="_blank" rel="noopener noreferrer" className="text-primary underline">https://allaboutcookies.org/</a>
+                        </p>
+                        <p>
+                          <strong>Ad Choices:</strong> <a href="https://youradchoices.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline">https://youradchoices.com/</a>
+                        </p>
+                      </div>
                     </div>
+
+                    {/* Ezoic embed placeholder for future Cloud integration */}
+                    <div id="ezoic-privacy-policy-embed" className="mt-4"></div>
                   </div>
 
-                  <p className="text-muted-foreground mt-4">
-                    Ezoic may also mediate demand from other ad partners (e.g., Google AdSense/Google Ad Manager). For more information about Ezoic's data practices and to view their partner list, follow the links provided in the snippet above once inserted.
+                  <p className="text-muted-foreground">
+                    Ezoic may also mediate demand from other ad partners (e.g., Google AdSense/Google Ad Manager). For the most current information about Ezoic's data practices and their complete partner list, please visit the links provided above.
                   </p>
                 </section>
 
