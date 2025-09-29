@@ -69,6 +69,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/privacy" className="hover:text-foreground transition-colors" title="Privacy Policy">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
                   <a href="https://github.com/stewart-lhc/v0-volume-shader-clone" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" title="Volume Shader GitHub Repository">
                     GitHub
                   </a>
