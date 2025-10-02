@@ -26,6 +26,53 @@ pnpm verify:perf      # Verify all performance optimizations are in place
 - **Fonts**: Geist Sans & Geist Mono
 - **Analytics**: Vercel Analytics
 - **Graphics**: WebGL for volume rendering
+- **Internationalization**: next-intl with 10 language support
+
+## Internationalization (i18n)
+
+### Supported Languages
+Based on traffic analytics, the following languages are supported:
+- **English (en)** - Default language
+- **Chinese Simplified (zh-CN)** - 20.99% traffic
+- **Japanese (ja)** - 3.58% traffic
+- **Spanish (es)** - Mexico, Colombia, Spain markets
+- **Italian (it)** - 2.98% traffic
+- **German (de)** - 1.59% traffic
+- **French (fr)** - 1.59% traffic
+- **Portuguese (pt)** - Brazil market (1.46%)
+- **Polish (pl)** - 1.46% traffic
+- **Russian (ru)** - 1.92% traffic
+
+### Configuration Files
+- `i18n.ts` - Main i18n configuration and locale definitions
+- `middleware.ts` - Next.js middleware for route handling
+- `messages/` - Translation files for each language (JSON format)
+- `app/[locale]/layout.tsx` - Locale-specific layout with metadata
+- `components/language-switcher.tsx` - Language selection dropdown
+
+### URL Structure
+- Default locale (English): `/`
+- Other locales: `/{locale}/` (e.g., `/zh-CN/`, `/ja/`)
+- Automatic language detection via middleware
+- SEO-friendly with proper hreflang and canonical URLs
+
+### Component Usage
+```tsx
+import { useTranslations } from 'next-intl';
+
+function MyComponent() {
+  const t = useTranslations('namespace');
+  return <h1>{t('title')}</h1>;
+}
+```
+
+### Translation Keys Structure
+Messages are organized by namespace:
+- `common` - Shared UI elements (brand, buttons, etc.)
+- `navigation` - Header navigation items
+- `hero` - Hero section content
+- `features` - Features section
+- `meta` - SEO metadata per language
 
 ## Code Architecture
 

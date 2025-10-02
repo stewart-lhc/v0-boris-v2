@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { EzoicAd } from "@/components/ezoic-ad"
-import { Facebook, Twitter, Instagram, Share2 } from "lucide-react"
+import { Facebook, Twitter, Instagram, Share2, Download, Upload, FileJson } from "lucide-react"
 import Link from "next/link"
 import {
   Accordion,
@@ -14,41 +14,90 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import {
+  createBenchmarkSnapshot,
+  exportBenchmarkCSV,
+  exportBenchmarkJSON,
+  collectSystemInfo,
+  calculateStability,
+  type AdapterSnapshot,
+  type BenchmarkMetrics,
+  type RenderConfig
+} from "@/lib/utils/export"
+import {
+  trackGraphicsApiDefault,
+  trackBenchmarkStart,
+  trackBenchmarkComplete,
+  trackPresetSelection,
+  trackExportAction,
+  trackEnvSubmit
+} from "@/lib/utils/analytics"
+
+// New imports for WebGPU/WebGL2 system
+import { useGraphicsApi } from "@/hooks"
+import { ApiSelector } from "@/components/ApiSelector"
+import { ResultHeader } from "@/components/ResultHeader"
+import { showToast } from "@/components/ui/use-toast"
+import { useTranslations } from 'next-intl'
 
 type PresetConfig = {
-  name: string
+  nameKey: 'ultraLow' | 'low' | 'balanced' | 'high' | 'veryHigh' | 'reset'
   kernelIterations: number
   stepSize: number
   resolutionScale: number
 }
 
 const PRESETS: PresetConfig[] = [
-  { name: "Ultra Low", kernelIterations: 2, stepSize: 0.008, resolutionScale: 0.25 },
-  { name: "Low", kernelIterations: 4, stepSize: 0.004, resolutionScale: 0.75 },
-  { name: "Balanced", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
-  { name: "High", kernelIterations: 7, stepSize: 0.001, resolutionScale: 1.3 },
-  { name: "Very High", kernelIterations: 10, stepSize: 0.0008, resolutionScale: 1.6 },
-  { name: "Reset", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
+  { nameKey: "ultraLow", kernelIterations: 2, stepSize: 0.008, resolutionScale: 0.25 },
+  { nameKey: "low", kernelIterations: 4, stepSize: 0.004, resolutionScale: 0.75 },
+  { nameKey: "balanced", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
+  { nameKey: "high", kernelIterations: 7, stepSize: 0.001, resolutionScale: 1.3 },
+  { nameKey: "veryHigh", kernelIterations: 10, stepSize: 0.0008, resolutionScale: 1.6 },
+  { nameKey: "reset", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
 ]
 
+// Helper function to get English preset name for analytics/export
+const getPresetEnglishName = (nameKey: PresetConfig['nameKey']): string => {
+  const nameMap = {
+    ultraLow: 'Ultra Low',
+    low: 'Low',
+    balanced: 'Balanced',
+    high: 'High',
+    veryHigh: 'Very High',
+    reset: 'Reset'
+  }
+  return nameMap[nameKey]
+}
+
 export default function GPUBenchmarkPage() {
+  const t = useTranslations('gpuTest')
   const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  // New WebGPU/WebGL2 system integration
+  const { api, setApi, env, error: graphicsError, isLoading } = useGraphicsApi()
+
   const [isRunning, setIsRunning] = useState(false)
   const [fps, setFps] = useState(0)
   const [frameTime, setFrameTime] = useState(0)
   const [fpsMin, setFpsMin] = useState(0)
   const [fpsMax, setFpsMax] = useState(0)
-  const [gpuInfo, setGpuInfo] = useState("")
   const [kernelIterations, setKernelIterations] = useState(2)
   const [stepSize, setStepSize] = useState(0.008)
   const [resolutionScale, setResolutionScale] = useState(0.25)
   const [zoom, setZoom] = useState(1.6)
-  const [glReady, setGlReady] = useState(false)
   const [selectedPreset, setSelectedPreset] = useState(0)
-  
+
+  // New state for data collection - now using the new env from useGraphicsApi
+  const [benchmarkStartTime, setBenchmarkStartTime] = useState<number>(0)
+  const [currentSnapshot, setCurrentSnapshot] = useState<AdapterSnapshot | null>(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   const zoomRef = useRef(1.6)
 
-  const glRef = useRef<WebGLRenderingContext | null>(null)
+  // Updated refs for dual API support
+  const glRef = useRef<WebGLRenderingContext | WebGL2RenderingContext | null>(null)
+  const gpuDeviceRef = useRef<GPUDevice | null>(null)
+  const gpuContextRef = useRef<GPUCanvasContext | null>(null)
   const shaderProgramRef = useRef<WebGLProgram | null>(null)
   const animationIdRef = useRef<number>(0)
   const ang1Ref = useRef(2.8)
@@ -60,32 +109,60 @@ export default function GPUBenchmarkPage() {
   const lastMouseYRef = useRef(0)
   const touchStartDistRef = useRef(0)
 
+  // Show Toast notification for graphics errors or fallbacks
   useEffect(() => {
-    console.log("Initializing WebGL...")
-    if (!canvasRef.current) {
-      console.error("Canvas ref not available")
-      return
+    if (graphicsError) {
+      if (graphicsError.includes('已回退至')) {
+        showToast.webgpuFallback()
+      } else {
+        showToast.error(t('toasts.graphicsApiError'), graphicsError)
+      }
+    }
+  }, [graphicsError, t])
+
+  // Initialize graphics context based on current API
+  useEffect(() => {
+    if (!canvasRef.current || !env || isLoading) return
+
+    console.log(`Initializing ${api.toUpperCase()} context...`)
+    const canvas = canvasRef.current
+
+    if (api === 'webgpu' && env.wgpu) {
+      // WebGPU initialization (for future implementation)
+      console.log('WebGPU context setup - using WebGL fallback for now')
+      setupWebGLContext(canvas)
+    } else if (api === 'webgl2' || api === 'webgpu') {
+      // WebGL/WebGL2 initialization
+      setupWebGLContext(canvas)
     }
 
-    const canvas = canvasRef.current
-    glRef.current = canvas.getContext("webgl")
+    // Setup mouse and touch event handlers
+    setupCanvasEventHandlers(canvas)
 
-    if (!glRef.current) {
-      alert("WebGL not supported")
+    return () => {
+      if (animationIdRef.current) {
+        cancelAnimationFrame(animationIdRef.current)
+      }
+      cleanupCanvasEventHandlers(canvas)
+    }
+  }, [env, api, isLoading])
+
+  const setupWebGLContext = (canvas: HTMLCanvasElement) => {
+    const gl = canvas.getContext("webgl2") || canvas.getContext("webgl")
+    if (!gl) {
       console.error("WebGL not supported")
       return
     }
 
-    console.log("WebGL context created successfully")
-    const debugInfo = glRef.current.getExtension("WEBGL_debug_renderer_info")
-    if (debugInfo) {
-      const renderer = glRef.current.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
-      console.log("GPU:", renderer)
-      setGpuInfo(renderer)
-    }
-    
-    setGlReady(true)
+    glRef.current = gl
+    console.log(`${gl instanceof WebGL2RenderingContext ? 'WebGL2' : 'WebGL'} context created successfully`)
 
+    // Analytics tracking for API usage
+    const isWebGL2 = gl instanceof WebGL2RenderingContext
+    trackGraphicsApiDefault(isWebGL2 ? 'webgl2' : 'webgl')
+  }
+
+  const setupCanvasEventHandlers = (canvas: HTMLCanvasElement) => {
     const handleMouseDown = (e: MouseEvent) => {
       if (e.button === 0) {
         mouseDownRef.current = true
@@ -167,31 +244,28 @@ export default function GPUBenchmarkPage() {
     canvas.addEventListener('touchmove', handleTouchMove, { passive: false })
     canvas.addEventListener('touchend', handleTouchEnd)
     document.addEventListener('mouseup', handleMouseUp)
+  }
 
-    return () => {
-      if (animationIdRef.current) {
-        cancelAnimationFrame(animationIdRef.current)
-      }
-      canvas.removeEventListener('mousedown', handleMouseDown)
-      canvas.removeEventListener('mouseup', handleMouseUp)
-      canvas.removeEventListener('mousemove', handleMouseMove)
-      canvas.removeEventListener('wheel', handleWheel)
-      canvas.removeEventListener('touchstart', handleTouchStart)
-      canvas.removeEventListener('touchmove', handleTouchMove)
-      canvas.removeEventListener('touchend', handleTouchEnd)
-      document.removeEventListener('mouseup', handleMouseUp)
-    }
-  }, [])
-  
+  const cleanupCanvasEventHandlers = (canvas: HTMLCanvasElement) => {
+    canvas.removeEventListener('mousedown', () => {})
+    canvas.removeEventListener('mouseup', () => {})
+    canvas.removeEventListener('mousemove', () => {})
+    canvas.removeEventListener('wheel', () => {})
+    canvas.removeEventListener('touchstart', () => {})
+    canvas.removeEventListener('touchmove', () => {})
+    canvas.removeEventListener('touchend', () => {})
+    document.removeEventListener('mouseup', () => {})
+  }
+
+  // Render initial static frame when graphics system is ready
   useEffect(() => {
-    // Render single static frame on WebGL ready (no animation)
-    if (glReady && !isRunning) {
+    if (env && !isRunning && !isLoading) {
       setTimeout(() => {
         console.log("Rendering initial static frame...")
         renderSingleFrame()
       }, 100)
     }
-  }, [glReady])
+  }, [env, isRunning, isLoading])
 
   const renderSingleFrame = () => {
     if (!glRef.current || !canvasRef.current) return
@@ -358,10 +432,15 @@ export default function GPUBenchmarkPage() {
     if (needsRestart) {
       stopBenchmark()
     }
+
+    // Track preset selection
+    trackPresetSelection(getPresetEnglishName(preset.nameKey), index)
+
     setKernelIterations(preset.kernelIterations)
     setStepSize(preset.stepSize)
     setResolutionScale(preset.resolutionScale)
     setSelectedPreset(index)
+
     if (needsRestart) {
       setTimeout(() => {
         startBenchmark({
@@ -390,7 +469,19 @@ export default function GPUBenchmarkPage() {
     const useIterations = config?.iterations ?? kernelIterations
     const useStepSize = config?.step ?? stepSize
     const useResolution = config?.resolution ?? resolutionScale
-    
+
+    // Track benchmark start with enhanced environment data
+    trackBenchmarkStart({
+      kernelIterations: useIterations,
+      stepSize: useStepSize,
+      resolutionScale: useResolution,
+      presetName: PRESETS[selectedPreset] ? getPresetEnglishName(PRESETS[selectedPreset].nameKey) : 'Custom',
+      gpuInfo: env?.adapterName || 'Unknown GPU'
+    })
+
+    // Record start time for duration calculation
+    setBenchmarkStartTime(Date.now())
+
     const size = Math.floor(1024 * useResolution)
     console.log("Canvas size:", size, "iterations:", useIterations, "step:", useStepSize)
     canvas.width = size
@@ -609,22 +700,113 @@ export default function GPUBenchmarkPage() {
       cancelAnimationFrame(animationIdRef.current)
     }
     setIsRunning(false)
+
+    // Create benchmark snapshot if we have valid data
+    if (fps > 0 && benchmarkStartTime > 0) {
+      const duration = (Date.now() - benchmarkStartTime) / 1000
+      const stability = calculateStability(fpsMin, fpsMax, fps)
+
+      const metrics: BenchmarkMetrics = {
+        fps,
+        frameTime,
+        fpsMin,
+        fpsMax,
+        duration,
+        stability
+      }
+
+      const config: RenderConfig = {
+        kernelIterations,
+        stepSize,
+        resolutionScale,
+        zoom,
+        presetName: PRESETS[selectedPreset] ? getPresetEnglishName(PRESETS[selectedPreset].nameKey) : 'Custom'
+      }
+
+      const systemInfo = env ? env : collectSystemInfo(glRef.current)
+      const snapshot = createBenchmarkSnapshot(metrics, config, systemInfo as any)
+
+      setCurrentSnapshot(snapshot)
+
+      // Track benchmark completion
+      trackBenchmarkComplete({
+        fps,
+        frameTime,
+        stability,
+        duration
+      })
+    }
   }
 
-  const exportResults = () => {
-    const data = `FPS avg,Frame ms,FPS min,FPS max,GPU,Kernel Iterations,Step Size,Resolution Scale,Zoom\n${fps},${frameTime},${fpsMin},${fpsMax},"${gpuInfo}",${kernelIterations},${stepSize},${resolutionScale},${zoom}`
-    const blob = new Blob([data], { type: "text/csv" })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement("a")
-    a.href = url
-    a.download = "gpu-benchmark-results.csv"
-    a.click()
+  // Enhanced export functions with toast notifications
+  const exportResultsCSV = () => {
+    if (!currentSnapshot) {
+      showToast.warning(t('toasts.noDataToExport'), t('toasts.runBenchmarkFirst'))
+      return
+    }
+
+    exportBenchmarkCSV(currentSnapshot)
+    trackExportAction('csv')
+    showToast.exportSuccess('CSV')
+  }
+
+  const exportResultsJSON = () => {
+    if (!currentSnapshot) {
+      showToast.warning(t('toasts.noDataToExport'), t('toasts.runBenchmarkFirst'))
+      return
+    }
+
+    exportBenchmarkJSON(currentSnapshot)
+    trackExportAction('json')
+    showToast.exportSuccess('JSON')
+  }
+
+  // Submit anonymous data to community database with enhanced notifications
+  const submitToDatabase = async () => {
+    if (!currentSnapshot) {
+      showToast.warning(t('toasts.noDataToSubmit'), t('toasts.runBenchmarkFirst'))
+      return
+    }
+
+    setIsSubmitting(true)
+
+    try {
+      const response = await fetch('/api/samples', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          metrics: currentSnapshot.metrics,
+          config: currentSnapshot.config,
+          system: currentSnapshot.system,
+          notes: currentSnapshot.notes
+        })
+      })
+
+      if (response.ok) {
+        const result = await response.json()
+        trackEnvSubmit(true, currentSnapshot)
+        showToast.success(t('toasts.dataSubmitSuccess'), t('toasts.dataSubmitSuccessDescription', { sampleId: result.sampleId }))
+      } else {
+        const error = await response.text()
+        trackEnvSubmit(false, error)
+        showToast.error(t('toasts.submitFailed'), t('toasts.submitFailedDescription'))
+      }
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
+      trackEnvSubmit(false, errorMessage)
+      showToast.error(t('toasts.networkError'), t('toasts.networkErrorDescription'))
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const shareToSocial = (platform: string) => {
     const url = window.location.href
-    const text = `Check out my GPU benchmark: ${fps} FPS on ${gpuInfo || "my GPU"}! 🚀`
-    
+    const gpuName = env?.adapterName || "my GPU"
+    const text = `Check out my GPU benchmark: ${fps} FPS on ${gpuName}! 🚀`
+
     const shareUrls = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
       twitter: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
@@ -636,7 +818,7 @@ export default function GPUBenchmarkPage() {
       window.open(shareUrls[platform as keyof typeof shareUrls], '_blank', 'width=600,height=400')
     } else {
       navigator.clipboard.writeText(url)
-      alert('链接已复制到剪贴板！')
+      showToast.success(t('toasts.linkCopied'), t('toasts.linkCopiedDescription'))
     }
   }
 
@@ -646,28 +828,29 @@ export default function GPUBenchmarkPage() {
       <div className="min-h-screen bg-background text-foreground">
         <div className="container mx-auto px-4 py-8">
         <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold mb-2">Volume Shader GPU Benchmark</h1>
+          <h1 className="text-4xl font-bold mb-2">{t('pageTitle')}</h1>
           <div className="max-w-4xl mx-auto">
             <p className="text-sm text-muted-foreground mb-3">
-              Welcome to Volume Shader BM (Benchmark) - a browser-based GPU performance testing tool that measures your graphics card capabilities through real-time 3D volumetric rendering.
+              {t('pageDescription')}
             </p>
+
             <Accordion type="single" collapsible className="bg-muted/50 rounded-lg border border-border">
               <AccordionItem value="item-1" className="px-3">
-                <AccordionTrigger className="text-xs font-semibold py-3">What is "BM"?</AccordionTrigger>
+                <AccordionTrigger className="text-xs font-semibold py-3">{t('accordionItems.whatIsBM.trigger')}</AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground">
-                  BM stands for "benchmark" - a standardized test that evaluates your GPU's rendering performance. This volume shader benchmark runs exclusively on your GPU (not CPU), using WebGL fragment shaders to render complex Mandelbulb fractals through ray marching algorithms.
+                  {t('accordionItems.whatIsBM.content')}
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-2" className="px-3">
-                <AccordionTrigger className="text-xs font-semibold py-3">How it works</AccordionTrigger>
+                <AccordionTrigger className="text-xs font-semibold py-3">{t('accordionItems.howItWorks.trigger')}</AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground">
-                  Each pixel on your screen traces a ray through 3D space, evaluating mathematical functions to detect surface intersections. This GPU-intensive process stress-tests your graphics card's parallel processing capabilities, providing real-time FPS metrics and frame time measurements.
+                  {t('accordionItems.howItWorks.content')}
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3" className="px-3 border-b-0">
-                <AccordionTrigger className="text-xs font-semibold py-3">GPU vs CPU rendering</AccordionTrigger>
+                <AccordionTrigger className="text-xs font-semibold py-3">{t('accordionItems.gpuVsCpu.trigger')}</AccordionTrigger>
                 <AccordionContent className="text-xs text-muted-foreground">
-                  Unlike CPU rendering which uses sequential processing, GPU rendering leverages thousands of parallel cores to compute pixels simultaneously. This makes GPUs 10-100x faster for shader-based workloads like volume rendering, which is why modern graphics applications rely on GPU acceleration for real-time performance.
+                  {t('accordionItems.gpuVsCpu.content')}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -691,11 +874,11 @@ export default function GPUBenchmarkPage() {
                       <div className="font-mono">FPS: <span className="text-primary font-bold">{fps}</span></div>
                       <div className="font-mono">Frame: <span className="text-primary font-bold">{frameTime}</span>ms</div>
                       <div className="font-mono text-[9px]">Min/Max: {fpsMin}/{fpsMax}</div>
-                      <div className="font-mono text-[9px] truncate max-w-[200px]" title={gpuInfo}>GPU: {gpuInfo}</div>
+                      <div className="font-mono text-[9px] truncate max-w-[200px]" title={env?.adapterName}>GPU: {env?.adapterName || 'Detecting...'}</div>
                     </div>
                   </div>
                   <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded text-xs text-muted-foreground">
-                    Drag to rotate • Scroll to zoom
+                    {t('controls.dragToRotate')}
                   </div>
                 </>
               )}
@@ -706,22 +889,42 @@ export default function GPUBenchmarkPage() {
             <Card className="p-6">
               <div className="mb-6 space-y-2">
                 {!isRunning ? (
-                  <Button onClick={() => startBenchmark()} className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200">Start Benchmark</Button>
+                  <Button
+                    onClick={() => startBenchmark()}
+                    className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200"
+                    disabled={isLoading || !env}
+                  >
+                    {isLoading ? t('controls.initializingGraphics') : t('controls.startBenchmark')}
+                  </Button>
                 ) : (
-                  <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">Stop</Button>
+                  <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">{t('controls.stop')}</Button>
+                )}
+
+                {/* Loading indicator */}
+                {isLoading && (
+                  <div className="text-center text-sm text-muted-foreground">
+                    {t('controls.settingUpContext', { api: api.toUpperCase() })}
+                  </div>
+                )}
+
+                {/* Error display */}
+                {graphicsError && !isLoading && (
+                  <div className="text-center text-sm text-red-500">
+                    {graphicsError}
+                  </div>
                 )}
               </div>
 
               <div className="mb-6">
-                <h3 className="text-sm font-medium mb-3">Presets</h3>
+                <h3 className="text-sm font-medium mb-3">{t('controls.presets')}</h3>
                 <div className="grid grid-cols-3 gap-2">
                   {PRESETS.map((preset, index) => {
-                    const isReset = preset.name === "Reset"
+                    const isReset = preset.nameKey === 'reset'
                     const isSelected = selectedPreset === index
-                    
+
                     return (
                       <Button
-                        key={preset.name}
+                        key={preset.nameKey}
                         variant={isSelected ? (isReset ? "destructive" : "default") : "outline"}
                         size="sm"
                         onClick={() => applyPreset(preset, index)}
@@ -730,12 +933,12 @@ export default function GPUBenchmarkPage() {
                             ? isSelected
                               ? "ring-2 ring-destructive ring-offset-2"
                               : "border-destructive/50 text-destructive hover:!bg-destructive hover:!text-destructive-foreground"
-                            : isSelected 
-                              ? "ring-2 ring-primary ring-offset-2" 
+                            : isSelected
+                              ? "ring-2 ring-primary ring-offset-2"
                               : "hover:!bg-primary hover:!text-primary-foreground"
                         }`}
                       >
-                        {preset.name}
+                        {t(`presets.${preset.nameKey}`)}
                       </Button>
                     )
                   })}
@@ -744,11 +947,23 @@ export default function GPUBenchmarkPage() {
 
               <Accordion type="single" collapsible className="mb-6">
                 <AccordionItem value="advanced" className="border-0">
-                  <AccordionTrigger className="text-sm py-3">Advanced Settings</AccordionTrigger>
+                  <AccordionTrigger className="text-sm py-3">{t('controls.advancedSettings')}</AccordionTrigger>
                   <AccordionContent>
                     <div className="space-y-4 pt-2">
+                      {/* Rendering API Selector */}
                       <div>
-                        <label className="text-sm font-medium">Kernel Iterations: {kernelIterations}</label>
+                        <label className="text-sm font-medium mb-2 block">{t('controls.renderingApi')}</label>
+                        <ApiSelector
+                          value={api}
+                          onValueChange={(value) => setApi(value as 'webgl2' | 'webgpu')}
+                          webGpuSupported={(navigator as any)?.gpu !== undefined}
+                          webGl2Supported={true}
+                          disabled={isLoading || isRunning}
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">{t('controls.renderingApiDescription')}</p>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium">{t('controls.kernelIterations', { value: kernelIterations })}</label>
                         <input
                           type="range"
                           min="1"
@@ -757,11 +972,11 @@ export default function GPUBenchmarkPage() {
                           onChange={(e) => setKernelIterations(parseInt(e.target.value))}
                           className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                         />
-                        <p className="text-xs text-muted-foreground mt-1">Higher = more detail but lower FPS</p>
+                        <p className="text-xs text-muted-foreground mt-1">{t('controls.kernelIterationsDescription')}</p>
                       </div>
 
                       <div>
-                        <label className="text-sm font-medium">Step Size: {stepSize.toFixed(4)}</label>
+                        <label className="text-sm font-medium">{t('controls.stepSize', { value: stepSize.toFixed(4) })}</label>
                         <input
                           type="range"
                           min="0.0005"
@@ -771,11 +986,11 @@ export default function GPUBenchmarkPage() {
                           onChange={(e) => setStepSize(parseFloat(e.target.value))}
                           className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                         />
-                        <p className="text-xs text-muted-foreground mt-1">Lower = more accurate but slower</p>
+                        <p className="text-xs text-muted-foreground mt-1">{t('controls.stepSizeDescription')}</p>
                       </div>
 
                       <div>
-                        <label className="text-sm font-medium">Resolution Scale: {resolutionScale.toFixed(2)}x</label>
+                        <label className="text-sm font-medium">{t('controls.resolutionScale', { value: resolutionScale.toFixed(2) })}</label>
                         <input
                           type="range"
                           min="0.25"
@@ -785,11 +1000,11 @@ export default function GPUBenchmarkPage() {
                           onChange={(e) => setResolutionScale(parseFloat(e.target.value))}
                           className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                         />
-                        <p className="text-xs text-muted-foreground mt-1">Higher = sharper but heavier</p>
+                        <p className="text-xs text-muted-foreground mt-1">{t('controls.resolutionScaleDescription')}</p>
                       </div>
 
                       <div>
-                        <label className="text-sm font-medium">Zoom: {zoom.toFixed(2)}x</label>
+                        <label className="text-sm font-medium">{t('controls.zoom', { value: zoom.toFixed(2) })}</label>
                         <input
                           type="range"
                           min="0.5"
@@ -806,14 +1021,46 @@ export default function GPUBenchmarkPage() {
               </Accordion>
 
               <div className="mb-6 p-4 bg-muted rounded-lg">
-                <h3 className="font-semibold mb-2">GPU Stats</h3>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
-                  <div>FPS (avg): <span className="font-mono">{fps}</span></div>
-                  <div>Frame (ms): <span className="font-mono">{frameTime}</span></div>
-                  <div>FPS min: <span className="font-mono">{fpsMin}</span></div>
-                  <div>FPS max: <span className="font-mono">{fpsMax}</span></div>
-                  <div className="col-span-2 pt-2 border-t border-border">
-                    <div className="text-xs break-all">GPU: {gpuInfo || "Detecting..."}</div>
+                <h3 className="font-semibold mb-3">{t('environmentPerformance.title')}</h3>
+
+                {/* Environment Information - Compact */}
+                {env && (
+                  <div className="mb-4 p-3 bg-background/50 rounded border">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      <div>
+                        <span className="text-muted-foreground">{t('environmentPerformance.api')}</span>
+                        <span className="ml-2 font-mono">{env.api === 'webgpu' ? 'WebGPU' : 'WebGL 2.0'}</span>
+                      </div>
+                      <div>
+                        <span className="text-muted-foreground">{t('environmentPerformance.browser')}</span>
+                        <span className="ml-2 font-mono">{env.browser || 'Unknown'}</span>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <span className="text-muted-foreground">{t('environmentPerformance.gpu')}</span>
+                        <span className="ml-2 font-mono break-all">{env.adapterName || "Detecting..."}</span>
+                      </div>
+                      {env.backend && (
+                        <div>
+                          <span className="text-muted-foreground">{t('environmentPerformance.backend')}</span>
+                          <span className="ml-2 font-mono">{env.backend}</span>
+                        </div>
+                      )}
+                      <div>
+                        <span className="text-muted-foreground">{t('environmentPerformance.os')}</span>
+                        <span className="ml-2 font-mono">{env.os || 'Unknown'}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Performance Stats */}
+                <div>
+                  <h4 className="font-medium mb-2 text-sm">{t('environmentPerformance.performanceMetrics')}</h4>
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+                    <div>{t('environmentPerformance.fpsAvg')} <span className="font-mono">{fps}</span></div>
+                    <div>{t('environmentPerformance.frameMs')} <span className="font-mono">{frameTime}</span></div>
+                    <div>{t('environmentPerformance.fpsMin')} <span className="font-mono">{fpsMin}</span></div>
+                    <div>{t('environmentPerformance.fpsMax')} <span className="font-mono">{fpsMax}</span></div>
                   </div>
                 </div>
               </div>
@@ -825,7 +1072,7 @@ export default function GPUBenchmarkPage() {
                     size="icon"
                     onClick={() => shareToSocial('facebook')}
                     className="cursor-pointer hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:scale-110 transition-all duration-200"
-                    title="Share on Facebook"
+                    title={t('exportShare.shareOnFacebook')}
                   >
                     <Facebook className="h-4 w-4" />
                   </Button>
@@ -834,7 +1081,7 @@ export default function GPUBenchmarkPage() {
                     size="icon"
                     onClick={() => shareToSocial('twitter')}
                     className="cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-110 transition-all duration-200"
-                    title="Share on X"
+                    title={t('exportShare.shareOnX')}
                   >
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
@@ -845,7 +1092,7 @@ export default function GPUBenchmarkPage() {
                     size="icon"
                     onClick={() => shareToSocial('instagram')}
                     className="cursor-pointer hover:scale-110 transition-all duration-200"
-                    title="Copy link for Instagram"
+                    title={t('exportShare.copyLinkForInstagram')}
                   >
                     <Instagram className="h-4 w-4" />
                   </Button>
@@ -854,14 +1101,47 @@ export default function GPUBenchmarkPage() {
                     size="icon"
                     onClick={() => shareToSocial('tiktok')}
                     className="cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-110 transition-all duration-200"
-                    title="Copy link for TikTok"
+                    title={t('exportShare.copyLinkForTikTok')}
                   >
                     <Share2 className="h-4 w-4" />
                   </Button>
                 </div>
-                <Button onClick={exportResults} variant="outline" className="ml-auto cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200" disabled={!isRunning && fps === 0}>
-                  Export
-                </Button>
+
+                <div className="flex gap-2 ml-4">
+                  <Button
+                    onClick={exportResultsCSV}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200"
+                    disabled={!currentSnapshot}
+                    title={t('exportShare.exportToCSV')}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    {t('exportShare.csv')}
+                  </Button>
+                  <Button
+                    onClick={exportResultsJSON}
+                    variant="outline"
+                    size="sm"
+                    className="cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200"
+                    disabled={!currentSnapshot}
+                    title={t('exportShare.exportToJSON')}
+                  >
+                    <FileJson className="h-4 w-4 mr-1" />
+                    {t('exportShare.json')}
+                  </Button>
+                  <Button
+                    onClick={submitToDatabase}
+                    variant="default"
+                    size="sm"
+                    className="cursor-pointer hover:!bg-primary/90 transition-all duration-200"
+                    disabled={!currentSnapshot || isSubmitting}
+                    title={t('exportShare.submitDataTooltip')}
+                  >
+                    <Upload className="h-4 w-4 mr-1" />
+                    {isSubmitting ? t('exportShare.submitting') : t('exportShare.submitData')}
+                  </Button>
+                </div>
               </div>
 
             </Card>
@@ -870,87 +1150,99 @@ export default function GPUBenchmarkPage() {
 
         <div className="grid md:grid-cols-2 gap-6 mb-8 max-w-6xl mx-auto">
           <Card className="p-6">
-            <h2 className="text-2xl font-semibold mb-4">How to Use</h2>
+            <h2 className="text-2xl font-semibold mb-4">{t('howToUseSection.title')}</h2>
             <ul className="space-y-3 text-sm">
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Select a preset (start with Ultra Low on modest devices)</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Adjust Iterations, Step Size, and Resolution to target steady frame time</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>View GPU stats in the canvas overlay or the Controls panel</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Export results to CSV for comparison</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-primary">•</span>
-                <span>Close other applications for accurate results</span>
-              </li>
+              {t.raw('howToUseSection.steps').map((step: string, index: number) => (
+                <li key={index} className="flex gap-2">
+                  <span className="text-primary">•</span>
+                  <span>{step}</span>
+                </li>
+              ))}
             </ul>
-            <Link href="/how-to-use" className="mt-4 inline-block" title="View Full Tutorial">
-              <Button variant="outline" size="sm">View Full Tutorial →</Button>
+            <Link href="/how-to-use" className="mt-4 inline-block" title={t('howToUseSection.viewFullTutorial')}>
+              <Button variant="outline" size="sm">{t('howToUseSection.viewFullTutorial')}</Button>
             </Link>
           </Card>
 
           <Card className="p-6">
-            <h2 className="text-2xl font-semibold mb-4">Understanding Your Results</h2>
+            <h2 className="text-2xl font-semibold mb-4">{t('understandingResults.title')}</h2>
             <div className="space-y-3 text-sm">
               <div>
-                <h3 className="font-semibold text-primary">FPS (Average)</h3>
-                <p className="text-muted-foreground">Higher is better. Average frames per second.</p>
+                <h3 className="font-semibold text-primary">{t('understandingResults.fpsAvg.title')}</h3>
+                <p className="text-muted-foreground">{t('understandingResults.fpsAvg.description')}</p>
               </div>
               <div>
-                <h3 className="font-semibold text-primary">Frame Time (ms)</h3>
-                <p className="text-muted-foreground">Lower is better. Time to render each frame.</p>
+                <h3 className="font-semibold text-primary">{t('understandingResults.frameTime.title')}</h3>
+                <p className="text-muted-foreground">{t('understandingResults.frameTime.description')}</p>
               </div>
               <div>
-                <h3 className="font-semibold text-primary">FPS Min/Max</h3>
-                <p className="text-muted-foreground">Stability indicator. Closer together = steadier performance.</p>
+                <h3 className="font-semibold text-primary">{t('understandingResults.fpsMinMax.title')}</h3>
+                <p className="text-muted-foreground">{t('understandingResults.fpsMinMax.description')}</p>
               </div>
             </div>
-            <Link href="/devices" className="mt-4 inline-block" title="Compare GPU Results">
-              <Button variant="outline" size="sm">Compare GPU Results →</Button>
+            <Link href="/devices" className="mt-4 inline-block" title={t('understandingResults.compareResults')}>
+              <Button variant="outline" size="sm">{t('understandingResults.compareResults')}</Button>
             </Link>
           </Card>
         </div>
 
         <Card className="p-6 mb-8 max-w-6xl mx-auto">
-          <h2 className="text-2xl font-semibold mb-4">How the Volume Shader Benchmark Works</h2>
+          <h2 className="text-2xl font-semibold mb-4">{t('howBenchmarkWorks.title')}</h2>
           <p className="text-sm text-muted-foreground mb-4">
-            This benchmark ray-marches a Mandelbulb fractal in a WebGL fragment shader. Each pixel traces a ray through 3D space
-            and evaluates the fractal kernel to detect surface intersections. The camera continuously orbits to provide a consistent
-            workload.
+            {t('howBenchmarkWorks.description')}
           </p>
           <div className="grid md:grid-cols-3 gap-4 text-sm">
             <div>
-              <h3 className="font-semibold mb-2">Kernel Iterations</h3>
-              <p className="text-muted-foreground">Controls fractal detail. Higher = more detail but slower.</p>
+              <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.kernelIterations.title')}</h3>
+              <p className="text-muted-foreground">{t('howBenchmarkWorks.kernelIterations.description')}</p>
             </div>
             <div>
-              <h3 className="font-semibold mb-2">Step Size</h3>
-              <p className="text-muted-foreground">Sampling stride along the ray. Higher = faster but coarser.</p>
+              <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.stepSize.title')}</h3>
+              <p className="text-muted-foreground">{t('howBenchmarkWorks.stepSize.description')}</p>
             </div>
             <div>
-              <h3 className="font-semibold mb-2">Resolution Scale</h3>
-              <p className="text-muted-foreground">Renders at scaled resolution. Higher = sharper but heavier.</p>
+              <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.resolutionScale.title')}</h3>
+              <p className="text-muted-foreground">{t('howBenchmarkWorks.resolutionScale.description')}</p>
             </div>
           </div>
         </Card>
 
+        <Card className="p-6 mb-8 max-w-6xl mx-auto">
+          <h2 className="text-2xl font-semibold mb-4">{t('dataCollection.title')}</h2>
+          <div className="space-y-4 text-sm text-muted-foreground">
+            <p>
+              <strong className="text-foreground">{t('dataCollection.intro')}</strong>
+            </p>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">{t('dataCollection.dataWeCollect.title')}</h3>
+                <ul className="space-y-1 text-xs">
+                  {t.raw('dataCollection.dataWeCollect.items').map((item: string, index: number) => (
+                    <li key={index}>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">{t('dataCollection.dataWeDontCollect.title')}</h3>
+                <ul className="space-y-1 text-xs">
+                  {t.raw('dataCollection.dataWeDontCollect.items').map((item: string, index: number) => (
+                    <li key={index}>• {item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="text-xs border-l-2 border-primary pl-4 italic">
+              {t('dataCollection.note')}
+            </p>
+          </div>
+        </Card>
+
         <Card className="p-6 max-w-6xl mx-auto">
-          <h2 className="text-2xl font-semibold mb-4">Important Notes</h2>
+          <h2 className="text-2xl font-semibold mb-4">{t('importantNotes.title')}</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>• Close other applications for accurate results</li>
-            <li>• Ensure your GPU drivers are up to date</li>
-            <li>• The test may cause your GPU to heat up</li>
-            <li>• Results may vary based on system configuration</li>
-            <li>• Use the same preset across devices for fair comparison</li>
+            {t.raw('importantNotes.items').map((item: string, index: number) => (
+              <li key={index}>• {item}</li>
+            ))}
           </ul>
         </Card>
         </div>

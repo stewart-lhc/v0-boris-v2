@@ -1,18 +1,31 @@
 import type { Metadata } from "next"
+import { locales, type Locale } from '@/i18n'
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy - Volume Shader BM",
-  description: "Privacy Policy for volumeshader.dev. Learn how we collect, use, and protect your information on our GPU benchmark website.",
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "https://www.volumeshader.dev/privacy",
+type Props = {
+  params: { locale: string }
+}
+
+export async function generateMetadata({ params: { locale } }: Props): Promise<Metadata> {
+  if (!locales.includes(locale as Locale)) {
+    return {}
+  }
+
+  const canonicalPath = locale === 'en' ? '/privacy' : `/${locale}/privacy`
+
+  return {
+    title: "Privacy Policy - Volume Shader BM",
+    description: "Privacy Policy for volumeshader.dev. Learn how we collect, use, and protect your information on our GPU benchmark website.",
+    robots: {
+      index: true,
+      follow: true,
+    },
+    alternates: {
+      canonical: `https://www.volumeshader.dev${canonicalPath}`,
+    }
   }
 }
 

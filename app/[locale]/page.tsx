@@ -6,6 +6,26 @@ import { FAQSection } from "@/components/faq-section"
 import { CTASection } from "@/components/cta-section"
 import { Footer } from "@/components/footer"
 import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
+import type { Metadata } from "next"
+import { locales, type Locale } from '@/i18n'
+
+type Props = {
+  params: { locale: string }
+}
+
+export async function generateMetadata({ params: { locale } }: Props): Promise<Metadata> {
+  if (!locales.includes(locale as Locale)) {
+    return {}
+  }
+
+  const canonicalPath = locale === 'en' ? '' : `/${locale}`
+
+  return {
+    alternates: {
+      canonical: `https://www.volumeshader.dev${canonicalPath}`,
+    },
+  }
+}
 
 export default function HomePage() {
   return (

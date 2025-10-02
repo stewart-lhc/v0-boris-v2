@@ -1,4 +1,5 @@
 "use client"
+import { useTranslations } from 'next-intl'
 import { Play, BookOpen, Smartphone } from "lucide-react"
 import { Section, SectionContainer, SectionHeader } from "@/components/ui/section"
 import { LinkButton } from "@/components/ui/link-button"
@@ -6,43 +7,45 @@ import { spacing, button } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 
 export function CTASection() {
+  const t = useTranslations('cta')
+
   return (
     <Section background="muted">
       <SectionContainer>
-        <SectionHeader 
-          title="Test Your GPU Performance"
-          description="Try Volume Shader BM to benchmark your graphics card with WebGL volume rendering."
+        <SectionHeader
+          title={t('sectionTitle')}
+          description={t('sectionDescription')}
           maxWidth="medium"
         />
 
         <div className={cn("flex flex-col sm:flex-row", spacing.gap.sm, "justify-center items-center")}>
-          <LinkButton 
+          <LinkButton
             href="/gpu-test"
             className={cn(button.size.lg, button.effect.glow)}
             icon={<Play className="h-5 w-5" />}
-            title="Start Volume Shader Test"
+            title={t('startTestTitle')}
           >
-            Start GPU Test
+            {t('startTest')}
           </LinkButton>
-          
-          <LinkButton 
+
+          <LinkButton
             href="/how-to-use"
             variant="outline"
             className={button.size.lg}
             icon={<BookOpen className="h-5 w-5" />}
-            title="Learn How to Use Volume Shader"
+            title={t('howToUseTitle')}
           >
-            How to Use
+            {t('howToUse')}
           </LinkButton>
 
-          <LinkButton 
+          <LinkButton
             href="/devices"
             variant="outline"
             className={button.size.lg}
             icon={<Smartphone className="h-5 w-5" />}
-            title="View Device Performance Results"
+            title={t('deviceResultsTitle')}
           >
-            Device Results
+            {t('deviceResults')}
           </LinkButton>
         </div>
       </SectionContainer>

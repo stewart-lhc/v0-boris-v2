@@ -1,0 +1,37 @@
+{
+  "timestamp": "2025-10-01T17:28:43.831Z",
+  "summary": {
+    "totalLanguages": 4,
+    "totalCorrupted": 0
+  },
+  "languages": [
+    {
+      "code": "de",
+      "name": "German",
+      "file": "de.json",
+      "corruptedCount": 0,
+      "corrupted": []
+    },
+    {
+      "code": "es",
+      "name": "Spanish",
+      "file": "es.json",
+      "corruptedCount": 0,
+      "corrupted": []
+    },
+    {
+      "code": "it",
+      "name": "Italian",
+      "file": "it.json",
+      "corruptedCount": 0,
+      "corrupted": []
+    },
+    {
+      "code": "pt",
+      "name": "Portuguese",
+      "file": "pt.json",
+      "corruptedCount": 0,
+      "corrupted": []
+    }
+  ]
+}

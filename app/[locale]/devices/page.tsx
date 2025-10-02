@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { getTranslations } from 'next-intl/server'
+import { locales, type Locale } from '@/i18n'
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
@@ -8,21 +10,31 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
 
-export const metadata: Metadata = {
-  title: "Performance Results - Volume Shader Devices",
-  description: "Volume Shader results for RTX 4090, RTX 4080, Dimensity 9400, Snapdragon 8 Gen 3. Compare benchmarks across desktop & mobile devices.",
-  keywords: [
-    "volume shader",
-    "volume shader rtx",
-    "volume shader mobile"
-  ],
-  openGraph: {
-    title: "Performance Results - Volume Shader Devices",
-    description: "Compare performance across 30+ devices. Find best settings for your graphics card.",
-    url: "/devices",
-  },
-  alternates: {
-    canonical: "https://www.volumeshader.dev/devices",
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: 'devices' })
+
+  if (!locales.includes(locale as Locale)) {
+    return {}
+  }
+
+  const canonicalPath = locale === 'en' ? '/devices' : `/${locale}/devices`
+
+  return {
+    title: t('pageTitle'),
+    description: t('pageDescription'),
+    keywords: [
+      "volume shader",
+      "volume shader rtx",
+      "volume shader mobile"
+    ],
+    openGraph: {
+      title: t('pageTitle'),
+      description: t('pageDescription'),
+      url: canonicalPath,
+    },
+    alternates: {
+      canonical: `https://www.volumeshader.dev${canonicalPath}`,
+    }
   }
 }
 
@@ -41,7 +53,10 @@ function PerformanceBadge({ tier }: { tier: string }) {
   )
 }
 
-export default function DevicesPage() {
+export default async function DevicesPage({ params: { locale } }: { params: { locale: string } }) {
+  const t = await getTranslations({ locale, namespace: 'devices' })
+  const tCommon = await getTranslations({ locale, namespace: 'common' })
+
   // Desktop GPU Data
   const desktopGPUs = [
     { name: "NVIDIA RTX 4090", preset: "Very High", fps: 165, tier: "Ultra", price: "$$$" },
@@ -88,11 +103,10 @@ export default function DevicesPage() {
           {/* Hero Section */}
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="gradient-text">GPU Performance</span> Results
+              <span className="gradient-text">{t('pageTitle')}</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Volume Shader BM performance across 30+ desktop and mobile GPUs.
-              Find the best preset for your device.
+              {t('pageDescription')}
             </p>
           </div>
 
@@ -102,16 +116,16 @@ export default function DevicesPage() {
           {/* Performance Tiers */}
           <section className="mb-20">
             <div className="max-w-6xl mx-auto">
-              <h2 className="text-3xl font-bold mb-8 text-center">Performance Tiers Explained</h2>
+              <h2 className="text-3xl font-bold mb-8 text-center">{t('performanceTiers.title')}</h2>
               <div className="grid md:grid-cols-4 gap-4">
                 <Card className="p-6 border-purple-500/20 bg-purple-500/5">
                   <div className="flex items-center gap-3 mb-3">
                     <Trophy className="w-6 h-6 text-purple-500" />
                     <PerformanceBadge tier="Ultra" />
                   </div>
-                  <h3 className="font-semibold mb-2">Ultra Performance</h3>
-                  <p className="text-sm text-muted-foreground mb-2">60+ FPS on Very High</p>
-                  <p className="text-xs text-muted-foreground">RTX 4090, RTX 4080, RX 7900 XTX</p>
+                  <h3 className="font-semibold mb-2">{t('performanceTiers.ultra.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.ultra.fps')}</p>
+                  <p className="text-xs text-muted-foreground">{t('performanceTiers.ultra.examples')}</p>
                 </Card>
 
                 <Card className="p-6 border-green-500/20 bg-green-500/5">
@@ -119,9 +133,9 @@ export default function DevicesPage() {
                     <Zap className="w-6 h-6 text-green-500" />
                     <PerformanceBadge tier="High" />
                   </div>
-                  <h3 className="font-semibold mb-2">High Performance</h3>
-                  <p className="text-sm text-muted-foreground mb-2">45+ FPS on High</p>
-                  <p className="text-xs text-muted-foreground">RTX 4070, RTX 3080, RX 7800 XT</p>
+                  <h3 className="font-semibold mb-2">{t('performanceTiers.high.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.high.fps')}</p>
+                  <p className="text-xs text-muted-foreground">{t('performanceTiers.high.examples')}</p>
                 </Card>
 
                 <Card className="p-6 border-yellow-500/20 bg-yellow-500/5">
@@ -129,9 +143,9 @@ export default function DevicesPage() {
                     <TrendingUp className="w-6 h-6 text-yellow-500" />
                     <PerformanceBadge tier="Medium" />
                   </div>
-                  <h3 className="font-semibold mb-2">Medium Performance</h3>
-                  <p className="text-sm text-muted-foreground mb-2">30+ FPS on Balanced</p>
-                  <p className="text-xs text-muted-foreground">RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT</p>
+                  <h3 className="font-semibold mb-2">{t('performanceTiers.medium.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.medium.fps')}</p>
+                  <p className="text-xs text-muted-foreground">{t('performanceTiers.medium.examples')}</p>
                 </Card>
 
                 <Card className="p-6 border-orange-500/20 bg-orange-500/5">
@@ -139,9 +153,9 @@ export default function DevicesPage() {
                     <Cpu className="w-6 h-6 text-orange-500" />
                     <PerformanceBadge tier="Low" />
                   </div>
-                  <h3 className="font-semibold mb-2">Entry Performance</h3>
-                  <p className="text-sm text-muted-foreground mb-2">30+ FPS on Ultra Low</p>
-                  <p className="text-xs text-muted-foreground">Integrated graphics, older GPUs</p>
+                  <h3 className="font-semibold mb-2">{t('performanceTiers.low.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.low.fps')}</p>
+                  <p className="text-xs text-muted-foreground">{t('performanceTiers.low.examples')}</p>
                 </Card>
               </div>
             </div>
@@ -152,18 +166,18 @@ export default function DevicesPage() {
             <div className="max-w-6xl mx-auto">
               <div className="flex items-center gap-3 mb-8">
                 <Cpu className="w-8 h-8 text-primary" />
-                <h2 className="text-3xl font-bold">Desktop GPU Performance</h2>
+                <h2 className="text-3xl font-bold">{t('desktopGPUs.title')}</h2>
               </div>
-              
+
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left py-3 px-4">GPU Model</th>
-                      <th className="text-left py-3 px-4">Recommended Preset</th>
-                      <th className="text-center py-3 px-4">Avg FPS</th>
-                      <th className="text-center py-3 px-4">Tier</th>
-                      <th className="text-center py-3 px-4">Price</th>
+                      <th className="text-left py-3 px-4">{t('desktopGPUs.table.gpuModel')}</th>
+                      <th className="text-left py-3 px-4">{t('desktopGPUs.table.recommendedPreset')}</th>
+                      <th className="text-center py-3 px-4">{t('desktopGPUs.table.avgFps')}</th>
+                      <th className="text-center py-3 px-4">{t('desktopGPUs.table.tier')}</th>
+                      <th className="text-center py-3 px-4">{t('desktopGPUs.table.price')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -184,9 +198,7 @@ export default function DevicesPage() {
 
               <div className="mt-6 p-4 bg-muted/50 rounded-lg">
                 <p className="text-sm text-muted-foreground">
-                  <strong>Note:</strong> All tests run at standard 1024×1024 resolution. 
-                  Results may vary based on browser, drivers, and system configuration.
-                  Price ranges: $ = Budget (&lt;$300), $$ = Mid-range ($300-$800), $$$ = High-end ($800+)
+                  <strong>Note:</strong> {t('desktopGPUs.note')}
                 </p>
               </div>
             </div>
@@ -197,17 +209,17 @@ export default function DevicesPage() {
             <div className="max-w-6xl mx-auto">
               <div className="flex items-center gap-3 mb-8">
                 <Smartphone className="w-8 h-8 text-primary" />
-                <h2 className="text-3xl font-bold">Mobile GPU Performance</h2>
+                <h2 className="text-3xl font-bold">{t('mobileGPUs.title')}</h2>
               </div>
-              
+
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left py-3 px-4">Mobile GPU</th>
-                      <th className="text-left py-3 px-4">Recommended Preset</th>
-                      <th className="text-center py-3 px-4">Avg FPS</th>
-                      <th className="text-center py-3 px-4">Tier</th>
+                      <th className="text-left py-3 px-4">{t('mobileGPUs.table.mobileGpu')}</th>
+                      <th className="text-left py-3 px-4">{t('mobileGPUs.table.recommendedPreset')}</th>
+                      <th className="text-center py-3 px-4">{t('mobileGPUs.table.avgFps')}</th>
+                      <th className="text-center py-3 px-4">{t('mobileGPUs.table.tier')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -227,13 +239,12 @@ export default function DevicesPage() {
 
               <div className="mt-6 p-4 bg-background rounded-lg">
                 <p className="text-sm text-muted-foreground mb-3">
-                  <strong>Mobile Testing Notes:</strong>
+                  <strong>{t('mobileGPUs.testingNotes.title')}</strong>
                 </p>
                 <ul className="text-sm text-muted-foreground space-y-1">
-                  <li>• Tests conducted on flagship devices with optimal cooling</li>
-                  <li>• Performance may degrade after 2-3 minutes due to thermal throttling</li>
-                  <li>• Battery mode vs. plugged-in can show 20-30% performance difference</li>
-                  <li>• Use Chrome or Safari for best WebGL performance on mobile</li>
+                  {[0, 1, 2, 3].map((index) => (
+                    <li key={index}>• {t(`mobileGPUs.testingNotes.items.${index}`)}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -242,113 +253,117 @@ export default function DevicesPage() {
           {/* Recommended Settings */}
           <section className="mb-20">
             <div className="max-w-6xl mx-auto">
-              <h2 className="text-3xl font-bold mb-8">Recommended Settings by GPU</h2>
-              
+              <h2 className="text-3xl font-bold mb-8">{t('recommendedSettings.title')}</h2>
+
               <div className="grid md:grid-cols-2 gap-6">
+                {/* Ultra Performance */}
                 <Card className="p-6">
-                  <h3 className="text-xl font-semibold mb-4">Ultra Performance GPUs</h3>
-                  <p className="text-sm text-muted-foreground mb-4">RTX 4090, RTX 4080, RX 7900 XTX</p>
+                  <h3 className="text-xl font-semibold mb-4">{t('recommendedSettings.ultraPerformance.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{t('recommendedSettings.ultraPerformance.examples')}</p>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Preset:</span>
-                      <span className="font-semibold">Very High</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.preset')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.ultraPerformance.presetValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Kernel Iterations:</span>
-                      <span className="font-semibold">10-15</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.kernelIterations')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.ultraPerformance.kernelIterationsValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Step Size:</span>
-                      <span className="font-semibold">0.0008</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.stepSize')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.ultraPerformance.stepSizeValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Resolution Scale:</span>
-                      <span className="font-semibold">1.6x - 2.0x</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.resolutionScale')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.ultraPerformance.resolutionScaleValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Expected FPS:</span>
-                      <span className="font-semibold text-green-500">120-165</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.expectedFps')}</span>
+                      <span className="font-semibold text-green-500">{t('recommendedSettings.ultraPerformance.expectedFpsValue')}</span>
                     </div>
                   </div>
                 </Card>
 
+                {/* High Performance */}
                 <Card className="p-6">
-                  <h3 className="text-xl font-semibold mb-4">High Performance GPUs</h3>
-                  <p className="text-sm text-muted-foreground mb-4">RTX 4070, RTX 3080, RX 7800 XT</p>
+                  <h3 className="text-xl font-semibold mb-4">{t('recommendedSettings.highPerformance.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{t('recommendedSettings.highPerformance.examples')}</p>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Preset:</span>
-                      <span className="font-semibold">High</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.preset')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.highPerformance.presetValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Kernel Iterations:</span>
-                      <span className="font-semibold">7-10</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.kernelIterations')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.highPerformance.kernelIterationsValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Step Size:</span>
-                      <span className="font-semibold">0.001</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.stepSize')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.highPerformance.stepSizeValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Resolution Scale:</span>
-                      <span className="font-semibold">1.0x - 1.3x</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.resolutionScale')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.highPerformance.resolutionScaleValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Expected FPS:</span>
-                      <span className="font-semibold text-green-500">85-125</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.expectedFps')}</span>
+                      <span className="font-semibold text-green-500">{t('recommendedSettings.highPerformance.expectedFpsValue')}</span>
                     </div>
                   </div>
                 </Card>
 
+                {/* Medium Performance */}
                 <Card className="p-6">
-                  <h3 className="text-xl font-semibold mb-4">Medium Performance GPUs</h3>
-                  <p className="text-sm text-muted-foreground mb-4">RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT</p>
+                  <h3 className="text-xl font-semibold mb-4">{t('recommendedSettings.mediumPerformance.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{t('recommendedSettings.mediumPerformance.examples')}</p>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Preset:</span>
-                      <span className="font-semibold">Balanced</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.preset')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mediumPerformance.presetValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Kernel Iterations:</span>
-                      <span className="font-semibold">5-7</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.kernelIterations')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mediumPerformance.kernelIterationsValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Step Size:</span>
-                      <span className="font-semibold">0.002</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.stepSize')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mediumPerformance.stepSizeValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Resolution Scale:</span>
-                      <span className="font-semibold">0.75x - 0.95x</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.resolutionScale')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mediumPerformance.resolutionScaleValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Expected FPS:</span>
-                      <span className="font-semibold text-yellow-500">40-75</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.expectedFps')}</span>
+                      <span className="font-semibold text-yellow-500">{t('recommendedSettings.mediumPerformance.expectedFpsValue')}</span>
                     </div>
                   </div>
                 </Card>
 
+                {/* Mobile */}
                 <Card className="p-6">
-                  <h3 className="text-xl font-semibold mb-4">Mobile GPUs</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Snapdragon, Dimensity, Apple Silicon</p>
+                  <h3 className="text-xl font-semibold mb-4">{t('recommendedSettings.mobile.title')}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{t('recommendedSettings.mobile.examples')}</p>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Preset:</span>
-                      <span className="font-semibold">Ultra Low / Low</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.preset')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mobile.presetValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Kernel Iterations:</span>
-                      <span className="font-semibold">2-4</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.kernelIterations')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mobile.kernelIterationsValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Step Size:</span>
-                      <span className="font-semibold">0.004-0.008</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.stepSize')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mobile.stepSizeValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Resolution Scale:</span>
-                      <span className="font-semibold">0.25x - 0.5x</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.resolutionScale')}</span>
+                      <span className="font-semibold">{t('recommendedSettings.mobile.resolutionScaleValue')}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Expected FPS:</span>
-                      <span className="font-semibold text-yellow-500">24-52</span>
+                      <span className="text-muted-foreground">{t('recommendedSettings.ultraPerformance.expectedFps')}</span>
+                      <span className="font-semibold text-yellow-500">{t('recommendedSettings.mobile.expectedFpsValue')}</span>
                     </div>
                   </div>
                 </Card>
@@ -359,59 +374,31 @@ export default function DevicesPage() {
           {/* Comparison Tips */}
           <section className="mb-20">
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-3xl font-bold mb-8">Fair Comparison Guidelines</h2>
-              
+              <h2 className="text-3xl font-bold mb-8">{t('comparisonGuidelines.title')}</h2>
+
               <Card className="p-8">
                 <div className="grid md:grid-cols-2 gap-8">
                   <div>
-                    <h3 className="text-lg font-semibold mb-4">✅ For Accurate Results</h3>
+                    <h3 className="text-lg font-semibold mb-4">{t('comparisonGuidelines.accurate.title')}</h3>
                     <ul className="space-y-2 text-sm">
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-500">✓</span>
-                        <span>Use the same preset across all devices</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-500">✓</span>
-                        <span>Close all background applications</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-500">✓</span>
-                        <span>Run test for 60 seconds minimum</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-500">✓</span>
-                        <span>Use latest GPU drivers</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-green-500">✓</span>
-                        <span>Test with same browser (Chrome recommended)</span>
-                      </li>
+                      {[0, 1, 2, 3, 4].map((index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <span className="text-green-500">✓</span>
+                          <span>{t(`comparisonGuidelines.accurate.items.${index}`)}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-semibold mb-4">❌ Avoid These Mistakes</h3>
+                    <h3 className="text-lg font-semibold mb-4">{t('comparisonGuidelines.avoid.title')}</h3>
                     <ul className="space-y-2 text-sm">
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-500">✗</span>
-                        <span>Comparing different presets</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-500">✗</span>
-                        <span>Testing on battery power (mobile)</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-500">✗</span>
-                        <span>Running other GPU-intensive tasks</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-500">✗</span>
-                        <span>Testing when GPU is throttling</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <span className="text-red-500">✗</span>
-                        <span>Using different browsers</span>
-                      </li>
+                      {[0, 1, 2, 3, 4].map((index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <span className="text-red-500">✗</span>
+                          <span>{t(`comparisonGuidelines.avoid.items.${index}`)}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
@@ -422,19 +409,19 @@ export default function DevicesPage() {
           {/* CTA Section */}
           <section className="max-w-4xl mx-auto text-center">
             <Card className="p-12 bg-gradient-to-br from-primary/10 to-transparent">
-              <h2 className="text-3xl font-bold mb-4">Test Your GPU Now</h2>
+              <h2 className="text-3xl font-bold mb-4">{t('cta.title')}</h2>
               <p className="text-xl text-muted-foreground mb-8">
-                Find out how your graphics card performs with Volume Shader BM
+                {t('cta.description')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/gpu-test" title="Start Volume Shader Test">
                   <Button size="lg" className="text-lg px-8">
-                    Start Benchmark →
+                    {t('cta.startBenchmark')}
                   </Button>
                 </Link>
                 <Link href="/how-to-use" title="How to Use Volume Shader Guide">
                   <Button size="lg" variant="outline" className="text-lg px-8">
-                    How to Use Guide
+                    {t('cta.howToUse')}
                   </Button>
                 </Link>
               </div>

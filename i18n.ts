@@ -1,0 +1,35 @@
+import { getRequestConfig } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+
+// 支持的语言列表（根据流量统计选择）
+export const locales = [
+  'en',    // 英文 - 默认
+  'zh-CN', // 中文简体 - 20.99%
+  'ja',    // 日文 - 3.58%
+  'es',    // 西班牙文 - 墨西哥、哥伦比亚、西班牙
+  'it',    // 意大利文 - 2.98%
+  'de',    // 德文 - 1.59%
+  'fr',    // 法文 - 1.59%
+  'pt',    // 葡萄牙文 - 巴西 1.46%
+  'pl',    // 波兰文 - 1.46%
+  'ru',    // 俄文 - 1.92%
+] as const;
+
+export type Locale = typeof locales[number];
+
+export const defaultLocale: Locale = 'en';
+
+export default getRequestConfig(async ({ locale }) => {
+  // 确保locale存在，如果不存在则使用默认值
+  const validLocale = locale || defaultLocale;
+
+  // 验证传入的locale是否有效
+  if (!locales.includes(validLocale as Locale)) {
+    notFound();
+  }
+
+  return {
+    locale: validLocale,
+    messages: (await import(`./messages/${validLocale}.json`)).default
+  };
+});
