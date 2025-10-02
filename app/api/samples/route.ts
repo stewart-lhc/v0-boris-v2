@@ -1,8 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import prisma from '@/lib/db/prisma'
+import crypto from 'crypto'
 
-// Validation schema for benchmark sample data
+// Validation schema for benchmark sample data (MVP1 PRD-compliant)
 const BenchmarkSampleSchema = z.object({
+  // Graphics environment (PRD lines 247-258)
+  env: z.object({
+    api: z.enum(['webgl2', 'webgpu']),
+    adapterName: z.string().optional(),
+    backend: z.string().optional(),
+    browser: z.string().optional(),
+    os: z.string().optional(),
+    wgpu: z.object({
+      features: z.array(z.string()).optional(),
+      limits: z.record(z.number()).optional(),
+      adapterInfo: z.object({
+        vendor: z.string().optional(),
+        architecture: z.string().optional(),
+        device: z.string().optional(),
+        description: z.string().optional()
+      }).optional()
+    }).optional(),
+    gl: z.object({
+      extensions: z.array(z.string()).optional(),
+      unmaskedVendor: z.string().optional(),
+      unmaskedRenderer: z.string().optional(),
+      vendor: z.string().optional(),
+      renderer: z.string().optional()
+    }).optional()
+  }).optional(),
+
   metrics: z.object({
     fps: z.number().positive(),
     frameTime: z.number().positive(),
@@ -44,53 +72,109 @@ interface SampleStats {
   percentileRank: number
 }
 
-// Simulate database operations (replace with actual database)
-class MockDatabase {
-  private samples: any[] = []
+/**
+ * Hash IP address for privacy-safe rate limiting
+ */
+function hashIp(ip: string): string {
+  return crypto.createHash('sha256').update(ip + process.env.IP_SALT || 'default-salt').digest('hex')
+}
 
-  async insertSample(data: any): Promise<string> {
-    const sampleId = `sample_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`
-    const sample = {
-      id: sampleId,
-      ...data,
-      createdAt: new Date().toISOString(),
-      ipHash: 'hashed_ip' // In real implementation, hash the client IP
+/**
+ * Insert sample into database
+ */
+async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash: string): Promise<string> {
+  const env = data.env || {}
+
+  const sample = await prisma.sample.create({
+    data: {
+      // Graphics environment (PRD-aligned)
+      api: env.api,
+      adapterName: env.adapterName,
+      backend: env.backend,
+      browserName: env.browser?.split(' ')[0],
+      browserVersion: env.browser?.split(' ')[1],
+      os: env.os,
+      wgpuFeatures: env.wgpu?.features || null,
+      wgpuLimits: env.wgpu?.limits || null,
+      glExtensions: env.gl?.extensions || null,
+
+      // Metrics
+      fps: data.metrics.fps,
+      frameTime: data.metrics.frameTime,
+      fpsMin: data.metrics.fpsMin,
+      fpsMax: data.metrics.fpsMax,
+      duration: data.metrics.duration,
+      stability: data.metrics.stability,
+
+      // Config
+      kernelIterations: data.config.kernelIterations,
+      stepSize: data.config.stepSize,
+      resolutionScale: data.config.resolutionScale,
+      zoom: data.config.zoom,
+      presetName: data.config.presetName,
+
+      // Legacy system info
+      gpu: data.system.gpu,
+      userAgent: data.system.userAgent.substring(0, 200),
+      screenWidth: data.system.screen.width,
+      screenHeight: data.system.screen.height,
+      pixelRatio: data.system.screen.pixelRatio,
+      webglVersion: data.system.webgl.version,
+      webglVendor: data.system.webgl.vendor,
+      webglRenderer: data.system.webgl.renderer,
+      maxTextureSize: data.system.webgl.maxTextureSize,
+
+      // Privacy & analytics
+      ipHash,
+      notes: data.notes,
+      sessionId: data.sessionId
     }
+  })
 
-    this.samples.push(sample)
-    return sampleId
-  }
+  return sample.id
+}
 
-  async getSampleStats(gpu: string, fps: number): Promise<SampleStats> {
-    // Filter similar GPU samples
-    const similarGpuSamples = this.samples.filter(sample =>
-      this.normalizeGpuName(sample.system.gpu) === this.normalizeGpuName(gpu)
-    )
+/**
+ * Get statistics for similar samples
+ */
+async function getSampleStats(adapterName: string | undefined, gpu: string, fps: number): Promise<SampleStats> {
+  const normalizedGpu = normalizeGpuName(gpu)
+  const normalizedAdapter = adapterName ? normalizeGpuName(adapterName) : normalizedGpu
 
-    // Calculate percentile rank
-    const fasterSamples = similarGpuSamples.filter(sample => sample.metrics.fps > fps)
-    const percentileRank = similarGpuSamples.length > 0
-      ? Math.round((fasterSamples.length / similarGpuSamples.length) * 100)
-      : 0
-
-    return {
-      similarSamples: similarGpuSamples.length,
-      percentileRank
+  // Query similar samples (by adapter name or GPU)
+  const similarSamples = await prisma.sample.findMany({
+    where: {
+      OR: [
+        { adapterName: { contains: normalizedAdapter, mode: 'insensitive' } },
+        { gpu: { contains: normalizedGpu, mode: 'insensitive' } }
+      ]
+    },
+    select: {
+      fps: true
     }
-  }
+  })
 
-  private normalizeGpuName(gpu: string): string {
-    return gpu
-      .replace(/\s*Direct3D.*$/i, '')
-      .replace(/\s*OpenGL.*$/i, '')
-      .replace(/\s*\(.*\).*$/i, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .toLowerCase()
+  // Calculate percentile rank
+  const fasterSamples = similarSamples.filter(sample => sample.fps > fps)
+  const percentileRank = similarSamples.length > 0
+    ? Math.round((1 - fasterSamples.length / similarSamples.length) * 100)
+    : 50
+
+  return {
+    similarSamples: similarSamples.length,
+    percentileRank
   }
 }
 
-const mockDb = new MockDatabase()
+function normalizeGpuName(gpu: string): string {
+  return gpu
+    .replace(/\s*Direct3D.*$/i, '')
+    .replace(/\s*OpenGL.*$/i, '')
+    .replace(/\s*\(.*\).*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+}
 
 // Rate limiting (simple in-memory implementation)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>()
@@ -117,11 +201,12 @@ function checkRateLimit(clientId: string): boolean {
 
 export async function POST(request: NextRequest) {
   try {
-    // Get client IP for rate limiting (simplified)
+    // Get client IP for rate limiting
     const clientIp = request.ip || request.headers.get('x-forwarded-for') || 'unknown'
+    const ipHash = hashIp(clientIp)
 
     // Check rate limit
-    if (!checkRateLimit(clientIp)) {
+    if (!checkRateLimit(ipHash)) {
       return NextResponse.json(
         {
           success: false,
@@ -148,30 +233,25 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Sanitize user agent for privacy
-    const sanitizedData = {
-      ...validatedData,
-      system: {
-        ...validatedData.system,
-        userAgent: validatedData.system.userAgent.substring(0, 200) // Truncate
-      }
-    }
-
-    // Store in database
-    const sampleId = await mockDb.insertSample(sanitizedData)
+    // Store in database (with Prisma)
+    const sampleId = await insertSample(validatedData, ipHash)
 
     // Calculate statistics for response
-    const stats = await mockDb.getSampleStats(
-      sanitizedData.system.gpu,
-      sanitizedData.metrics.fps
+    const stats = await getSampleStats(
+      validatedData.env?.adapterName,
+      validatedData.system.gpu,
+      validatedData.metrics.fps
     )
 
-    // Log for monitoring (remove in production or use proper logging)
+    // Log for monitoring
     console.log('Benchmark sample received:', {
       sampleId,
-      gpu: sanitizedData.system.gpu.substring(0, 50),
-      fps: sanitizedData.metrics.fps,
-      preset: sanitizedData.config.presetName
+      api: validatedData.env?.api,
+      adapter: validatedData.env?.adapterName?.substring(0, 50),
+      backend: validatedData.env?.backend,
+      gpu: validatedData.system.gpu.substring(0, 50),
+      fps: validatedData.metrics.fps,
+      preset: validatedData.config.presetName
     })
 
     // Return success response
@@ -180,8 +260,10 @@ export async function POST(request: NextRequest) {
       sampleId,
       message: 'Sample submitted successfully',
       timestamp: new Date().toISOString(),
-      similarSamples: stats.similarSamples,
-      percentileRank: stats.percentileRank
+      stats: {
+        similarSamples: stats.similarSamples,
+        percentileRank: stats.percentileRank
+      }
     })
 
   } catch (error) {

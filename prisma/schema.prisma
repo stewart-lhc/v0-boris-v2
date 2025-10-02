@@ -1,0 +1,118 @@
+// This is your Prisma schema file for Volume Shader GPU Benchmark
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Benchmark sample data with comprehensive environment information
+/// Implements MVP1 PRD schema requirements (lines 260-272)
+model Sample {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // === Graphics API & Environment (PRD-aligned) ===
+
+  /// Graphics API type: 'webgl2' | 'webgpu'
+  api           String?  @db.Text
+
+  /// Human-readable adapter/GPU name (e.g., "Apple M2 Max", "NVIDIA RTX 4090")
+  adapterName   String?  @db.Text
+
+  /// Graphics backend (e.g., "Metal", "D3D12", "Vulkan", "ANGLE-D3D11")
+  backend       String?  @db.Text
+
+  /// Browser name and version (e.g., "Chrome 128")
+  browserName    String?  @db.Text
+  browserVersion String?  @db.Text
+
+  /// Operating system and version (e.g., "macOS 14.5", "Windows 11")
+  os            String?  @db.Text
+
+  // === WebGPU-specific fields ===
+
+  /// WebGPU features array (e.g., ["timestamp-query", "shader-f16"])
+  wgpuFeatures  Json?    @db.JsonB
+
+  /// WebGPU limits object (e.g., {"maxStorageBufferBindingSize": 2147483647})
+  wgpuLimits    Json?    @db.JsonB
+
+  // === WebGL-specific fields ===
+
+  /// WebGL extensions array (e.g., ["EXT_color_buffer_float", "EXT_float_blend"])
+  glExtensions  Json?    @db.JsonB
+
+  // === Benchmark Metrics ===
+
+  fps          Float
+  frameTime    Float
+  fpsMin       Float
+  fpsMax       Float
+  duration     Float
+  stability    Float
+
+  // === Render Configuration ===
+
+  kernelIterations  Int
+  stepSize          Float
+  resolutionScale   Float
+  zoom              Float
+  presetName        String?  @db.Text
+
+  // === Legacy System Info (for backward compatibility) ===
+
+  gpu               String   @db.Text
+  userAgent         String   @db.Text
+  screenWidth       Int
+  screenHeight      Int
+  pixelRatio        Float
+  webglVersion      String?  @db.Text
+  webglVendor       String?  @db.Text
+  webglRenderer     String?  @db.Text
+  maxTextureSize    Int?
+
+  // === Privacy & Analytics ===
+
+  /// Hashed IP address for rate limiting (not stored as plain text)
+  ipHash            String?  @db.Text
+
+  /// Optional user notes
+  notes             String?  @db.Text
+
+  /// Session identifier for grouping related samples
+  sessionId         String?  @db.Text
+
+  // === Indexes for performance ===
+
+  @@index([api])
+  @@index([adapterName])
+  @@index([backend])
+  @@index([browserName])
+  @@index([gpu])
+  @@index([createdAt])
+  @@index([ipHash])
+  @@map("samples")
+}
+
+/// Analytics events for tracking user interactions
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  eventType String   @db.Text
+  eventData Json?    @db.JsonB
+  sessionId String?  @db.Text
+  userAgent String?  @db.Text
+  ipHash    String?  @db.Text
+
+  @@index([eventType])
+  @@index([sessionId])
+  @@index([createdAt])
+  @@map("analytics_events")
+}

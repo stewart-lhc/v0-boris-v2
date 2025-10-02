@@ -3,6 +3,8 @@
  * Handles CSV and JSON export functionality with privacy-first approach
  */
 
+import type { AdapterSnapshot as GraphicsAdapterSnapshot } from '@/lib/types/graphics'
+
 export interface BenchmarkMetrics {
   fps: number
   frameTime: number
@@ -38,13 +40,21 @@ export interface SystemInfo {
   timestamp: string
 }
 
-export interface AdapterSnapshot {
+/**
+ * Benchmark snapshot with metrics, config, and environment info
+ * Combines benchmark-specific data with graphics environment snapshot
+ */
+export interface BenchmarkSnapshot {
   id: string
   metrics: BenchmarkMetrics
   config: RenderConfig
   system: SystemInfo
+  env?: GraphicsAdapterSnapshot // Graphics environment from useGraphicsApi
   notes?: string
 }
+
+// Re-export AdapterSnapshot from graphics types for consistency
+export type { AdapterSnapshot } from '@/lib/types/graphics'
 
 /**
  * Flatten nested objects for CSV export
@@ -74,24 +84,45 @@ export function flattenObject(obj: Record<string, any>, prefix = ''): Record<str
 
 /**
  * Convert data to CSV format
+ * Supports both legacy SystemInfo and new GraphicsAdapterSnapshot
  */
-export function exportToCSV(data: AdapterSnapshot): string {
+export function exportToCSV(data: BenchmarkSnapshot): string {
   const flattened = flattenObject(data)
 
-  // Define column order for better readability
+  // Define column order for better readability (PRD-compliant fields)
   const orderedColumns = [
     'id',
+    // Benchmark metrics
     'metrics.fps',
     'metrics.frameTime',
     'metrics.fpsMin',
     'metrics.fpsMax',
     'metrics.duration',
     'metrics.stability',
+    // Render configuration
     'config.kernelIterations',
     'config.stepSize',
     'config.resolutionScale',
     'config.zoom',
     'config.presetName',
+    // Graphics environment (PRD-aligned)
+    'env.api',
+    'env.adapterName',
+    'env.backend',
+    'env.browser',
+    'env.os',
+    'env.wgpu.features',
+    'env.wgpu.limits',
+    'env.wgpu.adapterInfo.vendor',
+    'env.wgpu.adapterInfo.architecture',
+    'env.wgpu.adapterInfo.device',
+    'env.wgpu.adapterInfo.description',
+    'env.gl.extensions',
+    'env.gl.unmaskedVendor',
+    'env.gl.unmaskedRenderer',
+    'env.gl.vendor',
+    'env.gl.renderer',
+    // Legacy system info (fallback)
     'system.gpu',
     'system.userAgent',
     'system.screen.width',
@@ -129,7 +160,7 @@ export function exportToCSV(data: AdapterSnapshot): string {
 /**
  * Export data as formatted JSON
  */
-export function exportToJSON(data: AdapterSnapshot): string {
+export function exportToJSON(data: BenchmarkSnapshot): string {
   return JSON.stringify(data, null, 2)
 }
 
@@ -227,7 +258,7 @@ export function downloadFile(content: string, filename: string, mimeType: string
 /**
  * Export benchmark data to CSV file
  */
-export function exportBenchmarkCSV(data: AdapterSnapshot): void {
+export function exportBenchmarkCSV(data: BenchmarkSnapshot): void {
   const csv = exportToCSV(data)
   const timestamp = new Date().toISOString().slice(0, 10)
   const filename = `volume-shader-benchmark-${timestamp}-${data.id}.csv`
@@ -238,7 +269,7 @@ export function exportBenchmarkCSV(data: AdapterSnapshot): void {
 /**
  * Export benchmark data to JSON file
  */
-export function exportBenchmarkJSON(data: AdapterSnapshot): void {
+export function exportBenchmarkJSON(data: BenchmarkSnapshot): void {
   const json = exportToJSON(data)
   const timestamp = new Date().toISOString().slice(0, 10)
   const filename = `volume-shader-benchmark-${timestamp}-${data.id}.json`
@@ -247,26 +278,27 @@ export function exportBenchmarkJSON(data: AdapterSnapshot): void {
 }
 
 /**
- * Create benchmark snapshot from current state
+ * Create a complete benchmark snapshot from current state
+ * Now includes graphics environment information from useGraphicsApi
  */
 export function createBenchmarkSnapshot(
   metrics: BenchmarkMetrics,
   config: RenderConfig,
-  system: SystemInfo,
+  gl: WebGLRenderingContext | null,
+  env?: GraphicsAdapterSnapshot, // New parameter for graphics environment
   notes?: string
-): AdapterSnapshot {
-  const id = generateBenchmarkId()
-
+): BenchmarkSnapshot {
   // Calculate stability if not provided
   if (!metrics.stability) {
     metrics.stability = calculateStability(metrics.fpsMin, metrics.fpsMax, metrics.fps)
   }
 
   return {
-    id,
+    id: generateBenchmarkId(),
     metrics,
     config,
-    system,
+    system: collectSystemInfo(gl),
+    env, // Include graphics adapter snapshot
     notes
   }
 }
