@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { EzoicAd } from "@/components/ezoic-ad"
+import { GoogleAd } from "@/components/google-adsense"
 import { Facebook, Twitter, Instagram, Share2, Download, Upload, FileJson } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/navigation"
 import {
   Accordion,
   AccordionContent,
@@ -18,7 +18,6 @@ import {
   createBenchmarkSnapshot,
   exportBenchmarkCSV,
   exportBenchmarkJSON,
-  collectSystemInfo,
   calculateStability,
   type AdapterSnapshot,
   type BenchmarkMetrics,
@@ -107,7 +106,25 @@ export default function GPUBenchmarkPage() {
   const mouseDownRef = useRef(false)
   const lastMouseXRef = useRef(0)
   const lastMouseYRef = useRef(0)
+
+  // Uniform location refs for WebGL
+  const rightLocRef = useRef<WebGLUniformLocation | null>(null)
+  const forwardLocRef = useRef<WebGLUniformLocation | null>(null)
+  const upLocRef = useRef<WebGLUniformLocation | null>(null)
+  const originLocRef = useRef<WebGLUniformLocation | null>(null)
+  const aspectXLocRef = useRef<WebGLUniformLocation | null>(null)
+  const aspectYLocRef = useRef<WebGLUniformLocation | null>(null)
+  const lenLocRef = useRef<WebGLUniformLocation | null>(null)
   const touchStartDistRef = useRef(0)
+  const canvasHandlersRef = useRef<{
+    handleMouseDown: (e: MouseEvent) => void
+    handleMouseUp: () => void
+    handleMouseMove: (e: MouseEvent) => void
+    handleWheel: (e: WheelEvent) => void
+    handleTouchStart: (e: TouchEvent) => void
+    handleTouchMove: (e: TouchEvent) => void
+    handleTouchEnd: () => void
+  } | null>(null)
 
   // Show Toast notification for graphics errors or fallbacks
   useEffect(() => {
@@ -208,7 +225,7 @@ export default function GPUBenchmarkPage() {
     }
 
     const handleTouchMove = (e: TouchEvent) => {
-      e.preventDefault()
+      // preventDefault removed - using CSS touch-action: none instead
       if (e.touches.length === 1 && mouseDownRef.current) {
         const deltaX = e.touches[0].clientX - lastMouseXRef.current
         const deltaY = e.touches[0].clientY - lastMouseYRef.current
@@ -236,25 +253,40 @@ export default function GPUBenchmarkPage() {
       touchStartDistRef.current = 0
     }
 
+    canvasHandlersRef.current = {
+      handleMouseDown,
+      handleMouseUp,
+      handleMouseMove,
+      handleWheel,
+      handleTouchStart,
+      handleTouchMove,
+      handleTouchEnd,
+    }
+
     canvas.addEventListener('mousedown', handleMouseDown)
     canvas.addEventListener('mouseup', handleMouseUp)
     canvas.addEventListener('mousemove', handleMouseMove)
-    canvas.addEventListener('wheel', handleWheel)
-    canvas.addEventListener('touchstart', handleTouchStart)
-    canvas.addEventListener('touchmove', handleTouchMove, { passive: false })
-    canvas.addEventListener('touchend', handleTouchEnd)
+    canvas.addEventListener('wheel', handleWheel, { passive: false })
+    canvas.addEventListener('touchstart', handleTouchStart, { passive: true })
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: true })
+    canvas.addEventListener('touchend', handleTouchEnd, { passive: true })
     document.addEventListener('mouseup', handleMouseUp)
   }
 
   const cleanupCanvasEventHandlers = (canvas: HTMLCanvasElement) => {
-    canvas.removeEventListener('mousedown', () => {})
-    canvas.removeEventListener('mouseup', () => {})
-    canvas.removeEventListener('mousemove', () => {})
-    canvas.removeEventListener('wheel', () => {})
-    canvas.removeEventListener('touchstart', () => {})
-    canvas.removeEventListener('touchmove', () => {})
-    canvas.removeEventListener('touchend', () => {})
-    document.removeEventListener('mouseup', () => {})
+    const handlers = canvasHandlersRef.current
+    if (!handlers) return
+
+    canvas.removeEventListener('mousedown', handlers.handleMouseDown)
+    canvas.removeEventListener('mouseup', handlers.handleMouseUp)
+    canvas.removeEventListener('mousemove', handlers.handleMouseMove)
+    canvas.removeEventListener('wheel', handlers.handleWheel)
+    canvas.removeEventListener('touchstart', handlers.handleTouchStart)
+    canvas.removeEventListener('touchmove', handlers.handleTouchMove)
+    canvas.removeEventListener('touchend', handlers.handleTouchEnd)
+    document.removeEventListener('mouseup', handlers.handleMouseUp)
+
+    canvasHandlersRef.current = null
   }
 
   // Render initial static frame when graphics system is ready
@@ -470,6 +502,9 @@ export default function GPUBenchmarkPage() {
     const useStepSize = config?.step ?? stepSize
     const useResolution = config?.resolution ?? resolutionScale
 
+    // Immediate UI feedback (lightweight)
+    setIsRunning(true)
+
     // Track benchmark start with enhanced environment data
     trackBenchmarkStart({
       kernelIterations: useIterations,
@@ -481,6 +516,20 @@ export default function GPUBenchmarkPage() {
 
     // Record start time for duration calculation
     setBenchmarkStartTime(Date.now())
+
+    // Defer heavy initialization to avoid blocking interaction
+    requestIdleCallback(() => {
+      initializeBenchmark(gl, canvas, useIterations, useStepSize, useResolution)
+    }, { timeout: 100 })
+  }
+
+  const initializeBenchmark = (
+    gl: WebGLRenderingContext | WebGL2RenderingContext,
+    canvas: HTMLCanvasElement,
+    useIterations: number,
+    useStepSize: number,
+    useResolution: number
+  ) => {
 
     const size = Math.floor(1024 * useResolution)
     console.log("Canvas size:", size, "iterations:", useIterations, "step:", useStepSize)
@@ -634,17 +683,22 @@ export default function GPUBenchmarkPage() {
     gl.vertexAttribPointer(positionLoc, 3, gl.FLOAT, false, 0, 0)
     gl.enableVertexAttribArray(positionLoc)
 
-    const rightLoc = gl.getUniformLocation(shaderProgramRef.current, "right")
-    const forwardLoc = gl.getUniformLocation(shaderProgramRef.current, "forward")
-    const upLoc = gl.getUniformLocation(shaderProgramRef.current, "up")
-    const originLoc = gl.getUniformLocation(shaderProgramRef.current, "origin")
-    const aspectXLoc = gl.getUniformLocation(shaderProgramRef.current, "aspectX")
-    const aspectYLoc = gl.getUniformLocation(shaderProgramRef.current, "aspectY")
-    const lenLoc = gl.getUniformLocation(shaderProgramRef.current, "len")
+    rightLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "right")
+    forwardLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "forward")
+    upLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "up")
+    originLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "origin")
+    aspectXLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "aspectX")
+    aspectYLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "aspectY")
+    lenLocRef.current = gl.getUniformLocation(shaderProgramRef.current, "len")
 
     frameTimesRef.current = []
     lastFrameTimeRef.current = performance.now()
 
+    // Start rendering after brief delay to ensure UI update is painted
+    setTimeout(() => startRenderLoop(), 0)
+  }
+
+  const startRenderLoop = () => {
     const render = () => {
       if (!glRef.current || !shaderProgramRef.current) return
 
@@ -677,20 +731,20 @@ export default function GPUBenchmarkPage() {
       const cenx = 0.0
       const ceny = 0.0
       const cenz = 0.0
-      glRef.current.uniform1f(aspectXLoc, 1.0)
-      glRef.current.uniform1f(aspectYLoc, 1.0)
-      glRef.current.uniform1f(lenLoc, len)
-      glRef.current.uniform3f(originLoc, len * Math.cos(ang1Ref.current) * Math.cos(ang2Ref.current) + cenx, len * Math.sin(ang2Ref.current) + ceny, len * Math.sin(ang1Ref.current) * Math.cos(ang2Ref.current) + cenz)
-      glRef.current.uniform3f(rightLoc, Math.sin(ang1Ref.current), 0, -Math.cos(ang1Ref.current))
-      glRef.current.uniform3f(upLoc, -Math.sin(ang2Ref.current) * Math.cos(ang1Ref.current), Math.cos(ang2Ref.current), -Math.sin(ang2Ref.current) * Math.sin(ang1Ref.current))
-      glRef.current.uniform3f(forwardLoc, -Math.cos(ang1Ref.current) * Math.cos(ang2Ref.current), -Math.sin(ang2Ref.current), -Math.sin(ang1Ref.current) * Math.cos(ang2Ref.current))
+
+      if (aspectXLocRef.current) glRef.current.uniform1f(aspectXLocRef.current, 1.0)
+      if (aspectYLocRef.current) glRef.current.uniform1f(aspectYLocRef.current, 1.0)
+      if (lenLocRef.current) glRef.current.uniform1f(lenLocRef.current, len)
+      if (originLocRef.current) glRef.current.uniform3f(originLocRef.current, len * Math.cos(ang1Ref.current) * Math.cos(ang2Ref.current) + cenx, len * Math.sin(ang2Ref.current) + ceny, len * Math.sin(ang1Ref.current) * Math.cos(ang2Ref.current) + cenz)
+      if (rightLocRef.current) glRef.current.uniform3f(rightLocRef.current, Math.sin(ang1Ref.current), 0, -Math.cos(ang1Ref.current))
+      if (upLocRef.current) glRef.current.uniform3f(upLocRef.current, -Math.sin(ang2Ref.current) * Math.cos(ang1Ref.current), Math.cos(ang2Ref.current), -Math.sin(ang2Ref.current) * Math.sin(ang1Ref.current))
+      if (forwardLocRef.current) glRef.current.uniform3f(forwardLocRef.current, -Math.cos(ang1Ref.current) * Math.cos(ang2Ref.current), -Math.sin(ang2Ref.current), -Math.sin(ang1Ref.current) * Math.cos(ang2Ref.current))
 
       glRef.current.drawArrays(glRef.current.TRIANGLES, 0, 6)
 
       animationIdRef.current = requestAnimationFrame(render)
     }
 
-    setIsRunning(true)
     console.log("Starting render loop...")
     render()
   }
@@ -723,8 +777,7 @@ export default function GPUBenchmarkPage() {
         presetName: PRESETS[selectedPreset] ? getPresetEnglishName(PRESETS[selectedPreset].nameKey) : 'Custom'
       }
 
-      const systemInfo = env ? env : collectSystemInfo(glRef.current)
-      const snapshot = createBenchmarkSnapshot(metrics, config, systemInfo as any)
+      const snapshot = createBenchmarkSnapshot(metrics, config, glRef.current, env)
 
       setCurrentSnapshot(snapshot)
 
@@ -825,8 +878,8 @@ export default function GPUBenchmarkPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-background text-foreground">
-        <div className="container mx-auto px-4 py-8">
+      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+        <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8 text-center">
           <h1 className="text-4xl font-bold mb-2">{t('pageTitle')}</h1>
           <div className="max-w-4xl mx-auto">
@@ -857,15 +910,15 @@ export default function GPUBenchmarkPage() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 mb-8 max-w-6xl mx-auto">
+        <div className="grid w-full gap-6 mx-auto mb-8 max-w-6xl lg:grid-cols-2">
           <div>
-            <Card className="p-4 bg-black relative">
+            <Card className="relative w-full p-4 bg-black">
               <canvas
                 ref={canvasRef}
                 width={1024}
                 height={1024}
                 className="w-full rounded cursor-grab active:cursor-grabbing"
-                style={{ aspectRatio: "1/1" }}
+                style={{ aspectRatio: "1/1", touchAction: "none" }}
               />
               {isRunning && (
                 <>
@@ -874,7 +927,7 @@ export default function GPUBenchmarkPage() {
                       <div className="font-mono">FPS: <span className="text-primary font-bold">{fps}</span></div>
                       <div className="font-mono">Frame: <span className="text-primary font-bold">{frameTime}</span>ms</div>
                       <div className="font-mono text-[9px]">Min/Max: {fpsMin}/{fpsMax}</div>
-                      <div className="font-mono text-[9px] truncate max-w-[200px]" title={env?.adapterName}>GPU: {env?.adapterName || 'Detecting...'}</div>
+                      <div className="font-mono text-[9px] truncate max-w-[150px] sm:max-w-[200px]" title={env?.adapterName}>GPU: {env?.adapterName || 'Detecting...'}</div>
                     </div>
                   </div>
                   <div className="absolute bottom-8 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded text-xs text-muted-foreground">
@@ -886,7 +939,7 @@ export default function GPUBenchmarkPage() {
           </div>
 
           <div>
-            <Card className="p-6">
+            <Card className="w-full p-6">
               <div className="mb-6 space-y-2">
                 {!isRunning ? (
                   <Button
@@ -1037,7 +1090,7 @@ export default function GPUBenchmarkPage() {
                       </div>
                       <div className="sm:col-span-2">
                         <span className="text-muted-foreground">{t('environmentPerformance.gpu')}</span>
-                        <span className="ml-2 font-mono break-all">{env.adapterName || "Detecting..."}</span>
+                        <span className="ml-2 font-mono break-words overflow-hidden" title={env.adapterName || "Detecting..."}>{env.adapterName || "Detecting..."}</span>
                       </div>
                       {env.backend && (
                         <div>
@@ -1065,8 +1118,8 @@ export default function GPUBenchmarkPage() {
                 </div>
               </div>
 
-              <div className="flex gap-2 items-center">
-                <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2 items-center">
+                <div className="flex gap-2 flex-shrink-0">
                   <Button
                     variant="outline"
                     size="icon"
@@ -1107,7 +1160,7 @@ export default function GPUBenchmarkPage() {
                   </Button>
                 </div>
 
-                <div className="flex gap-2 ml-4">
+                <div className="flex flex-wrap gap-2 sm:ml-4">
                   <Button
                     onClick={exportResultsCSV}
                     variant="outline"
@@ -1148,8 +1201,8 @@ export default function GPUBenchmarkPage() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-8 max-w-6xl mx-auto">
-          <Card className="p-6">
+        <div className="grid w-full md:grid-cols-2 gap-6 mb-8 mx-auto max-w-6xl">
+          <Card className="w-full p-6">
             <h2 className="text-2xl font-semibold mb-4">{t('howToUseSection.title')}</h2>
             <ul className="space-y-3 text-sm">
               {t.raw('howToUseSection.steps').map((step: string, index: number) => (
@@ -1186,7 +1239,7 @@ export default function GPUBenchmarkPage() {
           </Card>
         </div>
 
-        <Card className="p-6 mb-8 max-w-6xl mx-auto">
+        <Card className="w-full p-6 mb-8 mx-auto max-w-6xl">
           <h2 className="text-2xl font-semibold mb-4">{t('howBenchmarkWorks.title')}</h2>
           <p className="text-sm text-muted-foreground mb-4">
             {t('howBenchmarkWorks.description')}
@@ -1207,7 +1260,7 @@ export default function GPUBenchmarkPage() {
           </div>
         </Card>
 
-        <Card className="p-6 mb-8 max-w-6xl mx-auto">
+        <Card className="w-full p-6 mb-8 mx-auto max-w-6xl">
           <h2 className="text-2xl font-semibold mb-4">{t('dataCollection.title')}</h2>
           <div className="space-y-4 text-sm text-muted-foreground">
             <p>
@@ -1237,7 +1290,7 @@ export default function GPUBenchmarkPage() {
           </div>
         </Card>
 
-        <Card className="p-6 max-w-6xl mx-auto">
+        <Card className="w-full p-6 mx-auto max-w-6xl">
           <h2 className="text-2xl font-semibold mb-4">{t('importantNotes.title')}</h2>
           <ul className="space-y-2 text-sm text-muted-foreground">
             {t.raw('importantNotes.items').map((item: string, index: number) => (
@@ -1247,9 +1300,6 @@ export default function GPUBenchmarkPage() {
         </Card>
         </div>
       </div>
-
-      {/* Ad 103 - before footer */}
-      <EzoicAd placementId={103} />
 
       <Footer />
     </>
