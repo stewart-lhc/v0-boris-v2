@@ -116,3 +116,75 @@ model AnalyticsEvent {
   @@index([createdAt])
   @@map("analytics_events")
 }
+
+
+/// Volume rendering scene metadata
+model Scene {
+  id             String             @id @db.VarChar(64)
+  name           String             @db.VarChar(255)
+  type           String             @db.VarChar(20)
+  voxelDim       Json?
+  voxelSpacing   Json?
+  bitDepth       Int?
+  license        String?            @db.VarChar(255)
+  licenseUrl     String?            @db.VarChar(512)
+  npzUrl         String             @db.VarChar(512)
+  createdAt      DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime           @updatedAt @db.Timestamptz(6)
+
+  transferFunctions TransferFunction[]
+  references        SceneReference[]
+
+  @@map("scenes")
+}
+
+/// Transfer function definitions for scenes
+model TransferFunction {
+  id        String           @id @db.VarChar(64)
+  sceneId   String           @db.VarChar(64)
+  name      String           @db.VarChar(255)
+  stops     Json
+  createdAt DateTime         @default(now()) @db.Timestamptz(6)
+
+  scene      Scene           @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  references SceneReference[]
+
+  @@map("transfer_functions")
+  @@index([sceneId])
+}
+
+/// Predefined camera poses for scenes
+model CameraPose {
+  id        String           @id @db.VarChar(64)
+  name      String           @db.VarChar(255)
+  eye       Json
+  target    Json
+  up        Json
+  fovDeg    Float
+  createdAt DateTime         @default(now()) @db.Timestamptz(6)
+
+  references SceneReference[]
+
+  @@map("camera_poses")
+}
+
+/// Reference renders for SSIM comparison
+model SceneReference {
+  id         Int              @id @default(autoincrement())
+  sceneId    String           @db.VarChar(64)
+  cameraId   String           @db.VarChar(64)
+  tfId       String           @db.VarChar(64)
+  imageUrl   String           @db.VarChar(512)
+  resolution String           @db.VarChar(32)
+  createdAt  DateTime         @default(now()) @db.Timestamptz(6)
+
+  scene  Scene            @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  camera CameraPose       @relation(fields: [cameraId], references: [id], onDelete: Cascade)
+  tf     TransferFunction @relation(fields: [tfId], references: [id], onDelete: Cascade)
+
+  @@map("references")
+  @@unique([sceneId, cameraId, tfId, resolution], name: "scene_camera_tf_resolution")
+  @@index([sceneId])
+  @@index([cameraId])
+  @@index([tfId])
+}

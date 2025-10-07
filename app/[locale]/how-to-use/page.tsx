@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import { getTranslations } from 'next-intl/server'
 import { locales, type Locale } from '@/i18n'
+import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { CheckCircle2, Zap, Settings, Download, AlertCircle } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
-import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
+import { GoogleAd } from "@/components/google-adsense"
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'howToUse' })
@@ -16,7 +17,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     return {}
   }
 
-  const canonicalPath = locale === 'en' ? '/how-to-use' : `/${locale}/how-to-use`
+  const canonical = buildCanonicalUrl(locale as Locale, '/how-to-use')
+  const languages = buildHreflangMap('/how-to-use')
 
   return {
     title: t('pageTitle'),
@@ -29,10 +31,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     openGraph: {
       title: t('pageTitle'),
       description: t('pageDescription'),
-      url: canonicalPath,
+      url: canonical,
     },
     alternates: {
-      canonical: `https://www.volumeshader.dev${canonicalPath}`,
+      canonical,
+      languages,
     }
   }
 }
@@ -43,9 +46,6 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
 
   return (
     <>
-      {/* Multiple ads handled in single call for better performance */}
-      <EzoicMultiAd placementIds={[102, 103]} />
-
       <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
@@ -59,9 +59,6 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
               {t('pageDescription')}
             </p>
           </div>
-
-          {/* Ad 102 - after title */}
-          <EzoicAd placementId={102} />
 
           {/* Quick Start Guide */}
           <section className="mb-20">
@@ -390,9 +387,6 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
 
         </div>
       </main>
-
-      {/* Ad 103 - before footer */}
-      <EzoicAd placementId={103} />
 
       <Footer />
     </>

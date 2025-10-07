@@ -1,4 +1,4 @@
-# CLAUDE.md
+﻿# CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
@@ -25,8 +25,10 @@ pnpm verify:perf      # Verify all performance optimizations are in place
 - **UI Components**: Radix UI primitives with shadcn/ui (New York style)
 - **Fonts**: Geist Sans & Geist Mono
 - **Analytics**: Vercel Analytics
-- **Graphics**: WebGL for volume rendering
+- **Graphics**: WebGL2 & WebGPU for volume rendering
+- **Database**: PostgreSQL (Neon) with Prisma ORM
 - **Internationalization**: next-intl with 10 language support
+- **Data Processing**: Python tools for volume preprocessing
 
 ## Internationalization (i18n)
 
@@ -166,9 +168,9 @@ The site is optimized for AI-powered search engines and LLM crawlers following G
 #### 4. robots.txt Strategy
 - **Location**: `/public/robots.txt`
 - **AI Crawler Policy**:
-  - ✅ **Allow Retrieval**: Claude-Search, Perplexity-User, ChatGPT-User (user-triggered)
-  - ❌ **Block Training**: GPTBot, ClaudeBot, Google-Extended, CCBot (model training)
-  - ✅ **Traditional Search**: Googlebot, Bingbot (fully allowed)
+  - âœ… **Allow Retrieval**: Claude-Search, Perplexity-User, ChatGPT-User (user-triggered)
+  - âŒ **Block Training**: GPTBot, ClaudeBot, Google-Extended, CCBot (model training)
+  - âœ… **Traditional Search**: Googlebot, Bingbot (fully allowed)
 - **Sitemap**: References `/sitemap.xml`
 
 #### 5. Content Optimization
@@ -206,11 +208,65 @@ The site is optimized for AI-powered search engines and LLM crawlers following G
 - Update robots.txt for new AI crawlers as they emerge
 - Ensure all key content is accessible via Markdown API
 
+## Volume Data Preprocessing (MVP2)
+
+The project includes Python tools for preprocessing medical imaging volumes for WebGL/WebGPU rendering.
+
+### Tools Location
+- **Directory**: `tools/`
+- **Main Script**: `prep_volume.py` - Volume data converter and processor
+- **Download Script**: `download_samples.py` - Sample dataset downloader
+- **Batch Script**: `batch_process.sh` - Batch processing automation
+
+### Quick Start
+```bash
+cd tools
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Download sample dataset
+python download_samples.py -d ct-head -o ./datasets
+
+# Process volume
+python prep_volume.py \
+  --input datasets/ct-head/CThead.nrrd \
+  --output ../public/cdn/scenes/ct-head/ \
+  --scene-id ct-head \
+  --spacing 1.0,1.0,1.0 \
+  --bit-depth 16
+```
+
+### Features
+- **Multi-format Support**: DICOM, NRRD, NIfTI, raw binary
+- **Smart Normalization**: Percentile-based clipping (1st-99th by default)
+- **Flexible Quantization**: uint16 (high quality) or uint8 (bandwidth optimized)
+- **WebGL-Compatible Output**: NPZ format with proper metadata
+- **Reference Generation**: Camera, transfer function, and scene metadata
+
+### Output Structure
+```
+public/cdn/scenes/{scene-id}/
+â”œâ”€â”€ volume.npz                    # Compressed volume data (uint16/uint8)
+â”œâ”€â”€ scene.json                    # Scene metadata
+â”œâ”€â”€ camera/
+â”‚   â””â”€â”€ cam-std-001.json         # Camera configuration
+â”œâ”€â”€ tf/
+â”‚   â””â”€â”€ {tf-id}.json             # Transfer function
+â””â”€â”€ reference/
+    â””â”€â”€ cam-std-001_tf-v1.png    # Reference render
+```
+
+### Documentation
+- `tools/README.md` - Comprehensive documentation
+- `tools/QUICKSTART.md` - 5-minute quick start guide
+- `tools/config.example.json` - Configuration file template
+
 ## Performance Optimization
 
 ### Image Optimization
 - **Optimized Logo Component**: `components/optimized-logo.tsx` serves responsive images
-- **Format Strategy**: AVIF (primary) → WebP (fallback) → PNG (legacy)
+- **Format Strategy**: AVIF (primary) â†’ WebP (fallback) â†’ PNG (legacy)
 - **Size Variants**:
   - `logo-32.avif/webp/png` - For header/footer (1.4KB/1.1KB/1.6KB)
   - `logo-192.avif/webp` - For PWA/larger displays (7.3KB/6.4KB)
@@ -228,7 +284,150 @@ The site is optimized for AI-powered search engines and LLM crawlers following G
 - **Image Formats**: Next.js configured for AVIF/WebP with sharp
 
 ### Performance Metrics
-- **Logo Savings**: ~332KB → ~1-7KB (98% reduction)
+- **Logo Savings**: ~332KB â†’ ~1-7KB (98% reduction)
 - **JS Bundle Size**: Reduced by eliminating ~12KB of polyfills
 - **Render Blocking**: Eliminated via script deferral
 - **Cache Hit Rate**: Improved with long-lived immutable headers
+
+## MVP2: Volume Rendering System
+
+### Overview
+MVP2 extends the GPU benchmark with real volume rendering capabilities, SSIM quality comparison, and methodology reproducibility.
+
+### Core Features
+- **Volume Rendering**: WebGL2 & WebGPU ray marching for medical/scientific data
+- **SSIM Quality Metric**: Structural Similarity Index for render quality assessment
+- **Public Datasets**: CT-Head, Bunny-Volume with reference images
+- **Methodology Export**: Download camera.json and tf.json for reproducibility
+- **Quality Presets**: Low/Medium/High/Reference rendering modes
+
+### Key Components
+
+#### Database Schema
+```
+scenes                - Volume/SDF scene definitions
+transfer_functions    - Color/opacity mappings
+camera_poses         - Predefined viewpoints
+references           - Ground truth images for SSIM
+samples (extended)   - Volume rendering metrics
+```
+
+#### API Routes
+```
+GET /api/scenes                - List all scenes
+GET /api/scenes/:id           - Scene details
+GET /api/scenes/:id/references - Reference images
+```
+
+#### Frontend Components
+- **SceneSelector** - Scene selection dropdown
+- **QualityPresetSelector** - Quality mode selector
+- **SSIMCard** - SSIM display with progress bar
+- **ReferenceComparisonModal** - Side-by-side comparison with heatmap
+- **MethodologyDownload** - Export JSON files
+
+#### Rendering Pipeline
+- **WebGL2**: 3D texture (R16UI) with GLSL ray marching
+- **WebGPU**: 3D texture (r16uint) with WGSL ray marching
+- **Transfer Functions**: 1D LUT for color mapping
+- **Camera System**: Predefined poses with JSON export
+
+#### SSIM Implementation
+- **Web Worker**: Non-blocking calculation
+- **Algorithm**: 11Ã—11 Gaussian window (Ïƒ=1.5)
+- **Downsampling**: Auto-resize to 512px for performance
+- **Heatmap**: Jet/Inferno colormaps for difference visualization
+
+#### Data Preprocessing (Python)
+- **prep_volume.py**: DICOM/NRRD/NIfTI â†’ NPZ converter
+- **download_samples.py**: Stanford dataset downloader
+- **batch_process.sh**: Batch automation
+- **Formats**: Uint8/Uint16 with scale/offset normalization
+
+### Analytics Events
+```typescript
+trackSceneSelect(sceneId, sceneType)
+trackVolumeLoaded(sceneId, loadTime, dataSize)
+trackSSIMCalculation(sceneId, ssimValue, calcTime)
+trackSSIMSkipped(sceneId, reason)
+trackMethodologyDownload(sceneId, fileType)
+```
+
+### File Structure
+```
+lib/
+â”œâ”€â”€ types/
+â”‚   â”œâ”€â”€ volume.ts              # Core VolumeData types (CANONICAL)
+â”‚   â””â”€â”€ volume-rendering.ts    # Scene/TF/Camera types
+â”œâ”€â”€ utils/
+â”‚   â”œâ”€â”€ loadNpz.ts              # NPZ parser
+â”‚   â”œâ”€â”€ buildTfLut.ts           # Transfer function LUT
+â”‚   â”œâ”€â”€ qualityPresets.ts       # Quality configs
+â”‚   â””â”€â”€ ssim.ts                 # SSIM utilities
+â”œâ”€â”€ webgl/volumeTexture.ts      # WebGL2 3D textures
+â”œâ”€â”€ webgpu/volumeTexture.ts     # WebGPU 3D textures
+â”œâ”€â”€ rendering/
+â”‚   â”œâ”€â”€ raySetup.ts             # Camera & ray utils
+â”‚   â””â”€â”€ transferFunction.ts     # TF presets
+â””â”€â”€ hooks/useSSIM.tsx           # React SSIM hook
+
+workers/ssim.worker.ts          # SSIM Web Worker
+shaders/volume-raymarch.{frag,wgsl}  # Ray marching shaders
+tools/prep_volume.py            # Data preprocessing
+```
+
+### Important Type Definitions
+
+**VolumeData Interface (lib/types/volume.ts)**
+This is the **canonical** VolumeData interface returned by `loadNpz()`:
+```typescript
+interface VolumeData {
+  volume: Uint16Array;           // â† Use "volume" property
+  dim: Int32Array;               // â† TypedArray format
+  spacing: Float32Array;         // â† TypedArray format
+  scale: number;
+  offset: number;
+}
+```
+
+**âš ï¸ Important:** When using `loadNpz()` data in components:
+- Access volume data via `result.volume` (NOT `result.data`)
+- Convert TypedArrays to tuples if needed: `Array.from(result.dim) as [number, number, number]`
+- See `docs/MVP/VOLUME_LOADING_BUG_FIX.md` for migration guide
+
+### Quick Start (MVP2)
+```bash
+# Database setup (already done)
+npx prisma db push
+npx tsx prisma/seed.ts
+
+# Download sample data
+cd tools
+python download_samples.py -d ct-head -o ./datasets
+
+# Process volume
+python prep_volume.py \
+  --input datasets/ct-head/CThead.nrrd \
+  --output ../public/cdn/scenes/ct-head/ \
+  --scene-id ct-head \
+  --spacing 1.0,1.0,2.0 \
+  --bit-depth 16
+
+# Development
+pnpm dev
+```
+
+### Documentation
+- **docs/MVP/MVP2_DEPLOYMENT_SUMMARY.md** - Complete implementation summary
+- **docs/MVP/MVP2_INDEX.md** - Master documentation index
+- **docs/MVP/MVP2_SETUP_GUIDE.md** - Quick reference
+- **docs/SSIM_IMPLEMENTATION.md** - SSIM usage guide
+- **docs/VOLUME_PREPROCESSING.md** - Data pipeline guide
+- **tools/README.md** - Python tools documentation
+
+### Performance Targets (MVP2)
+- NPZ Load (256Â³): < 1s
+- SSIM Calculation: < 100ms
+- 3D Texture Upload: < 200ms
+- Ray Marching (High): 30-60 FPS
+

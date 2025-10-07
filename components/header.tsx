@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Cpu, Menu, X } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/navigation"
 import { OptimizedLogo } from "@/components/optimized-logo"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { useTranslations } from 'next-intl'

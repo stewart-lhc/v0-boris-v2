@@ -5,6 +5,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { Toaster } from "@/components/Toaster"
+import { WebVitals } from "@/components/web-vitals"
 import { locales, type Locale } from '@/i18n';
 import { notFound } from 'next/navigation';
 import { GeistSans } from "geist/font/sans"
@@ -30,12 +31,6 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: 'meta' });
-
-  // 构建语言相关的alternates
-  const languages: Record<string, string> = {};
-  locales.forEach(loc => {
-    languages[loc] = `https://www.volumeshader.dev/${loc === 'en' ? '' : loc}`;
-  });
 
   return {
     metadataBase: new URL('https://www.volumeshader.dev'),
@@ -106,12 +101,6 @@ export async function generateMetadata({
       },
     },
 
-    alternates: {
-      // 不在根layout设置canonical，让子页面自己定义
-      // 或者通过middleware/动态路由处理
-      languages,
-    },
-
     generator: "Next.js",
   };
 }
@@ -179,21 +168,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="dark" suppressHydrationWarning>
       <head>
-        {/* Global scripts that don't depend on locale */}
-        {/* Ezoic Privacy Scripts - Must load first for compliance */}
-        <script src="https://cmp.gatekeeperconsent.com/min.js" data-cfasync="false"></script>
-        <script src="https://the.gatekeeperconsent.com/cmp.min.js" data-cfasync="false"></script>
-
-        {/* Ezoic Header Script - Initialize ad system */}
-        <script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.ezstandalone = window.ezstandalone || {};
-              ezstandalone.cmd = ezstandalone.cmd || [];
-            `,
-          }}
-        />
+        {/* Preconnect to critical domains for better performance */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
 
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -241,6 +218,7 @@ export default async function LocaleLayout({
           <Suspense fallback={null}>
             {children}
           </Suspense>
+          <WebVitals />
           <Toaster />
           <Analytics />
         </NextIntlClientProvider>

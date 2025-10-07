@@ -1,6 +1,6 @@
 "use client"
 import { useTranslations } from 'next-intl'
-import Link from "next/link"
+import { Link } from "@/navigation"
 import { OptimizedLogo } from "@/components/optimized-logo"
 
 export function Footer() {

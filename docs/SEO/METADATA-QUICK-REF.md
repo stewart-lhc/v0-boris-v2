@@ -91,8 +91,8 @@ verification: {
 
 1. `D:\GitHub\volume-shader-clone\app\layout.tsx` ✅
 2. `D:\GitHub\volume-shader-clone\app\gpu-test\layout.tsx` ✅ (new)
-3. `D:\GitHub\volume-shader-clone\SEO-METADATA-GUIDE.md` ✅ (new)
-4. `D:\GitHub\volume-shader-clone\METADATA-QUICK-REF.md` ✅ (new)
+3. `docs/SEO/SEO-METADATA-GUIDE.md` ✅ (new)
+4. `docs/SEO/METADATA-QUICK-REF.md` ✅ (new)
 
 ---
 

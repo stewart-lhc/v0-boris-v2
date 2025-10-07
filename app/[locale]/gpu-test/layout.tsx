@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+import { getTranslations } from 'next-intl/server'
 import { locales, type Locale } from '@/i18n'
+import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
 
 type Props = {
   params: { locale: string }
@@ -10,26 +12,28 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
     return {}
   }
 
-  const canonicalPath = locale === 'en' ? '/gpu-test' : `/${locale}/gpu-test`
+  const t = await getTranslations({ locale, namespace: 'gpuTest' })
+  const canonical = buildCanonicalUrl(locale as Locale, '/gpu-test')
+  const languages = buildHreflangMap('/gpu-test')
 
   return {
-    title: "Volume Shader Test - Real-Time Benchmark",
-
-    description:
-      "Run volume shader test now! Real-time benchmark with WebGL 3D rendering. Test graphics card, export results & share scores ⚡ Free tool",
+    title: t('pageTitle'),
+    description: t('pageDescription'),
 
     keywords: [
       "volume shader",
       "volume shader test",
-      "webgl rendering",
-      "3d benchmark"
+      "webgl benchmark",
+      "gpu test",
+      "3d rendering",
+      "graphics card test"
     ],
 
     openGraph: {
       type: "website",
-      url: canonicalPath,
-      title: "Volume Shader Test - Real-Time Benchmark",
-      description: "Run volume shader test now! Real-time benchmark with WebGL 3D rendering. Test graphics card, export results & share scores ⚡",
+      url: canonical,
+      title: t('pageTitle'),
+      description: t('pageDescription'),
       images: [
         {
           url: "/android-chrome-512x512.png",
@@ -43,13 +47,14 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 
     twitter: {
       card: "summary_large_image",
-      title: "Volume Shader Test - Real-Time Benchmark",
-      description: "Test your card with volume shader benchmark. WebGL 3D rendering test with real-time FPS metrics ⚡",
+      title: t('pageTitle'),
+      description: t('pageDescription'),
       images: ["/android-chrome-512x512.png"],
     },
 
     alternates: {
-      canonical: `https://www.volumeshader.dev${canonicalPath}`,
+      canonical,
+      languages,
     },
 
     robots: {

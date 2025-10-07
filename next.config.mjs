@@ -18,17 +18,6 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
 
-  // Ads.txt redirect to Ezoic manager
-  async redirects() {
-    return [
-      {
-        source: '/ads.txt',
-        destination: 'https://srv.adstxtmanager.com/19390/volumeshader.dev',
-        permanent: true,
-      },
-    ];
-  },
-
   // Cache headers for static assets
   async headers() {
     return [

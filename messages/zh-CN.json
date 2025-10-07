@@ -1,7 +1,7 @@
 {
   "common": {
-    "brand": "体积着色器",
-    "tagline": "BM 性能测试与3D渲染",
+    "brand": "毒蘑菇",
+    "tagline": "显卡性能测试与3D渲染",
     "learnMore": "了解更多",
     "startTest": "开始GPU测试",
     "yes": "是",
@@ -21,9 +21,9 @@
   },
   "hero": {
     "warning": "警告：可能导致低性能设备卡顿",
-    "title": "体积着色器 BM",
+    "title": "毒蘑菇测试 BM",
     "subtitle": "3D渲染性能测试",
-    "description": "运行综合体积着色器测试来在线基准测试您的显卡。基于浏览器的WebGL测试，具有实时3D体积着色器渲染 - 无需下载。",
+    "description": "运行综合毒蘑菇测试来在线基准测试您的显卡。基于浏览器的WebGL测试，具有实时3D体积渲染 - 无需下载。",
     "benefits": {
       "webgl": "WebGL体积渲染",
       "metrics": "实时FPS指标",
@@ -31,9 +31,9 @@
     },
     "cta": {
       "startTest": "开始GPU测试",
-      "startTestTitle": "开始体积着色器测试",
+      "startTestTitle": "开始毒蘑菇显卡测试",
       "learnMore": "了解更多",
-      "learnMoreTitle": "学习如何使用体积着色器"
+      "learnMoreTitle": "学习如何使用毒蘑菇测试"
     },
     "footer": "兼容支持WebGL的浏览器 • 无需安装"
   },
@@ -41,15 +41,15 @@
     "title": "功能特色",
     "subtitle": "GPU性能测试所需的一切",
     "sectionTitle": "核心功能",
-    "sectionDescription": "体积着色器性能测试的基本功能与3D可视化。",
+    "sectionDescription": "毒蘑菇显卡性能测试的基本功能与3D可视化。",
     "items": [
       {
         "title": "3D体积渲染",
-        "description": "实时3D体积着色器效果，在提供视觉反馈的同时测试您的显卡。"
+        "description": "实时3D渲染效果，在提供视觉反馈的同时测试您的显卡。"
       },
       {
         "title": "性能指标",
-        "description": "体积着色器测试期间的性能数据，包括FPS、帧时间和利用率指标。"
+        "description": "毒蘑菇测试期间的性能数据，包括FPS、帧时间和利用率指标。"
       },
       {
         "title": "WebGL支持",
@@ -96,43 +96,43 @@
     "title": "常见问题",
     "subtitle": "关于GPU测试的常见问题",
     "sectionTitle": "常见问题",
-    "sectionDescription": "关于Volume Shader GPU测试的常见问题。",
+    "sectionDescription": "关于毒蘑菇显卡测试的常见问题。",
     "items": [
       {
-        "question": "什么是Volume Shader？",
-        "answer": "Volume Shader是一款基于网页的GPU性能测试工具，使用3D体积渲染对显卡进行压力测试，同时提供视觉反馈和性能指标。"
+        "question": "什么是毒蘑菇测试？",
+        "answer": "毒蘑菇测试是一款基于网页的GPU性能测试工具，使用3D体积渲染对显卡进行压力测试，同时提供视觉反馈和性能指标。"
       },
       {
-        "question": "什么是Volume Shader BM？",
-        "answer": "Volume Shader BM指的是Volume Shader基准测试 - 一款通过实时3D渲染来测量显卡性能的GPU性能测试工具。BM代表'benchmark'（基准测试），通过使用WebGL技术渲染复杂的体积分形来评估GPU性能。该基准测试提供FPS指标、帧时间和GPU利用率数据，帮助您了解显卡的渲染能力。它完全基于浏览器，无需安装。"
+        "question": "什么是毒蘑菇显卡测试？",
+        "answer": "毒蘑菇显卡测试是一款通过实时3D渲染来测量显卡性能的GPU基准测试工具。通过使用WebGL技术渲染复杂的体积分形来评估GPU性能。该测试提供FPS指标、帧时间和GPU利用率数据，帮助您了解显卡的渲染能力。它完全基于浏览器，无需安装。"
       },
       {
-        "question": "Volume Shader BM kya hai？（什么是Volume Shader BM - 印地语）",
-        "answer": "Volume Shader BM ek GPU performance testing tool hai jo aapke graphics card ki capabilities ko measure karta hai. BM matlab 'benchmark' hai, jo 3D volume rendering ke through GPU ki performance test karta hai. Yeh tool WebGL technology use karke complex fractals render karta hai aur FPS, frame time, aur GPU utilization data provide karta hai. Aap is tool ko seedha browser mein use kar sakte hain, koi installation ki zarurat nahi hai."
+        "question": "毒蘑菇测试 BM 是什么意思？",
+        "answer": "BM代表'Benchmark'（基准测试），毒蘑菇测试BM就是毒蘑菇显卡基准测试的简称。这是一个专门用于测试GPU 3D渲染性能的工具，通过WebGL技术渲染复杂的分形图形来评估显卡能力。"
       },
       {
-        "question": "Volume Shader在CPU还是GPU上运行？",
-        "answer": "Volume Shader完全在您的GPU（图形处理单元）上运行，而不是在CPU上。该基准测试使用WebGL片段着色器，直接在显卡的并行处理核心上执行。这种基于GPU的渲染方法使工具能够以实时速度执行复杂的体积渲染光线步进计算。虽然CPU处理基本协调和输入，但所有密集的渲染计算都发生在GPU上，使其成为准确的GPU性能测试。"
+        "question": "毒蘑菇测试在CPU还是GPU上运行？",
+        "answer": "毒蘑菇测试完全在您的GPU（图形处理单元）上运行，而不是在CPU上。该基准测试使用WebGL片段着色器，直接在显卡的并行处理核心上执行。这种基于GPU的渲染方法使工具能够以实时速度执行复杂的体积渲染光线步进计算。虽然CPU处理基本协调和输入，但所有密集的渲染计算都发生在GPU上，使其成为准确的GPU性能测试。"
       },
       {
-        "question": "如何让Volume Shader BM运行更快？",
-        "answer": "要让Volume Shader BM运行更快，请从\"超低\"或\"低\"预设开始以获得更好的性能。减少Kernel迭代次数（控制细节级别），增加步长大小（采样步幅），并降低分辨率比例以提高FPS。关闭其他GPU密集型应用程序和浏览器标签页。确保您的GPU驱动程序已更新到最新版本。对于笔记本电脑，使用高性能电源模式并插入电源。这些优化可以显著提高帧率，同时保持流畅的渲染。"
+        "question": "如何让毒蘑菇测试运行更快？",
+        "answer": "要让毒蘑菇测试运行更快，请从\"超低\"或\"低\"预设开始以获得更好的性能。减少Kernel迭代次数（控制细节级别），增加步长大小（采样步幅），并降低分辨率比例以提高FPS。关闭其他GPU密集型应用程序和浏览器标签页。确保您的GPU驱动程序已更新到最新版本。对于笔记本电脑，使用高性能电源模式并插入电源。这些优化可以显著提高帧率，同时保持流畅的渲染。"
       },
       {
-        "question": "如何让Volume Shader不卡顿？",
-        "answer": "要消除Volume Shader中的卡顿，请选择与您的GPU能力相匹配的较低预设（超低或低）。将Kernel迭代次数减少到2-4，将步长大小增加到0.004-0.008，并将分辨率比例降低到0.25-0.75。关闭所有后台应用程序，特别是视频播放器和其他浏览器标签页。更新您的显卡驱动程序，并确保在浏览器设置中启用硬件加速。监控FPS计数器 - 目标是稳定在30+ FPS以获得流畅的性能，无卡顿或抖动。"
+        "question": "如何让毒蘑菇测试不卡顿？",
+        "answer": "要消除毒蘑菇测试中的卡顿，请选择与您的GPU能力相匹配的较低预设（超低或低）。将Kernel迭代次数减少到2-4，将步长大小增加到0.004-0.008，并将分辨率比例降低到0.25-0.75。关闭所有后台应用程序，特别是视频播放器和其他浏览器标签页。更新您的显卡驱动程序，并确保在浏览器设置中启用硬件加速。监控FPS计数器 - 目标是稳定在30+ FPS以获得流畅的性能，无卡顿或抖动。"
       },
       {
         "question": "我需要强大的GPU才能使用吗？",
-        "answer": "Volume Shader适用于大多数支持WebGL的现代GPU。该工具将根据您的硬件能力调整复杂度。"
+        "answer": "毒蘑菇测试适用于大多数支持WebGL的现代GPU。该工具将根据您的硬件能力调整复杂度。"
       },
       {
         "question": "它提供什么性能数据？",
-        "answer": "Volume Shader在3D渲染测试期间测量FPS（每秒帧数）、帧时间和基本GPU利用率。"
+        "answer": "毒蘑菇测试在3D渲染测试期间测量FPS（每秒帧数）、帧时间和基本GPU利用率。"
       },
       {
         "question": "对我的GPU安全吗？",
-        "answer": "是的，Volume Shader使用标准的WebGL渲染，对您的显卡是安全的。它不会超频或修改您的硬件设置。"
+        "answer": "是的，毒蘑菇测试使用标准的WebGL渲染，对您的显卡是安全的。它不会超频或修改您的硬件设置。"
       },
       {
         "question": "GPU渲染和CPU渲染有什么区别？",
@@ -140,19 +140,19 @@
       },
       {
         "question": "为什么在基准测试期间我的GPU会发热？",
-        "answer": "Volume Shader BM通过渲染复杂的3D分形来有意对您的GPU进行压力测试，这会推动您的显卡高负荷工作。这种密集的渲染会在GPU每秒处理数百万次计算时产生热量。这是正常和安全的 - 现代GPU具有内置的热保护功能，如果温度变得不安全，会限制性能或关闭。确保适当的通风，清洁冷却风扇上的灰尘，并使用GPU监控软件监控温度。如果温度令您担忧，请考虑降低预设质量。"
+        "answer": "毒蘑菇测试通过渲染复杂的3D分形来有意对您的GPU进行压力测试，这会推动您的显卡高负荷工作。这种密集的渲染会在GPU每秒处理数百万次计算时产生热量。这是正常和安全的 - 现代GPU具有内置的热保护功能，如果温度变得不安全，会限制性能或关闭。确保适当的通风，清洁冷却风扇上的灰尘，并使用GPU监控软件监控温度。如果温度令您担忧，请考虑降低预设质量。"
       },
       {
         "question": "我可以将我的结果与其他人比较吗？",
-        "answer": "目前，Volume Shader提供个人性能指标。未来版本可能包括比较功能。"
+        "answer": "目前，毒蘑菇测试提供个人性能指标。未来版本可能包括比较功能。"
       },
       {
         "question": "支持哪些浏览器？",
-        "answer": "Volume Shader适用于支持WebGL的现代浏览器，包括Chrome、Firefox、Safari和Edge。"
+        "answer": "毒蘑菇测试适用于支持WebGL的现代浏览器，包括Chrome、Firefox、Safari和Edge。"
       },
       {
-        "question": "Volume Shader基准测试的准确性如何？",
-        "answer": "Volume Shader为WebGL工作负载提供准确的GPU性能指标，测量实时帧率和渲染时间。但是，结果会因浏览器效率、驱动程序版本和后台进程而异。为了保持一致的基准测试，请在不同设备上使用相同的预设，关闭后台应用程序，并运行多次测试。虽然它准确反映了GPU着色器性能，但它专门设计用于体积渲染工作负载，可能无法代表游戏或专业3D应用程序等所有图形场景中的性能。"
+        "question": "毒蘑菇测试的准确性如何？",
+        "answer": "毒蘑菇测试为WebGL工作负载提供准确的GPU性能指标，测量实时帧率和渲染时间。但是，结果会因浏览器效率、驱动程序版本和后台进程而异。为了保持一致的基准测试，请在不同设备上使用相同的预设，关闭后台应用程序，并运行多次测试。虽然它准确反映了GPU着色器性能，但它专门设计用于体积渲染工作负载，可能无法代表游戏或专业3D应用程序等所有图形场景中的性能。"
       }
     ]
   },
@@ -160,7 +160,7 @@
     "title": "准备测试您的GPU了吗？",
     "subtitle": "立即开始基准测试您的显卡性能",
     "sectionTitle": "测试您的GPU性能",
-    "sectionDescription": "尝试Volume Shader BM使用WebGL体积渲染对您的显卡进行基准测试。",
+    "sectionDescription": "尝试毒蘑菇测试使用WebGL体积渲染对您的显卡进行基准测试。",
     "startTest": "开始GPU测试",
     "startTestTitle": "开始体积着色器测试",
     "howToUse": "使用方法",
@@ -169,38 +169,38 @@
     "deviceResultsTitle": "查看设备性能结果"
   },
   "footer": {
-    "copyright": "© 2025 体积着色器 BM。保留所有权利。",
+    "copyright": "© 2025 毒蘑菇测试。保留所有权利。",
     "tagline": "免费基于浏览器的GPU基准测试工具，配备WebGL 3D体积渲染",
     "product": "产品",
     "resources": "资源",
     "quickLinks": "快速链接",
     "gpuTest": "GPU测试",
-    "gpuTestTitle": "体积着色器测试",
+    "gpuTestTitle": "毒蘑菇显卡测试",
     "howToUse": "使用方法",
-    "howToUseTitle": "如何使用体积着色器",
+    "howToUseTitle": "如何使用毒蘑菇测试",
     "deviceResults": "设备结果",
     "deviceResultsTitle": "设备性能结果",
     "features": "功能特色",
-    "featuresTitle": "体积着色器功能",
+    "featuresTitle": "毒蘑菇测试功能",
     "howItWorks": "工作原理",
-    "howItWorksTitle": "体积着色器工作原理",
+    "howItWorksTitle": "毒蘑菇测试工作原理",
     "faq": "常见问题",
     "faqTitle": "常见问题",
     "home": "首页",
-    "homeTitle": "体积着色器主页",
+    "homeTitle": "毒蘑菇测试主页",
     "privacy": "隐私政策",
     "privacyTitle": "隐私政策",
     "github": "GitHub",
-    "githubTitle": "体积着色器GitHub仓库",
+    "githubTitle": "毒蘑菇测试GitHub仓库",
     "tagline2": "GPU性能测试 • WebGL兼容 • 基于浏览器的基准测试"
   },
   "meta": {
-    "title": "体积着色器 BM - GPU性能测试",
-    "description": "使用我们基于WebGL的体积着色器基准测试您的显卡性能。在浏览器中进行实时3D渲染测试。"
+    "title": "毒蘑菇测试 - GPU性能测试",
+    "description": "使用毒蘑菇显卡测试工具基准测试您的GPU性能。在浏览器中进行实时3D渲染测试。"
   },
   "gpuTest": {
-    "pageTitle": "体积着色器GPU基准测试",
-    "pageDescription": "欢迎使用体积着色器 BM（基准测试） - 一款基于浏览器的GPU性能测试工具，通过实时3D体积渲染测量您的显卡性能。",
+    "pageTitle": "毒蘑菇显卡测试",
+    "pageDescription": "欢迎使用毒蘑菇显卡测试 - 一款基于浏览器的GPU性能测试工具，通过实时3D体积渲染测量您的显卡性能。",
     "accordionItems": {
       "whatIsBM": {
         "trigger": "什么是\"BM\"？",
@@ -295,7 +295,7 @@
       "compareResults": "比较GPU结果 →"
     },
     "howBenchmarkWorks": {
-      "title": "体积着色器基准测试的工作原理",
+      "title": "毒蘑菇测试的工作原理",
       "description": "该基准测试在WebGL片段着色器中对Mandelbulb分形进行光线步进。每个像素通过3D空间追踪一条光线，并评估分形核函数以检测表面交点。相机持续旋转以提供一致的工作负载。",
       "kernelIterations": {
         "title": "Kernel迭代次数",
@@ -363,8 +363,8 @@
     }
   },
   "howToUse": {
-    "pageTitle": "如何使用 Volume Shader BM",
-    "pageDescription": "使用 WebGL 体积渲染进行 GPU 基准测试的完整指南。了解如何测试显卡性能并优化设置。",
+    "pageTitle": "如何使用毒蘑菇测试",
+    "pageDescription": "使用毒蘑菇显卡测试工具进行 GPU 基准测试的完整指南。了解如何测试显卡性能并优化设置。",
     "quickStart": {
       "title": "快速入门指南",
       "step1": {
@@ -431,7 +431,7 @@
       }
     },
     "optimization": {
-      "title": "如何让 Volume Shader BM 更快",
+      "title": "如何让毒蘑菇测试更快",
       "subtitle": "优化性能的 7 个步骤",
       "steps": [
         {
@@ -491,7 +491,7 @@
         "solution": "解决方案：刷新页面，清除浏览器缓存，更新 GPU 驱动程序，尝试不同的预设"
       },
       "noLag": {
-        "title": "如何让 Volume Shader 不卡顿？",
+        "title": "如何让毒蘑菇测试不卡顿？",
         "description": "持续卡顿表明 GPU 被当前设置压倒。",
         "solution": "解决方案：降低所有设置（超低预设），将分辨率降至 0.25x，将步长增加到 0.008，将迭代次数减少到 2"
       }
@@ -551,7 +551,7 @@
   },
   "devices": {
     "pageTitle": "GPU 性能结果",
-    "pageDescription": "Volume Shader BM 在 30+ 台式机和移动 GPU 上的性能。为您的设备找到最佳预设。",
+    "pageDescription": "毒蘑菇测试在 30+ 台式机和移动 GPU 上的性能。为您的设备找到最佳预设。",
     "performanceTiers": {
       "title": "性能等级说明",
       "ultra": {
@@ -673,7 +673,7 @@
     },
     "cta": {
       "title": "立即测试您的 GPU",
-      "description": "使用 Volume Shader BM 了解您的显卡性能如何",
+      "description": "使用毒蘑菇测试了解您的显卡性能如何",
       "startBenchmark": "开始基准测试 →",
       "howToUse": "使用方法指南"
     }

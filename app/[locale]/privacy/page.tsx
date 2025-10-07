@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 import { locales, type Locale } from '@/i18n'
+import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
-import { EzoicMultiAd, EzoicAd } from "@/components/ezoic-ad"
+import { GoogleAd } from "@/components/google-adsense"
 
 type Props = {
   params: { locale: string }
@@ -14,7 +15,8 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
     return {}
   }
 
-  const canonicalPath = locale === 'en' ? '/privacy' : `/${locale}/privacy`
+  const canonical = buildCanonicalUrl(locale as Locale, '/privacy')
+  const languages = buildHreflangMap('/privacy')
 
   return {
     title: "Privacy Policy - Volume Shader BM",
@@ -24,7 +26,8 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
       follow: true,
     },
     alternates: {
-      canonical: `https://www.volumeshader.dev${canonicalPath}`,
+      canonical,
+      languages,
     }
   }
 }
@@ -32,9 +35,6 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 export default function PrivacyPage() {
   return (
     <>
-      {/* Multiple ads handled in single call for better performance */}
-      <EzoicMultiAd placementIds={[102, 103]} />
-
       <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
@@ -48,9 +48,6 @@ export default function PrivacyPage() {
               Last updated: September 29, 2025
             </p>
           </div>
-
-          {/* Ad 102 - after title */}
-          <EzoicAd placementId={102} />
 
           <div className="max-w-4xl mx-auto prose prose-invert prose-lg">
             <Card className="p-8">
@@ -104,48 +101,13 @@ export default function PrivacyPage() {
                 </section>
 
                 <section>
-                  <h2 className="text-2xl font-bold mb-4">3. Advertising via Ezoic</h2>
+                  <h2 className="text-2xl font-bold mb-4">3. Advertising via Google AdSense</h2>
                   <p className="text-muted-foreground mb-4">
-                    We partner with Ezoic to manage advertising on this Site. Ezoic may set cookies and collect data for ad personalization, frequency capping, fraud prevention, and measurement. Depending on your region, we (and Ezoic and its partners) rely on your consent or legitimate interests for advertising.
+                    We use Google AdSense to display advertisements on this Site. Google AdSense may set cookies and collect data for ad personalization, frequency capping, fraud prevention, and measurement. Depending on your region, we (and Google and its partners) rely on your consent or legitimate interests for advertising.
                   </p>
-
-                  <div className="bg-muted/50 p-6 rounded-lg mb-6">
-                    <h3 className="text-lg font-semibold mb-4">Ezoic Services</h3>
-
-                    <div className="space-y-4 text-sm text-muted-foreground">
-                      <p>
-                        This website uses the services of Ezoic Inc. ("Ezoic"), including to manage third-party interest-based advertising. Ezoic may employ a variety of technologies on this website, including tools to serve content, display advertisements and enable advertising to visitors of this website, which may utilize first and third-party cookies.
-                      </p>
-
-                      <p>
-                        A cookie is a small text file sent to your device by a web server that enables the website to remember information about your browsing activity. First-party cookies are created by the site you are visiting, while third-party cookies are set by domains other than the one you're visiting. Ezoic and our partners may place third-party cookies, tags, beacons, pixels, and similar technologies to monitor interactions with advertisements and optimize ad targeting. Please note that disabling cookies may limit access to certain content and features on the website, and rejecting cookies does not eliminate advertisements but will result in non-personalized advertising. You can find more information about cookies and how to manage them <a href="https://allaboutcookies.org/" target="_blank" rel="noopener noreferrer" className="text-primary underline">here</a>.
-                      </p>
-
-                      <p>
-                        The following information may be collected, used, and stored in a cookie when serving personalized ads:
-                      </p>
-
-                      <ul className="list-disc list-inside space-y-1 ml-4">
-                        <li>IP address</li>
-                        <li>Operating system type and version</li>
-                        <li>Device type</li>
-                        <li>Language preferences</li>
-                        <li>Web browser type</li>
-                        <li>Email (in a hashed or encrypted form)</li>
-                      </ul>
-
-                      <p>
-                        Ezoic and its partners may use this data in combination with information that has been independently collected to deliver targeted advertisements across various platforms and websites. Ezoic's partners may also gather additional data, such as unique IDs, advertising IDs, geolocation data, usage data, device information, traffic data, referral sources, and interactions between users and websites or advertisements, to create audience segments for targeted advertising across different devices, browsers, and apps. You can find more information about interest-based advertising and how to manage them <a href="https://youradchoices.com/" target="_blank" rel="noopener noreferrer" className="text-primary underline">here</a>.
-                      </p>
-
-                      <p>
-                        You can view Ezoic's privacy policy <a href="https://ezoic.com/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary underline">here</a>, or for additional information about Ezoic's advertising and other partners, you can view Ezoic's advertising partners <a href="https://www.ezoic.com/privacy-policy/advertising-partners/" target="_blank" rel="noopener noreferrer" className="text-primary underline">here</a>.
-                      </p>
-                    </div>
-
-                    {/* Ezoic embed placeholder for future Cloud integration */}
-                    <div id="ezoic-privacy-policy-embed" className="mt-4"></div>
-                  </div>
+                  <p className="text-muted-foreground">
+                    You can learn more about how Google uses data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary underline">Google's Privacy & Terms</a>.
+                  </p>
                 </section>
 
                 <section>
@@ -251,9 +213,6 @@ export default function PrivacyPage() {
           </div>
         </div>
       </main>
-
-      {/* Ad 103 - before footer */}
-      <EzoicAd placementId={103} />
 
       <Footer />
     </>
