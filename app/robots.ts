@@ -28,6 +28,10 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: 'Mediapartners-Google',
         allow: '/',
       },
+      {
+        userAgent: 'Google-Display-Ads-Bot',
+        allow: '/',
+      },
       // OpenAI - Block training
       {
         userAgent: 'GPTBot',
