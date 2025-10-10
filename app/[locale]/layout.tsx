@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import Script from 'next/script'
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { Analytics } from "@vercel/analytics/next"
@@ -168,7 +169,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="dark" suppressHydrationWarning>
       <head>
-        {/* Preconnect to critical domains for better performance */}
+        {/* DNS prefetch for third-party domains - mobile network optimization */}
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
 
@@ -176,31 +179,8 @@ export default async function LocaleLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
-
-        {/* Defer Google Analytics to avoid render blocking */}
-        <script
-          defer
-          src="https://www.googletagmanager.com/gtag/js?id=G-PJ20HF4HQS"
-        />
-        <script
-          defer
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-PJ20HF4HQS');
-            `,
-          }}
-        />
-        {/* Defer Google AdSense to avoid render blocking */}
-        <script
-          defer
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2180978564190653"
-          crossOrigin="anonymous"
-        />
       </head>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`} style={{ fontDisplay: 'swap' }}>
         <NextIntlClientProvider messages={messages} locale={locale}>
           {/* Schema markup移至body内，避免hydration不匹配 */}
           <script
@@ -222,6 +202,31 @@ export default async function LocaleLayout({
           <Toaster />
           <Analytics />
         </NextIntlClientProvider>
+
+        {/* Load third-party scripts after user interaction - improves FCP/LCP */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-PJ20HF4HQS"
+          strategy="lazyOnload"
+        />
+        <Script
+          id="gtag-init"
+          strategy="lazyOnload"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-PJ20HF4HQS', {
+                page_path: window.location.pathname,
+              });
+            `,
+          }}
+        />
+        <Script
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2180978564190653"
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
+        />
       </body>
     </html>
   )

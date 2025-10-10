@@ -17,6 +17,34 @@ pnpm optimize:images  # Generate optimized logo variants (WebP/AVIF)
 pnpm verify:perf      # Verify all performance optimizations are in place
 ```
 
+## Database Configuration
+
+### Development Mode (Optional Database)
+The app gracefully degrades when `DATABASE_URL` is not configured:
+- API validates and logs samples without persisting them
+- Returns mock statistics (0 similar samples, 50th percentile)
+- Console warns: `⚠️ DATABASE_URL not configured - running in dev mode`
+
+### Production Setup
+To enable database persistence:
+1. Copy `.env.example` to `.env.local`
+2. Set `DATABASE_URL` to your PostgreSQL connection string
+3. Run migrations: `npx prisma db push`
+4. Seed data (optional): `npx tsx prisma/seed.ts`
+
+**Recommended PostgreSQL Providers:**
+- **Neon** (Production) - Serverless PostgreSQL
+- **Supabase** (Alternative) - Free tier available
+- **Local** (Development) - Install PostgreSQL locally
+
+### Prisma Commands
+```bash
+npx prisma db push           # Push schema changes to database
+npx prisma studio            # Open Prisma Studio GUI
+npx prisma generate          # Regenerate Prisma Client
+npx tsx prisma/seed.ts       # Seed database with sample data
+```
+
 ## Technology Stack
 
 - **Framework**: Next.js 14 (App Router)

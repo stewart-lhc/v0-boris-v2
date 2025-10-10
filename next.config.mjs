@@ -10,6 +10,28 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+
+  // Performance optimizations
+  swcMinify: true, // Use SWC for faster minification
+  productionBrowserSourceMaps: false, // Disable source maps in production
+
+  compiler: {
+    // Remove console.log in production except errors/warnings
+    removeConsole: process.env.NODE_ENV === 'production' ? {
+      exclude: ['error', 'warn'],
+    } : false,
+  },
+
+  experimental: {
+    // Optimize package imports to reduce bundle size
+    optimizePackageImports: [
+      'lucide-react',
+      '@radix-ui/react-accordion',
+      '@radix-ui/react-dialog',
+      '@radix-ui/react-dropdown-menu',
+    ],
+  },
+
   images: {
     // Enable image optimization with sharp
     unoptimized: false,
@@ -49,6 +71,30 @@ const nextConfig = {
         ],
       },
     ];
+  },
+
+  // Webpack optimizations for mobile
+  webpack: (config, { isServer, dev }) => {
+    // Only apply optimizations in production build
+    if (!isServer && !dev) {
+      config.optimization = {
+        ...config.optimization,
+        usedExports: true,
+        sideEffects: false,
+        // Tree-shaking improvements
+        providedExports: true,
+        innerGraph: true,
+      };
+
+      // Remove polyfills for modern browsers
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        // Prevent core-js polyfills
+        'core-js': false,
+        'regenerator-runtime': false,
+      };
+    }
+    return config;
   },
 }
 

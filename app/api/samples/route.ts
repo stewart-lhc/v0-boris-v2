@@ -233,15 +233,25 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Store in database (with Prisma)
-    const sampleId = await insertSample(validatedData, ipHash)
+    // Check if database is available (dev environment without DATABASE_URL)
+    const isDatabaseAvailable = !!process.env.DATABASE_URL
+    let sampleId = 'dev-' + Date.now()
+    let stats = { similarSamples: 0, percentileRank: 50 }
 
-    // Calculate statistics for response
-    const stats = await getSampleStats(
-      validatedData.env?.adapterName,
-      validatedData.system.gpu,
-      validatedData.metrics.fps
-    )
+    if (isDatabaseAvailable) {
+      // Store in database (with Prisma)
+      sampleId = await insertSample(validatedData, ipHash)
+
+      // Calculate statistics for response
+      stats = await getSampleStats(
+        validatedData.env?.adapterName,
+        validatedData.system.gpu,
+        validatedData.metrics.fps
+      )
+    } else {
+      // Development mode: log data without database
+      console.warn('⚠️  DATABASE_URL not configured - running in dev mode without persistence')
+    }
 
     // Log for monitoring
     console.log('Benchmark sample received:', {
@@ -258,8 +268,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       sampleId,
-      message: 'Sample submitted successfully',
+      message: isDatabaseAvailable
+        ? 'Sample submitted successfully'
+        : 'Sample validated (dev mode - not persisted)',
       timestamp: new Date().toISOString(),
+      devMode: !isDatabaseAvailable,
       stats: {
         similarSamples: stats.similarSamples,
         percentileRank: stats.percentileRank
