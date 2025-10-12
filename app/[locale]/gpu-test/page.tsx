@@ -92,6 +92,7 @@ export default function GPUBenchmarkPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const zoomRef = useRef(1.6)
+  const isRunningRef = useRef(false)
 
   // Updated refs for dual API support
   const glRef = useRef<WebGLRenderingContext | WebGL2RenderingContext | null>(null)
@@ -136,6 +137,11 @@ export default function GPUBenchmarkPage() {
       }
     }
   }, [graphicsError, t])
+
+  // Sync isRunning to ref for event handlers
+  useEffect(() => {
+    isRunningRef.current = isRunning
+  }, [isRunning])
 
   // Initialize graphics context based on current API
   useEffect(() => {
@@ -205,6 +211,9 @@ export default function GPUBenchmarkPage() {
     }
 
     const handleWheel = (e: WheelEvent) => {
+      // Only allow zoom when benchmark is running
+      if (!isRunningRef.current) return
+
       e.preventDefault()
       const newZoom = zoomRef.current * Math.exp(-0.001 * e.deltaY)
       const clampedZoom = Math.max(0.5, Math.min(3.0, newZoom))
@@ -235,6 +244,9 @@ export default function GPUBenchmarkPage() {
         lastMouseXRef.current = e.touches[0].clientX
         lastMouseYRef.current = e.touches[0].clientY
       } else if (e.touches.length === 2) {
+        // Only allow pinch zoom when benchmark is running
+        if (!isRunningRef.current) return
+
         const dx = e.touches[0].clientX - e.touches[1].clientX
         const dy = e.touches[0].clientY - e.touches[1].clientY
         const dist = Math.sqrt(dx * dx + dy * dy)

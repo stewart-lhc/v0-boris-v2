@@ -160,10 +160,44 @@ export default async function LocaleLayout({
     "@type": "Organization",
     "name": "Volume Shader",
     "url": "https://www.volumeshader.dev",
-    "logo": "https://www.volumeshader.dev/og-image.png",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.volumeshader.dev/logo-192.avif",
+      "width": 192,
+      "height": 192
+    },
+    "image": "https://www.volumeshader.dev/og-image.png",
+    "description": t('description'),
     "sameAs": [
       "https://github.com/yourusername/volume-shader"
     ]
+  }
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Volume Shader BM",
+    "url": "https://www.volumeshader.dev",
+    "description": t('description'),
+    "inLanguage": locales,
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://www.volumeshader.dev/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Volume Shader",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.volumeshader.dev/logo-192.avif",
+        "width": 192,
+        "height": 192
+      }
+    }
   }
 
   return (
@@ -193,6 +227,12 @@ export default async function LocaleLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(organizationSchema)
+            }}
+          />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(websiteSchema)
             }}
           />
           <Suspense fallback={null}>

@@ -21,6 +21,27 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
   return {
     title: "Privacy Policy - Volume Shader BM",
     description: "Privacy Policy for volumeshader.dev. Learn how we collect, use, and protect your information on our GPU benchmark website.",
+    openGraph: {
+      title: "Privacy Policy - Volume Shader BM",
+      description: "Privacy Policy for volumeshader.dev. Learn how we collect, use, and protect your information on our GPU benchmark website.",
+      url: canonical,
+      type: "website",
+      images: [
+        {
+          url: "/android-chrome-512x512.png",
+          width: 512,
+          height: 512,
+          alt: "Volume Shader Privacy Policy",
+          type: "image/png",
+        }
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Privacy Policy - Volume Shader BM",
+      description: "Privacy Policy for volumeshader.dev",
+      images: ["/android-chrome-512x512.png"],
+    },
     robots: {
       index: true,
       follow: true,

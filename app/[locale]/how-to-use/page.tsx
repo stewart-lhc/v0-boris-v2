@@ -32,6 +32,22 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       title: t('pageTitle'),
       description: t('pageDescription'),
       url: canonical,
+      type: "website",
+      images: [
+        {
+          url: "/android-chrome-512x512.png",
+          width: 512,
+          height: 512,
+          alt: "Volume Shader Tutorial",
+          type: "image/png",
+        }
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t('pageTitle'),
+      description: t('pageDescription'),
+      images: ["/android-chrome-512x512.png"],
     },
     alternates: {
       canonical,

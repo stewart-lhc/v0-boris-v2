@@ -84,6 +84,39 @@ const nextConfig = {
         // Tree-shaking improvements
         providedExports: true,
         innerGraph: true,
+        // Split chunks for better caching and parallel loading
+        splitChunks: {
+          chunks: 'all',
+          cacheGroups: {
+            default: false,
+            vendors: false,
+            // Framework chunk (React, Next.js)
+            framework: {
+              name: 'framework',
+              chunks: 'all',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|next)[\\/]/,
+              priority: 40,
+              enforce: true,
+            },
+            // UI libraries chunk
+            lib: {
+              test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)[\\/]/,
+              name: 'lib',
+              priority: 30,
+              reuseExistingChunk: true,
+            },
+            // Common modules used across pages
+            commons: {
+              name: 'commons',
+              minChunks: 2,
+              priority: 20,
+            },
+          },
+        },
+        // Minimize runtime chunk size
+        runtimeChunk: {
+          name: 'runtime',
+        },
       };
 
       // Remove polyfills for modern browsers
