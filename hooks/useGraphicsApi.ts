@@ -96,7 +96,29 @@ export function useGraphicsApi(): UseGraphicsApiResult {
     }
 
     // Get adapter info if available (privacy-dependent)
-    const info = (adapter as any).info;
+    const extendedAdapter = adapter as GPUAdapter & {
+      requestAdapterInfo?: () => Promise<{
+        vendor?: string;
+        architecture?: string;
+        device?: string;
+        description?: string;
+      }>;
+      info?: {
+        vendor?: string;
+        architecture?: string;
+        device?: string;
+        description?: string;
+      };
+    };
+
+    let adapterInfo = extendedAdapter.info;
+    if (!adapterInfo && typeof extendedAdapter.requestAdapterInfo === 'function') {
+      try {
+        adapterInfo = await extendedAdapter.requestAdapterInfo();
+      } catch (error) {
+        console.warn('WebGPU adapter.requestAdapterInfo failed:', error);
+      }
+    }
 
     // Request device
     const device = await adapter.requestDevice({});
@@ -117,23 +139,111 @@ export function useGraphicsApi(): UseGraphicsApiResult {
     // Get browser and OS information
     const { browser, os } = detectBrowserOsSync();
 
+    const getWebglFallbackInfo = (): { adapterName?: string; backend?: string } => {
+      try {
+        const canvas = document.createElement('canvas');
+        const gl =
+          (canvas.getContext('webgl2') ||
+            canvas.getContext('webgl')) as
+            | WebGL2RenderingContext
+            | WebGLRenderingContext
+            | null;
+
+        if (!gl) return {};
+
+        const debugExt = gl.getExtension('WEBGL_debug_renderer_info');
+        const unmaskedRenderer = debugExt
+          ? gl.getParameter(debugExt.UNMASKED_RENDERER_WEBGL)
+          : undefined;
+        const renderer = unmaskedRenderer ?? gl.getParameter(gl.RENDERER);
+
+        const adapterNameCandidate =
+          extractGpuName(unmaskedRenderer || renderer) ||
+          unmaskedRenderer ||
+          (typeof renderer === 'string' ? renderer : undefined);
+
+        return {
+          adapterName: adapterNameCandidate,
+          backend: guessBackendFromAngle(String(unmaskedRenderer || renderer || '')),
+        };
+      } catch (error) {
+        console.warn('WebGL fallback for adapter info failed:', error);
+        return {};
+      }
+    };
+
+    const adapterDescription =
+      adapterInfo?.description ||
+      adapterInfo?.device ||
+      adapterInfo?.vendor;
+
+    let adapterName =
+      (adapterDescription && extractGpuName(adapterDescription)) ||
+      adapterDescription ||
+      undefined;
+
+    let backend = guessBackendFromWgpu();
+
+    const isGenericGpuName = (name?: string): boolean => {
+      if (!name) return true;
+      const normalized = name.trim().toLowerCase();
+      if (!normalized) return true;
+
+      const stripped = normalized.replace(/\s+(corporation|inc\.?|corp\.?|company)$/g, '').trim();
+      const vendorOnlyMatches = ['unknown', 'unknown gpu', 'intel', 'intel(r)', 'amd', 'nvidia', 'apple', 'arm'];
+
+      if (vendorOnlyMatches.includes(stripped)) {
+        return true;
+      }
+
+      // Extremely short labels are not useful
+      if (stripped.length <= 4) {
+        return true;
+      }
+
+      return false;
+    };
+
+    const fallback = getWebglFallbackInfo();
+
+    if (fallback.adapterName) {
+      const fallbackIsSpecific = !isGenericGpuName(fallback.adapterName);
+      const currentIsGeneric = isGenericGpuName(adapterName);
+      const fallbackIsLonger = Boolean(
+        adapterName &&
+        fallback.adapterName.length > adapterName.length
+      );
+
+      if ((fallbackIsSpecific && currentIsGeneric) || (fallbackIsSpecific && fallbackIsLonger)) {
+        adapterName = fallback.adapterName;
+      }
+    }
+
+    if (fallback.backend && (!backend || fallback.backend.length > backend.length)) {
+      backend = fallback.backend;
+    }
+
+    if (!adapterName) {
+      adapterName = fallback.adapterName || 'Unknown GPU';
+    }
+
     // Create WebGPU snapshot
     const wgpuSnapshot: WgpuSnapshot = {
       features,
       limits,
-      adapterInfo: info ? {
-        vendor: info.vendor,
-        architecture: info.architecture,
-        device: info.device,
-        description: info.description
+      adapterInfo: adapterInfo ? {
+        vendor: adapterInfo.vendor,
+        architecture: adapterInfo.architecture,
+        device: adapterInfo.device,
+        description: adapterInfo.description
       } : undefined
     };
 
     // Build adapter snapshot
     const snapshot: AdapterSnapshot = {
       api: 'webgpu',
-      adapterName: info?.description || extractGpuName(info?.description),
-      backend: guessBackendFromWgpu(),
+      adapterName,
+      backend,
       browser,
       os,
       wgpu: wgpuSnapshot
