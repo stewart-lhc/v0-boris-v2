@@ -833,6 +833,24 @@ export default function GPUBenchmarkPage() {
       return
     }
 
+    // Enhanced environment data validation (expert review recommendation)
+    if (!env) {
+      console.error('Environment data not available for submission')
+      showToast.error('Graphics environment not ready', 'Please wait for GPU detection to complete')
+      return
+    }
+
+    // Validate critical environment fields with monitoring
+    const missingFields = []
+    if (!env.api) missingFields.push('api')
+    if (!env.adapterName) missingFields.push('adapterName')
+
+    if (missingFields.length > 0) {
+      console.warn(`Missing critical environment fields: ${missingFields.join(', ')}`)
+      // Log for monitoring but don't block submission (graceful degradation)
+      console.warn('Environment snapshot:', env)
+    }
+
     setIsSubmitting(true)
 
     try {
@@ -842,6 +860,7 @@ export default function GPUBenchmarkPage() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
+          env, // Add the complete environment information
           metrics: currentSnapshot.metrics,
           config: currentSnapshot.config,
           system: currentSnapshot.system,
