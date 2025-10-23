@@ -4,13 +4,23 @@ import { locales } from '@/i18n'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.volumeshader.dev'
 
-  // 核心页面路径
+  // 静态时间戳 - 只在内容实际变化时更新
+  // SEO关键：不要使用动态时间戳，会让Google误以为每次页面都更新
+  const PAGE_LAST_MODIFIED = {
+    '': '2025-10-15T00:00:00Z',           // 主页 - 英雄内容
+    '/gpu-test': '2025-10-20T00:00:00Z',  // GPU测试 - 着色器逻辑
+    '/how-to-use': '2025-10-10T00:00:00Z', // 使用教程
+    '/devices': '2025-10-18T00:00:00Z',   // 设备列表 - 基准测试结果
+    '/privacy': '2025-09-01T00:00:00Z',   // 隐私政策 - 很少变化
+  } as const
+
+  // 核心页面路径 - 根据实际更新频率设置changefreq
   const pages = [
-    { path: '', priority: 1.0 },
-    { path: '/gpu-test', priority: 0.9 },
-    { path: '/how-to-use', priority: 0.8 },
-    { path: '/devices', priority: 0.8 },
-    { path: '/privacy', priority: 0.5 },
+    { path: '', priority: 1.0, changeFreq: 'weekly' as const },     // 主页更新较频繁
+    { path: '/gpu-test', priority: 0.9, changeFreq: 'monthly' as const }, // 核心功能稳定
+    { path: '/how-to-use', priority: 0.8, changeFreq: 'monthly' as const }, // 教程内容
+    { path: '/devices', priority: 0.8, changeFreq: 'daily' as const },    // 设备数据每日更新
+    { path: '/privacy', priority: 0.5, changeFreq: 'yearly' as const },   // 法律内容很少变化
   ]
 
   // 为每种语言生成页面
@@ -22,58 +32,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? `${baseUrl}${page.path}`
         : `${baseUrl}/${locale}${page.path}`
 
+      // Build language alternates with x-default
+      const languageAlternates: Record<string, string> = {
+        'x-default': `${baseUrl}${page.path}`, // Default to English version
+      }
+
+      locales.forEach(loc => {
+        languageAlternates[loc] = loc === 'en'
+          ? `${baseUrl}${page.path}`
+          : `${baseUrl}/${loc}${page.path}`
+      })
+
       localizedPages.push({
         url,
-        lastModified: new Date(),
-        changeFrequency: 'monthly',
+        lastModified: PAGE_LAST_MODIFIED[page.path as keyof typeof PAGE_LAST_MODIFIED],
+        changeFrequency: page.changeFreq,
         priority: page.priority,
         alternates: {
-          languages: Object.fromEntries(
-            locales.map(loc => [
-              loc,
-              loc === 'en'
-                ? `${baseUrl}${page.path}`
-                : `${baseUrl}/${loc}${page.path}`
-            ])
-          ),
+          languages: languageAlternates,
         },
       })
     })
   })
 
-  // 添加其他重要页面
-  const otherPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/llms.txt`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/home.md`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/faq.md`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/gpu-test.md`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/how-to-use.md`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-  ]
+  // LLM文件已从sitemap移除
+  // 这些文件只给AI用，不加入搜索引擎sitemap，但会添加noindex, follow头部
+  // 文件：/llms.txt, /home.md, /faq.md, /gpu-test.md, /how-to-use.md
 
-  return [...localizedPages, ...otherPages]
+  return localizedPages
 }

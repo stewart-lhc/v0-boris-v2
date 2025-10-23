@@ -145,6 +145,7 @@ export async function GET() {
   return new NextResponse(content, {
     headers: {
       'Content-Type': 'text/markdown; charset=utf-8',
+      'X-Robots-Tag': 'noindex, follow',
       'Cache-Control': 'public, max-age=3600',
     },
   })
