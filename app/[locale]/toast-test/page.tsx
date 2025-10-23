@@ -8,21 +8,6 @@
 "use client"
 
 import { showToast, useToast } from "@/components/ui/use-toast"
-import { Metadata } from "next"
-
-// 为所有语言版本添加noindex
-export const metadata: Metadata = {
-  robots: {
-    index: false,
-    follow: true,
-    googlebot: {
-      index: false,
-      follow: true,
-    },
-  },
-  title: "Toast 测试",
-  description: "Toast通知系统测试页面",
-}
 
 export default function ToastTestPage() {
   const { toast } = useToast()
