@@ -50,7 +50,6 @@ export interface BenchmarkSnapshot {
   config: RenderConfig
   system: SystemInfo
   env?: GraphicsAdapterSnapshot // Graphics environment from useGraphicsApi
-  notes?: string
 }
 
 // Re-export AdapterSnapshot from graphics types for consistency
@@ -133,8 +132,7 @@ export function exportToCSV(data: BenchmarkSnapshot): string {
     'system.webgl.renderer',
     'system.webgl.maxTextureSize',
     'system.webgl.extensions',
-    'system.timestamp',
-    'notes'
+    'system.timestamp'
   ]
 
   // Create header row
@@ -285,8 +283,7 @@ export function createBenchmarkSnapshot(
   metrics: BenchmarkMetrics,
   config: RenderConfig,
   gl: WebGLRenderingContext | null,
-  env?: GraphicsAdapterSnapshot, // New parameter for graphics environment
-  notes?: string
+  env?: GraphicsAdapterSnapshot // New parameter for graphics environment
 ): BenchmarkSnapshot {
   // Calculate stability if not provided
   if (!metrics.stability) {
@@ -298,7 +295,6 @@ export function createBenchmarkSnapshot(
     metrics,
     config,
     system: collectSystemInfo(gl),
-    env, // Include graphics adapter snapshot
-    notes
+    env // Include graphics adapter snapshot
   }
 }

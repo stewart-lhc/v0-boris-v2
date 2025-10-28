@@ -437,10 +437,24 @@ export function guessBackendFromWgpu(): string | undefined {
 export function extractGpuName(renderer?: string): string | undefined {
   if (!renderer) return undefined;
 
-  // ANGLE format: "ANGLE (NVIDIA GeForce RTX 3070 Direct3D11 vs_5_0 ps_5_0)"
-  const angleMatch = /ANGLE \(([^(]+?)(?:\s+Direct3D|$)/.exec(renderer);
-  if (angleMatch) {
-    return angleMatch[1].trim();
+  // ANGLE format: Handle nested parentheses with manual parsing
+  if (renderer.startsWith('ANGLE')) {
+    const angleContent = extractAngleContent(renderer);
+    if (angleContent) {
+      let content = angleContent.trim();
+
+      // Special handling for Intel's duplicate prefix format: "Intel, Intel(R)..."
+      if (content.startsWith('Intel,')) {
+        content = content.replace(/^Intel,\s*/, '');
+      }
+
+      // Clean technical details while preserving vendor information
+      return content
+        .split(/\s+(?:Direct3D\d*|OpenGL|Vulkan|Metal|ANGLE)\b/)[0]
+        .replace(/\s*\([^)]*\)/g, '') // Remove technical parameters
+        .replace(/,\s*(?:D3D|ANGLE)\w*$/, '') // Remove trailing API info
+        .trim();
+    }
   }
 
   // Direct format: "NVIDIA GeForce RTX 3070"
@@ -457,4 +471,28 @@ export function extractGpuName(renderer?: string): string | undefined {
   }
 
   return renderer;
+}
+
+/**
+ * Extract content from ANGLE parentheses, handling nested parentheses correctly
+ */
+function extractAngleContent(renderer: string): string | null {
+  if (!renderer.startsWith('ANGLE')) return null;
+
+  const startIndex = renderer.indexOf('(');
+  if (startIndex === -1) return null;
+
+  let depth = 0;
+  for (let i = startIndex + 1; i < renderer.length; i++) {
+    if (renderer[i] === '(') {
+      depth++;
+    } else if (renderer[i] === ')') {
+      if (depth === 0) {
+        return renderer.substring(startIndex + 1, i);
+      }
+      depth--;
+    }
+  }
+
+  return null;
 }

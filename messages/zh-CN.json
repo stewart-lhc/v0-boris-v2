@@ -1,4 +1,9 @@
 {
+  "banner": {
+    "message": "🎉 新功能上线！GPU性能排行榜现已开放",
+    "cta": "查看排名",
+    "dismiss": "关闭公告"
+  },
   "common": {
     "brand": "毒蘑菇",
     "tagline": "显卡性能测试与3D渲染",
@@ -15,7 +20,9 @@
     "features": "功能特色",
     "howItWorks": "工作原理",
     "howToUse": "使用方法",
+    "glossary": "术语表",
     "devices": "设备兼容",
+    "leaderboard": "排行榜",
     "faq": "常见问题",
     "startGpuTest": "开始GPU测试"
   },
@@ -194,13 +201,167 @@
     "githubTitle": "毒蘑菇测试GitHub仓库",
     "tagline2": "GPU性能测试 • WebGL兼容 • 基于浏览器的基准测试"
   },
+  "glossary": {
+    "pageTitle": "GPU性能术语表",
+    "pageDescription": "GPU基准测试、体积渲染和3D图形术语的综合术语表。学习与Volume Shader BM和计算机图形学相关的技术术语和概念。",
+    "relatedTerms": "相关术语",
+    "startBenchmark": "开始基准测试",
+    "learnMore": "了解更多",
+    "categories": {
+      "coreconcepts": {
+        "title": "核心概念",
+        "description": "Volume Shader BM和体积渲染技术背后的基本概念"
+      },
+      "performancemetrics": {
+        "title": "性能指标",
+        "description": "用于评估GPU性能的关键测量指标"
+      },
+      "technicalterms": {
+        "title": "技术术语",
+        "description": "技术术语和渲染管线概念"
+      },
+      "hardwareconcepts": {
+        "title": "硬件概念",
+        "description": "硬件组件和GPU架构概念"
+      },
+      "devicetypes": {
+        "title": "设备类型",
+        "description": "不同类型的图形硬件及其特性"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "使用WebGL体积光线行进算法通过实时3D分形渲染来测量GPU性能的基准测试工具。",
+          "related": ["光线行进", "WebGL", "基准测试"]
+        },
+        "volumeRayMarching": {
+          "term": "体积光线行进",
+          "definition": "在数学空间中追踪光线来渲染体积对象的3D渲染技术，常用于医学成像和分形生成。",
+          "related": ["3D渲染", "分形", "GPU计算"]
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulb分形",
+          "definition": "通过迭代计算创建的复杂3D数学对象，是GPU并行处理能力的理想测试案例。",
+          "related": ["分形", "数学渲染", "GPU压力测试"]
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (每秒帧数)",
+          "definition": "GPU每秒可以渲染的帧数测量。更高的FPS表示更好的性能，60+ FPS被认为是实时渲染的流畅标准。",
+          "related": ["帧时间", "GPU利用率", "性能"]
+        },
+        "frameTime": {
+          "term": "帧时间",
+          "definition": "渲染单帧所需的时间，以毫秒为单位。更低的帧时间（低于16.6ms）是实现60 FPS流畅性能所必需的。",
+          "related": ["FPS", "渲染管线", "性能瓶颈"]
+        },
+        "gpuUtilization": {
+          "term": "GPU利用率",
+          "definition": "基准测试期间GPU处理能力使用的百分比。高利用率表明测试有效地对显卡进行压力测试。",
+          "related": ["性能监控", "硬件效率", "基准测试准确性"]
+        },
+        "stabilityScore": {
+          "term": "稳定性评分",
+          "definition": "表示多次测试运行中性能一致性的指标。更高的稳定性意味着更可靠和可预测的GPU性能。",
+          "related": ["性能一致性", "基准测试可靠性", "热降频"]
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web图形库)",
+          "definition": "用于在浏览器中渲染3D图形的JavaScript API，无需插件。Volume Shader BM使用WebGL 2.0进行高级GPU测试。",
+          "related": ["WebGPU", "浏览器图形", "硬件加速"]
+        },
+        "fragmentShader": {
+          "term": "片段着色器",
+          "definition": "计算3D场景中单个像素颜色的GPU程序。Volume Shader BM通过复杂计算对片段着色器进行压力测试。",
+          "related": ["顶点着色器", "GPU管线", "并行计算"]
+        },
+        "kernelIterations": {
+          "term": "内核迭代",
+          "definition": "每个像素执行的计算循环次数。更高的迭代创建更详细的分形，但需要更多GPU处理能力。",
+          "related": ["渲染质量", "性能设置", "GPU负载"]
+        },
+        "stepSize": {
+          "term": "步长",
+          "definition": "光线行进计算中使用的距离增量。更小的步长创建更精确的渲染，但会显著影响性能。",
+          "related": ["光线行进", "渲染精度", "性能权衡"]
+        },
+        "resolutionScale": {
+          "term": "分辨率缩放",
+          "definition": "相对于屏幕尺寸的渲染分辨率倍增器。较低的缩放提高性能但降低视觉质量。",
+          "related": ["渲染分辨率", "性能优化", "视觉质量"]
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (图形处理单元)",
+          "definition": "专为并行图形计算设计的处理器。现代GPU擅长3D渲染所需的同步计算。",
+          "related": ["并行计算", "显卡", "硬件加速"]
+        },
+        "vram": {
+          "term": "VRAM (视频内存)",
+          "definition": "专用于图形操作的内存。足够的VRAM是高分辨率体积渲染和复杂分形所必需的。",
+          "related": ["内存带宽", "纹理内存", "GPU架构"]
+        },
+        "shaderCores": {
+          "term": "着色器核心",
+          "definition": "GPU内执行着色器程序的处理单元。更多核心通常意味着更好的并行处理性能。",
+          "related": ["GPU架构", "并行处理", "计算单元"]
+        },
+        "thermalThrottling": {
+          "term": "热降频",
+          "definition": "当温度过高时自动降低GPU性能，保护硬件但可能影响基准测试结果。",
+          "related": ["温度管理", "性能下降", "散热系统"]
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "桌面GPU",
+          "definition": "为台式计算机设计的显卡，通常比移动设备提供更高性能和更好的散热。",
+          "related": ["工作站GPU", "游戏图形", "专业渲染"]
+        },
+        "mobileGpu": {
+          "term": "移动GPU",
+          "definition": "为笔记本电脑和移动设备设计的图形处理器，优化功耗效率而非最大性能。",
+          "related": ["集成显卡", "功耗效率", "移动计算"]
+        },
+        "integratedGraphics": {
+          "term": "集成显卡",
+          "definition": "内置在主处理器(CPU)中的GPU。通常性能较低但功耗效率高，常见于预算系统。",
+          "related": ["APU", "系统芯片", "入门级显卡"]
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "继续学习",
+      "gpuTest": {
+        "title": "GPU基准测试",
+        "description": "使用实时体积渲染测试您的显卡",
+        "cta": "运行测试"
+      },
+      "howToUse": {
+        "title": "使用指南",
+        "description": "Volume Shader BM入门完整教程",
+        "cta": "查看指南"
+      },
+      "devices": {
+        "title": "GPU排名",
+        "description": "比较不同显卡的性能",
+        "cta": "查看排名"
+      }
+    }
+  },
   "meta": {
     "title": "毒蘑菇测试 - GPU性能测试",
-    "description": "使用毒蘑菇显卡测试工具基准测试您的GPU性能。在浏览器中进行实时3D渲染测试。"
+    "description": "使用毒蘑菇显卡测试工具基准测试您的GPU性能。在浏览器中进行实时3D体积渲染测试，无需下载安装。支持WebGL的在线GPU基准测试工具，提供详细的FPS数据和性能分析。"
   },
   "gpuTest": {
     "pageTitle": "毒蘑菇显卡测试",
-    "pageDescription": "欢迎使用毒蘑菇显卡测试 - 一款基于浏览器的GPU性能测试工具，通过实时3D体积渲染测量您的显卡性能。",
+    "pageDescription": "欢迎使用毒蘑菇显卡测试 - 一款基于浏览器的GPU性能测试工具，通过实时3D体积渲染精确测量您的显卡性能。提供详细的FPS、帧时间和GPU使用率数据，无需下载安装即可获得专业级基准测试结果。",
     "accordionItems": {
       "whatIsBM": {
         "trigger": "什么是\"BM\"？",
@@ -213,6 +374,24 @@
       "gpuVsCpu": {
         "trigger": "GPU渲染 vs CPU渲染",
         "content": "与使用顺序处理的CPU渲染不同，GPU渲染利用数千个并行核心同时计算像素。这使得GPU在体积渲染等基于着色器的工作负载上比CPU快10-100倍，这就是现代图形应用程序依赖GPU加速实现实时性能的原因。"
+      }
+    },
+    "aboutSection": {
+      "title": "关于体积着色器 BM 基准测试",
+      "expand": "点击展开",
+      "collapse": "点击收起",
+      "description": "体积着色器 BM（基准测试）是一款先进的基于WebGL的GPU性能测试工具，使用实时3D体积光线步进来测量显卡能力。与传统的合成基准测试不同，我们的测试涉及复杂的Mandelbulb分形计算，对您GPU的着色器处理单元进行压力测试。",
+      "howItWorks": {
+        "title": "体积光线步进如何工作",
+        "description": "体积光线步进通过3D数学空间追踪光线来渲染体积分形。您屏幕上的每个像素都代表着数千个并行计算，测试您GPU处理复杂着色器工作负载的能力，类似于现代游戏和创意应用中的工作负载。"
+      },
+      "whyItMatters": {
+        "title": "为什么这对实际性能很重要",
+        "description": "体积着色器性能与游戏帧率、3D渲染速度和科学可视化能力直接相关。在体积光线步进方面表现出色的显卡通常在光线追踪、计算着色器和其他高级GPU工作负载方面表现更好。"
+      },
+      "understandingResults": {
+        "title": "理解您的结果",
+        "description": "基准测试测量FPS（每秒帧数）、帧时间和不同质量预设下的稳定性。更高的FPS表示更好的性能，而稳定性分数显示多次测试运行中的一致性。使用这些结果来比较GPU并优化您的图形设置。"
       }
     },
     "presets": {
@@ -265,6 +444,9 @@
       "json": "JSON",
       "submitData": "提交数据",
       "submitDataTooltip": "向社区数据库提交匿名数据",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
       "submitting": "正在提交..."
     },
     "howToUseSection": {
@@ -313,6 +495,7 @@
     "dataCollection": {
       "title": "数据收集与隐私",
       "intro": "匿名数据收集：当您提交基准测试数据时，我们仅收集匿名性能指标和系统信息，以帮助改进GPU兼容性和为社区提供性能洞察。",
+      "sustainedBenchmark": "如需详细的热力分析和专业指标，请尝试我们的持久性基准测试：volumeshader-bm.com",
       "dataWeCollect": {
         "title": "我们收集的数据",
         "items": [
@@ -360,6 +543,11 @@
       "networkErrorDescription": "请检查网络连接后重试",
       "linkCopied": "链接已复制",
       "linkCopiedDescription": "可在社交平台分享您的GPU基准测试结果！"
+    },
+    "sustainedBenchmark": {
+      "title": "想要高级测试？",
+      "description": "尝试我们的持久性基准测试，获取详细的热力分析和专业指标。",
+      "cta": "尝试持久性基准测试 →"
     }
   },
   "howToUse": {
@@ -676,6 +864,141 @@
       "description": "使用毒蘑菇测试了解您的显卡性能如何",
       "startBenchmark": "开始基准测试 →",
       "howToUse": "使用方法指南"
+    }
+  },
+  "leaderboard": {
+    "title": "毒蘑菇排行榜",
+    "description": "对比数千次基准测试中的显卡性能。找到最适合您需求的GPU。",
+    "presets": {
+      "ultralow": "超低",
+      "low": "低",
+      "balanced": "平衡",
+      "high": "高",
+      "veryhigh": "超高"
+    },
+    "deviceTypes": {
+      "phone": "📱 移动设备",
+      "pc": "💻 桌面设备"
+    },
+    "qualityPreset": "质量预设",
+    "deviceType": "设备类型",
+    "aboutContent": {
+      "whatMakesValuable": "与测试理论性能的合成基准测试不同，Volume Shader BM使用实际的WebGL体积光线行进来测量真实显卡性能。我们的{preset}质量预设专门测试着色器在复杂3D分形渲染中的性能，为游戏和创意工作负载提供洞察。",
+      "understandingResults": "更高的FPS（每秒帧数）表示在体积渲染工作负载中性能更好。排行榜显示多次测试运行的平均性能，稳定性分数表示一致性。使用这些排行榜来比较GPU，并根据您的特定需求做出明智的购买决策。",
+      "testingMethodology": "每个分数代表标准化Volume Shader BM测试在一致{preset}设置下的平均帧率。结果经过质量筛选并每日更新新提交，确保您获得最新和最准确的GPU性能数据。"
+    },
+    "loading": "正在加载排行榜...",
+    "retry": "重试",
+    "showing": "显示",
+    "of": "共",
+    "gpus": "个GPU",
+    "previous": "上一页",
+    "next": "下一页",
+    "filters": {
+      "allVendors": "所有厂商",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "苹果",
+      "armMobile": "ARM/移动设备",
+      "other": "其他",
+      "searchPlaceholder": "搜索GPU型号...",
+      "vendorFilter": "厂商筛选",
+      "searchFilter": "搜索筛选",
+      "last7Days": "最近7天",
+      "last30Days": "最近30天",
+      "last90Days": "最近90天"
+    },
+    "stats": {
+      "totalGpus": "GPU总数",
+      "uniqueGpuModels": "独特GPU型号",
+      "totalTests": "测试总数",
+      "benchmarkSamples": "基准测试样本",
+      "avgFps": "平均FPS",
+      "acrossAllGpus": "所有GPU",
+      "lastUpdate": "最后更新",
+      "mostRecentTest": "最新测试",
+      "minutesAgo": "分钟前",
+      "hoursAgo": "小时前",
+      "daysAgo": "天前"
+    },
+    "table": {
+      "rank": "排名",
+      "gpuModel": "GPU型号",
+      "vendor": "厂商",
+      "avgFps": "平均FPS",
+      "stability": "稳定性",
+      "apiSupport": "API支持",
+      "tests": "测试",
+      "samples": "样本",
+      "actions": "操作",
+      "noResults": "没有GPU符合您的筛选条件。请调整搜索条件。",
+      "range": "范围"
+    },
+    "detail": {
+      "close": "关闭",
+      "avgFps": "平均FPS",
+      "maxFps": "最大FPS",
+      "p95Fps": "第95百分位",
+      "stability": "稳定性",
+      "avgStability": "平均稳定性",
+      "peak": "峰值性能",
+      "byApi": "按图形API",
+      "byBackend": "按后端",
+      "byOs": "按操作系统",
+      "recentTests": "最近测试",
+      "tests": "测试",
+      "noData": "此配置无可用数据",
+      "similarGpus": "相似性能GPU",
+      "lastTested": "最后测试",
+      "totalSamples": "总样本数"
+    },
+    "devicePhone": "手机",
+    "devicePC": "电脑",
+    "metaDescription": "{preset}画质{device}设备的GPU性能排行榜。比较基准测试分数，找到最佳显卡。",
+    "submissions": "提交",
+    "resources": {
+      "title": "GPU基准测试与比较资源",
+      "description": "探索来自可信来源的综合GPU基准测试和技术规格",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "GPU基准测试"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "GPU评测"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "技术评测"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "社区数据"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "关于{preset} GPU排行榜",
+      "clickToExpand": "点击展开",
+      "clickToCollapse": "点击收起",
+      "welcomeText": "欢迎来到我们在{device}设备上{preset}质量设置的综合GPU性能排行榜。",
+      "whatMakesValuable": "这些排行榜的价值所在",
+      "understandingResults": "理解结果",
+      "testingMethodology": "测试方法",
+      "qualityPreset": "质量预设：",
+      "deviceType": "设备类型：",
+      "totalSubmissions": "总提交数",
+      "topFps": "最高FPS",
+      "averageFps": "平均FPS",
+      "topGpu": "顶级GPU",
+      "loadingRankings": "正在加载排行榜...",
+      "showingSubmissions": "显示第{from}-{to}条，共{total}条提交"
+    },
+    "errors": {
+      "fetchFailed": "获取排行榜失败",
+      "loadFailed": "加载排行榜失败",
+      "unknownError": "未知错误",
+      "gpuDetailsFailed": "获取GPU详情失败"
     }
   }
 }

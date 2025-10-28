@@ -6,13 +6,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 静态时间戳 - 只在内容实际变化时更新
   // SEO关键：不要使用动态时间戳，会让Google误以为每次页面都更新
-  const PAGE_LAST_MODIFIED = {
+  const PAGE_LAST_MODIFIED: Record<string, string> = {
     '': '2025-10-15T00:00:00Z',           // 主页 - 英雄内容
     '/gpu-test': '2025-10-20T00:00:00Z',  // GPU测试 - 着色器逻辑
     '/how-to-use': '2025-10-10T00:00:00Z', // 使用教程
     '/devices': '2025-10-18T00:00:00Z',   // 设备列表 - 基准测试结果
     '/privacy': '2025-09-01T00:00:00Z',   // 隐私政策 - 很少变化
-  } as const
+  }
+
+  // Add leaderboard last modified dates (all set to implementation date)
+  const leaderboardDate = '2025-10-25T00:00:00Z'
+  const presetsComb = ['ultralow', 'low', 'balanced', 'high', 'veryhigh']
+  const deviceTypesComb = ['phone', 'pc']
+  presetsComb.forEach(preset => {
+    deviceTypesComb.forEach(deviceType => {
+      PAGE_LAST_MODIFIED[`/leaderboard/${preset}/${deviceType}`] = leaderboardDate
+    })
+  })
 
   // 核心页面路径 - 根据实际更新频率设置changefreq
   const pages = [
@@ -23,11 +33,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy', priority: 0.5, changeFreq: 'yearly' as const },   // 法律内容很少变化
   ]
 
+  // Leaderboard pages - 10 preset × deviceType combinations
+  const presets = ['ultralow', 'low', 'balanced', 'high', 'veryhigh']
+  const deviceTypes = ['phone', 'pc']
+
+  const leaderboardPages: typeof pages = []
+  presets.forEach(preset => {
+    deviceTypes.forEach(deviceType => {
+      leaderboardPages.push({
+        path: `/leaderboard/${preset}/${deviceType}`,
+        priority: 0.7,
+        changeFreq: 'hourly' as const // Leaderboards update frequently
+      })
+    })
+  })
+
+  // 合并所有页面
+  const allPages = [...pages, ...leaderboardPages]
+
   // 为每种语言生成页面
   const localizedPages: MetadataRoute.Sitemap = []
 
   locales.forEach(locale => {
-    pages.forEach(page => {
+    allPages.forEach(page => {
       const url = locale === 'en'
         ? `${baseUrl}${page.path}`
         : `${baseUrl}/${locale}${page.path}`
@@ -45,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       localizedPages.push({
         url,
-        lastModified: PAGE_LAST_MODIFIED[page.path as keyof typeof PAGE_LAST_MODIFIED],
+        lastModified: PAGE_LAST_MODIFIED[page.path] || new Date().toISOString(),
         changeFrequency: page.changeFreq,
         priority: page.priority,
         alternates: {

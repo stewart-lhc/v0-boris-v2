@@ -11,6 +11,14 @@
 - [Device Performance](https://www.volumeshader.dev/devices?utm_source=llms-txt) - GPU benchmark results for 30+ devices
 - [How to Use (Markdown)](https://www.volumeshader.dev/how-to-use.md?utm_source=llms-txt) - Markdown version
 
+## GPU Performance Rankings (English)
+- [Rankings - Balanced (Desktop)](https://www.volumeshader.dev/leaderboard/balanced/pc?utm_source=llms-txt) - Individual GPU benchmark leaderboard
+- [Rankings - High (Desktop)](https://www.volumeshader.dev/leaderboard/high/pc?utm_source=llms-txt) - High quality preset rankings
+- [Rankings - Balanced (Mobile)](https://www.volumeshader.dev/leaderboard/balanced/phone?utm_source=llms-txt) - Mobile device rankings
+- [Rankings - Very High (Desktop)](https://www.volumeshader.dev/leaderboard/veryhigh/pc?utm_source=llms-txt) - Maximum quality rankings
+- Available for all quality presets: ultralow, low, balanced, high, veryhigh
+- Separate rankings for desktop (pc) and mobile (phone) devices
+
 ## FAQs (English)
 - [Frequently Asked Questions](https://www.volumeshader.dev/faq.md?utm_source=llms-txt) - Common questions about GPU testing (Markdown)
   - What is Volume Shader BM?
@@ -27,18 +35,21 @@ Based on traffic analytics, we support these major language markets:
 - [GPU测试工具](https://www.volumeshader.dev/zh-CN/gpu-test?utm_source=llms-txt) - 显卡性能测试
 - [使用指南](https://www.volumeshader.dev/zh-CN/how-to-use?utm_source=llms-txt) - 完整使用教程
 - [设备兼容性](https://www.volumeshader.dev/zh-CN/devices?utm_source=llms-txt) - GPU基准测试结果
+- [GPU性能排行榜](https://www.volumeshader.dev/zh-CN/leaderboard/balanced/pc?utm_source=llms-txt) - 显卡性能排名
 
 ### Japanese (3.58% of traffic)
 - [日本語ホーム](https://www.volumeshader.dev/ja?utm_source=llms-txt) - 日本語版ホームページ
 - [GPUテスト](https://www.volumeshader.dev/ja/gpu-test?utm_source=llms-txt) - グラフィックス性能テスト
 - [使用方法](https://www.volumeshader.dev/ja/how-to-use?utm_source=llms-txt) - 詳細ガイド
 - [デバイス対応](https://www.volumeshader.dev/ja/devices?utm_source=llms-txt) - GPU性能結果
+- [GPU性能ランキング](https://www.volumeshader.dev/ja/leaderboard/balanced/pc?utm_source=llms-txt) - 性能ランキング
 
 ### Spanish (Mexico/Colombia/Spain markets)
 - [Página Principal](https://www.volumeshader.dev/es?utm_source=llms-txt) - Página principal en español
 - [Prueba GPU](https://www.volumeshader.dev/es/gpu-test?utm_source=llms-txt) - Prueba de rendimiento gráfico
 - [Guía de Uso](https://www.volumeshader.dev/es/how-to-use?utm_source=llms-txt) - Tutorial completo
 - [Compatibilidad](https://www.volumeshader.dev/es/devices?utm_source=llms-txt) - Resultados de benchmark
+- [Clasificación de Rendimiento](https://www.volumeshader.dev/es/leaderboard/balanced/pc?utm_source=llms-txt) - Rankings de GPU
 
 ### Other Languages
 - [Italiano](https://www.volumeshader.dev/it?utm_source=llms-txt) - Pagina principale italiana (2.98% traffic)
@@ -47,18 +58,21 @@ Based on traffic analytics, we support these major language markets:
 - [Português](https://www.volumeshader.dev/pt?utm_source=llms-txt) - Página inicial em português (Brazil 1.46% traffic)
 - [Polski](https://www.volumeshader.dev/pl?utm_source=llms-txt) - Strona główna po polsku (1.46% traffic)
 - [Русский](https://www.volumeshader.dev/ru?utm_source=llms-txt) - Русская домашняя страница (1.92% traffic)
+- [हिन्दी](https://www.volumeshader.dev/hi?utm_source=llms-txt) - हिन्दी होमपेज (Hindi homepage)
 
 ## Technical Information
-- **Technology**: WebGL 1.0, Next.js 14, TypeScript, next-intl (10 languages)
+- **Technology**: WebGL 1.0, Next.js 14, TypeScript, next-intl (11 languages)
 - **Rendering**: Ray marching Mandelbulb fractals
 - **Metrics**: FPS, frame time, GPU detection
 - **Platforms**: Desktop and mobile browsers
 - **Privacy**: All tests run locally, no server-side GPU data storage
-- **i18n**: Full internationalization with language-specific SEO and hreflang
+- **i18n**: Full internationalization with language-specific SEO and hreflang (11 languages including Hindi)
 
 ## Key Features
 - Real-time 3D volume rendering with interactive controls
 - Configurable performance presets (Ultra Low to Very High)
+- Individual sample leaderboards (10 preset/device combinations)
+- Separate rankings for desktop and mobile devices
 - CSV export and social media sharing
 - No installation required - runs in browser
 - Language switcher with automatic detection
@@ -74,7 +88,7 @@ Based on traffic analytics, we support these major language markets:
 - Use Chrome/Edge for best performance
 
 ## SEO & Discovery
-- **Sitemap**: Includes all 10 language versions with hreflang
+- **Sitemap**: Includes all 11 language versions with hreflang
 - **Robots.txt**: AI-crawler friendly policy (allows retrieval, blocks training)
 - **Schema.org**: Localized structured data for each language
 - **Canonical URLs**: Proper cross-language canonical linking
@@ -85,4 +99,4 @@ Based on traffic analytics, we support these major language markets:
 - [Technical Docs](https://www.volumeshader.dev/how-to-use#technical?utm_source=llms-txt) - WebGL implementation details
 
 ---
-Last updated: 2025-09-30 (Added full internationalization with 10 languages and SEO optimization)
+Last updated: 2025-10-25 (Added GPU performance leaderboards with individual sample rankings, 10 preset/device combinations)

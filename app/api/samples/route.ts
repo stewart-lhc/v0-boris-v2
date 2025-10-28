@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import prisma from '@/lib/db/prisma'
 import crypto from 'crypto'
+import { normalizeGpuName } from '@/lib/utils/gpu-utils'
 
 // Validation schema for benchmark sample data (MVP1 PRD-compliant)
 const BenchmarkSampleSchema = z.object({
@@ -63,7 +64,6 @@ const BenchmarkSampleSchema = z.object({
     }),
     timestamp: z.string()
   }),
-  notes: z.string().optional(),
   sessionId: z.string().optional()
 })
 
@@ -85,11 +85,15 @@ function hashIp(ip: string): string {
 async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash: string): Promise<string> {
   const env = data.env || {}
 
+  // Clean GPU names before storing
+  const cleanedAdapterName = env.adapterName ? normalizeGpuName(env.adapterName) : null
+  const cleanedGpu = normalizeGpuName(data.system.gpu)
+
   const sample = await prisma.sample.create({
     data: {
       // Graphics environment (PRD-aligned)
       api: env.api,
-      adapterName: env.adapterName,
+      adapterName: cleanedAdapterName,
       backend: env.backend,
       browserName: env.browser?.split(' ')[0],
       browserVersion: env.browser?.split(' ')[1],
@@ -97,6 +101,18 @@ async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash:
       wgpuFeatures: env.wgpu?.features || null,
       wgpuLimits: env.wgpu?.limits || null,
       glExtensions: env.gl?.extensions || null,
+
+      // WebGPU Adapter Info Details (NEW)
+      wgpuAdapterVendor: env.wgpu?.adapterInfo?.vendor || null,
+      wgpuAdapterArchitecture: env.wgpu?.adapterInfo?.architecture || null,
+      wgpuAdapterDevice: env.wgpu?.adapterInfo?.device || null,
+      wgpuAdapterDescription: env.wgpu?.adapterInfo?.description || null,
+
+      // WebGL Detailed Info (NEW)
+      glUnmaskedVendor: env.gl?.unmaskedVendor || null,
+      glUnmaskedRenderer: env.gl?.unmaskedRenderer || null,
+      glVendor: env.gl?.vendor || null,
+      glRenderer: env.gl?.renderer || null,
 
       // Metrics
       fps: data.metrics.fps,
@@ -114,7 +130,7 @@ async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash:
       presetName: data.config.presetName,
 
       // Legacy system info
-      gpu: data.system.gpu,
+      gpu: cleanedGpu,
       userAgent: data.system.userAgent.substring(0, 200),
       screenWidth: data.system.screen.width,
       screenHeight: data.system.screen.height,
@@ -126,7 +142,6 @@ async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash:
 
       // Privacy & analytics
       ipHash,
-      notes: data.notes,
       sessionId: data.sessionId
     }
   })
@@ -166,15 +181,6 @@ async function getSampleStats(adapterName: string | undefined, gpu: string, fps:
   }
 }
 
-function normalizeGpuName(gpu: string): string {
-  return gpu
-    .replace(/\s*Direct3D.*$/i, '')
-    .replace(/\s*OpenGL.*$/i, '')
-    .replace(/\s*\(.*\).*$/i, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase()
-}
 
 // Rate limiting (simple in-memory implementation)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>()

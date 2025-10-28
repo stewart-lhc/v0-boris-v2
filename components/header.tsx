@@ -15,13 +15,15 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4 flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center space-x-2" title={tCommon('brand')}>
+      <div className="container mx-auto px-4 relative flex h-16 items-center">
+        {/* Left - Logo */}
+        <Link href="/" className="flex items-center space-x-2 z-10" title={tCommon('brand')}>
           <OptimizedLogo priority size="medium" className="h-8 w-8" />
           <span className="text-xl font-bold gradient-text">{tCommon('brand')}</span>
         </Link>
 
-        <nav className="hidden md:flex items-center space-x-6">
+        {/* Center - Navigation (absolute positioned for perfect centering) */}
+        <nav className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center space-x-6">
           <a
             href="/#features"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
@@ -44,18 +46,39 @@ export function Header() {
             {t('howToUse')}
           </Link>
           <Link
+            href="/glossary"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
+            title={t('glossary')}
+          >
+            {t('glossary')}
+            <span className="absolute -top-2 -right-4 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black leading-none">
+              NEW
+            </span>
+          </Link>
+          <Link
             href="/devices"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title={t('devices')}
           >
             {t('devices')}
           </Link>
+          <Link
+            href="/leaderboard"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
+            title={t('leaderboard')}
+          >
+            {t('leaderboard')}
+            <span className="absolute -top-2 -right-4 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black leading-none">
+              NEW
+            </span>
+          </Link>
           <a href="/#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
             {t('faq')}
           </a>
         </nav>
 
-        <div className="flex items-center space-x-4">
+        {/* Right - Language and CTA button */}
+        <div className="flex items-center space-x-4 ml-auto">
           <LanguageSwitcher />
           <Link
             href="/gpu-test"
@@ -80,6 +103,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur">
           <nav className="container mx-auto px-4 py-4 flex flex-col space-y-3">
+            {/* Regular navigation items */}
             <a
               href="/#features"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
@@ -104,6 +128,23 @@ export function Header() {
             >
               {t('howToUse')}
             </Link>
+
+            {/* Glossary with NEW badge */}
+            <div className="relative py-2">
+              <Link
+                href="/glossary"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                onClick={() => setMobileMenuOpen(false)}
+                title={t('glossary')}
+              >
+                {t('glossary')}
+              </Link>
+              <span className="absolute -top-1.5 -right-3.5 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black leading-none">
+                NEW
+              </span>
+            </div>
+
+            {/* Devices */}
             <Link
               href="/devices"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
@@ -112,6 +153,22 @@ export function Header() {
             >
               {t('devices')}
             </Link>
+
+            {/* Leaderboard with NEW badge */}
+            <div className="relative py-2">
+              <Link
+                href="/leaderboard"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                onClick={() => setMobileMenuOpen(false)}
+                title={t('leaderboard')}
+              >
+                {t('leaderboard')}
+              </Link>
+              <span className="absolute -top-1.5 -right-3.5 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black leading-none">
+                NEW
+              </span>
+            </div>
+
             <a
               href="/#faq"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
@@ -120,14 +177,18 @@ export function Header() {
             >
               {t('faq')}
             </a>
-            <Link
-              href="/gpu-test"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 cursor-pointer"
-              onClick={() => setMobileMenuOpen(false)}
-              title={t('startGpuTest')}
-            >
-              {t('startGpuTest')}
-            </Link>
+
+            {/* CTA Button */}
+            <div className="pt-3 border-t border-border/40">
+              <Link
+                href="/gpu-test"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 cursor-pointer w-full"
+                onClick={() => setMobileMenuOpen(false)}
+                title={t('startGpuTest')}
+              >
+                {t('startGpuTest')}
+              </Link>
+            </div>
           </nav>
         </div>
       )}

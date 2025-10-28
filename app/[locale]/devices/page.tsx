@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { getTranslations } from 'next-intl/server'
 import { locales, type Locale } from '@/i18n'
 import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -112,7 +111,6 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
 
   return (
     <>
-      <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
 
@@ -214,6 +212,72 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                   <strong>Note:</strong> {t('desktopGPUs.note')}
                 </p>
               </div>
+
+              {/* External GPU Resources */}
+              <Card className="p-6 mt-6 bg-gradient-to-br from-green-500/5 to-transparent">
+                <h3 className="text-xl font-semibold mb-4">GPU Manufacturer & Technical Resources</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Explore detailed specifications, drivers, and technical documentation from GPU manufacturers
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <a
+                    href="https://www.nvidia.com/en-us/geforce/graphics-cards/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-green-500/10 hover:bg-green-500/20 rounded-lg transition-colors border border-green-500/20"
+                  >
+                    <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">N</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-green-700 text-sm">NVIDIA GeForce</p>
+                      <p className="text-xs text-green-600">RTX & GTX Cards</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.amd.com/en/gaming/graphics"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-red-500/10 hover:bg-red-500/20 rounded-lg transition-colors border border-red-500/20"
+                  >
+                    <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">A</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-red-700 text-sm">AMD Radeon</p>
+                      <p className="text-xs text-red-600">RX Graphics Cards</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.intel.com/content/www/us/en/products/processors/graphics.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-blue-500/10 hover:bg-blue-500/20 rounded-lg transition-colors border border-blue-500/20"
+                  >
+                    <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">I</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-blue-700 text-sm">Intel Arc</p>
+                      <p className="text-xs text-blue-600">Arc Graphics Cards</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.techpowerup.com/gpu-specs/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-purple-500/10 hover:bg-purple-500/20 rounded-lg transition-colors border border-purple-500/20"
+                  >
+                    <div className="w-8 h-8 bg-purple-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">TP</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-purple-700 text-sm">TechPowerUp</p>
+                      <p className="text-xs text-purple-600">GPU Database</p>
+                    </div>
+                  </a>
+                </div>
+              </Card>
             </div>
           </section>
 
@@ -260,6 +324,72 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                   ))}
                 </ul>
               </div>
+
+              {/* External Mobile GPU Resources */}
+              <Card className="p-6 mt-6 bg-gradient-to-br from-orange-500/5 to-transparent">
+                <h3 className="text-xl font-semibold mb-4">Mobile GPU & Chipset Resources</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Detailed specifications and performance data for mobile graphics processors
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <a
+                    href="https://www.qualcomm.com/products/snapdragon/processors"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-red-500/10 hover:bg-red-500/20 rounded-lg transition-colors border border-red-500/20"
+                  >
+                    <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">Q</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-red-700 text-sm">Snapdragon</p>
+                      <p className="text-xs text-red-600">Adreno GPUs</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.mediatek.com/products/smartphones"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-yellow-500/10 hover:bg-yellow-500/20 rounded-lg transition-colors border border-yellow-500/20"
+                  >
+                    <div className="w-8 h-8 bg-yellow-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">M</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-yellow-700 text-sm">MediaTek</p>
+                      <p className="text-xs text-yellow-600">Dimensity & Mali</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://developer.apple.com/metal/Metal-Feature-Set-Tables.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-blue-500/10 hover:bg-blue-500/20 rounded-lg transition-colors border border-blue-500/20"
+                  >
+                    <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">A</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-blue-700 text-sm">Apple GPUs</p>
+                      <p className="text-xs text-blue-600">Metal Features</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.notebookcheck.net/Mobile-Graphics-Cards-Benchmark-List.138637.0.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-green-500/10 hover:bg-green-500/20 rounded-lg transition-colors border border-green-500/20"
+                  >
+                    <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">NB</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-green-700 text-sm">NotebookCheck</p>
+                      <p className="text-xs text-green-600">Mobile Benchmarks</p>
+                    </div>
+                  </a>
+                </div>
+              </Card>
             </div>
           </section>
 

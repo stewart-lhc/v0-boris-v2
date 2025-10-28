@@ -1,4 +1,9 @@
 {
+  "banner": {
+    "message": "🎉 Nuova Funzione! Classifica delle prestazioni GPU ora disponibile",
+    "cta": "Vedi Classifiche",
+    "dismiss": "Chiudi annuncio"
+  },
   "common": {
     "brand": "Volume Shader",
     "tagline": "Test delle Prestazioni BM con Rendering 3D",
@@ -15,7 +20,9 @@
     "features": "Caratteristiche",
     "howItWorks": "Come Funziona",
     "howToUse": "Come Usare",
+    "glossary": "Glossario",
     "devices": "Dispositivi",
+    "leaderboard": "Classifica",
     "faq": "Domande Frequenti",
     "startGpuTest": "Avvia Test GPU"
   },
@@ -194,6 +201,160 @@
     "githubTitle": "Repository GitHub Volume Shader",
     "tagline2": "Test Prestazioni GPU • Compatibile WebGL • Benchmarking Basato su Browser"
   },
+  "glossary": {
+    "pageTitle": "Glossario delle Prestazioni GPU",
+    "pageDescription": "Glossario completo di benchmarking GPU, rendering volumetrico e terminologia di grafica 3D. Impara termini tecnici e concetti relativi a Volume Shader BM e computer grafica.",
+    "relatedTerms": "Termini Correlati",
+    "startBenchmark": "Avvia Benchmark",
+    "learnMore": "Scopri di Più",
+    "categories": {
+      "coreconcepts": {
+        "title": "Concetti Fondamentali",
+        "description": "Concetti fondamentali dietro Volume Shader BM e la tecnologia di rendering volumetrico"
+      },
+      "performancemetrics": {
+        "title": "Metriche delle Prestazioni",
+        "description": "Misurazioni chiave e indicatori utilizzati per valutare le prestazioni GPU"
+      },
+      "technicalterms": {
+        "title": "Termini Tecnici",
+        "description": "Terminologia tecnica e concetti della pipeline di rendering"
+      },
+      "hardwareconcepts": {
+        "title": "Concetti Hardware",
+        "description": "Componenti hardware e concetti di architettura GPU"
+      },
+      "devicetypes": {
+        "title": "Tipi di Dispositivi",
+        "description": "Diversi tipi di hardware grafico e le loro caratteristiche"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "Strumento di benchmark che utilizza ray marching volumetrico WebGL per misurare le prestazioni GPU tramite rendering 3D di fractal in tempo reale.",
+          "related": ["Ray Marching", "WebGL", "Benchmark"]
+        },
+        "volumeRayMarching": {
+          "term": "Ray Marching Volumetrico",
+          "definition": "Tecnica di rendering 3D che traccia raggi attraverso lo spazio matematico per renderizzare oggetti volumetrici, comunemente usata per imaging medico e generazione di fractal.",
+          "related": ["Rendering 3D", "Fractal", "Calcolo GPU"]
+        },
+        "mandelbulbFractal": {
+          "term": "Fractal Mandelbulb",
+          "definition": "Oggetto matematico 3D complesso creato attraverso calcoli iterativi, ideale come caso di test per le capacità di elaborazione parallela della GPU.",
+          "related": ["Fractal", "Rendering Matematico", "Stress Test GPU"]
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Frame al Secondo)",
+          "definition": "Misurazione di quanti frame la tua GPU può renderizzare al secondo. FPS più alti indicano prestazioni migliori, con 60+ FPS considerati fluidi per il rendering in tempo reale.",
+          "related": ["Tempo di Frame", "Utilizzazione GPU", "Prestazioni"]
+        },
+        "frameTime": {
+          "term": "Tempo di Frame",
+          "definition": "Tempo necessario per renderizzare un singolo frame, misurato in millisecondi. Tempi di frame più bassi (sotto 16.6ms) sono necessari per prestazioni fluide a 60 FPS.",
+          "related": ["FPS", "Pipeline di Rendering", "Collo di Bottiglia Prestazionale"]
+        },
+        "gpuUtilization": {
+          "term": "Utilizzazione GPU",
+          "definition": "Percentuale della potenza di elaborazione GPU utilizzata durante il benchmark. Alta utilizzazione indica che il test sta stressando efficacemente la scheda grafica.",
+          "related": ["Monitoraggio Prestazioni", "Efficienza Hardware", "Accuratezza Benchmark"]
+        },
+        "stabilityScore": {
+          "term": "Punteggio di Stabilità",
+          "definition": "Metrica che indica la coerenza delle prestazioni attraverso multiple esecuzioni di test. Maggiore stabilità significa prestazioni GPU più affidabili e prevedibili.",
+          "related": ["Coerenza Prestazioni", "Affidabilità Benchmark", "Thermal Throttling"]
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "API JavaScript per il rendering di grafica 3D nei browser senza plugin. Volume Shader BM utilizza WebGL 2.0 per test GPU avanzati.",
+          "related": ["WebGPU", "Grafica Browser", "Accelerazione Hardware"]
+        },
+        "fragmentShader": {
+          "term": "Fragment Shader",
+          "definition": "Programma GPU che calcola il colore di pixel individuali in una scena 3D. Volume Shader BM stressa i fragment shader con calcoli complessi.",
+          "related": ["Vertex Shader", "Pipeline GPU", "Calcolo Parallelo"]
+        },
+        "kernelIterations": {
+          "term": "Iterazioni del Kernel",
+          "definition": "Numero di cicli di calcolo eseguiti per pixel. Iterazioni più alte creano fractal più dettagliati ma richiedono più potenza di elaborazione GPU.",
+          "related": ["Qualità Rendering", "Impostazioni Prestazioni", "Carico GPU"]
+        },
+        "stepSize": {
+          "term": "Dimensione Passo",
+          "definition": "Incremento di distanza utilizzato nei calcoli di ray marching. Passi più piccoli creano rendering più accurati ma impattano significativamente le prestazioni.",
+          "related": ["Ray Marching", "Precisione Rendering", "Compromesso Prestazioni"]
+        },
+        "resolutionScale": {
+          "term": "Scala Risoluzione",
+          "definition": "Moltiplicatore per la risoluzione di rendering relativa alla dimensione dello schermo. Scale più basse migliorano le prestazioni ma riducono la qualità visiva.",
+          "related": ["Risoluzione Rendering", "Ottimizzazione Prestazioni", "Qualità Visiva"]
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Graphics Processing Unit)",
+          "definition": "Processore specializzato progettato per calcoli grafici paralleli. Le GPU moderne eccellono nei calcoli simultanei necessari per il rendering 3D.",
+          "related": ["Calcolo Parallelo", "Scheda Grafica", "Accelerazione Hardware"]
+        },
+        "vram": {
+          "term": "VRAM (Video RAM)",
+          "definition": "Memoria dedicata alle operazioni grafiche. VRAM sufficiente è necessaria per rendering volumetrico ad alta risoluzione e fractal complessi.",
+          "related": ["Larghezza di Banda Memoria", "Memoria Texture", "Architettura GPU"]
+        },
+        "shaderCores": {
+          "term": "Shader Cores",
+          "definition": "Unità di elaborazione all'interno della GPU che eseguono programmi shader. Più core generalmente significano migliori prestazioni di elaborazione parallela.",
+          "related": ["Architettura GPU", "Elaborazione Parallela", "Unità di Calcolo"]
+        },
+        "thermalThrottling": {
+          "term": "Thermal Throttling",
+          "definition": "Riduzione automatica delle prestazioni GPU quando le temperature diventano troppo alte, proteggendo l'hardware ma potenzialmente influenzando i risultati del benchmark.",
+          "related": ["Gestione Temperatura", "Degradazione Prestazioni", "Sistemi di Raffreddamento"]
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "GPU Desktop",
+          "definition": "Scheda grafica progettata per computer desktop, tipicamente offrendo prestazioni migliori e raffreddamento superiore rispetto alle alternative mobili.",
+          "related": ["GPU Workstation", "Grafica Gaming", "Rendering Professionale"]
+        },
+        "mobileGpu": {
+          "term": "GPU Mobile",
+          "definition": "Processore grafico progettato per laptop e dispositivi mobili, ottimizzato per l'efficienza energetica piuttosto che le prestazioni massime.",
+          "related": ["Grafica Integrata", "Efficienza Energetica", "Calcolo Mobile"]
+        },
+        "integratedGraphics": {
+          "term": "Grafica Integrata",
+          "definition": "GPU incorporata nel processore principale (CPU). Generalmente prestazioni inferiori ma efficiente dal punto di vista energetico, comune nei sistemi di fascia bassa.",
+          "related": ["APU", "System-on-Chip", "Grafica Entry-Level"]
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Continua ad Imparare",
+      "gpuTest": {
+        "title": "Test Benchmark GPU",
+        "description": "Testa la tua scheda grafica con rendering volumetrico in tempo reale",
+        "cta": "Esegui Test"
+      },
+      "howToUse": {
+        "title": "Guida all'Uso",
+        "description": "Tutorial completo per iniziare con Volume Shader BM",
+        "cta": "Vedi Guida"
+      },
+      "devices": {
+        "title": "Classifiche GPU",
+        "description": "Confronta le prestazioni tra diverse schede grafiche",
+        "cta": "Vedi Classifiche"
+      }
+    }
+  },
   "meta": {
     "title": "Volume Shader BM - Test delle Prestazioni GPU",
     "description": "Testa le prestazioni della tua scheda grafica con il nostro benchmark volume shader basato su WebGL. Test di rendering 3D in tempo reale nel tuo browser."
@@ -213,6 +374,24 @@
       "gpuVsCpu": {
         "trigger": "Rendering GPU vs CPU",
         "content": "A differenza del rendering su CPU, che si basa su un'elaborazione sequenziale, il rendering su GPU sfrutta migliaia di core paralleli per calcolare i pixel simultaneamente. Le GPU sono quindi 10-100 volte più veloci per carichi shader come il rendering volumetrico, motivo per cui le applicazioni grafiche moderne si affidano all'accelerazione GPU per ottenere prestazioni in tempo reale."
+      }
+    },
+    "aboutSection": {
+      "title": "Informazioni sul Benchmark Volume Shader BM",
+      "expand": "Clicca per espandere",
+      "collapse": "Clicca per contrarre",
+      "description": "Volume Shader BM (Benchmark) è uno strumento avanzato di test delle prestazioni GPU basato su WebGL che utilizza il ray marching volumetrico 3D in tempo reale per misurare le capacità della tua scheda grafica. A differenza dei benchmark sintetici tradizionali, il nostro test coinvolge calcoli complessi di frattali Mandelbulb che mettono alla prova le unità di elaborazione shader della tua GPU.",
+      "howItWorks": {
+        "title": "Come Funziona il Ray Marching Volumetrico",
+        "description": "Il ray marching volumetrico traccia raggi attraverso lo spazio matematico 3D per renderizzare frattali volumetrici. Ogni pixel sul tuo schermo rappresenta migliaia di calcoli paralleli, testando la capacità della tua GPU di gestire carichi di lavoro shader complessi simili a quelli trovati nei giochi moderni e nelle applicazioni creative."
+      },
+      "whyItMatters": {
+        "title": "Perché è Importante per le Prestazioni del Mondo Reale",
+        "description": "Le prestazioni degli shader volumetrici sono direttamente correlate con i frame rate dei giochi, la velocità di rendering 3D e le capacità di visualizzazione scientifica. Le schede grafiche che eccellono nel ray marching volumetrico hanno tipicamente prestazioni migliori in ray tracing, compute shader e altri carichi di lavoro GPU avanzati."
+      },
+      "understandingResults": {
+        "title": "Comprendere i Tuoi Risultati",
+        "description": "Il benchmark misura FPS (frame al secondo), tempi dei frame e stabilità su diverse impostazioni di qualità. FPS più alti indicano prestazioni migliori, mentre i punteggi di stabilità mostrano coerenza su più esecuzioni di test. Usa questi risultati per confrontare le GPU e ottimizzare le tue impostazioni grafiche."
       }
     },
     "presets": {
@@ -265,6 +444,9 @@
       "json": "JSON",
       "submitData": "Invia dati",
       "submitDataTooltip": "Invia dati anonimi al database della community",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
       "submitting": "Invio in corso..."
     },
     "howToUseSection": {
@@ -360,6 +542,11 @@
       "networkErrorDescription": "Controlla la connessione di rete e riprova",
       "linkCopied": "Link copiato",
       "linkCopiedDescription": "Puoi condividere i tuoi risultati GPU sui social!"
+    },
+    "sustainedBenchmark": {
+      "title": "Vuoi Test Avanzati?",
+      "description": "Prova il nostro benchmark sostenuto per analisi termica dettagliata e metriche professionali.",
+      "cta": "Prova Benchmark Sostenuto →"
     }
   },
   "howToUse": {
@@ -676,6 +863,136 @@
       "description": "Scopri come si comporta la tua scheda grafica con Volume Shader BM",
       "startBenchmark": "Avvia benchmark →",
       "howToUse": "Guida all'uso"
+    }
+  },
+  "leaderboard": {
+    "title": "Classifica GPU Volume Shader",
+    "description": "Confronta le prestazioni delle schede grafiche attraverso migliaia di test di benchmark. Trova la migliore GPU per le tue esigenze.",
+    "presets": {
+      "ultralow": "Molto Basso",
+      "low": "Basso",
+      "balanced": "Bilanciato",
+      "high": "Alto",
+      "veryhigh": "Molto Alto"
+    },
+    "deviceTypes": {
+      "phone": "📱 Mobile",
+      "pc": "💻 Desktop"
+    },
+    "qualityPreset": "Preset Qualità",
+    "deviceType": "Tipo Dispositivo",
+    "loading": "Caricamento classifica...",
+    "retry": "Riprova",
+    "showing": "Mostrando",
+    "of": "di",
+    "gpus": "GPU",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "filters": {
+      "allVendors": "Tutti i Produttori",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Mobile",
+      "other": "Altro",
+      "searchPlaceholder": "Cerca modello GPU...",
+      "vendorFilter": "Filtro Produttore",
+      "searchFilter": "Filtro Ricerca",
+      "last7Days": "Ultimi 7 Giorni",
+      "last30Days": "Ultimi 30 Giorni",
+      "last90Days": "Ultimi 90 Giorni"
+    },
+    "stats": {
+      "totalGpus": "GPU Totali",
+      "uniqueGpuModels": "Modelli GPU unici",
+      "totalTests": "Test Totali",
+      "benchmarkSamples": "Campioni di benchmark",
+      "avgFps": "FPS Medio",
+      "acrossAllGpus": "Su tutte le GPU",
+      "lastUpdate": "Ultimo Aggiornamento",
+      "mostRecentTest": "Test più recente",
+      "minutesAgo": "minuti fa",
+      "hoursAgo": "ore fa",
+      "daysAgo": "giorni fa"
+    },
+    "table": {
+      "rank": "Posizione",
+      "gpuModel": "Modello GPU",
+      "vendor": "Produttore",
+      "avgFps": "FPS Medio",
+      "stability": "Stabilità",
+      "apiSupport": "Supporto API",
+      "tests": "Test",
+      "samples": "campioni",
+      "actions": "Azioni",
+      "noResults": "Nessuna GPU corrisponde ai tuoi filtri. Prova a regolare i criteri di ricerca.",
+      "range": "Intervallo"
+    },
+    "detail": {
+      "close": "Chiudi",
+      "avgFps": "FPS Medio",
+      "maxFps": "FPS Massimo",
+      "p95Fps": "95° Percentile",
+      "stability": "Stabilità",
+      "avgStability": "Stabilità Media",
+      "peak": "Prestazioni di Picco",
+      "byApi": "Per API Grafica",
+      "byBackend": "Per Backend",
+      "byOs": "Per Sistema Operativo",
+      "recentTests": "Test Recenti",
+      "tests": "test",
+      "noData": "Nessun dato disponibile per questa configurazione",
+      "similarGpus": "GPU con Prestazioni Simili",
+      "lastTested": "Ultimo Test",
+      "totalSamples": "Campioni Totali"
+    },
+    "devicePhone": "Mobile",
+    "devicePC": "Desktop",
+    "metaDescription": "Classifiche delle prestazioni GPU per la qualità {preset} su dispositivi {device}. Confronta i punteggi di benchmark e trova la migliore scheda grafica.",
+    "submissions": "invii",
+    "resources": {
+      "title": "Risorse Benchmark e Confronto GPU",
+      "description": "Esplora benchmark GPU completi e specifiche tecniche da fonti affidabili",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "Benchmark GPU"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "Recensioni GPU"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Recensioni Tecniche"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Dati Comunità"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "Classifiche GPU {preset}",
+      "clickToExpand": "Clicca per espandere",
+      "clickToCollapse": "Clicca per ridurre",
+      "welcomeText": "Benvenuto nelle nostre classifiche complete delle prestazioni GPU per impostazioni qualità {preset} su dispositivi {device}.",
+      "whatMakesValuable": "Cosa Rende Queste Classifiche Utili",
+      "understandingResults": "Capire i Risultati",
+      "testingMethodology": "Metodologia di Test",
+      "qualityPreset": "Qualità Preimpostata:",
+      "deviceType": "Tipo Dispositivo:",
+      "totalSubmissions": "Invii Totali",
+      "topFps": "FPS Massimi",
+      "averageFps": "FPS Medi",
+      "topGpu": "GPU Migliore",
+      "loadingRankings": "Caricamento classifiche...",
+      "showingSubmissions": "Mostrati {from} - {to} di {total} invii"
+    },
+    "errors": {
+      "fetchFailed": "Recupero classifica fallito",
+      "loadFailed": "Caricamento classifica fallito",
+      "unknownError": "Errore sconosciuto",
+      "gpuDetailsFailed": "Recupero dettagli GPU fallito"
     }
   }
 }

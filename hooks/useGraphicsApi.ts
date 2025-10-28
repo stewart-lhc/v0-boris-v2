@@ -126,14 +126,57 @@ export function useGraphicsApi(): UseGraphicsApiResult {
       throw new Error('Failed to create WebGPU device');
     }
 
-    // Collect features
-    const features = Array.from(device.features?.values?.() ?? []).map(String);
+    // Collect features - device.features is a Set<string>
+    const features = Array.from(device.features);
 
-    // Collect limits
+    // Collect limits - GPUSupportedLimits requires manual property extraction
     const limits: Record<string, number> = {};
-    const deviceLimits = (device as any).limits ?? {};
-    for (const [key, value] of Object.entries(deviceLimits)) {
-      limits[key] = Number(value as any);
+    if (device.limits) {
+      const limitsObj = device.limits as any;
+
+      // Extract all numeric limit properties
+      // Reference: https://www.w3.org/TR/webgpu/#gpusupportedlimits
+      const limitKeys = [
+        'maxTextureDimension1D',
+        'maxTextureDimension2D',
+        'maxTextureDimension3D',
+        'maxTextureArrayLayers',
+        'maxBindGroups',
+        'maxBindGroupsPlusVertexBuffers',
+        'maxBindingsPerBindGroup',
+        'maxDynamicUniformBuffersPerPipelineLayout',
+        'maxDynamicStorageBuffersPerPipelineLayout',
+        'maxSampledTexturesPerShaderStage',
+        'maxSamplersPerShaderStage',
+        'maxStorageBuffersPerShaderStage',
+        'maxStorageTexturesPerShaderStage',
+        'maxUniformBuffersPerShaderStage',
+        'maxUniformBufferBindingSize',
+        'maxStorageBufferBindingSize',
+        'minUniformBufferOffsetAlignment',
+        'minStorageBufferOffsetAlignment',
+        'maxVertexBuffers',
+        'maxBufferSize',
+        'maxVertexAttributes',
+        'maxVertexBufferArrayStride',
+        'maxInterStageShaderComponents',
+        'maxInterStageShaderVariables',
+        'maxColorAttachments',
+        'maxColorAttachmentBytesPerSample',
+        'maxComputeWorkgroupStorageSize',
+        'maxComputeInvocationsPerWorkgroup',
+        'maxComputeWorkgroupSizeX',
+        'maxComputeWorkgroupSizeY',
+        'maxComputeWorkgroupSizeZ',
+        'maxComputeWorkgroupsPerDimension'
+      ];
+
+      for (const key of limitKeys) {
+        const value = limitsObj[key];
+        if (value !== undefined && value !== null) {
+          limits[key] = Number(value);
+        }
+      }
     }
 
     // Get browser and OS information

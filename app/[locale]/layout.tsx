@@ -7,6 +7,8 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { Toaster } from "@/components/Toaster"
 import { WebVitals } from "@/components/web-vitals"
+import { Header } from "@/components/header"
+import { AnnouncementBanner } from "@/components/announcement-banner"
 import { locales, type Locale } from '@/i18n';
 import { notFound } from 'next/navigation';
 import { GeistSans } from "geist/font/sans"
@@ -243,6 +245,12 @@ export default async function LocaleLayout({
               __html: JSON.stringify(websiteSchema)
             }}
           />
+          {/* Global Header and Announcement Banner */}
+          <Suspense fallback={null}>
+            <Header />
+            <AnnouncementBanner />
+          </Suspense>
+
           <Suspense fallback={null}>
             {children}
           </Suspense>

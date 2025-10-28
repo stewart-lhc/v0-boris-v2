@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { GoogleAd } from "@/components/google-adsense"
 import { Facebook, Twitter, Instagram, Share2, Download, Upload, FileJson } from "lucide-react"
@@ -90,6 +89,13 @@ export default function GPUBenchmarkPage() {
   const [benchmarkStartTime, setBenchmarkStartTime] = useState<number>(0)
   const [currentSnapshot, setCurrentSnapshot] = useState<AdapterSnapshot | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isTechExpanded, setIsTechExpanded] = useState(false)
+  const [sessionId] = useState<string>(() => {
+    // Generate a unique session ID on mount
+    const timestamp = Date.now().toString(36)
+    const random = Math.random().toString(36).substring(2, 9)
+    return `session_${timestamp}_${random}`
+  })
 
   const zoomRef = useRef(1.6)
   const isRunningRef = useRef(false)
@@ -864,7 +870,7 @@ export default function GPUBenchmarkPage() {
           metrics: currentSnapshot.metrics,
           config: currentSnapshot.config,
           system: currentSnapshot.system,
-          notes: currentSnapshot.notes
+          sessionId // Add session ID for tracking related submissions
         })
       })
 
@@ -908,39 +914,66 @@ export default function GPUBenchmarkPage() {
 
   return (
     <>
-      <Header />
       <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
         <div className="container mx-auto px-4 py-8 max-w-7xl">
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold mb-2">{t('pageTitle')}</h1>
-          <div className="max-w-4xl mx-auto">
-            <p className="text-sm text-muted-foreground mb-3">
-              {t('pageDescription')}
-            </p>
+          <div className="mb-8 text-center">
+            <h1 className="text-4xl font-bold mb-2">{t('pageTitle')}</h1>
+            <div className="max-w-4xl mx-auto">
+              <p className="text-sm text-muted-foreground mb-3">
+                {t('pageDescription')}
+              </p>
+            </div>
+          </div>
 
-            <Accordion type="single" collapsible className="bg-muted/50 rounded-lg border border-border">
-              <AccordionItem value="item-1" className="px-3">
-                <AccordionTrigger className="text-xs font-semibold py-3">{t('accordionItems.whatIsBM.trigger')}</AccordionTrigger>
-                <AccordionContent className="text-xs text-muted-foreground">
-                  {t('accordionItems.whatIsBM.content')}
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-2" className="px-3">
-                <AccordionTrigger className="text-xs font-semibold py-3">{t('accordionItems.howItWorks.trigger')}</AccordionTrigger>
-                <AccordionContent className="text-xs text-muted-foreground">
-                  {t('accordionItems.howItWorks.content')}
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="item-3" className="px-3 border-b-0">
-                <AccordionTrigger className="text-xs font-semibold py-3">{t('accordionItems.gpuVsCpu.trigger')}</AccordionTrigger>
-                <AccordionContent className="text-xs text-muted-foreground">
-                  {t('accordionItems.gpuVsCpu.content')}
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
+          {/* Static SEO Content - Collapsible for Better UX */}
+          <div className="mb-6 max-w-4xl mx-auto">
+            <div className="bg-muted/20 rounded-lg border border-border/50">
+              <button
+                onClick={() => setIsTechExpanded(!isTechExpanded)}
+                className="w-full px-4 py-3 text-left flex items-center justify-between hover:bg-muted/30 transition-colors rounded-t-lg"
+              >
+                <span className="text-sm font-medium text-muted-foreground">
+                  🔬 {t('aboutSection.title')}
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {isTechExpanded ? `▲ ${t('aboutSection.collapse')}` : `▼ ${t('aboutSection.expand')}`}
+                </span>
+              </button>
+
+              {isTechExpanded && (
+                <div className="bg-muted/30 px-6 py-4 rounded-b-lg">
+                  <div className="space-y-4 text-muted-foreground text-sm">
+                    <p className="leading-relaxed">
+                      {t('aboutSection.description')}
+                    </p>
+
+                    <div>
+                      <h3 className="text-base font-semibold text-foreground mt-4 mb-2">{t('aboutSection.howItWorks.title')}</h3>
+                      <p className="leading-relaxed">
+                        {t('aboutSection.howItWorks.description')}
+                      </p>
+                    </div>
+
+                    <div>
+                      <h3 className="text-base font-semibold text-foreground mt-4 mb-2">{t('aboutSection.whyItMatters.title')}</h3>
+                      <p className="leading-relaxed">
+                        {t('aboutSection.whyItMatters.description')}
+                      </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground mt-4 mb-2">{t('aboutSection.understandingResults.title')}</h3>
+                    <p className="leading-relaxed">
+                      {t('aboutSection.understandingResults.description')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
+  
         <div className="grid w-full gap-6 mx-auto mb-8 max-w-6xl lg:grid-cols-2">
           <div>
             <Card className="relative w-full p-4 bg-black">
@@ -997,37 +1030,85 @@ export default function GPUBenchmarkPage() {
                     {graphicsError}
                   </div>
                 )}
-              </div>
 
-              <div className="mb-6">
-                <h3 className="text-sm font-medium mb-3">{t('controls.presets')}</h3>
-                <div className="grid grid-cols-3 gap-2">
-                  {PRESETS.map((preset, index) => {
-                    const isReset = preset.nameKey === 'reset'
-                    const isSelected = selectedPreset === index
-
-                    return (
-                      <Button
-                        key={preset.nameKey}
-                        variant={isSelected ? (isReset ? "destructive" : "default") : "outline"}
-                        size="sm"
-                        onClick={() => applyPreset(preset, index)}
-                        className={`text-xs transition-all duration-200 cursor-pointer ${
-                          isReset
-                            ? isSelected
-                              ? "ring-2 ring-destructive ring-offset-2"
-                              : "border-destructive/50 text-destructive hover:!bg-destructive hover:!text-destructive-foreground"
-                            : isSelected
-                              ? "ring-2 ring-primary ring-offset-2"
-                              : "hover:!bg-primary hover:!text-primary-foreground"
-                        }`}
-                      >
-                        {t(`presets.${preset.nameKey}`)}
-                      </Button>
-                    )
-                  })}
+                {/* Export/Submit buttons */}
+                <div className="flex flex-wrap gap-2 w-full">
+                  <Button
+                    onClick={exportResultsCSV}
+                    variant="outline"
+                    size="sm"
+                    className="flex-1 cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200"
+                    disabled={!currentSnapshot}
+                    title={t('exportShare.exportToCSV')}
+                  >
+                    <Download className="h-4 w-4 mr-1" />
+                    {t('exportShare.csv')}
+                  </Button>
+                  <Button
+                    onClick={exportResultsJSON}
+                    variant="outline"
+                    size="sm"
+                    className="flex-1 cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200"
+                    disabled={!currentSnapshot}
+                    title={t('exportShare.exportToJSON')}
+                  >
+                    <FileJson className="h-4 w-4 mr-1" />
+                    {t('exportShare.json')}
+                  </Button>
+                  <Button
+                    onClick={submitToDatabase}
+                    variant="default"
+                    size="sm"
+                    className="flex-1 cursor-pointer hover:!bg-primary/90 transition-all duration-200"
+                    disabled={!currentSnapshot || isSubmitting}
+                    title={t('exportShare.submitDataTooltip')}
+                  >
+                    <Upload className="h-4 w-4 mr-1" />
+                    {isSubmitting ? t('exportShare.submitting') : t('exportShare.submitData')}
+                  </Button>
                 </div>
               </div>
+
+              <Accordion type="single" collapsible className="mb-6">
+                <AccordionItem value="presets" className="border-0">
+                  <AccordionTrigger className="text-sm py-3">
+                    <div className="flex items-center justify-between w-full pr-4">
+                      <span>{t('controls.presets')}</span>
+                      <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">
+                        {t(`presets.${PRESETS[selectedPreset].nameKey}`)}
+                      </span>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <div className="grid grid-cols-3 gap-2 pt-2">
+                      {PRESETS.map((preset, index) => {
+                        const isReset = preset.nameKey === 'reset'
+                        const isSelected = selectedPreset === index
+
+                        return (
+                          <Button
+                            key={preset.nameKey}
+                            variant={isSelected ? (isReset ? "destructive" : "default") : "outline"}
+                            size="sm"
+                            onClick={() => applyPreset(preset, index)}
+                            className={`text-xs transition-all duration-200 cursor-pointer ${
+                              isReset
+                                ? isSelected
+                                  ? "ring-2 ring-destructive ring-offset-2"
+                                  : "border-destructive/50 text-destructive hover:!bg-destructive hover:!text-destructive-foreground"
+                                : isSelected
+                                  ? "ring-2 ring-primary ring-offset-2"
+                                  : "hover:!bg-primary hover:!text-primary-foreground"
+                            }`}
+                          >
+                            {t(`presets.${preset.nameKey}`)}
+                          </Button>
+                        )
+                      })}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
 
               <Accordion type="single" collapsible className="mb-6">
                 <AccordionItem value="advanced" className="border-0">
@@ -1150,80 +1231,48 @@ export default function GPUBenchmarkPage() {
               </div>
 
               <div className="flex flex-wrap gap-2 items-center">
-                <div className="flex gap-2 flex-shrink-0">
+                <div className="flex gap-2 flex-shrink-0 w-full sm:w-auto">
                   <Button
                     variant="outline"
-                    size="icon"
+                    size="sm"
                     onClick={() => shareToSocial('facebook')}
-                    className="cursor-pointer hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:scale-110 transition-all duration-200"
+                    className="flex-1 sm:flex-none cursor-pointer hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:scale-105 transition-all duration-200"
                     title={t('exportShare.shareOnFacebook')}
                   >
-                    <Facebook className="h-4 w-4" />
+                    <Facebook className="h-4 w-4 sm:mr-1" />
+                    <span className="hidden sm:inline">{t('exportShare.facebook')}</span>
                   </Button>
                   <Button
                     variant="outline"
-                    size="icon"
+                    size="sm"
                     onClick={() => shareToSocial('twitter')}
-                    className="cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-110 transition-all duration-200"
+                    className="flex-1 sm:flex-none cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-105 transition-all duration-200"
                     title={t('exportShare.shareOnX')}
                   >
-                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                    <svg className="h-4 w-4 sm:mr-1" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                     </svg>
+                    <span className="hidden sm:inline">X</span>
                   </Button>
                   <Button
                     variant="outline"
-                    size="icon"
+                    size="sm"
                     onClick={() => shareToSocial('instagram')}
-                    className="cursor-pointer hover:scale-110 transition-all duration-200"
+                    className="flex-1 sm:flex-none cursor-pointer hover:scale-105 transition-all duration-200"
                     title={t('exportShare.copyLinkForInstagram')}
                   >
-                    <Instagram className="h-4 w-4" />
+                    <Instagram className="h-4 w-4 sm:mr-1" />
+                    <span className="hidden sm:inline">{t('exportShare.instagram')}</span>
                   </Button>
                   <Button
                     variant="outline"
-                    size="icon"
+                    size="sm"
                     onClick={() => shareToSocial('tiktok')}
-                    className="cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-110 transition-all duration-200"
+                    className="flex-1 sm:flex-none cursor-pointer hover:bg-black hover:text-white hover:border-black hover:scale-105 transition-all duration-200"
                     title={t('exportShare.copyLinkForTikTok')}
                   >
-                    <Share2 className="h-4 w-4" />
-                  </Button>
-                </div>
-
-                <div className="flex flex-wrap gap-2 sm:ml-4">
-                  <Button
-                    onClick={exportResultsCSV}
-                    variant="outline"
-                    size="sm"
-                    className="cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200"
-                    disabled={!currentSnapshot}
-                    title={t('exportShare.exportToCSV')}
-                  >
-                    <Download className="h-4 w-4 mr-1" />
-                    {t('exportShare.csv')}
-                  </Button>
-                  <Button
-                    onClick={exportResultsJSON}
-                    variant="outline"
-                    size="sm"
-                    className="cursor-pointer hover:!bg-accent hover:!text-accent-foreground transition-all duration-200"
-                    disabled={!currentSnapshot}
-                    title={t('exportShare.exportToJSON')}
-                  >
-                    <FileJson className="h-4 w-4 mr-1" />
-                    {t('exportShare.json')}
-                  </Button>
-                  <Button
-                    onClick={submitToDatabase}
-                    variant="default"
-                    size="sm"
-                    className="cursor-pointer hover:!bg-primary/90 transition-all duration-200"
-                    disabled={!currentSnapshot || isSubmitting}
-                    title={t('exportShare.submitDataTooltip')}
-                  >
-                    <Upload className="h-4 w-4 mr-1" />
-                    {isSubmitting ? t('exportShare.submitting') : t('exportShare.submitData')}
+                    <Share2 className="h-4 w-4 sm:mr-1" />
+                    <span className="hidden sm:inline">{t('exportShare.tiktok')}</span>
                   </Button>
                 </div>
               </div>
@@ -1248,7 +1297,64 @@ export default function GPUBenchmarkPage() {
             </Link>
           </Card>
 
+          {/* BM Explanation Sections */}
           <Card className="p-6">
+            <Accordion type="single" collapsible className="space-y-4">
+              <AccordionItem value="what-is-bm" className="border border-border/50 rounded-lg px-4">
+                <AccordionTrigger className="text-sm font-semibold py-3 hover:no-underline">
+                  {t('accordionItems.whatIsBM.trigger')}
+                </AccordionTrigger>
+                <AccordionContent className="text-xs text-muted-foreground pb-4">
+                  {t('accordionItems.whatIsBM.content')}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="how-it-works" className="border border-border/50 rounded-lg px-4">
+                <AccordionTrigger className="text-sm font-semibold py-3 hover:no-underline">
+                  {t('accordionItems.howItWorks.trigger')}
+                </AccordionTrigger>
+                <AccordionContent className="text-xs text-muted-foreground pb-4">
+                  {t('accordionItems.howItWorks.content')}
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="gpu-vs-cpu" className="border border-border/50 rounded-lg px-4">
+                <AccordionTrigger className="text-sm font-semibold py-3 hover:no-underline">
+                  {t('accordionItems.gpuVsCpu.trigger')}
+                </AccordionTrigger>
+                <AccordionContent className="text-xs text-muted-foreground pb-4">
+                  {t('accordionItems.gpuVsCpu.content')}
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </Card>
+
+        </div>
+
+        {/* Results and How It Works - Side by side on desktop */}
+        <div className="grid md:grid-cols-2 gap-6 mb-8 max-w-6xl mx-auto">
+          <Card className="p-6">
+            <h2 className="text-2xl font-semibold mb-4">{t('howBenchmarkWorks.title')}</h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              {t('howBenchmarkWorks.description')}
+            </p>
+            <div className="space-y-4 text-sm">
+              <div>
+                <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.kernelIterations.title')}</h3>
+                <p className="text-muted-foreground">{t('howBenchmarkWorks.kernelIterations.description')}</p>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.stepSize.title')}</h3>
+                <p className="text-muted-foreground">{t('howBenchmarkWorks.stepSize.description')}</p>
+              </div>
+              <div>
+                <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.resolutionScale.title')}</h3>
+                <p className="text-muted-foreground">{t('howBenchmarkWorks.resolutionScale.description')}</p>
+              </div>
+            </div>
+          </Card>
+
+          <Card className="w-full p-6">
             <h2 className="text-2xl font-semibold mb-4">{t('understandingResults.title')}</h2>
             <div className="space-y-3 text-sm">
               <div>
@@ -1267,29 +1373,29 @@ export default function GPUBenchmarkPage() {
             <Link href="/devices" className="mt-4 inline-block" title={t('understandingResults.compareResults')}>
               <Button variant="outline" size="sm">{t('understandingResults.compareResults')}</Button>
             </Link>
+
+            {/* Sustained Benchmark Promotion - Always Visible */}
+            <div className="mt-6 p-4 bg-muted/30 rounded-lg border border-border/50">
+              <div className="text-center">
+                <h3 className="text-lg font-semibold mb-2 text-primary">{t('sustainedBenchmark.title')}</h3>
+                <p className="text-sm text-muted-foreground mb-4">{t('sustainedBenchmark.description')}</p>
+                <a
+                  href="https://volumeshader-bm.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground rounded-md transition-colors text-sm font-medium"
+                >
+                  {t('sustainedBenchmark.cta')}
+                  <svg className="w-4 h-4 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 13v6a2 2 0 012-2h-2a2 2 0 01-2z" />
+                    <path d="m2 13 5.414v-1.172a2 2 0 01-2h2a2 2 0 01 2z" />
+                    <path d="m13 13-5.414 1.172a2 2 0 01 2v2a2 2 0 01 2z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </Card>
         </div>
-
-        <Card className="w-full p-6 mb-8 mx-auto max-w-6xl">
-          <h2 className="text-2xl font-semibold mb-4">{t('howBenchmarkWorks.title')}</h2>
-          <p className="text-sm text-muted-foreground mb-4">
-            {t('howBenchmarkWorks.description')}
-          </p>
-          <div className="grid md:grid-cols-3 gap-4 text-sm">
-            <div>
-              <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.kernelIterations.title')}</h3>
-              <p className="text-muted-foreground">{t('howBenchmarkWorks.kernelIterations.description')}</p>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.stepSize.title')}</h3>
-              <p className="text-muted-foreground">{t('howBenchmarkWorks.stepSize.description')}</p>
-            </div>
-            <div>
-              <h3 className="font-semibold mb-2">{t('howBenchmarkWorks.resolutionScale.title')}</h3>
-              <p className="text-muted-foreground">{t('howBenchmarkWorks.resolutionScale.description')}</p>
-            </div>
-          </div>
-        </Card>
 
         <Card className="w-full p-6 mb-8 mx-auto max-w-6xl">
           <h2 className="text-2xl font-semibold mb-4">{t('dataCollection.title')}</h2>
@@ -1321,14 +1427,14 @@ export default function GPUBenchmarkPage() {
           </div>
         </Card>
 
-        <Card className="w-full p-6 mx-auto max-w-6xl">
-          <h2 className="text-2xl font-semibold mb-4">{t('importantNotes.title')}</h2>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            {t.raw('importantNotes.items').map((item: string, index: number) => (
-              <li key={index}>• {item}</li>
-            ))}
-          </ul>
-        </Card>
+          <Card className="w-full p-6 mx-auto max-w-6xl">
+            <h2 className="text-2xl font-semibold mb-4">{t('importantNotes.title')}</h2>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              {t.raw('importantNotes.items').map((item: string, index: number) => (
+                <li key={index}>• {item}</li>
+              ))}
+            </ul>
+          </Card>
         </div>
       </div>
 

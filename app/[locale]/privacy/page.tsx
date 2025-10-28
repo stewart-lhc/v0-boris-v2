@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { locales, type Locale } from '@/i18n'
 import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { GoogleAd } from "@/components/google-adsense"
@@ -56,7 +55,6 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 export default function PrivacyPage() {
   return (
     <>
-      <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
 

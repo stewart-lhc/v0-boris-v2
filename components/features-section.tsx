@@ -39,6 +39,39 @@ export function FeaturesSection() {
             )
           })}
         </div>
+
+        {/* External GPU Technology Resources */}
+        <div className="mt-12 text-center">
+          <p className="text-sm text-muted-foreground mb-4">
+            Explore GPU technologies and documentation from industry leaders
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 text-xs">
+            <a
+              href="https://www.nvidia.com/content/geforce-geforce/cuda-zone.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-3 py-1.5 bg-green-500/10 hover:bg-green-500/20 rounded-md transition-colors text-green-600 hover:text-green-700 border border-green-500/20"
+            >
+              NVIDIA CUDA
+            </a>
+            <a
+              href="https://gpuopen.com/learn/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 rounded-md transition-colors text-red-600 hover:text-red-700 border border-red-500/20"
+            >
+              AMD GPUOpen
+            </a>
+            <a
+              href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-graphics-technologies.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 rounded-md transition-colors text-blue-600 hover:text-blue-700 border border-blue-500/20"
+            >
+              Intel Graphics
+            </a>
+          </div>
+        </div>
       </SectionContainer>
     </Section>
   )

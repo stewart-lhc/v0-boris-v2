@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { getTranslations } from 'next-intl/server'
 import { locales, type Locale } from '@/i18n'
 import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
-import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { CheckCircle2, Zap, Settings, Download, AlertCircle } from "lucide-react"
@@ -62,7 +61,6 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
 
   return (
     <>
-      <Header />
       <main className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-12">
 
@@ -234,6 +232,58 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                 </ol>
               </Card>
 
+              {/* External GPU Driver Resources */}
+              <Card className="p-6 bg-gradient-to-br from-blue-500/5 to-transparent">
+                <h3 className="text-xl font-semibold mb-4">GPU Driver & Performance Resources</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Keep your graphics drivers up to date for the best performance and compatibility
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <a
+                    href="https://www.nvidia.com/drivers/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-green-500/10 hover:bg-green-500/20 rounded-lg transition-colors border border-green-500/20"
+                  >
+                    <div className="w-8 h-8 bg-green-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">N</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-green-700">NVIDIA Drivers</p>
+                      <p className="text-xs text-green-600">GeForce & RTX GPUs</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.amd.com/en/support"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-red-500/10 hover:bg-red-500/20 rounded-lg transition-colors border border-red-500/20"
+                  >
+                    <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">A</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-red-700">AMD Drivers</p>
+                      <p className="text-xs text-red-600">Radeon & RX GPUs</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://www.intel.com/content/www/us/en/download-center/home.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-blue-500/10 hover:bg-blue-500/20 rounded-lg transition-colors border border-blue-500/20"
+                  >
+                    <div className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">I</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-blue-700">Intel Drivers</p>
+                      <p className="text-xs text-blue-600">Arc & Integrated GPUs</p>
+                    </div>
+                  </a>
+                </div>
+              </Card>
+
               {/* Mobile Optimization */}
               <Card className="p-6 bg-gradient-to-br from-primary/5 to-transparent">
                 <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
@@ -270,6 +320,44 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                   </Card>
                 ))}
               </div>
+
+              {/* Browser Compatibility Resources */}
+              <Card className="p-6 mt-8 bg-gradient-to-br from-orange-500/5 to-transparent">
+                <h3 className="text-xl font-semibold mb-4">Browser Compatibility & WebGL Support</h3>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Ensure your browser supports WebGL and has hardware acceleration enabled
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <a
+                    href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API#browser_compatibility"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-orange-500/10 hover:bg-orange-500/20 rounded-lg transition-colors border border-orange-500/20"
+                  >
+                    <div className="w-8 h-8 bg-orange-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">MDN</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-orange-700">WebGL Compatibility</p>
+                      <p className="text-xs text-orange-600">Browser support table</p>
+                    </div>
+                  </a>
+                  <a
+                    href="https://webglreport.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-4 bg-purple-500/10 hover:bg-purple-500/20 rounded-lg transition-colors border border-purple-500/20"
+                  >
+                    <div className="w-8 h-8 bg-purple-500 rounded flex items-center justify-center">
+                      <span className="text-white font-bold text-xs">W</span>
+                    </div>
+                    <div>
+                      <p className="font-semibold text-purple-700">WebGL Report</p>
+                      <p className="text-xs text-purple-600">Test your WebGL support</p>
+                    </div>
+                  </a>
+                </div>
+              </Card>
             </div>
           </section>
 

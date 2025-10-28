@@ -10,8 +10,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border/40 py-12">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between gap-8 mb-8">
-          <div className="flex flex-col gap-4">
+        <div className="flex flex-col md:flex-row md:justify-start gap-8 mb-8">
+          <div className="flex flex-col gap-4 md:w-1/3">
             <div className="flex items-center space-x-2">
               <OptimizedLogo size="small" className="h-6 w-6" />
               <span className="font-semibold gradient-text">{common('brand')}</span>
@@ -21,7 +21,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:w-2/3">
             <div>
               <h3 className="font-semibold mb-3 text-sm">{t('product')}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
@@ -61,6 +61,34 @@ export function Footer() {
                     {t('faq')}
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                    title="MDN WebGL Documentation"
+                  >
+                    <span>WebGL Docs</span>
+                    <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://webglfundamentals.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                    title="WebGL Fundamentals Tutorial"
+                  >
+                    <span>WebGL Tutorials</span>
+                    <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
+                    </svg>
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -80,6 +108,48 @@ export function Footer() {
                 <li>
                   <a href="https://github.com/stewart-lhc/v0-volume-shader-clone" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" title={t('githubTitle')}>
                     {t('github')}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://volumeshader-bm.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                    title="Professional Volume Benchmark"
+                  >
+                    <span>Professional Volume Benchmark</span>
+                    <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M13 2L3 7v7a1 1 0-1h-1z M13 5l0 11v11a1 1 0 1-1h-1z"/>
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.reddit.com/r/webgl/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                    title="WebGL Reddit Community"
+                  >
+                    <span>WebGL Reddit</span>
+                    <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://discourse.threejs.org/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-foreground transition-colors flex items-center gap-1"
+                    title="Three.js Community Forum"
+                  >
+                    <span>3D Graphics Forum</span>
+                    <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
+                      <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
+                    </svg>
                   </a>
                 </li>
               </ul>

@@ -1,4 +1,9 @@
 {
+  "banner": {
+    "message": "🎉 新機能リリース！GPUパフォーマンスリーダーボードが公開されました",
+    "cta": "ランキングを見る",
+    "dismiss": "お知らせを閉じる"
+  },
   "common": {
     "brand": "ボリュームシェーダー",
     "tagline": "BM パフォーマンステスト with 3Dレンダリング",
@@ -15,7 +20,9 @@
     "features": "機能",
     "howItWorks": "動作原理",
     "howToUse": "使用方法",
+    "glossary": "用語集",
     "devices": "対応デバイス",
+    "leaderboard": "リーダーボード",
     "faq": "よくある質問",
     "startGpuTest": "GPUテスト開始"
   },
@@ -194,9 +201,163 @@
     "githubTitle": "ボリュームシェーダーGitHubリポジトリ",
     "tagline2": "GPUパフォーマンステスト • WebGL互換 • ブラウザベースのベンチマーク"
   },
+  "glossary": {
+    "pageTitle": "GPUパフォーマンス用語集",
+    "pageDescription": "GPUベンチマーク、ボリュームレンダリング、3Dグラフィックス用語の包括的な用語集。Volume Shader BMとコンピューターグラフィックス関連の技術用語と概念を学びましょう。",
+    "relatedTerms": "関連用語",
+    "startBenchmark": "ベンチマーク開始",
+    "learnMore": "詳細を見る",
+    "categories": {
+      "coreconcepts": {
+        "title": "コアコンセプト",
+        "description": "Volume Shader BMとボリュームレンダリング技術の背後にある基本概念"
+      },
+      "performancemetrics": {
+        "title": "パフォーマンス指標",
+        "description": "GPUパフォーマンスを評価するための重要な測定指標"
+      },
+      "technicalterms": {
+        "title": "技術用語",
+        "description": "技術用語とレンダリングパイプラインの概念"
+      },
+      "hardwareconcepts": {
+        "title": "ハードウェアコンセプト",
+        "description": "ハードウェアコンポーネントとGPUアーキテクチャの概念"
+      },
+      "devicetypes": {
+        "title": "デバイスタイプ",
+        "description": "さまざまなタイプのグラフィックスハードウェアとその特性"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "WebGLボリュームレイマーチングを使用してリアルタイム3DフラクタルレンダリングでGPUパフォーマンスを測定するベンチマークツール。",
+          "related": ["レイマーチング", "WebGL", "ベンチマーク"]
+        },
+        "volumeRayMarching": {
+          "term": "ボリュームレイマーチング",
+          "definition": "数学空間で光線を追跡してボリュームオブジェクトをレンダリングする3Dレンダリング技術。主に医用画像やフラクタル生成に使用されます。",
+          "related": ["3Dレンダリング", "フラクタル", "GPUコンピューティング"]
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulbフラクタル",
+          "definition": "反復計算で作成される複雑な3D数学オブジェクト。GPU並列処理能力の理想的なテストケースとなります。",
+          "related": ["フラクタル", "数学的レンダリング", "GPUストレステスト"]
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS（フレーム毎秒）",
+          "definition": "GPUが1秒間にレンダリングできるフレーム数の測定。より高いFPSはより良い性能を示し、60+ FPSはリアルタイムレンダリングでスムーズとみなされます。",
+          "related": ["フレームタイム", "GPU使用率", "パフォーマンス"]
+        },
+        "frameTime": {
+          "term": "フレームタイム",
+          "definition": "単一フレームをレンダリングするのにかかる時間（ミリ秒）。より低いフレームタイム（16.6ms以下）が60 FPSのスムーズなパフォーマンスに必要です。",
+          "related": ["FPS", "レンダリングパイプライン", "パフォーマンスボトルネック"]
+        },
+        "gpuUtilization": {
+          "term": "GPU使用率",
+          "definition": "ベンチマーク中にGPU処理能力が使用されている割合。高い使用率はテストがグラフィックカードを効果的にストレステストしていることを示します。",
+          "related": ["パフォーマンス監視", "ハードウェア効率", "ベンチマーク精度"]
+        },
+        "stabilityScore": {
+          "term": "安定性スコア",
+          "definition": "複数のテスト実行におけるパフォーマンスの一貫性を示す指標。より高い安定性はより信頼性が高く予測可能なGPUパフォーマンスを意味します。",
+          "related": ["パフォーマンス一貫性", "ベンチマーク信頼性", "熱スロットリング"]
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL（Webグラフィックスライブラリ）",
+          "definition": "プラグインなしでブラウザで3DグラフィックスをレンダリングするためのJavaScript API。Volume Shader BMは高度なGPUテストのためにWebGL 2.0を使用します。",
+          "related": ["WebGPU", "ブラウザグラフィックス", "ハードウェアアクセラレーション"]
+        },
+        "fragmentShader": {
+          "term": "フラグメントシェーダー",
+          "definition": "3Dシーンで個々のピクセルの色を計算するGPUプログラム。Volume Shader BMは複雑な計算でフラグメントシェーダーにストレスをかけます。",
+          "related": ["頂点シェーダー", "GPUパイプライン", "並列コンピューティング"]
+        },
+        "kernelIterations": {
+          "term": "カーネル反復",
+          "definition": "ピクセルごとに実行される計算ループの数。より高い反復はより詳細なフラクタルを作成しますが、より多くのGPU処理能力を必要とします。",
+          "related": ["レンダリング品質", "パフォーマンス設定", "GPU負荷"]
+        },
+        "stepSize": {
+          "term": "ステップサイズ",
+          "definition": "レイマーチング計算で使用される距離増分。より小さいステップはより正確なレンダリングを作成しますが、パフォーマンスに大幅な影響を与えます。",
+          "related": ["レイマーチング", "レンダリング精度", "パフォーマンストレードオフ"]
+        },
+        "resolutionScale": {
+          "term": "解像度スケール",
+          "definition": "画面サイズに対するレンダリング解像度の乗数。より低いスケールはパフォーマンスを向上させますが、視覚的品質を低下させます。",
+          "related": ["レンダリング解像度", "パフォーマンス最適化", "視覚的品質"]
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU（グラフィックス処理ユニット）",
+          "definition": "並列グラフィックス計算用に設計された専門プロセッサ。現代のGPUは3Dレンダリングに必要な同時計算に優れています。",
+          "related": ["並列コンピューティング", "グラフィックカード", "ハードウェアアクセラレーション"]
+        },
+        "vram": {
+          "term": "VRAM（ビデオRAM）",
+          "definition": "グラフィックス操作専用のメモリ。高解像度ボリュームレンダリングと複雑なフラクタルには十分なVRAMが必要です。",
+          "related": ["メモリ帯域幅", "テクスチャメモリ", "GPUアーキテクチャ"]
+        },
+        "shaderCores": {
+          "term": "シェーダーコア",
+          "definition": "GPU内でシェーダープログラムを実行する処理ユニット。より多くのコアは一般的により良い並列処理性能を意味します。",
+          "related": ["GPUアーキテクチャ", "並列処理", "計算ユニット"]
+        },
+        "thermalThrottling": {
+          "term": "熱スロットリング",
+          "definition": "温度が高くなりすぎたときにGPUパフォーマンスを自動的に低下させる機能。ハードウェアを保護しますが、ベンチマーク結果に影響を与える可能性があります。",
+          "related": ["温度管理", "パフォーマンス低下", "冷却システム"]
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "デスクトップGPU",
+          "definition": "デスクトップコンピュータ用に設計されたグラフィックカード。通常、モバイル代替品よりも高い性能とより良い冷却を提供します。",
+          "related": ["ワークステーションGPU", "ゲームグラフィックス", "プロフェッショナルレンダリング"]
+        },
+        "mobileGpu": {
+          "term": "モバイルGPU",
+          "definition": "ラップトップとモバイルデバイス用に設計されたグラフィックスプロセッサ。最大性能よりも電力効率を最適化しています。",
+          "related": ["統合グラフィックス", "電力効率", "モバイルコンピューティング"]
+        },
+        "integratedGraphics": {
+          "term": "統合グラフィックス",
+          "definition": "メインプロセッサ（CPU）に内蔵されたGPU。一般的に性能は低いですが電力効率が高く、予算システムで一般的です。",
+          "related": ["APU", "システムオンチップ", "エントリーレベルグラフィックス"]
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "学習を続ける",
+      "gpuTest": {
+        "title": "GPUベンチマークテスト",
+        "description": "リアルタイムボリュームレンダリングでグラフィックカードをテスト",
+        "cta": "テスト実行"
+      },
+      "howToUse": {
+        "title": "使用ガイド",
+        "description": "Volume Shader BMを始めるための完全チュートリアル",
+        "cta": "ガイドを見る"
+      },
+      "devices": {
+        "title": "GPUランキング",
+        "description": "さまざまなグラフィックカードのパフォーマンスを比較",
+        "cta": "ランキングを見る"
+      }
+    }
+  },
   "meta": {
     "title": "ボリュームシェーダー BM - GPUパフォーマンステスト",
-    "description": "WebGLベースのボリュームシェーダーベンチマークでグラフィックカードのパフォーマンスをテストします。ブラウザでリアルタイム3Dレンダリングテスト。"
+    "description": "WebGLベースのボリュームシェーダーベンチマークでグラフィックカードのパフォーマンスをテストします。ブラウザでリアルタイム3Dレンダリングテストを実行、ダウンロード不要で本格的なGPUベンチマークが可能。詳細なFPSデータと性能分析を提供します。"
   },
   "gpuTest": {
     "pageTitle": "ボリュームシェーダーGPUベンチマーク",
@@ -213,6 +374,24 @@
       "gpuVsCpu": {
         "trigger": "GPU vs CPUレンダリング",
         "content": "順次処理を使用するCPUレンダリングとは異なり、GPUレンダリングは数千の並列コアを活用してピクセルを同時に計算します。これにより、GPUはボリュームレンダリングなどのシェーダーベースのワークロードでCPUより10〜100倍高速になり、現代のグラフィックスアプリケーションがリアルタイムパフォーマンスのためにGPUアクセラレーションに依存する理由です。"
+      }
+    },
+    "aboutSection": {
+      "title": "ボリュームシェーダー BM ベンチマークについて",
+      "expand": "クリックして展開",
+      "collapse": "クリックして折りたたむ",
+      "description": "ボリュームシェーダー BM（ベンチマーク）は、リアルタイム3Dボリュームレイマーチングを使用してグラフィックカードの能力を測定する、高度なWebGLベースのGPU性能テストツールです。従来の合成ベンチマークとは異なり、私たちのテストは複雑なMandelbulbフラクタル計算を含み、GPUのシェーダー処理ユニットにストレステストを行います。",
+      "howItWorks": {
+        "title": "ボリュームレイマーチングの動作原理",
+        "description": "ボリュームレイマーチングは、3D数学空間を通過する光線を追跡することでボリュームフラクタルをレンダリングします。画面上の各ピクセルは数千の並列計算を表し、現代のゲームやクリエイティブアプリケーションで見られるような複雑なシェーダーワークロードを処理するGPUの能力をテストします。"
+      },
+      "whyItMatters": {
+        "title": "これが実世界のパフォーマンスで重要な理由",
+        "description": "ボリュームシェーダーの性能は、ゲームのフレームレート、3Dレンダリング速度、科学的可視化能力と直接相関します。ボリュームレイマーチングで優れた性能を発揮するグラフィックカードは、通常、レイトレーシング、コンピュートシェーダー、その他の高度なGPUワークロードでも優れた性能を示します。"
+      },
+      "understandingResults": {
+        "title": "結果の理解",
+        "description": "ベンチマークはFPS（フレーム毎秒）、フレーム時間、異なる品質プリセットでの安定性を測定します。より高いFPSはより良い性能を示し、安定性スコアは複数のテスト実行での一貫性を示します。これらの結果を使用してGPUを比較し、グラフィック設定を最適化してください。"
       }
     },
     "presets": {
@@ -265,6 +444,9 @@
       "json": "JSON",
       "submitData": "データを送信",
       "submitDataTooltip": "コミュニティデータベースに匿名データを送信",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
       "submitting": "送信中..."
     },
     "howToUseSection": {
@@ -313,6 +495,7 @@
     "dataCollection": {
       "title": "データ収集とプライバシー",
       "intro": "匿名データ収集：ベンチマークデータを送信すると、GPUの互換性とコミュニティのパフォーマンスインサイトの改善を支援するために、匿名のパフォーマンスメトリクスとシステム情報のみを収集します。",
+      "sustainedBenchmark": "詳細な熱分析と専門指標については、弊社の持続性ベンチマークテストをお試しください：volumeshader-bm.com",
       "dataWeCollect": {
         "title": "収集するデータ",
         "items": [
@@ -360,6 +543,11 @@
       "networkErrorDescription": "ネットワーク接続を確認して再試行してください",
       "linkCopied": "リンクをコピーしました",
       "linkCopiedDescription": "ソーシャルプラットフォームでGPUベンチマーク結果を共有できます！"
+    },
+    "sustainedBenchmark": {
+      "title": "高度なテストをお求めですか？",
+      "description": "詳細な熱分析とプロフェッショナルメトリクスについては、持続性ベンチマークテストをお試しください。",
+      "cta": "持続性ベンチマークを試す →"
     }
   },
   "howToUse": {
@@ -676,6 +864,141 @@
       "description": "Volume Shader BM でグラフィックカードのパフォーマンスを確認しましょう",
       "startBenchmark": "ベンチマーク開始 →",
       "howToUse": "使用方法ガイド"
+    }
+  },
+  "leaderboard": {
+    "title": "Volume Shader GPUリーダーボード",
+    "description": "数千のベンチマークテストからグラフィックカードのパフォーマンスを比較。ニーズに最適なGPUを見つけましょう。",
+    "presets": {
+      "ultralow": "超低",
+      "low": "低",
+      "balanced": "バランス",
+      "high": "高",
+      "veryhigh": "超高"
+    },
+    "deviceTypes": {
+      "phone": "📱 モバイル",
+      "pc": "💻 デスクトップ"
+    },
+    "qualityPreset": "品質プリセット",
+    "deviceType": "デバイスタイプ",
+    "aboutContent": {
+      "whatMakesValuable": "理論性能をテストする合成ベンチマークとは異なり、Volume Shader BMは実際のWebGLボリュームレイマーチングを使用してリアルなグラフィックカード能力を測定します。私たちの{preset}品質プリセットは、複雑な3Dフラクタルレンダリングでシェーダー性能を具体的にテストし、ゲームやクリエイティブなワークロードに関する洞察を提供します。",
+      "understandingResults": "より高いFPS（1秒あたりのフレーム数）は、ボリュームレンダリングワークロードでより良い性能を示します。ランキングは複数のテスト実行の平均性能を表示し、安定性スコアは一貫性を示します。これらのランキングを使用してGPUを比較し、特定のニーズに基づいて情報に基づいた購入決定を下してください。",
+      "testingMethodology": "各スコアは、一貫した{preset}設定での標準化されたVolume Shader BMテストの平均フレームレートを表します。結果は品質でフィルタリングされ、毎日新しい投稿で更新され、利用可能な最新かつ最も正確なGPU性能データを確保します。"
+    },
+    "loading": "リーダーボード読み込み中...",
+    "retry": "再試行",
+    "showing": "表示中",
+    "of": "/",
+    "gpus": "GPU",
+    "previous": "前へ",
+    "next": "次へ",
+    "filters": {
+      "allVendors": "すべてのベンダー",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/モバイル",
+      "other": "その他",
+      "searchPlaceholder": "GPUモデルを検索...",
+      "vendorFilter": "ベンダーフィルター",
+      "searchFilter": "検索フィルター",
+      "last7Days": "過去7日間",
+      "last30Days": "過去30日間",
+      "last90Days": "過去90日間"
+    },
+    "stats": {
+      "totalGpus": "GPU総数",
+      "uniqueGpuModels": "ユニークGPUモデル",
+      "totalTests": "テスト総数",
+      "benchmarkSamples": "ベンチマークサンプル",
+      "avgFps": "平均FPS",
+      "acrossAllGpus": "全GPU",
+      "lastUpdate": "最終更新",
+      "mostRecentTest": "最新テスト",
+      "minutesAgo": "分前",
+      "hoursAgo": "時間前",
+      "daysAgo": "日前"
+    },
+    "table": {
+      "rank": "順位",
+      "gpuModel": "GPUモデル",
+      "vendor": "ベンダー",
+      "avgFps": "平均FPS",
+      "stability": "安定性",
+      "apiSupport": "APIサポート",
+      "tests": "テスト",
+      "samples": "サンプル",
+      "actions": "アクション",
+      "noResults": "フィルター条件に一致するGPUがありません。検索条件を調整してください。",
+      "range": "範囲"
+    },
+    "detail": {
+      "close": "閉じる",
+      "avgFps": "平均FPS",
+      "maxFps": "最大FPS",
+      "p95Fps": "95パーセンタイル",
+      "stability": "安定性",
+      "avgStability": "平均安定性",
+      "peak": "ピーク性能",
+      "byApi": "グラフィックスAPI別",
+      "byBackend": "バックエンド別",
+      "byOs": "オペレーティングシステム別",
+      "recentTests": "最近のテスト",
+      "tests": "テスト",
+      "noData": "この構成では利用可能なデータがありません",
+      "similarGpus": "類似性能GPU",
+      "lastTested": "最終テスト",
+      "totalSamples": "総サンプル数"
+    },
+    "devicePhone": "モバイル",
+    "devicePC": "デスクトップ",
+    "metaDescription": "{device}デバイスの{preset}品質GPU性能ランキング。ベンチマークスコアを比較し、最適なグラフィックスカードを見つけましょう。",
+    "submissions": "提出",
+    "resources": {
+      "title": "GPUベンチマーク・比較リソース",
+      "description": "信頼できるソースからの包括的なGPUベンチマークと技術仕様を探索",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "GPUベンチマーク"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "GPUレビュー"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "技術レビュー"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "コミュニティデータ"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "{preset} GPUランキングについて",
+      "clickToExpand": "クリックして展開",
+      "clickToCollapse": "クリックして折りたたみ",
+      "welcomeText": "{device}デバイスでの{preset}品質設定の包括的なGPU性能ランキングへようこそ。",
+      "whatMakesValuable": "これらのランキングが価値のある理由",
+      "understandingResults": "結果の理解",
+      "testingMethodology": "テスト方法論",
+      "qualityPreset": "品質プリセット：",
+      "deviceType": "デバイスタイプ：",
+      "totalSubmissions": "総提出数",
+      "topFps": "最高FPS",
+      "averageFps": "平均FPS",
+      "topGpu": "トップGPU",
+      "loadingRankings": "ランキングを読み込み中...",
+      "showingSubmissions": "{total}件中{from}〜{to}件を表示"
+    },
+    "errors": {
+      "fetchFailed": "ランキングの取得に失敗しました",
+      "loadFailed": "ランキングの読み込みに失敗しました",
+      "unknownError": "不明なエラー",
+      "gpuDetailsFailed": "GPU詳細の取得に失敗しました"
     }
   }
 }

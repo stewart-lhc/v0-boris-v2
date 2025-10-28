@@ -13,6 +13,7 @@ export const locales = [
   'pt',    // 葡萄牙文 - 巴西 1.46%
   'pl',    // 波兰文 - 1.46%
   'ru',    // 俄文 - 1.92%
+  'hi',    // 印地文 - 印度市场新增
 ] as const;
 
 export type Locale = typeof locales[number];

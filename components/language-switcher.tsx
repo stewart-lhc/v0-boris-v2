@@ -15,17 +15,18 @@ import {
 import { locales, type Locale } from '@/i18n'
 
 // 语言显示名称映射
-const languageNames: Record<Locale, { native: string; english: string; flag: string }> = {
-  'en': { native: 'English', english: 'English', flag: '🇺🇸' },
-  'zh-CN': { native: '简体中文', english: 'Chinese (Simplified)', flag: '🇨🇳' },
-  'ja': { native: '日本語', english: 'Japanese', flag: '🇯🇵' },
-  'es': { native: 'Español', english: 'Spanish', flag: '🇪🇸' },
-  'it': { native: 'Italiano', english: 'Italian', flag: '🇮🇹' },
-  'de': { native: 'Deutsch', english: 'German', flag: '🇩🇪' },
-  'fr': { native: 'Français', english: 'French', flag: '🇫🇷' },
-  'pt': { native: 'Português', english: 'Portuguese', flag: '🇧🇷' },
-  'pl': { native: 'Polski', english: 'Polish', flag: '🇵🇱' },
-  'ru': { native: 'Русский', english: 'Russian', flag: '🇷🇺' },
+const languageNames: Record<Locale, { native: string; english: string; flag: string; short: string }> = {
+  'en': { native: 'English', english: 'English', flag: '🇺🇸', short: 'EN' },
+  'zh-CN': { native: '简体中文', english: 'Chinese (Simplified)', flag: '🇨🇳', short: 'CN' },
+  'ja': { native: '日本語', english: 'Japanese', flag: '🇯🇵', short: 'JP' },
+  'es': { native: 'Español', english: 'Spanish', flag: '🇪🇸', short: 'ES' },
+  'it': { native: 'Italiano', english: 'Italian', flag: '🇮🇹', short: 'IT' },
+  'de': { native: 'Deutsch', english: 'German', flag: '🇩🇪', short: 'DE' },
+  'fr': { native: 'Français', english: 'French', flag: '🇫🇷', short: 'FR' },
+  'pt': { native: 'Português', english: 'Portuguese', flag: '🇧🇷', short: 'PT' },
+  'pl': { native: 'Polski', english: 'Polish', flag: '🇵🇱', short: 'PL' },
+  'ru': { native: 'Русский', english: 'Russian', flag: '🇷🇺', short: 'RU' },
+  'hi': { native: 'हिन्दी', english: 'Hindi', flag: '🇮🇳', short: 'HI' },
 }
 
 export function LanguageSwitcher() {
@@ -73,7 +74,7 @@ export function LanguageSwitcher() {
         >
           <Globe className="h-3 w-3" />
           <span className="hidden sm:inline">{currentLanguage.flag}</span>
-          <span className="hidden md:inline">{currentLanguage.native}</span>
+          <span className="hidden md:inline">{currentLanguage.short}</span>
           <ChevronDown className="h-3 w-3" />
         </Button>
       </DropdownMenuTrigger>
