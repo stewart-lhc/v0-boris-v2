@@ -15,19 +15,9 @@ export default createMiddleware({
 });
 
 export const config = {
-  // 匹配所有路径，除了以下路径：
-  // - api routes
-  // - _next 静态文件
-  // - favicon.ico
-  // - robots.txt
-  // - sitemap.xml
-  // - 其他静态文件
+  // 更严格的matcher来减少middleware执行
   matcher: [
-    // 匹配所有路径，除了以 . 开头或包含 _next 的路径
-    '/((?!api|_next|_vercel|.*\\.).*)',
-    // 允许根路径
-    '/',
-    // 允许动态路由
-    '/(en|zh-CN|ja|es|it|de|fr|pt|pl|ru)/:path*'
+    // 只匹配真正需要国际化处理的路径，排除静态资源和API
+    '/((?!api|_next|_vercel|.*\\.|favicon|robots|sitemap|manifest|opengraph|health|ping|monitor).*)'
   ]
 };

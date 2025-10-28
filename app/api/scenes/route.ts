@@ -97,7 +97,8 @@ export async function GET() {
       count: scenesData.length,
     }, {
       headers: {
-        'Cache-Control': 'public, max-age=60, s-maxage=60'
+        'Cache-Control': 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=300',
+        'Vercel-CDN-Cache-Control': 'public, max-age=1800',
       }
     })
   } catch (error) {

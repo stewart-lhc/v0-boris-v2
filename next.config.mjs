@@ -36,37 +36,101 @@ const nextConfig = {
     // Enable image optimization with sharp
     unoptimized: false,
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    deviceSizes: [640, 828, 1200, 1920], // 减少设备尺寸变体
+    imageSizes: [32, 64, 128, 256], // 减少图片尺寸变体
+    minimumCacheTTL: 60 * 60 * 24 * 7, // 7天缓存
+    dangerouslyAllowSVG: false,
+    // 自定义loader以优化Edge Requests
+    loader: 'custom',
+    loaderFile: './lib/image-loader.js',
   },
 
-  // Cache headers for static assets
+  // Cache headers for static assets - 优化Edge Requests
   async headers() {
     return [
+      // 静态资源 - 长期缓存
       {
-        source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico)',
+        source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico|woff|woff2|ttf|eot)',
         headers: [
           {
             key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable, s-maxage=31536000, stale-while-revalidate=86400',
+          },
+          {
+            key: 'Vercel-CDN-Cache-Control',
             value: 'public, max-age=31536000, immutable',
           },
         ],
       },
+      // Next.js静态文件
       {
         source: '/_next/static/:path*',
         headers: [
           {
             key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable, s-maxage=31536000',
+          },
+          {
+            key: 'Vercel-CDN-Cache-Control',
             value: 'public, max-age=31536000, immutable',
           },
         ],
       },
+      // 图片优化缓存
       {
         source: '/_next/image/:path*',
         headers: [
           {
             key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            value: 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400',
+          },
+          {
+            key: 'Vercel-CDN-Cache-Control',
+            value: 'public, max-age=604800',
+          },
+        ],
+      },
+      // 数据文件 - 中期缓存
+      {
+        source: '/cdn/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=604800, s-maxage=604800, stale-while-revalidate=3600',
+          },
+          {
+            key: 'Vercel-CDN-Cache-Control',
+            value: 'public, max-age=604800',
+          },
+        ],
+      },
+      // HTML页面 - 短期缓存
+      {
+        source: '/(en|zh-CN|ja|es|de|fr)/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=300',
+          },
+        ],
+      },
+      // 根页面
+      {
+        source: '/',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=300',
+          },
+        ],
+      },
+      // API路由 - 默认不缓存，除非特别指定
+      {
+        source: '/api/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'no-cache, no-store, must-revalidate',
           },
         ],
       },

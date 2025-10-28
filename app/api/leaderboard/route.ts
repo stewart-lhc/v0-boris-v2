@@ -291,7 +291,12 @@ export async function GET(request: NextRequest) {
       timestamp: Date.now()
     }
 
-    return NextResponse.json(response)
+    return NextResponse.json(response, {
+      headers: {
+        'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=60',
+        'Vercel-CDN-Cache-Control': 'public, max-age=300',
+      }
+    })
 
   } catch (error) {
     console.error('Error fetching leaderboard:', error)
@@ -303,7 +308,12 @@ export async function GET(request: NextRequest) {
         error: error instanceof Error ? error.message : 'Unknown error',
         timestamp: new Date().toISOString()
       },
-      { status: 500 }
+      {
+        status: 500,
+        headers: {
+          'Cache-Control': 'no-cache, no-store, must-revalidate',
+        }
+      }
     )
   }
 }
