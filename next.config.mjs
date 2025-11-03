@@ -106,7 +106,7 @@ const nextConfig = {
       },
       // HTML页面 - 短期缓存
       {
-        source: '/(en|zh-CN|ja|es|de|fr)/:path*',
+        source: '/(en|zh-CN|ja|es|it|de|fr|pt|pl|ru|hi)/:path*',
         headers: [
           {
             key: 'Cache-Control',
