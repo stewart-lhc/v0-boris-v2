@@ -51,35 +51,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 合并所有页面
   const allPages = [...pages, ...leaderboardPages]
 
-  // 为每种语言生成页面
-  const localizedPages: MetadataRoute.Sitemap = []
+  // Only include canonical URLs (English locale) in sitemap
+  // This prevents SEO issues where non-canonical pages are listed in sitemap
+  const canonicalPages: MetadataRoute.Sitemap = []
 
-  locales.forEach(locale => {
-    allPages.forEach(page => {
-      const url = locale === 'en'
+  allPages.forEach(page => {
+    const url = `${baseUrl}${page.path}` // English canonical URLs only
+
+    // Build language alternates with x-default
+    const languageAlternates: Record<string, string> = {
+      'x-default': `${baseUrl}${page.path}`, // Default to English version
+    }
+
+    locales.forEach(loc => {
+      languageAlternates[loc] = loc === 'en'
         ? `${baseUrl}${page.path}`
-        : `${baseUrl}/${locale}${page.path}`
+        : `${baseUrl}/${loc}${page.path}`
+    })
 
-      // Build language alternates with x-default
-      const languageAlternates: Record<string, string> = {
-        'x-default': `${baseUrl}${page.path}`, // Default to English version
-      }
-
-      locales.forEach(loc => {
-        languageAlternates[loc] = loc === 'en'
-          ? `${baseUrl}${page.path}`
-          : `${baseUrl}/${loc}${page.path}`
-      })
-
-      localizedPages.push({
-        url,
-        lastModified: PAGE_LAST_MODIFIED[page.path] || new Date().toISOString(),
-        changeFrequency: page.changeFreq,
-        priority: page.priority,
-        alternates: {
-          languages: languageAlternates,
-        },
-      })
+    canonicalPages.push({
+      url,
+      lastModified: PAGE_LAST_MODIFIED[page.path] || new Date().toISOString(),
+      changeFrequency: page.changeFreq,
+      priority: page.priority,
+      alternates: {
+        languages: languageAlternates,
+      },
     })
   })
 
@@ -87,5 +84,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 这些文件只给AI用，不加入搜索引擎sitemap，但会添加noindex, follow头部
   // 文件：/llms.txt, /home.md, /faq.md, /gpu-test.md, /how-to-use.md
 
-  return localizedPages
+  return canonicalPages
 }
