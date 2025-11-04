@@ -55,10 +55,15 @@ export function LanguageSwitcher() {
     const query = searchParams?.toString()
     const target = query ? `${basePath}?${query}` : basePath
 
+    // Always use explicit locale prefix to avoid routing issues
+    // This ensures English uses /en/ instead of /
+    const localePath = newLocale === 'en' ? '/en' : `/${newLocale}`
+    const fullPath = `${localePath}${basePath === '/' ? '' : basePath}`
+
     const yearInSeconds = 60 * 60 * 24 * 365
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=${yearInSeconds}; sameSite=Lax`
 
-    router.push(target, { locale: newLocale })
+    router.push(fullPath, { locale: newLocale })
     setIsOpen(false)
   }
 

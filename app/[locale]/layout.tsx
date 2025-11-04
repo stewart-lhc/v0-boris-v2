@@ -41,10 +41,9 @@ export async function generateMetadata({
   const fullPath = headersList.get('x-invoke-path') || '/';
 
   // Construct canonical URL - each locale page should be its own canonical
+  // With localePrefix: 'always', all locales including English have prefixes
   const baseUrl = 'https://www.volumeshader.dev';
-  const canonicalUrl = locale === 'en'
-    ? baseUrl + fullPath
-    : baseUrl + '/' + locale + fullPath;
+  const canonicalUrl = `${baseUrl}/${locale}${fullPath}`;
 
   return {
     metadataBase: new URL('https://www.volumeshader.dev'),
@@ -149,7 +148,7 @@ export default async function LocaleLayout({
       "priceCurrency": "USD"
     },
     "description": t('description'),
-    "url": locale === 'en' ? "https://www.volumeshader.dev" : `https://www.volumeshader.dev/${locale}`,
+    "url": `https://www.volumeshader.dev/${locale}`,
     "screenshot": "https://www.volumeshader.dev/og-image.png",
     "featureList": [
       "Real-time 3D Volume Rendering",

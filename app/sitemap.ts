@@ -58,19 +58,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   locales.forEach(locale => {
     allPages.forEach(page => {
       // Each locale gets its own canonical URL
-      const url = locale === 'en'
-        ? `${baseUrl}${page.path}`
-        : `${baseUrl}/${locale}${page.path}`
+      // With localePrefix: 'always', ALL locales including English have prefixes
+      const url = `${baseUrl}/${locale}${page.path}`
 
       // Build language alternates for ALL locales
       const languageAlternates: Record<string, string> = {
-        'x-default': `${baseUrl}${page.path}`, // Default to English version
+        'x-default': `${baseUrl}/en${page.path}`, // Default to English version with /en/ prefix
       }
 
       locales.forEach(loc => {
-        languageAlternates[loc] = loc === 'en'
-          ? `${baseUrl}${page.path}`
-          : `${baseUrl}/${loc}${page.path}`
+        languageAlternates[loc] = `${baseUrl}/${loc}${page.path}`
       })
 
       sitemapEntries.push({

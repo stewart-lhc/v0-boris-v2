@@ -8,10 +8,10 @@ export default createMiddleware({
   // 默认语言
   defaultLocale: 'en',
 
-  // 当访问默认语言时，是否在URL中显示语言前缀
-  // false: /en/about -> /about
-  // true: /en/about -> /en/about
-  localePrefix: 'as-needed'
+  // 总是显示语言前缀，避免路由混乱
+  // 所有语言（包括英语）都将有前缀：/en/, /zh-CN/, /ja/ 等
+  // 这样可以确保语言切换正常工作，避免从其他语言页面切换到英语时出现问题
+  localePrefix: 'always'
 });
 
 export const config = {
