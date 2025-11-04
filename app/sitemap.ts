@@ -51,32 +51,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 合并所有页面
   const allPages = [...pages, ...leaderboardPages]
 
-  // Only include canonical URLs (English locale) in sitemap
-  // This prevents SEO issues where non-canonical pages are listed in sitemap
-  const canonicalPages: MetadataRoute.Sitemap = []
+  // Generate sitemap entries for ALL locales
+  // Each localized page is its own canonical URL (not a duplicate)
+  const sitemapEntries: MetadataRoute.Sitemap = []
 
-  allPages.forEach(page => {
-    const url = `${baseUrl}${page.path}` // English canonical URLs only
-
-    // Build language alternates with x-default
-    const languageAlternates: Record<string, string> = {
-      'x-default': `${baseUrl}${page.path}`, // Default to English version
-    }
-
-    locales.forEach(loc => {
-      languageAlternates[loc] = loc === 'en'
+  locales.forEach(locale => {
+    allPages.forEach(page => {
+      // Each locale gets its own canonical URL
+      const url = locale === 'en'
         ? `${baseUrl}${page.path}`
-        : `${baseUrl}/${loc}${page.path}`
-    })
+        : `${baseUrl}/${locale}${page.path}`
 
-    canonicalPages.push({
-      url,
-      lastModified: PAGE_LAST_MODIFIED[page.path] || new Date().toISOString(),
-      changeFrequency: page.changeFreq,
-      priority: page.priority,
-      alternates: {
-        languages: languageAlternates,
-      },
+      // Build language alternates for ALL locales
+      const languageAlternates: Record<string, string> = {
+        'x-default': `${baseUrl}${page.path}`, // Default to English version
+      }
+
+      locales.forEach(loc => {
+        languageAlternates[loc] = loc === 'en'
+          ? `${baseUrl}${page.path}`
+          : `${baseUrl}/${loc}${page.path}`
+      })
+
+      sitemapEntries.push({
+        url,
+        lastModified: PAGE_LAST_MODIFIED[page.path] || new Date().toISOString(),
+        changeFrequency: page.changeFreq,
+        priority: page.priority,
+        alternates: {
+          languages: languageAlternates,
+        },
+      })
     })
   })
 
@@ -84,5 +89,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 这些文件只给AI用，不加入搜索引擎sitemap，但会添加noindex, follow头部
   // 文件：/llms.txt, /home.md, /faq.md, /gpu-test.md, /how-to-use.md
 
-  return canonicalPages
+  return sitemapEntries
 }

@@ -13,6 +13,7 @@ import { locales, type Locale } from '@/i18n';
 import { notFound } from 'next/navigation';
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
+import { headers } from 'next/headers';
 import "@/app/globals.css"
 
 type Props = {
@@ -35,15 +36,29 @@ export async function generateMetadata({
 
   const t = await getTranslations({ locale, namespace: 'meta' });
 
+  // Get the current path from headers to construct proper canonical URL
+  const headersList = headers();
+  const fullPath = headersList.get('x-invoke-path') || '/';
+
+  // Construct canonical URL - each locale page should be its own canonical
+  const baseUrl = 'https://www.volumeshader.dev';
+  const canonicalUrl = locale === 'en'
+    ? baseUrl + fullPath
+    : baseUrl + '/' + locale + fullPath;
+
   return {
     metadataBase: new URL('https://www.volumeshader.dev'),
 
     title: {
       default: t('title'),
-      template: `%s | ${t('title')}`
+      template: `%s | Volume Shader`
     },
 
     description: t('description'),
+
+    // Canonical URL points to the localized version with full path
+    // This fixes Google Search Console "non-canonical page" warnings
+    canonical: canonicalUrl,
 
     icons: {
       icon: [
@@ -69,7 +84,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       locale: locale.replace('-', '_'),
-      url: locale === 'en' ? "/" : `/${locale}`,
+      url: canonicalUrl, // Use the same canonical URL for OpenGraph
       siteName: "Volume Shader BM",
       title: t('title'),
       description: t('description'),
