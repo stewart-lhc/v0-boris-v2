@@ -61,6 +61,27 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
   const t = await getTranslations({ locale, namespace: 'glossary' })
   const tCommon = await getTranslations({ locale, namespace: 'common' })
 
+  // 预加载所有术语数据以避免运行时错误
+  const getTermData = (categoryKey: string, termKey: string) => {
+    try {
+      const term = t(`terms.${categoryKey}.${termKey}.term`)
+      const definition = t(`terms.${categoryKey}.${termKey}.definition`)
+      const related = t(`terms.${categoryKey}.${termKey}.related`)
+      return {
+        term,
+        definition,
+        related: Array.isArray(related) ? related : []
+      }
+    } catch (error) {
+      console.warn(`Missing translation for ${categoryKey}.${termKey} in ${locale}`)
+      return {
+        term: `[${categoryKey}.${termKey}]`,
+        definition: 'Translation not available',
+        related: []
+      }
+    }
+  }
+
   const categoryIcons = {
     coreconcepts: <BookOpen className="w-5 h-5" />,
     performancemetrics: <Zap className="w-5 h-5" />,
@@ -139,37 +160,37 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  {category.terms.map((termKey, termIndex) => (
-                    <Card key={termIndex} className="p-6 hover:shadow-lg transition-shadow">
-                      <div className="space-y-4">
-                        <div>
-                          <h3 className="text-xl font-semibold mb-2">{t(`terms.${category.key}.${termKey}.term`)}</h3>
-                          <p className="text-muted-foreground leading-relaxed">
-                            {t(`terms.${category.key}.${termKey}.definition`)}
-                          </p>
-                        </div>
-
-                        {(() => {
-                          const relatedTerms = t(`terms.${category.key}.${termKey}.related`);
-                          return Array.isArray(relatedTerms) && relatedTerms.length > 0;
-                        })() && (
-                          <div className="pt-4 border-t">
-                            <p className="text-sm font-medium mb-2 flex items-center gap-2">
-                              <AlertCircle className="w-4 h-4" />
-                              {t('relatedTerms')}
+                  {category.terms.map((termKey, termIndex) => {
+                    const termData = getTermData(category.key, termKey);
+                    return (
+                      <Card key={termIndex} className="p-6 hover:shadow-lg transition-shadow">
+                        <div className="space-y-4">
+                          <div>
+                            <h3 className="text-xl font-semibold mb-2">{termData.term}</h3>
+                            <p className="text-muted-foreground leading-relaxed">
+                              {termData.definition}
                             </p>
-                            <div className="flex flex-wrap gap-2">
-                              {t(`terms.${category.key}.${termKey}.related`).map((relatedTerm: string, index: number) => (
-                                <Badge key={index} variant="secondary" className="text-xs">
-                                  {relatedTerm}
-                                </Badge>
-                              ))}
-                            </div>
                           </div>
-                        )}
-                      </div>
-                    </Card>
-                  ))}
+
+                          {termData.related.length > 0 && (
+                            <div className="pt-4 border-t">
+                              <p className="text-sm font-medium mb-2 flex items-center gap-2">
+                                <AlertCircle className="w-4 h-4" />
+                                {t('relatedTerms')}
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {termData.related.map((relatedTerm: string, index: number) => (
+                                  <Badge key={index} variant="secondary" className="text-xs">
+                                    {relatedTerm}
+                                  </Badge>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </Card>
+                    );
+                  })}
                 </div>
               </section>
             ))}

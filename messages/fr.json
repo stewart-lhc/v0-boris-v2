@@ -357,7 +357,7 @@
   },
   "meta": {
     "title": "Volume Shader BM - Test de Performance GPU",
-    "description": "Testez les performances de votre carte graphique avec notre benchmark volume shader basé sur WebGL. Test de rendu 3D en temps réel dans votre navigateur."
+    "description": "Benchmark GPU gratuit WebGL: test performance carte graphique instantané. Analyse 3D volume rendering + métriques FPS navigateur. Évaluation professionnelle sans téléchargement."
   },
   "gpuTest": {
     "pageTitle": "Benchmark GPU Volume Shader",

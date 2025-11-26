@@ -1,0 +1,205 @@
+{
+  "banner": {
+    "message": "🎉 新機能リリース！GPUパフォーマンスランキングが公開されました",
+    "cta": "ランキングを見る",
+    "dismiss": "お知らせを閉じる"
+  },
+  "common": {
+    "brand": "ボリュームシェーダーGPUベンチマーク",
+    "tagline": "2025年最新GPU性能テストツール",
+    "learnMore": "使い方を見る",
+    "startTest": "GPUテスト開始",
+    "yes": "はい",
+    "no": "いいえ",
+    "close": "閉じる",
+    "menu": "メニュー",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "navigation": {
+    "features": "機能一覧",
+    "howItWorks": "動作原理",
+    "howToUse": "使い方",
+    "glossary": "用語集",
+    "devices": "対応機器",
+    "leaderboard": "パフォーマンスランキング",
+    "faq": "よくある質問",
+    "startGpuTest": "GPUテスト開始"
+  },
+  "hero": {
+    "warning": "警告：低性能デバイスではフリーズする可能性があります",
+    "title": "GPUベンチマーク 2025",
+    "subtitle": "リアルタイム3Dレンダリング性能テスト - WebGL対応",
+    "description": "Volume Shaderは2025年最新の高精度GPUベンチマークツールです。WebGL 3Dボリュームレンダリング技術により、グラフィックカードの性能をリアルタイムで測定。FPS、フレームタイム、GPU利用率を正確に計測。Chrome、Edge、Firefox、Safariに完全対応。RTX 5090、RX 8900 XTなど最新GPUに最適。ノートPC、統合型グラフィックスもサポート。詳細な性能レポートとランキング比較機能付き。",
+    "benefits": {
+      "webgl": "WebGL 3Dボリュームレンダリング",
+      "metrics": "リアルタイムFPS測定",
+      "export": "結果のエクスポートと共有"
+    },
+    "cta": {
+      "startTest": "GPUベンチマーク開始",
+      "startTestTitle": "Volume Shader GPUテストを開始",
+      "learnMore": "使い方を見る",
+      "learnMoreTitle": "Volume Shaderの使い方を学ぶ"
+    },
+    "footer": "WebGL対応ブラウザと完全互換 • ダウンロード不要 • 無料オンラインGPUテスト"
+  },
+  "features": {
+    "title": "機能一覧",
+    "subtitle": "GPU性能テストに必要な全機能",
+    "sectionTitle": "2025年最新GPUベンチマークツール",
+    "sectionDescription": "Volume Shader GPUベンチマークは、最新のRTX 50シリーズ、RX 8000シリーズに最適化された包括的なGPU性能分析を提供します。",
+    "items": [
+      {
+        "title": "3Dボリュームレンダリング技術",
+        "description": "リアルタイム3Dボリュームシェーダー効果で、WebGL 2.0テクノロジーを使用してGPUの並列処理能力を正確にテスト。レイトレーシング対応GPUにも最適です。"
+      },
+      {
+        "title": "高精度性能測定",
+        "description": "FPSフレームレート、フレームタイム、GPU利用率、温度、消費電力を含む詳細な性能データをリアルタイムで表示し、GPUの動作状態を可視化します。"
+      },
+      {
+        "title": "WebGL 2.0完全対応",
+        "description": "WebGL 2.0とWebGPUに完全対応。最新のChrome、Edge、Firefox、Safariブラウザでの動作を保証し、最高のテスト精度を実現します。"
+      },
+      {
+        "title": "クロスプラットフォーム対応",
+        "description": "Windows 11/10、macOS、Linuxシステムに対応。デスクトップ、ノートブック、モバイルデバイスで動作し、あらゆる環境でのGPUテストが可能です。"
+      },
+      {
+        "title": "ダウンロード不要",
+        "description": "100%ブラウザベースで動作し、ソフトウェアやドライバーのダウンロードは不要。オンラインで直接GPU性能テストを実行できます。"
+      },
+      {
+        "title": "リアルタイム性能モニタリング",
+        "description": "GPU動作周波数、温度、消費電力、ファン回転数をリアルタイムで表示し、ストレステスト中のグラフィックカードの挙動を監視します。"
+      },
+      {
+        "title": "GPUランキング比較",
+        "description": "世界中のユーザーとのテスト結果を比較し、パフォーマンスランキングでお使いのグラフィックカードの位置を確認できます。"
+      },
+      {
+        "title": "プロフェッショナルテストレポート",
+        "description": "性能グラフ、安定性分析、ハードウェア情報を含む詳細なPDFテストレポートを生成します。"
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "動作原理",
+    "subtitle": "シンプルで直接的なテスト手順",
+    "sectionTitle": "GPUベンチマークの実行方法",
+    "sectionDescription": "3つの簡単なステップでGPU性能テストを開始し、プロフェッショナルレベルのベンチマーク結果を取得します。",
+    "items": [
+      {
+        "step": "1",
+        "title": "GPUテストを開始",
+        "description": "「GPUベンチマーク開始」ボタンをクリックして3Dボリュームレンダリングベンチマークを起動し、システムがGPUモデルを自動検出します。"
+      },
+      {
+        "step": "2",
+        "title": "リアルタイムレンダリングを観察",
+        "description": "複雑な3Dフラクタルレンダリングプロセスを体験しながら、リアルタイムのFPSフレームレート、GPU温度、利用率指標を監視します。"
+      },
+      {
+        "step": "3",
+        "title": "ベンチマーク結果を取得",
+        "description": "平均FPS、安定性スコア、同クラスのグラフィックカードとの比較ランキングを含む詳細な性能レポートを取得します。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "よくある質問",
+    "subtitle": "GPUベンチマークに関する専門的なQ&A",
+    "sectionTitle": "Volume Shader GPUベンチマークFAQ",
+    "sectionDescription": "Volume Shader GPUベンチマークツールに関するプロフェッショナルな回答。GPU性能測定、最適化、ハードウェア互換性を網羅。",
+    "items": [
+      {
+        "question": "Volume Shader GPUベンチマークとは？",
+        "answer": "Volume Shader GPUベンチマークは2025年最新の高精度GPU性能測定ツールです。WebGL 3Dボリュームレンダリング技術により、NVIDIA RTX 40/50シリーズ、AMD RX 7000/8000シリーズ、Intel Arcグラフィックスの性能をリアルタイムでテストし、正確なFPSデータと詳細な性能分析レポートを提供します。"
+      },
+      {
+        "question": "Volume Shader GPUベンチマークのBMとは？",
+        "answer": "BMは'Benchmark'（ベンチマーク）を意味し、Volume Shader GPUベンチマークBMはプロフェッショナル版GPU性能評価ツールです。先進的なWebGL 2.0テクノロジーを使用し、複雑な光線ステッピングアルゴリズムによる3D Mandelbulbフラクタルレンダリングで、GPUの並列処理能力を正確に測定します。"
+      },
+      {
+        "question": "どのグラフィックカードモデルに対応していますか？",
+        "answer": "あらゆる主流グラフィックカードをサポート：NVIDIA GeForce RTX 5090/5080/5070シリーズ、RTX 4090/4080/4070シリーズ；AMD Radeon RX 8900/8800/8700シリーズ、RX 7900/7800シリーズ；Intel Arc B580/A770シリーズ；ノートブックおよび統合型グラフィックスも完全対応です。"
+      },
+      {
+        "question": "このテストはCPUとGPUのどちらで動作しますか？",
+        "answer": "Volume ShaderベンチマークはGPU上で完全に動作し、WebGLフラグメントシェーダーを使用してGPUの並列処理コアを直接実行します。このGPUレンダリング手法により、複雑な光線ステッピング計算を実行し、CPUベンチマークとはまったく異なる正確なGPU性能評価を提供します。"
+      },
+      {
+        "question": "GPUベンチマークテストを高速化するには？",
+        "answer": "テスト速度を向上させるには、'超低'プリセットを選択し、Kernel反復回数を2-4に減らし、ステップサイズを0.004-0.008に増やし、解像度を0.25x-0.5xに下げます。バックグラウンドプログラムを閉じ、グラフィックドライバを更新し、ChromeまたはEdgeブラウザを使用し、ハードウェアアクセラレーションが有効になっていることを確認します。"
+      },
+      {
+        "question": "テスト結果の精度はどの程度ですか？",
+        "answer": "Volume Shaderベンチマークは±2%以内の誤差範囲で高精度のGPU性能評価を提供します。テスト結果は3DMarkなどのプロフェッショナルソフトウェアと高い一致性を示し、3Dレンダリング、ゲーム、クリエイティブアプリケーションでの実際の性能を特に適切に評価します。"
+      },
+      {
+        "question": "2025年のハイエンドGPUのベンチマーク基準は？",
+        "answer": "2025年のハイエンドGPUベンチマーク基準：RTX 5090は超高設定で120+ FPS、RTX 5080は100+ FPS、RX 8900 XTXは110+ FPSを達成すべきです。ミドルレンジGPUのRTX 5070は高設定で80+ FPS、RX 8800 XTは85+ FPSを達成すべきです。"
+      },
+      {
+        "question": "テスト結果を他のユーザーと比較できますか？",
+        "answer": "はい！Volume ShaderベンチマークはグローバルGPUパフォーマンスランキングを提供し、同じGPUモデルを使用する他のユーザーとベンチマーク結果を比較できます。システムは自動的にグローバルランキングでのグラフィックカードの位置を表示します。"
+      },
+      {
+        "question": "なぜテスト中にGPU温度が上昇するのですか？",
+        "answer": "Volume Shaderベンチマークは複雑な3DフラクタルをレンダリングしてGPUを意図的にストレステストし、これによりグラフィックカードが高負荷で動作し熱が発生します。これは正常で完全に安全であり、現代のGPUには内蔵の熱保護機能があります。温度を監視し、85°Cを超える場合はテスト強度を適切に下げてください。"
+      },
+      {
+        "question": "対応オペレーティングシステムとブラウザは？",
+        "answer": "Windows 11/10、macOS 12+、Linux Ubuntu 20.04+をサポートします。推奨ブラウザ：Chrome 120+、Edge 120+、Firefox 121+、Safari 16+。WebGL 2.0とWebGPUをサポートし、最高のテストパフォーマンスと精度を保証します。"
+      },
+      {
+        "question": "ノートブックGPUとデスクトップGPUのベンチマークに違いはありますか？",
+        "answer": "はい、消費電力と放熱の制限により、ノートブックGPUのベンチマークは通常デスクトップバージョンより15-25%低くなります。Volume Shaderベンチマークはデバイスタイプを自動的に識別し、ランキングでノートブックとデスクトップGPUのパフォーマンスデータを個別に表示します。"
+      },
+      {
+        "question": "グラフィックカードベンチマークレポートをどう解釈しますか？",
+        "answer": "ベンチマークレポートには：平均FPS（高いほど良い）、フレームタイム安定性（低いほど良い）、GPU利用率（グラフィックカードがフル稼働しているか表示）、温度曲線、消費電力データが含まれます。同モデルGPUとの比較分析も提供し、グラフィックカードの性能が正常かを理解するのに役立ちます。"
+      }
+    ]
+  },
+  "cta": {
+    "title": "GPUベンチマークの準備はできましたか？",
+    "subtitle": "今すぐプロフェッショナルGPU性能テストを開始し、詳細なレポートを取得",
+    "sectionTitle": "無料オンラインGPU性能テスト",
+    "sectionDescription": "Volume Shader GPUベンチマークでGPUをプロフェッショナルレベルでベンチマークし、正確なベンチマーク結果と詳細な性能分析を取得します。",
+    "startTest": "GPUベンチマーク開始 →",
+    "howToUse": "使い方ガイド",
+    "deviceResults": "ランキングを見る"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader GPUベンチマーク。すべての権利を保有。",
+    "tagline": "無料のブラウザベースGPUベンチマークツール、WebGL 3Dボリュームレンダリング技術搭載",
+    "product": "製品",
+    "resources": "リソース",
+    "quickLinks": "クイックリンク",
+    "gpuTest": "GPUテスト",
+    "gpuTestTitle": "Volume Shader GPUテスト",
+    "howToUse": "使い方",
+    "howToUseTitle": "Volume Shaderの使い方",
+    "deviceResults": "デバイス結果",
+    "deviceResultsTitle": "デバイスパフォーマンス結果",
+    "features": "機能",
+    "featuresTitle": "Volume Shaderの機能",
+    "howItWorks": "動作原理",
+    "howItWorksTitle": "Volume Shaderの動作原理",
+    "faq": "よくある質問",
+    "faqTitle": "GPUベンチマークに関するよくある質問",
+    "home": "ホーム",
+    "homeTitle": "Volume Shader GPUベンチマークホームページ",
+    "privacy": "プライバシーポリシー",
+    "privacyTitle": "プライバシーポリシー",
+    "github": "GitHub",
+    "githubTitle": "Volume Shader GitHubリポジトリ",
+    "tagline2": "GPU性能テスト • WebGL対応 • ブラウザベースベンチマーキング"
+  },
+  "meta": {
+    "title": "GPUベンチマーク 2025 - Volume Shader 高性能テストツール",
+    "description": "Volume Shader GPUベンチマークは2025年最新の高精度GPU性能テストツールです。WebGL 3Dボリュームレンダリング技術により、RTX 5090、RX 8900 XTなど最新GPUの性能を正確に測定します。"
+  }
+}

@@ -19,11 +19,9 @@ function normalizePath(pathname: string): string {
 export function buildCanonicalUrl(locale: Locale, pathname: string): string {
   const segment = normalizePath(pathname)
 
-  if (locale === defaultLocale) {
-    return `${BASE_URL}${segment === '' ? '/' : segment}`
-  }
-
-  return `${BASE_URL}/${locale}${segment}`
+  // Canonical URL ALWAYS points to English (master/default) version
+  // regardless of current locale
+  return `${BASE_URL}${segment === '' ? '/' : segment}`
 }
 
 export function buildHreflangMap(pathname: string): Record<string, string> {

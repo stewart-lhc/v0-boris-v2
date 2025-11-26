@@ -1,0 +1,999 @@
+{
+  "banner": {
+    "message": "🎉 Nieuwe functie! GPU-prestatieranglijst is nu beschikbaar",
+    "cta": "Bekijk Rankings",
+    "dismiss": "Sluit aankondiging"
+  },
+  "common": {
+    "brand": "Volume Shader",
+    "tagline": "BM Prestatietest met 3D-rendering",
+    "learnMore": "Meer Leren",
+    "startTest": "GPU-Test Starten",
+    "yes": "Ja",
+    "no": "Nee",
+    "close": "Sluiten",
+    "menu": "Menu",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten"
+  },
+  "navigation": {
+    "features": "Functies",
+    "howItWorks": "Hoe het Werkt",
+    "howToUse": "Gebruik",
+    "glossary": "Woordenlijst",
+    "devices": "Apparaten",
+    "leaderboard": "Ranglijst",
+    "faq": "FAQ",
+    "startGpuTest": "GPU-Test Starten"
+  },
+  "hero": {
+    "warning": "Waarschuwing: Kan bevriezing veroorzaken op apparaten met lage prestaties",
+    "title": "Volume Shader BM",
+    "subtitle": "Prestatietest met 3D-rendering",
+    "description": "Voer een uitgebreide volume-shader test uit om uw videokaart online te benchmarken. Browser-gebaseerde WebGL-test met real-time 3D-volume-shader-rendering - geen download vereist.",
+    "benefits": {
+      "webgl": "WebGL Volume Rendering",
+      "metrics": "Real-time FPS-metrieken",
+      "export": "Resultaten Exporteren & Delen"
+    },
+    "cta": {
+      "startTest": "GPU-Test Starten",
+      "startTestTitle": "Volume Shader Test Starten",
+      "learnMore": "Meer Leren",
+      "learnMoreTitle": "Leer hoe u Volume Shader gebruikt"
+    },
+    "footer": "Compatibel met WebGL-compatibele browsers • Geen installatie nodig"
+  },
+  "features": {
+    "title": "Functies",
+    "subtitle": "Alles wat u nodig heeft voor GPU-prestatietests",
+    "sectionTitle": "Hoofdfuncties",
+    "sectionDescription": "Essentiële functies voor volume-shader-prestatietests met 3D-visualisatie.",
+    "items": [
+      {
+        "title": "3D Volume Rendering",
+        "description": "Real-time 3D-volume-shader-effecten die uw videokaart testen en tegelijkertijd visuele feedback geven."
+      },
+      {
+        "title": "Prestatiemetrieken",
+        "description": "Prestatiegegevens inclusief FPS, frame-tijden en gebruiksmetrieken tijdens de volume-shader-test."
+      },
+      {
+        "title": "WebGL-ondersteuning",
+        "description": "Compatibel met WebGL-compatibele browsers en videokaarten die browser-gebaseerd 3D-rendering ondersteunen."
+      },
+      {
+        "title": "Platform-onafhankelijk",
+        "description": "Werkt op Windows-, macOS- en Linux-systemen met compatibele webbrowsers."
+      },
+      {
+        "title": "Geen Installatie",
+        "description": "Draait direct in uw browser, zonder software te downloaden of te installeren."
+      },
+      {
+        "title": "Real-time Weergave",
+        "description": "Zie uw GPU in real-time aan het werk terwijl deze de 3D-volume-effecten rendert."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Hoe het Werkt",
+    "subtitle": "Eenvoudig en ongecompliceerd proces",
+    "sectionTitle": "Test Uw GPU",
+    "sectionDescription": "Begin met GPU-prestatietests in drie eenvoudige stappen.",
+    "items": [
+      {
+        "step": "1",
+        "title": "Test Starten",
+        "description": "Klik op de knop \"GPU-Test Starten\" om de 3D-volume-rendering benchmark te starten."
+      },
+      {
+        "step": "2",
+        "title": "Visualisatie Bekijken",
+        "description": "Ervaar real-time 3D-volume-shader-effecten terwijl uw GPU wordt getest."
+      },
+      {
+        "step": "3",
+        "title": "Resultaten Bekijken",
+        "description": "Ontvang prestatiemetrieken inclusief FPS, frame-tijden en GPU-gebruiksgegevens."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Vaak Gestelde Vragen",
+    "subtitle": "Veelgestelde vragen over GPU-tests",
+    "sectionTitle": "Veelgestelde Vragen",
+    "sectionDescription": "Veelgestelde vragen over Volume Shader GPU-tests.",
+    "items": [
+      {
+        "question": "Wat is Volume Shader?",
+        "answer": "Volume Shader is een browser-gebaseerd GPU-prestatietest-hulpmiddel dat 3D-volume-rendering gebruikt om uw videokaart te stresstesten en tegelijkertijd visuele feedback en prestatiemetrieken te leveren."
+      },
+      {
+        "question": "Wat is Volume Shader BM?",
+        "answer": "Volume Shader BM verwijst naar de Volume Shader Benchmark - een GPU-prestatietest-hulpmiddel dat de mogelijkheden van uw videokaart meet via real-time 3D-rendering. BM staat voor 'Benchmark', dat de GPU-prestaties evalueert door het renderen van complexe volumetrische fractalen met WebGL-technologie. De benchmark levert FPS-metrieken, frame-tijden en GPU-gebruiksgegevens om u te helpen de rendermogelijkheden van uw videokaart te begrijpen. Het is volledig browser-gebaseerd en vereist geen installatie."
+      },
+      {
+        "question": "Draait Volume Shader op CPU of GPU?",
+        "answer": "Volume Shader draait exclusief op uw GPU (Graphics Processing Unit), niet op de CPU. De benchmark gebruikt WebGL-fragment-shaders die direct op de parallelle verwerkingskernen van de videokaart worden uitgevoerd. Deze GPU-gebaseerde render-aanpak maakt het mogelijk voor het hulpmiddel om complexe ray-marching berekeningen voor volumetrisch rendering in real-time uit te voeren. Terwijl de CPU basiscoördinatie en input verwerkt, vinden alle intensieve rendering-berekeningen plaats op de GPU, waardoor het een nauwkeurige GPU-prestatietest is."
+      },
+      {
+        "question": "Hoe maak je Volume Shader BM sneller?",
+        "answer": "Om Volume Shader BM sneller te maken, begin met de 'Ultra Laag' of 'Laag' voorinstelling voor betere prestaties. Verminder kernel-iteraties (controleert detailniveau), verhoog de stapgrootte (sampling-stride) en verlaag de resolutieschaal om de FPS te verbeteren. Sluit andere GPU-intensieve applicaties en browser-tabbladen. Zorg ervoor dat uw GPU-stuurprogramma's up-to-date zijn. Gebruik bij laptops de hoge-prestaties-energiemodus en sluit het apparaat aan op de voeding. Deze optimalisaties kunnen de beeldsnelheid aanzienlijk verhogen en tegelijkertijd soepel rendering behouden."
+      },
+      {
+        "question": "Hoe maak je Volume Shader zonder lag?",
+        "answer": "Om lag in Volume Shader te elimineren, kies een lagere voorinstelling (Ultra Laag of Laag) die past bij de mogelijkheden van uw GPU. Verminder de kernel-iteraties naar 2-4, verhoog de stapgrootte naar 0.004-0.008 en verlaag de resolutieschaal naar 0.25-0.75. Sluit alle achtergrondapplicaties, vooral videospelers en andere browser-tabbladen. Werk uw grafische stuurprogramma's bij en zorg ervoor dat hardware-acceleratie is ingeschakeld in uw browser-instellingen. Monitor de FPS-teller - streef naar stabiele 30+ FPS voor soepele prestaties zonder lag of stotteren."
+      },
+      {
+        "question": "Heb ik een krachtige GPU nodig om het te gebruiken?",
+        "answer": "Volume Shader werkt met de meeste moderne GPU's die WebGL ondersteunen. Het hulpmiddel past de complexiteit aan op basis van uw hardware-mogelijkheden."
+      },
+      {
+        "question": "Welke prestatiegegevens levert het?",
+        "answer": "Volume Shader meet FPS (frames per seconde), frame-tijden en basis GPU-gebruik tijdens de 3D-rendering test."
+      },
+      {
+        "question": "Is het veilig voor mijn GPU?",
+        "answer": "Ja, Volume Shader gebruikt standaard WebGL-rendering dat veilig is voor uw videokaart. Het overklokt niet en wijzigt geen hardware-instellingen."
+      },
+      {
+        "question": "Wat is het verschil tussen GPU- en CPU-rendering?",
+        "answer": "GPU-rendering gebruikt parallelle verwerking via duizenden kernen om grafische workloads efficiënt aan te pakken, wat het ideaal maakt voor real-time 3D-rendering. CPU-rendering gebruikt minder, maar krachtigere kernen die beter geschikt zijn voor sequentiële taken. Volume Shader gebruikt exclusief GPU-rendering, aangezien volumetrisch ray-marching massale parallelle berekeningen vereist - elke pixel wordt tegelijkertijd verwerkt. Een typische GPU kan complexe shaders 10-100x sneller renderen dan CPU-gebaseerd rendering, daarom moderne 3D-applicaties en benchmarks GPU-acceleratie gebruiken."
+      },
+      {
+        "question": "Waarom wordt mijn GPU warm tijdens de benchmark?",
+        "answer": "Volume Shader BM belast uw GPU opzettelijk door complexe 3D-fractalen te renderen, waardoor uw videokaart met hoge capaciteit werkt. Deze intensieve rendering genereert warmte terwijl de GPU miljoenen berekeningen per seconde uitvoert. Dit is normaal en veilig - moderne GPU's hebben ingebouwde thermische bescherming die de prestaties beperkt of het systeem afsluit als de temperaturen onveilig worden. Zorg voor adequate ventilatie, reinig stof van koelventilatoren en monitor de temperaturen met GPU-monitoring software. Overweeg om de voorinstellingskwaliteit te verminderen als u zich zorgen maakt over temperaturen."
+      },
+      {
+        "question": "Kan ik mijn resultaten met anderen vergelijken?",
+        "answer": "Momenteel biedt Volume Shader individuele prestatiemetrieken. Toekomstige versies kunnen vergelijkingsfuncties bevatten."
+      },
+      {
+        "question": "Welke browsers worden ondersteund?",
+        "answer": "Volume Shader werkt in moderne browsers die WebGL ondersteunen, inclusief Chrome, Firefox, Safari en Edge."
+      },
+      {
+        "question": "Hoe nauwkeurig is de Volume Shader Benchmark?",
+        "answer": "Volume Shader levert nauwkeurige GPU-prestatiemetrieken voor WebGL-workloads en meet real-time beeldsnelheden en render-tijden. De resultaten variëren echter afhankelijk van browser-efficiëntie, stuurprogrammaversies en achtergrondprocessen. Voor consistent benchmarking, gebruik dezelfde voorinstelling op alle apparaten, sluit achtergrond-apps en voer meerdere tests uit. Hoewel het GPU-shader-prestaties nauwkeurig weerspiegelt, is het specifiek ontworpen voor volumetrisch rendering-workloads en vertegenwoordigt mogelijk niet de prestaties in alle grafische scenario's zoals gaming of professionele 3D-applicaties."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Klaar om Uw GPU te Testen?",
+    "subtitle": "Begin nu met het benchmarken van uw videokaart-prestaties",
+    "sectionTitle": "Test Uw GPU-Prestaties",
+    "sectionDescription": "Probeer Volume Shader BM om uw videokaart te benchmarken met WebGL-volume-rendering.",
+    "startTest": "GPU-Test Starten",
+    "startTestTitle": "Volume Shader Test Starten",
+    "howToUse": "Gebruik",
+    "howToUseTitle": "Leer hoe u Volume Shader gebruikt",
+    "deviceResults": "Apparaatresultaten",
+    "deviceResultsTitle": "Apparaatprestatieresultaten bekijken"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader BM. Alle rechten voorbehouden.",
+    "tagline": "Gratis browser-gebaseerd GPU-benchmark-hulpmiddel met WebGL 3D-volume-rendering",
+    "product": "Product",
+    "resources": "Hulpmiddelen",
+    "quickLinks": "Snelle Links",
+    "gpuTest": "GPU-Test",
+    "gpuTestTitle": "Volume Shader Test",
+    "howToUse": "Gebruik",
+    "howToUseTitle": "Hoe Volume Shader te gebruiken",
+    "deviceResults": "Apparaatresultaten",
+    "deviceResultsTitle": "Apparaatprestatieresultaten",
+    "features": "Functies",
+    "featuresTitle": "Volume Shader Functies",
+    "howItWorks": "Hoe het Werkt",
+    "howItWorksTitle": "Hoe Volume Shader Werkt",
+    "faq": "FAQ",
+    "faqTitle": "Veelgestelde Vragen",
+    "home": "Home",
+    "homeTitle": "Volume Shader Home",
+    "privacy": "Privacybeleid",
+    "privacyTitle": "Privacybeleid",
+    "github": "GitHub",
+    "githubTitle": "Volume Shader GitHub Repository",
+    "tagline2": "GPU-prestatietest • WebGL-compatibel • Browser-gebaseerd benchmarking"
+  },
+  "glossary": {
+    "pageTitle": "GPU-prestatie Woordenlijst",
+    "pageDescription": "Uitgebreide woordenlijst voor GPU-benchmarking, volume-rendering en 3D-grafische terminologie. Leer technische termen en concepten gerelateerd aan Volume Shader BM en computergraphics.",
+    "relatedTerms": "Gerelateerde Termen",
+    "startBenchmark": "Benchmark starten",
+    "learnMore": "Meer leren",
+    "categories": {
+      "coreconcepts": {
+        "title": "Kernconcepten",
+        "description": "Fundamentele concepten achter Volume Shader BM en volume-rendering technologie"
+      },
+      "performancemetrics": {
+        "title": "Prestatiemetrieken",
+        "description": "Belangrijke metingen en statistieken voor het evalueren van GPU-prestaties"
+      },
+      "technicalterms": {
+        "title": "Technische Termen",
+        "description": "Technische terminologie en rendering-pipeline concepten"
+      },
+      "hardwareconcepts": {
+        "title": "Hardware-concepten",
+        "description": "Hardware-componenten en GPU-architectuur concepten"
+      },
+      "devicetypes": {
+        "title": "Apparaattypes",
+        "description": "Verschillende soorten grafische hardware en hun eigenschappen"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "Benchmark-hulpmiddel dat WebGL-volume-ray-marching gebruikt om GPU-prestaties te meten via real-time 3D-fractal-rendering.",
+          "related": "Ray Marching, WebGL, Benchmark"
+        },
+        "volumeRayMarching": {
+          "term": "Volume Ray Marching",
+          "definition": "3D-rendering-techniek die stralen door wiskundige ruimte volgt om volumetrische objecten te renderen, vaak gebruikt voor medische beeldvorming en fractal-generatie.",
+          "related": "3D-rendering, Fractals, GPU-computing"
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulb-fractal",
+          "definition": "Complex 3D-wiskundig object gecreëerd door iteratieve berekeningen, dient als ideale testcase voor GPU-parallel-verwerkingsmogelijkheden.",
+          "related": "Fractals, Wiskundig Rendering, GPU-stresstest"
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Frames Per Seconde)",
+          "definition": "Meting van hoeveel frames uw GPU per seconde kan renderen. Hogere FPS betekent betere prestaties, waarbij 60+ FPS als soepel wordt beschouwd voor real-time rendering.",
+          "related": "Frame-tijd, GPU-gebruik, Prestaties"
+        },
+        "frameTime": {
+          "term": "Frame-tijd",
+          "definition": "Tijd om één frame te renderen, gemeten in milliseconden. Lagere frame-tijden (onder 16.6ms) zijn nodig voor 60 FPS soepele prestaties.",
+          "related": "FPS, Rendering-pipeline, Prestatieflessing"
+        },
+        "gpuUtilization": {
+          "term": "GPU-gebruik",
+          "definition": "Percentage van de GPU-verwerkingskracht dat tijdens de benchmark wordt gebruikt. Hoog gebruik toont dat de test de videokaart effectief belast.",
+          "related": "Prestatiemonitoring, Hardware-efficiëntie, Benchmark-nauwkeurigheid"
+        },
+        "stabilityScore": {
+          "term": "Stabiliteitscore",
+          "definition": "Meting die de prestatieconsistentie over meerdere testruns aangeeft. Hogere stabiliteit betekent betrouwbaardere en voorspelbaardere GPU-prestaties.",
+          "related": "Prestatieconsistentie, Benchmark-betrouwbaarheid, Thermische Beperking"
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "JavaScript-API voor het renderen van 3D-grafische in browsers zonder plugins. Volume Shader BM gebruikt WebGL 2.0 voor geavanceerde GPU-tests.",
+          "related": "WebGPU, Browser-grafische, Hardware-acceleratie"
+        },
+        "fragmentShader": {
+          "term": "Fragment-shader",
+          "definition": "GPU-programma dat de kleur van individuele pixels in een 3D-scene berekent. Volume Shader BM belast fragment-shaders met complexe berekeningen.",
+          "related": "Vertex-shader, GPU-pipeline, Parallel-computing"
+        },
+        "kernelIterations": {
+          "term": "Kernel-iteraties",
+          "definition": "Aantal berekeningslussen per pixel. Hogere iteraties creëren gedetailleerdere fractals, maar vereisen meer GPU-verwerkingskracht.",
+          "related": "Rendering-kwaliteit, Prestatie-instellingen, GPU-belasting"
+        },
+        "stepSize": {
+          "term": "Stapgrootte",
+          "definition": "Afstandsincrement dat wordt gebruikt bij ray-marching berekeningen. Kleinere stappen creëren nauwkeurigere renderings, maar beïnvloeden de prestaties aanzienlijk.",
+          "related": "Ray Marching, Rendering-precisie, Prestatie-compromis"
+        },
+        "resolutionScale": {
+          "term": "Resolutieschaal",
+          "definition": "Multiplicator voor rendering-resolutie relatief aan schermgrootte. Lagere schalen verbeteren de prestaties, maar verminderen de visuele kwaliteit.",
+          "related": "Rendering-resolutie, Prestatie-optimalisatie, Visuele Kwaliteit"
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Graphics Processing Unit)",
+          "definition": "Gespecialiseerde processor ontworpen voor parallelle grafische berekeningen. Moderne GPU's onderscheiden zich door de simultane berekeningen die nodig zijn voor 3D-rendering.",
+          "related": "Parallel-computing, Videokaart, Hardware-acceleratie"
+        },
+        "vram": {
+          "term": "VRAM (Video-RAM)",
+          "definition": "Geheugen dat is gereserveerd voor grafische bewerkingen. Voldoende VRAM is nodig voor hoge-resolutie volume-rendering en complexe fractals.",
+          "related": "Geheugenbandbreedte, Textuur-geheugen, GPU-architectuur"
+        },
+        "shaderCores": {
+          "term": "Shader-cores",
+          "definition": "Verwerkingseenheden binnen de GPU die shader-programma's uitvoeren. Meer cores betekenen over het algemeen betere parallel-verwerkingsprestaties.",
+          "related": "GPU-architectuur, Parallel-verwerking, Compute-eenheden"
+        },
+        "thermalThrottling": {
+          "term": "Thermische beperking",
+          "definition": "Automatische vermindering van GPU-prestaties wanneer temperaturen te hoog worden, beschermt hardware, maar kan benchmark-resultaten beïnvloeden.",
+          "related": "Temperatuurbeheer, Prestatiedegradatie, Koelsystemen"
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "Desktop-GPU",
+          "definition": "Videokaart ontworpen voor desktop-computers, biedt doorgaans hogere prestaties en betere koeling dan mobiele alternatieven.",
+          "related": "Workstation-GPU, Gaming-grafische, Professioneel Rendering"
+        },
+        "mobileGpu": {
+          "term": "Mobile GPU",
+          "definition": "Grafische processor ontworpen voor laptops en mobiele apparaten, geoptimaliseerd voor energie-efficiëntie in plaats van maximale prestaties.",
+          "related": "Geïntegreerde Grafische, Energie-efficiëntie, Mobiel Computing"
+        },
+        "integratedGraphics": {
+          "term": "Geïntegreerde Grafische",
+          "definition": "GPU geïntegreerd in de hoofdprocessor (CPU). Over het algemeen lagere prestaties maar energie-efficiënt, gebruikelijk in budget-systemen.",
+          "related": "APU, System-on-Chip, Instap-grafische"
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Verder Leren",
+      "gpuTest": {
+        "title": "GPU-prestatietest",
+        "description": "Test uw videokaart met real-time volume-rendering",
+        "cta": "Test uitvoeren"
+      },
+      "howToUse": {
+        "title": "Gebruiksgids",
+        "description": "Volledige tutorial om te beginnen met Volume Shader BM",
+        "cta": "Gids bekijken"
+      },
+      "devices": {
+        "title": "GPU-ranglijsten",
+        "description": "Vergelijk de prestaties van verschillende videokaarten",
+        "cta": "Ranglijsten bekijken"
+      }
+    }
+  },
+  "meta": {
+    "title": "Volume Shader BM - GPU-prestatietest",
+    "description": "Test GPU-prestaties met onze WebGL volume-shader benchmark. Real-time 3D-volumerendering in browser met FPS-analyse voor professionele beoordeling."
+  },
+  "gpuTest": {
+    "pageTitle": "Volume Shader GPU-benchmark",
+    "pageDescription": "Welkom bij Volume Shader BM (Benchmark) - een browser-gebaseerde GPU-prestatietest die de mogelijkheden van uw videokaart meet via real-time 3D-volume-rendering.",
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "Wat betekent \"BM\"?",
+        "content": "BM staat voor \"Benchmark\" - een gestandaardiseerde test die de render-prestaties van uw GPU evalueert. Deze volume-shader benchmark draait exclusief op uw GPU (niet op de CPU) en gebruikt WebGL-fragment-shaders om complexe Mandelbulb-fractals te renderen via raymarching."
+      },
+      "howItWorks": {
+        "trigger": "Hoe werkt het?",
+        "content": "Elke pixel op uw scherm volgt een straal door de 3D-ruimte en evalueert wiskundige functies om oppervlakken te detecteren. Dit GPU-intensieve proces strest de parallel-verwerkingsmogelijkheid van uw videokaart en levert real-time FPS-metrieken en frame-time metingen."
+      },
+      "gpuVsCpu": {
+        "trigger": "GPU- vs. CPU-rendering",
+        "content": "In tegenstelling tot CPU-rendering dat sequentiële verwerking gebruikt, gebruikt GPU-rendering duizenden parallelle kernen om pixels tegelijkertijd te berekenen. Hierdoor zijn GPU's 10- tot 100-keer sneller voor shader-workloads zoals volume-rendering, vandaar dat moderne grafische applicaties vertrouwen op GPU-acceleratie voor real-time prestaties."
+      }
+    },
+    "aboutSection": {
+      "title": "Over Volume Shader BM Benchmark",
+      "expand": "Klik om uit te vouwen",
+      "collapse": "Klik om samen te vouwen",
+      "description": "Volume Shader BM (Benchmark) is een geavanceerd, WebGL-gebaseerd GPU-prestatietest-hulpmiddel dat real-time 3D-volume-ray-marching gebruikt om de mogelijkheden van uw videokaart te meten. In tegenstelling tot traditionele synthetische benchmarks omvat onze test complexe Mandelbulb-fractal berekeningen die de shader-verwerkingseenheden van uw GPU zwaar belasten.",
+      "howItWorks": {
+        "title": "Hoe Volume-Ray-Marching werkt",
+        "description": "Volume-Ray-Marching volgt stralen door 3D-wiskundige ruimte om volumetrische fractals te renderen. Elke pixel op uw scherm vertegenwoordigt duizenden parallelle berekeningen die de mogelijkheid van uw GPU testen om complexe shader-workloads aan te pakken, vergelijkbaar met die in moderne games en creatieve applicaties."
+      },
+      "whyItMatters": {
+        "title": "Waarom dit belangrijk is voor echte prestaties",
+        "description": "Volume-shader prestaties correleren direct met gaming framerates, 3D-render snelheden en wetenschappelijke visualisatiemogelijkheden. Videokaarten die uitblinken in volume-ray-marching hebben doorgaans betere prestaties bij ray-tracing, compute-shaders en andere geavanceerde GPU-workloads."
+      },
+      "understandingResults": {
+        "title": "Uw resultaten begrijpen",
+        "description": "De benchmark meet FPS (frames per seconde), frame-tijden en stabiliteit over verschillende kwaliteitsvoorinstellingen. Hogere FPS duiden op betere prestaties, terwijl stabiliteitswaarden consistentie over meerdere testruns tonen. Gebruik deze resultaten om GPU's te vergelijken en uw grafische instellingen te optimaliseren."
+      }
+    },
+    "presets": {
+      "ultraLow": "Ultra Laag",
+      "low": "Laag",
+      "balanced": "Gebalanceerd",
+      "high": "Hoog",
+      "veryHigh": "Zeer Hoog",
+      "reset": "Resetten"
+    },
+    "controls": {
+      "startBenchmark": "Benchmark starten",
+      "stop": "Stoppen",
+      "initializingGraphics": "Grafische initialiseren...",
+      "settingUpContext": "{api}-context instellen...",
+      "presets": "Voorinstellingen",
+      "advancedSettings": "Geavanceerde Instellingen",
+      "renderingApi": "Rendering-API",
+      "renderingApiDescription": "Kies grafische API voor rendering",
+      "kernelIterations": "Kernel-iteraties: {value}",
+      "kernelIterationsDescription": "Hoger = meer details, maar lagere FPS",
+      "stepSize": "Stapgrootte: {value}",
+      "stepSizeDescription": "Kleiner = nauwkeuriger, maar langzamer",
+      "resolutionScale": "Resolutieschaal: {value}x",
+      "resolutionScaleDescription": "Hoger = scherper, maar zwaarder",
+      "zoom": "Zoom: {value}x",
+      "dragToRotate": "Sleep om te draaien • Scroll om te zoomen"
+    },
+    "environmentPerformance": {
+      "title": "Omgeving en Prestaties",
+      "api": "API:",
+      "browser": "Browser:",
+      "gpu": "GPU:",
+      "backend": "Backend:",
+      "os": "Besturingssysteem:",
+      "performanceMetrics": "Prestatiemetrieken",
+      "fpsAvg": "FPS (gemiddeld):",
+      "frameMs": "Frame (ms):",
+      "fpsMin": "FPS min:",
+      "fpsMax": "FPS max:"
+    },
+    "exportShare": {
+      "shareOnFacebook": "Delen op Facebook",
+      "shareOnX": "Delen op X",
+      "copyLinkForInstagram": "Link kopiëren voor Instagram",
+      "copyLinkForTiktok": "Link kopiëren voor TikTok",
+      "exportToCSV": "Benchmark-gegevens exporteren als CSV",
+      "csv": "CSV",
+      "exportToJSON": "Benchmark-gegevens exporteren als JSON",
+      "json": "JSON",
+      "submitData": "Gegevens indienen",
+      "submitDataTooltip": "Anonieme gegevens verzenden naar community-database",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "Indienen..."
+    },
+    "howToUseSection": {
+      "title": "Hoe de benchmark te gebruiken",
+      "steps": [
+        "Kies een voorinstelling (begin bij Ultra Laag op apparaten met lagere prestaties)",
+        "Pas iteraties, stapgrootte en resolutie aan tot de frame-tijd stabiel is",
+        "Bekijk GPU-statistieken in het canvas-overlay of in het controlepaneel",
+        "Exporteer resultaten als CSV om te vergelijken",
+        "Sluit andere applicaties voor nauwkeurige resultaten"
+      ],
+      "viewFullTutorial": "Volledige tutorial bekijken ?"
+    },
+    "understandingResults": {
+      "title": "Uw resultaten begrijpen",
+      "fpsAvg": {
+        "title": "FPS (gemiddeld)",
+        "description": "Hoger is beter. Gemiddelde frames per seconde."
+      },
+      "frameTime": {
+        "title": "Frame-tijd (ms)",
+        "description": "Lager is beter. Tijd om elk frame te renderen."
+      },
+      "fpsMinMax": {
+        "title": "FPS min/max",
+        "description": "Stabiliteitsindicator. Hoe dichter bij elkaar, hoe gelijkmatiger de prestaties."
+      },
+      "compareResults": "GPU-resultaten vergelijken ?"
+    },
+    "howBenchmarkWorks": {
+      "title": "Hoe de Volume Shader Benchmark werkt",
+      "description": "Deze benchmark raymarcht een Mandelbulb-fractal in een WebGL-fragment-shader. Elke pixel volgt een straal door de 3D-ruimte en evalueert de fractal-kernel om oppervlakken te detecteren. De camera cirkelt constant om een consistente belasting te genereren.",
+      "kernelIterations": {
+        "title": "Kernel-iteraties",
+        "description": "Bepaalt het fractal-detailniveau. Hoger = meer details, maar langzamer."
+      },
+      "stepSize": {
+        "title": "Stapgrootte",
+        "description": "Sample-afstand langs de straal. Groter = sneller, maar grover."
+      },
+      "resolutionScale": {
+        "title": "Resolutieschaal",
+        "description": "Rendert in geschaalde resolutie. Hoger = scherper, maar zwaarder."
+      }
+    },
+    "dataCollection": {
+      "title": "Gegevensverzameling en Privacy",
+      "intro": "Anonieme Gegevensverzameling: Wanneer u benchmark-gegevens indient, verzamelen we uitsluitend anonieme prestatiemetrieken en systeeminformatie om de GPU-compatibiliteit en prestatie-inzichten voor de community te verbeteren.",
+      "dataWeCollect": {
+        "title": "Welke gegevens we verzamelen",
+        "items": [
+          "GPU-modelnaam en WebGL-mogelijkheden",
+          "Prestatiemetrieken (FPS, frame-tijd)",
+          "Testconfiguratie en instellingen",
+          "Schermresolutie en browserinformatie",
+          "Tijdstempel van benchmark-sessie"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "Welke gegevens we niet verzamelen",
+        "items": [
+          "Persoonlijke identificatoren of gebruikersaccounts",
+          "IP-adressen of locatiegegevens",
+          "Browsergeschiedenis of tracking-cookies",
+          "Serienummers of unieke systeem-ID's",
+          "Eventuele persoonlijke gegevens"
+        ]
+      },
+      "note": "Alle gegevensinzendingen zijn vrijwillig en anoniem. Uw geëxporteerde CSV/JSON-bestanden blijven volledig op uw apparaat."
+    },
+    "importantNotes": {
+      "title": "Belangrijke Opmerkingen",
+      "items": [
+        "Sluit andere applicaties voor nauwkeurige resultaten",
+        "Zorg ervoor dat uw GPU-stuurprogramma's up-to-date zijn",
+        "De test kan uw GPU opwarmen",
+        "Resultaten kunnen variëren afhankelijk van systeemconfiguratie",
+        "Gebruik dezelfde voorinstelling op alle apparaten voor eerlijke vergelijkingen"
+      ]
+    },
+    "toasts": {
+      "graphicsApiError": "Grafische API fout",
+      "webgpuFallback": "WebGPU-fallback",
+      "noDataToExport": "Geen gegevens om te exporteren",
+      "runBenchmarkFirst": "Voer eerst de benchmark uit om gegevens te genereren",
+      "exportSuccess": "{format} export succesvol",
+      "noDataToSubmit": "Geen gegevens om in te dienen",
+      "dataSubmitSuccess": "Gegevens succesvol ingediend",
+      "dataSubmitSuccessDescription": "Bedankt voor uw bijdrage! Sample-ID: {sampleId}",
+      "submitFailed": "Indienen mislukt",
+      "submitFailedDescription": "Probeer het later opnieuw. Als het probleem aanhoudt, neem contact op met support.",
+      "networkError": "Netwerkfout",
+      "networkErrorDescription": "Controleer uw netwerkverbinding en probeer het opnieuw",
+      "linkCopied": "Link gekopieerd",
+      "linkCopiedDescription": "U kunt uw GPU-benchmark resultaten delen op social media!"
+    },
+    "sustainedBenchmark": {
+      "title": "Wilt u Geavanceerde Tests?",
+      "description": "Probeer onze aanhoudende benchmark voor gedetailleerde thermische analyse en professionele metrieken.",
+      "cta": "Aanhoudende Benchmark Testen →"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Volume Shader BM gebruiken",
+    "pageDescription": "Uitgebreide gids voor GPU-benchmarking met WebGL-volume-rendering. Leer hoe u de prestaties van uw videokaart test en instellingen optimaliseert.",
+    "quickStart": {
+      "title": "Snelstart",
+      "step1": {
+        "title": "Benchmark openen",
+        "description": "Ga naar de GPU-testpagina. Geen installatie nodig - draait direct in de browser met WebGL-ondersteuning.",
+        "cta": "Naar test ?"
+      },
+      "step2": {
+        "title": "Voorinstelling kiezen",
+        "description": "Kies van Ultra Laag tot Zeer Hoog afhankelijk van uw GPU. Begin bij Ultra Laag voor zwakkere hardware, Hoog voor enthusiast-GPU's."
+      },
+      "step3": {
+        "title": "Starten en analyseren",
+        "description": "Klik op Benchmark starten en observeer de FPS-metrieken. Laat de test 30-60 seconden draaien voor stabiele waarden. Exporteer de resultaten als CSV."
+      }
+    },
+    "understandingControls": {
+      "title": "De besturingselementen begrijpen",
+      "kernelIterations": {
+        "title": "Kernel-iteraties (1-15)",
+        "description": "Bepaalt het fractal-detailniveau bij Mandelbulb-rendering. Hogere waarden creëren meer details, maar beïnvloeden de prestaties aanzienlijk.",
+        "low": {
+          "title": "Laag (2-4)",
+          "description": "Gladde look, beste FPS"
+        },
+        "medium": {
+          "title": "Gemiddeld (5-7)",
+          "description": "Gebalanceerd tussen details en prestaties"
+        },
+        "high": {
+          "title": "Hoog (10-15)",
+          "description": "Maximale details, stresstest voor de GPU"
+        }
+      },
+      "stepSize": {
+        "title": "Stapgrootte (0.0005 - 0.01)",
+        "description": "Afstand tussen samples bij raymarching. Bepaalt de afstand tussen elke sample-punt langs de straal.",
+        "smaller": "Kleiner (0.0005): Nauwkeurigere snijpunten, langzamer rendering",
+        "larger": "Groter (0.01): Snellere prestaties, mogelijke artefacten"
+      },
+      "resolutionScale": {
+        "title": "Resolutieschaal (0.25x - 2.0x)",
+        "description": "Multiplicator voor render-resolutie. Basisresolutie is 1024×1024 pixels.",
+        "table": {
+          "scale": "Schaal",
+          "resolution": "Resolutie",
+          "useCase": "Gebruiks-scenario",
+          "row1": {
+            "scale": "0.25x",
+            "resolution": "256×256",
+            "useCase": "Mobile GPU's, geïntegreerde grafische"
+          },
+          "row2": {
+            "scale": "1.0x",
+            "resolution": "1024×1024",
+            "useCase": "Standaard benchmark basis"
+          },
+          "row3": {
+            "scale": "2.0x",
+            "resolution": "2048×2048",
+            "useCase": "Stresstest voor high-end GPU's"
+          }
+        }
+      }
+    },
+    "optimization": {
+      "title": "Volume Shader BM sneller maken",
+      "subtitle": "7 stappen voor prestatie-optimalisatie",
+      "steps": [
+        {
+          "title": "Beginnen met Ultra Laag",
+          "description": "Gebruik 2 kernel-iteraties en 0.25x resolutie voor zwakkere GPU's"
+        },
+        {
+          "title": "Achtergrondapplicaties sluiten",
+          "description": "Maak GPU-bronnen vrij door andere GPU-intensieve apps en tabbladen te sluiten"
+        },
+        {
+          "title": "Resolutieschaal verlagen",
+          "description": "Verlaag naar 0.5x of 0.75x voor directe FPS-boost"
+        },
+        {
+          "title": "Kernel-iteraties verlagen",
+          "description": "Stel 2-4 iteraties in voor soepele prestaties op mid-range hardware"
+        },
+        {
+          "title": "GPU-stuurprogramma's bijwerken",
+          "description": "Installeer de nieuwste videokaart stuurprogramma's voor optimale WebGL-prestaties"
+        },
+        {
+          "title": "Chrome of Edge gebruiken",
+          "description": "Beste WebGL-prestaties met ANGLE-renderer backend"
+        },
+        {
+          "title": "Hardware-acceleratie inschakelen",
+          "description": "Controleer in browserinstellingen: chrome://settings ? Geavanceerd ? Systeem"
+        }
+      ],
+      "mobileTips": {
+        "title": "Tips voor mobiele apparaten",
+        "items": [
+          "Gebruik touch-gebaren: Eén vinger om te draaien, pinch om te zoomen",
+          "Activeer hoge-prestatiemodus in apparaatinstellingen",
+          "Verbind met oplader om thermische beperking te vermijden",
+          "Begin met Ultra-Low voorinstelling op smartphones en tablets"
+        ]
+      }
+    },
+    "troubleshooting": {
+      "title": "Veelvoorkomende problemen oplossen",
+      "lowFps": {
+        "title": "Lage FPS op high-end GPU?",
+        "description": "Controleer of andere applicaties GPU-bronnen gebruiken. Zorg ervoor dat GPU-stuurprogramma's up-to-date zijn en hardware-acceleratie is ingeschakeld.",
+        "solution": "Oplossing: Achtergrond-apps sluiten, stuurprogramma's bijwerken, GPU-gebruik controleren in taakbeheer"
+      },
+      "webglNotSupported": {
+        "title": "WebGL niet ondersteund?",
+        "description": "Uw browser heeft mogelijk WebGL niet ingeschakeld of uw GPU ondersteunt het niet.",
+        "solution": "Oplossing: Browser bijwerken, WebGL inschakelen in chrome://flags of een andere browser proberen"
+      },
+      "blackScreen": {
+        "title": "Zwart scherm of geen rendering?",
+        "description": "Mogelijk is shader-compilatie mislukt of is er een GPU-stuurprogramma probleem.",
+        "solution": "Oplossing: Pagina vernieuwen, browser-cache legen, GPU-stuurprogramma's bijwerken, andere voorinstelling testen"
+      },
+      "noLag": {
+        "title": "Hoe maak ik Volume Shader lag-vrij?",
+        "description": "Aanhoudend stotteren betekent dat de GPU overbelast is met de huidige instellingen.",
+        "solution": "Oplossing: Alle instellingen verlagen (Ultra-Low voorinstelling), resolutie naar 0.25x verlagen, stapgrootte naar 0.008 verhogen, iteraties naar 2 verlagen"
+      }
+    },
+    "understandingResults": {
+      "title": "Uw resultaten begrijpen",
+      "fps": {
+        "title": "FPS (Frames per seconde)",
+        "description": "Hoger is beter. Toont hoeveel frames uw GPU per seconde rendert.",
+        "excellent": "Uitstekend",
+        "good": "Goed",
+        "needsOptimization": "Optimalisatie nodig"
+      },
+      "frameTime": {
+        "title": "Frame-tijd (ms)",
+        "description": "Lager is beter. Tijd in milliseconden per frame.",
+        "capable60fps": "60+ FPS mogelijk",
+        "range30to60": "30-60 FPS bereik"
+      },
+      "fpsMinMax": {
+        "title": "FPS min/max",
+        "description": "Stabiliteitsindicator. Kleiner verschil betekent gelijkmatigere prestaties."
+      },
+      "gpuInfo": {
+        "title": "GPU-informatie",
+        "description": "Gedetecteerde videokaartmodellen. Helpt bij vergelijking met resultaten van andere gebruikers."
+      }
+    },
+    "exportShare": {
+      "title": "Resultaten exporteren en delen",
+      "csv": {
+        "title": "Exporteren als CSV",
+        "description": "Klik op \"Resultaten exporteren\" om een CSV-bestand met volgende inhoud te downloaden:",
+        "items": [
+          "FPS-gemiddelde, minimum, maximum",
+          "Frame-tijd in milliseconden",
+          "GPU-model en stuurprogramma-informatie",
+          "Alle gebruikte rendering-instellingen"
+        ]
+      },
+      "social": {
+        "title": "Delen op Social Media",
+        "description": "Deel uw benchmark-resultaten direct op:",
+        "items": [
+          "Facebook - automatisch gegenereerde post met FPS",
+          "X/Twitter - geformatteerde tweet met statistieken",
+          "Link kopiëren - overal delen"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Klaar voor de GPU-test?",
+      "description": "Zet uw kennis om in praktijk en benchmark nu uw videokaart",
+      "startTest": "GPU-test starten ?",
+      "viewFaq": "FAQ bekijken"
+    }
+  },
+  "devices": {
+    "pageTitle": "GPU-prestatieresultaten",
+    "pageDescription": "Volume Shader BM prestaties op meer dan 30 desktop- en mobiele GPU's. Vind de beste voorinstelling voor uw apparaat met gedetailleerde FPS-analyse.",
+    "performanceTiers": {
+      "title": "Prestatieniveaus uitgelegd",
+      "ultra": {
+        "title": "Ultra Prestaties",
+        "fps": "60+ FPS bij Zeer Hoog",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX"
+      },
+      "high": {
+        "title": "Hoge Prestaties",
+        "fps": "45+ FPS bij Hoog",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT"
+      },
+      "medium": {
+        "title": "Gemiddelde Prestaties",
+        "fps": "30+ FPS bij Gebalanceerd",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT"
+      },
+      "low": {
+        "title": "Instapprestaties",
+        "fps": "30+ FPS bij Ultra Laag",
+        "examples": "Geïntegreerde grafische, oudere GPU's"
+      }
+    },
+    "desktopGPUs": {
+      "title": "Desktop GPU-prestaties",
+      "table": {
+        "gpuModel": "GPU-model",
+        "recommendedPreset": "Aanbevolen Voorinstelling",
+        "avgFps": "Gem. FPS",
+        "tier": "Niveau",
+        "price": "Prijs"
+      },
+      "note": "Let op: Alle tests draaien met standaard resolutie van 1024×1024. Resultaten kunnen variëren afhankelijk van browser, stuurprogramma en systeemconfiguratie. Prijsklassen: $ = Budget (<$300), $$ = Middenklasse ($300-$800), $$$ = High-end ($800+)"
+    },
+    "mobileGPUs": {
+      "title": "Mobile GPU-prestaties",
+      "table": {
+        "mobileGpu": "Mobile GPU",
+        "recommendedPreset": "Aanbevolen Voorinstelling",
+        "avgFps": "Gem. FPS",
+        "tier": "Niveau"
+      },
+      "testingNotes": {
+        "title": "Testopmerkingen voor mobiel:",
+        "items": [
+          "Tests op vlaggenschip-apparaten met optimale koeling",
+          "Prestaties kunnen na 2-3 minuten dalen door thermische beperking",
+          "Verschil van 20-30% mogelijk tussen batterij- en opladermodus",
+          "Chrome of Safari bieden beste WebGL-prestaties op mobiele apparaten"
+        ]
+      }
+    },
+    "recommendedSettings": {
+      "title": "Aanbevolen instellingen per GPU",
+      "ultraPerformance": {
+        "title": "Ultra-prestatie GPU's",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX",
+        "preset": "Voorinstelling:",
+        "presetValue": "Zeer Hoog",
+        "kernelIterations": "Kernel-iteraties:",
+        "kernelIterationsValue": "10-15",
+        "stepSize": "Stapgrootte:",
+        "stepSizeValue": "0.0008",
+        "resolutionScale": "Resolutieschaal:",
+        "resolutionScaleValue": "1.6x - 2.0x",
+        "expectedFps": "Verwachte FPS:",
+        "expectedFpsValue": "120-165"
+      },
+      "highPerformance": {
+        "title": "Hoge-prestatie GPU's",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT",
+        "presetValue": "Hoog",
+        "kernelIterationsValue": "7-10",
+        "stepSizeValue": "0.001",
+        "resolutionScaleValue": "1.0x - 1.3x",
+        "expectedFpsValue": "85-125"
+      },
+      "mediumPerformance": {
+        "title": "Mid-range GPU's",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT",
+        "presetValue": "Gebalanceerd",
+        "kernelIterationsValue": "5-7",
+        "stepSizeValue": "0.002",
+        "resolutionScaleValue": "0.75x - 0.95x",
+        "expectedFpsValue": "40-75"
+      },
+      "mobile": {
+        "title": "Mobile GPU's",
+        "examples": "Snapdragon, Dimensity, Apple Silicon",
+        "presetValue": "Ultra Laag / Laag",
+        "kernelIterationsValue": "2-4",
+        "stepSizeValue": "0.004-0.008",
+        "resolutionScaleValue": "0.25x - 0.5x",
+        "expectedFpsValue": "24-52"
+      }
+    },
+    "comparisonGuidelines": {
+      "title": "Prestatievergelijkingen correct uitvoeren",
+      "accurate": {
+        "title": "? Voor nauwkeurige resultaten",
+        "items": [
+          "Gebruik dezelfde voorinstelling op alle apparaten",
+          "Sluit alle achtergrondapplicaties",
+          "Laat de test minimaal 60 seconden draaien",
+          "Gebruik nieuwste GPU-stuurprogramma's",
+          "Test met dezelfde browser (Chrome aanbevolen)"
+        ]
+      },
+      "avoid": {
+        "title": "? Deze fouten vermijden",
+        "items": [
+          "Verschillende voorinstellingen vergelijken",
+          "Testen in batterijmodus (mobiel)",
+          "Andere GPU-intensieve taken parallel uitvoeren",
+          "Testen wanneer GPU vertraagt",
+          "Verschillende browsers gebruiken"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Test nu uw GPU",
+      "description": "Ontdek hoe uw videokaart presteert met Volume Shader BM",
+      "startBenchmark": "Benchmark starten ?",
+      "howToUse": "Gids bekijken"
+    }
+  },
+  "leaderboard": {
+    "title": "Volume Shader GPU-ranglijst",
+    "description": "Vergelijk videokaartprestaties over duizenden benchmark-tests. Vind de beste GPU voor uw behoeften.",
+    "presets": {
+      "ultralow": "Zeer Laag",
+      "low": "Laag",
+      "balanced": "Gebalanceerd",
+      "high": "Hoog",
+      "veryhigh": "Zeer Hoog"
+    },
+    "deviceTypes": {
+      "phone": "📱 Mobiel",
+      "pc": "💻 Desktop"
+    },
+    "qualityPreset": "Kwaliteitsvoorinstelling",
+    "deviceType": "Apparaattype",
+    "aboutContent": {
+      "whatMakesValuable": "In tegenstelling tot synthetische benchmarks die theoretische prestaties testen, gebruikt Volume Shader BM daadwerkelijk WebGL-volume-ray-marching om echte videokaartmogelijkheden te meten. Onze {preset} kwaliteitsinstelling test specifiek shader-prestaties met complexe 3D-fractal-rendering en biedt inzicht in gaming- en creatieve workloads.",
+      "understandingResults": "Hogere FPS (frames per seconde) duiden op betere prestaties bij volume-rendering-workloads. De ranglijsten tonen de gemiddelde prestaties over meerdere testruns, met stabiliteitswaarden die op consistentie wijzen. Gebruik deze ranglijsten om GPU's te vergelijken en weloverwogen aankoopbeslissingen te nemen op basis van uw specifieke behoeften.",
+      "testingMethodology": "Elke waarde vertegenwoordigt gemiddelde beeldsnelheden van gestandaardiseerde Volume Shader BM-tests met consistente {preset} instellingen. Resultaten worden gefilterd op kwaliteit en dagelijks bijgewerkt met nieuwe inzendingen om ervoor te zorgen dat u de meest actuele en nauwkeurige GPU-prestatiegegevens ontvangt."
+    },
+    "loading": "Ranglijst laden...",
+    "retry": "Opnieuw proberen",
+    "showing": "Toont",
+    "of": "van",
+    "gpus": "GPU's",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "filters": {
+      "allVendors": "Alle Fabrikanten",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Mobiel",
+      "other": "Andere",
+      "searchPlaceholder": "GPU-model zoeken...",
+      "vendorFilter": "Fabrikantfilter",
+      "searchFilter": "Zoekfilter",
+      "last7Days": "Laatste 7 dagen",
+      "last30Days": "Laatste 30 dagen",
+      "last90Days": "Laatste 90 dagen"
+    },
+    "stats": {
+      "totalGpus": "Totaal GPU's",
+      "uniqueGpuModels": "Unieke GPU-modellen",
+      "totalTests": "Totaal tests",
+      "benchmarkSamples": "Benchmark-monsters",
+      "avgFps": "Gemiddelde FPS",
+      "acrossAllGpus": "Over alle GPU's",
+      "lastUpdate": "Laatste update",
+      "mostRecentTest": "Meest recente test",
+      "minutesAgo": "minuten geleden",
+      "hoursAgo": "uren geleden",
+      "daysAgo": "dagen geleden"
+    },
+    "table": {
+      "rank": "Rang",
+      "gpuModel": "GPU-model",
+      "vendor": "Fabrikant",
+      "avgFps": "Gem. FPS",
+      "stability": "Stabiliteit",
+      "apiSupport": "API-ondersteuning",
+      "tests": "Tests",
+      "samples": "Monsters",
+      "actions": "Acties",
+      "noResults": "Geen GPU's voldoen aan uw filters. Pas uw zoekcriteria aan.",
+      "range": "Bereik"
+    },
+    "detail": {
+      "close": "Sluiten",
+      "avgFps": "Gemiddelde FPS",
+      "maxFps": "Max. FPS",
+      "p95Fps": "95e percentiel",
+      "stability": "Stabiliteit",
+      "avgStability": "Gemiddelde Stabiliteit",
+      "peak": "Piekprestaties",
+      "byApi": "Per Grafische API",
+      "byBackend": "Per Backend",
+      "byOs": "Per Besturingssysteem",
+      "recentTests": "Recente Tests",
+      "tests": "Tests",
+      "noData": "Geen gegevens beschikbaar voor deze configuratie",
+      "similarGpus": "Vergelijkbare Prestatie GPU's",
+      "lastTested": "Laatst getest",
+      "totalSamples": "Totaal monsters"
+    },
+    "devicePhone": "Mobiel",
+    "devicePC": "Desktop",
+    "metaDescription": "GPU-prestatieranglijst voor {preset}-kwaliteit op {device}-apparaten. Vergelijk benchmark-resultaten en vind de beste videokaart.",
+    "submissions": "Inzendingen",
+    "resources": {
+      "title": "GPU-benchmark & Vergelijkingsbronnen",
+      "description": "Uitgebreide GPU-benchmarks en technische specificaties van betrouwbare bronnen verkennen",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "GPU-benchmarks"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "GPU-tests"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Technische tests"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Community-gegevens"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "Over {preset} GPU-ranglijsten",
+      "clickToExpand": "Klik om uit te vouwen",
+      "clickToCollapse": "Klik om in te vouwen",
+      "welcomeText": "Welkom bij onze uitgebreide GPU-prestatieranglijsten voor {preset}-kwaliteitsinstellingen op {device}-apparaten.",
+      "whatMakesValuable": "Wat Deze Ranglijsten Waardevol Maakt",
+      "understandingResults": "Resultaten Begrijpen",
+      "testingMethodology": "Testmethodologie",
+      "qualityPreset": "Kwaliteitsvoorinstelling:",
+      "deviceType": "Apparaattype:",
+      "totalSubmissions": "Totaal inzendingen",
+      "topFps": "Hoogste FPS",
+      "averageFps": "Gemiddelde FPS",
+      "topGpu": "Top-GPU",
+      "loadingRankings": "Ranglijsten laden...",
+      "showingSubmissions": "Toont {from} - {to} van {total} inzendingen"
+    },
+    "errors": {
+      "fetchFailed": "Fout bij ophalen ranglijst",
+      "loadFailed": "Fout bij laden ranglijst",
+      "unknownError": "Onbekende fout",
+      "gpuDetailsFailed": "Fout bij ophalen GPU-details"
+    }
+  }
+}

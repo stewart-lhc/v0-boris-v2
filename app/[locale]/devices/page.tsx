@@ -333,7 +333,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <a
-                    href="https://www.qualcomm.com/products/snapdragon/processors"
+                    href="https://www.qualcomm.com/processors"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 p-4 bg-red-500/10 hover:bg-red-500/20 rounded-lg transition-colors border border-red-500/20"

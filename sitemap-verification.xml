@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://www.volumeshader.dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.volumeshader.dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.volumeshader.dev" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.volumeshader.dev/zh-CN" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.volumeshader.dev/ja" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.volumeshader.dev/es" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.volumeshader.dev/it" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.volumeshader.dev/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.volumeshader.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.volumeshader.dev/pt" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.volumeshader.dev/pl" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.volumeshader.dev/ru" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.volumeshader.dev/hi" />
+  </url>
+
+  <url>
+    <loc>https://www.volumeshader.dev/gpu-test</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.volumeshader.dev/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.volumeshader.dev/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.volumeshader.dev/zh-CN/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.volumeshader.dev/ja/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.volumeshader.dev/es/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.volumeshader.dev/it/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.volumeshader.dev/de/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.volumeshader.dev/fr/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.volumeshader.dev/pt/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.volumeshader.dev/pl/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.volumeshader.dev/ru/gpu-test" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.volumeshader.dev/hi/gpu-test" />
+  </url>
+
+  <url>
+    <loc>https://www.volumeshader.dev/how-to-use</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.volumeshader.dev/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.volumeshader.dev/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.volumeshader.dev/zh-CN/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.volumeshader.dev/ja/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.volumeshader.dev/es/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.volumeshader.dev/it/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.volumeshader.dev/de/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.volumeshader.dev/fr/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.volumeshader.dev/pt/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.volumeshader.dev/pl/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.volumeshader.dev/ru/how-to-use" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.volumeshader.dev/hi/how-to-use" />
+  </url>
+
+</urlset>

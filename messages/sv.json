@@ -1,0 +1,999 @@
+{
+  "banner": {
+    "message": "🎉 Ny funktion! GPU-prestandarankning är nu tillgänglig",
+    "cta": "Visa Rankningar",
+    "dismiss": "Stäng tillkännagivande"
+  },
+  "common": {
+    "brand": "Volume Shader",
+    "tagline": "BM Prestandatest med 3D-rendering",
+    "learnMore": "Lär Mer",
+    "startTest": "Starta GPU-test",
+    "yes": "Ja",
+    "no": "Nej",
+    "close": "Stäng",
+    "menu": "Meny",
+    "openMenu": "Öppna meny",
+    "closeMenu": "Stäng meny"
+  },
+  "navigation": {
+    "features": "Funktioner",
+    "howItWorks": "Hur det Fungerar",
+    "howToUse": "Användning",
+    "glossary": "Gloslista",
+    "devices": "Enheter",
+    "leaderboard": "Rankning",
+    "faq": "FAQ",
+    "startGpuTest": "Starta GPU-test"
+  },
+  "hero": {
+    "warning": "Varning: Kan orsaka frysning på enheter med låg prestanda",
+    "title": "Volume Shader BM",
+    "subtitle": "Prestandatest med 3D-rendering",
+    "description": "Utför en omfattande volym-shader test för att benchmarka ditt grafikkort online. Webbaserad WebGL-test med realtids-3D-volym-shader-rendering - ingen nedladdning krävs.",
+    "benefits": {
+      "webgl": "WebGL Volymrendering",
+      "metrics": "Realtids FPS-mått",
+      "export": "Exportera & Dela Resultat"
+    },
+    "cta": {
+      "startTest": "Starta GPU-test",
+      "startTestTitle": "Starta Volume Shader Test",
+      "learnMore": "Lär Mer",
+      "learnMoreTitle": "Lär dig hur du använder Volume Shader"
+    },
+    "footer": "Kompatibel med WebGL-kompatibla webbläsare • Ingen installation krävs"
+  },
+  "features": {
+    "title": "Funktioner",
+    "subtitle": "Allt du behöver för GPU-prestandatester",
+    "sectionTitle": "Huvudfunktioner",
+    "sectionDescription": "Essentiella funktioner för volym-shader-prestandatester med 3D-visualisering.",
+    "items": [
+      {
+        "title": "3D Volymrendering",
+        "description": "Realtids-3D-volym-shader-effekter som testar ditt grafikkort och samtidigt ger visuell återkoppling."
+      },
+      {
+        "title": "Prestandamått",
+        "description": "Prestandadata inklusive FPS, ramtider och användningsmått under volym-shader-testet."
+      },
+      {
+        "title": "WebGL-stöd",
+        "description": "Kompatibel med WebGL-kompatibla webbläsare och grafikkort som stöder webbaserad 3D-rendering."
+      },
+      {
+        "title": "Plattformsoberoende",
+        "description": "Fungerar på Windows-, macOS- och Linux-system med kompatibla webbläsare."
+      },
+      {
+        "title": "Ingen Installation",
+        "description": "Kör direkt i din webbläsare, utan att behöva ladda ner eller installera programvara."
+      },
+      {
+        "title": "Realtidsvisning",
+        "description": "Se din GPU arbeta i realtid medan den renderar 3D-volyms-effekter."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Hur det Fungerar",
+    "subtitle": "Enkelt och okomplicerat process",
+    "sectionTitle": "Testa Din GPU",
+    "sectionDescription": "Börja med GPU-prestandatester i tre enkla steg.",
+    "items": [
+      {
+        "step": "1",
+        "title": "Starta Test",
+        "description": "Klicka på knappen \"Starta GPU-test\" för att börja 3D-volymrendering-benchmarken."
+      },
+      {
+        "step": "2",
+        "title": "Visa Visualisering",
+        "description": "Upplev realtids-3D-volym-shader-effekter medan din GPU testas."
+      },
+      {
+        "step": "3",
+        "title": "Visa Resultat",
+        "description": "Få prestandamått inklusive FPS, ramtider och GPU-användningsdata."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Vanliga Frågor",
+    "subtitle": "Vanliga frågor om GPU-tester",
+    "sectionTitle": "Vanliga Frågor",
+    "sectionDescription": "Vanliga frågor om Volume Shader GPU-tester.",
+    "items": [
+      {
+        "question": "Vad är Volume Shader?",
+        "answer": "Volume Shader är ett webbaserat GPU-prestandatest-verktyg som använder 3D-volymrendering för att stressa ditt grafikkort och samtidigt leverera visuell återkoppling och prestandamått."
+      },
+      {
+        "question": "Vad är Volume Shader BM?",
+        "answer": "Volume Shader BM hänvisar till Volume Shader Benchmark - ett GPU-prestandatest-verktyg som mäter möjligheterna hos ditt grafikkort genom realtids-3D-rendering. BM står för 'Benchmark', som utvärderar GPU-prestanda genom att rendera komplexa volymmätriska fraktaler med WebGL-teknik. Benchmarken levererar FPS-mått, ramtider och GPU-användningsdata för att hjälpa dig förstå render-möjligheterna hos ditt grafikkort. Den är helt webbaserad och kräver ingen installation."
+      },
+      {
+        "question": "Kör Volume Shader på CPU eller GPU?",
+        "answer": "Volume Shader kör exklusivt på din GPU (Graphics Processing Unit), inte på CPU:n. Benchmarken använder WebGL-fragment-shaders som körs direkt på de parallella bearbetningskärnorna i grafikkortet. Denna GPU-baserade render-metod gör det möjligt för verktyget att utföra komplexa ray-marching-beräkningar för volymmätisk rendering i realtid. Medan CPU:n hanterar grundläggande koordinering och inmatning, sker alla intensiva render-beräkningar på GPU:n, vilket gör det till en noggrann GPU-prestandatest."
+      },
+      {
+        "question": "Hur gör man Volume Shader BM snabbare?",
+        "answer": "För att göra Volume Shader BM snabbare, börja med förinställningen 'Ultra Låg' eller 'Låg' för bättre prestanda. Minska kernel-iterationer (kontrollerar detaljnivå), öka stegstorleken (sampling-stride) och sänk upplösningsskalan för att förbättra FPS. Stäng andra GPU-intensiva applikationer och webbläsarflikar. Se till att dina GPU-drivrutiner är uppdaterade. Använd på bärbara datorer högprestanda-strömläge och anslut enheten till strömkällan. Dessa optimeringar kan avsevärt öka bildfrekvensen och samtidigt bibehålla jämn rendering."
+      },
+      {
+        "question": "Hur gör man Volume Shader utan lag?",
+        "answer": "För att eliminera lag i Volume Shader, välj en lägre förinställning (Ultra Låg eller Låg) som matchar din GPUs möjligheter. Minska kernel-iterationer till 2-4, öka stegstorleken till 0.004-0.008 och sänk upplösningsskalan till 0.25-0.75. Stäng alla bakgrundsapplikationer, särskilt videospelare och andra webbläsarflikar. Uppdatera dina grafikdrivrutiner och se till att hårdvaruacceleration är aktiverad i dina webbläsarinställningar. Övervaka FPS-räknaren - sträva efter stabila 30+ FPS för jämn prestanda utan lag eller hackning."
+      },
+      {
+        "question": "Behöver jag en kraftfull GPU för att använda den?",
+        "answer": "Volume Shader fungerar med de flesta moderna GPU:er som stöder WebGL. Verktyget anpassar komplexiteten baserat på din hårdvaras möjligheter."
+      },
+      {
+        "question": "Vilka prestandadata levererar den?",
+        "answer": "Volume Shader mäter FPS (bilder per sekund), ramtider och grundläggande GPU-användning under 3D-rendering-testet."
+      },
+      {
+        "question": "Är den säker för min GPU?",
+        "answer": "Ja, Volume Shader använder standard WebGL-rendering som är säkert för ditt grafikkort. Den överklockar inte och ändrar inga hårdvaruinställningar."
+      },
+      {
+        "question": "Vad är skillnaden mellan GPU- och CPU-rendering?",
+        "answer": "GPU-rendering använder parallell bearbetning via tusentals kärnor för att effektivt hantera grafik-arbetsbelastningar, vilket gör den idealisk för realtids-3D-rendering. CPU-rendering använder färre men kraftfullare kärnor som är bättre lämpade för sekventiella uppgifter. Volume Shader använder exklusivt GPU-rendering eftersom volymmätisk ray-marching kräver massiv parallell bearbetning - varje pixel bearbetas samtidigt. En typisk GPU kan rendera komplexa shaders 10-100x snabbare än CPU-baserad rendering, varför moderna 3D-applikationer och benchmarks använder GPU-acceleration."
+      },
+      {
+        "question": "Varför blir min GPU varm under benchmarken?",
+        "answer": "Volume Shader BM belastar din GPU avsiktligt genom att rendera komplexa 3D-fraktaler, vilket får ditt grafikkort att arbeta med hög kapacitet. Denna intensiva rendering genererar värme medan GPU:n utför miljontals beräkningar per sekund. Detta är normalt och säkert - moderna GPU:er har inbyggt termiskt skydd som sänker prestandan eller stänger av systemet om temperaturerna blir osäkra. Se till att det finns tillräcklig ventilation, rena damm från kylfläktar och övervaka temperaturer med GPU-övervakningsprogramvara. Överväg att sänka förinställningskvaliteten om du är orolig för temperaturer."
+      },
+      {
+        "question": "Kan jag jämföra mina resultat med andra?",
+        "answer": "För närvarande erbjuder Volume Shader individuella prestandamått. Framtida versioner kan innehålla jämförelsefunktioner."
+      },
+      {
+        "question": "Vilka webbläsare stöds?",
+        "answer": "Volume Shader fungerar i moderna webbläsare som stöder WebGL, inklusive Chrome, Firefox, Safari och Edge."
+      },
+      {
+        "question": "Hur noggrann är Volume Shader Benchmark?",
+        "answer": "Volume Shader levererar noggranna GPU-prestandamått för WebGL-arbetsbelastningar och mäter realtids-bildfrekvenser och render-tider. Resultaten varierar dock beroende på webbläsareffektivitet, drivrutinsversioner och bakgrundsprocesser. För konsekvent benchmarking, använd samma förinställning på alla enheter, stäng bakgrundsappar och kör flera tester. Även om den återspeglar GPU-shader-prestanda noggrant, är den specifikt utformad för volymmätisk rendering-arbetsbelastningar och representerar kanske inte prestanda i alla grafiska scenarier som gaming eller professionella 3D-applikationer."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Redo att Testa Din GPU?",
+    "subtitle": "Börja nu med att benchmarka ditt grafikkorts prestanda",
+    "sectionTitle": "Testa Din GPU-prestanda",
+    "sectionDescription": "Prova Volume Shader BM för att benchmarka ditt grafikkort med WebGL-volymrendering.",
+    "startTest": "Starta GPU-test",
+    "startTestTitle": "Starta Volume Shader Test",
+    "howToUse": "Användning",
+    "howToUseTitle": "Lär dig hur du använder Volume Shader",
+    "deviceResults": "Enhetsresultat",
+    "deviceResultsTitle": "Visa enhetsprestandaresultat"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader BM. Alla rättigheter förbehållna.",
+    "tagline": "Gratis webbaserat GPU-benchmark-verktyg med WebGL 3D-volymrendering",
+    "product": "Produkt",
+    "resources": "Resurser",
+    "quickLinks": "Snabblänkar",
+    "gpuTest": "GPU-test",
+    "gpuTestTitle": "Volume Shader Test",
+    "howToUse": "Användning",
+    "howToUseTitle": "Hur man använder Volume Shader",
+    "deviceResults": "Enhetsresultat",
+    "deviceResultsTitle": "Enhetsprestandaresultat",
+    "features": "Funktioner",
+    "featuresTitle": "Volume Shader Funktioner",
+    "howItWorks": "Hur det Fungerar",
+    "howItWorksTitle": "Hur Volume Shader Fungerar",
+    "faq": "FAQ",
+    "faqTitle": "Vanliga Frågor",
+    "home": "Hem",
+    "homeTitle": "Volume Shader Hem",
+    "privacy": "Integritetspolicy",
+    "privacyTitle": "Integritetspolicy",
+    "github": "GitHub",
+    "githubTitle": "Volume Shader GitHub Repository",
+    "tagline2": "GPU-prestandatest • WebGL-kompatibel • Webbaserad benchmark"
+  },
+  "glossary": {
+    "pageTitle": "GPU-prestanda Gloslista",
+    "pageDescription": "Omfattande gloslista för GPU-benchmarking, volymrendering och 3D-grafikterminologi. Lär dig tekniska termer och koncept relaterade till Volume Shader BM och datorgrafik.",
+    "relatedTerms": "Relaterade Termer",
+    "startBenchmark": "Starta benchmark",
+    "learnMore": "Lär dig mer",
+    "categories": {
+      "coreconcepts": {
+        "title": "Grundkoncept",
+        "description": "Grundläggande koncept bakom Volume Shader BM och volymrendering-teknologi"
+      },
+      "performancemetrics": {
+        "title": "Prestandamått",
+        "description": "Viktiga mätningar och statistik för att utvärdera GPU-prestanda"
+      },
+      "technicalterms": {
+        "title": "Tekniska Termer",
+        "description": "Teknisk terminologi och rendering-pipeline-koncept"
+      },
+      "hardwareconcepts": {
+        "title": "Hårdvarukoncept",
+        "description": "Hårdvarukomponenter och GPU-arkitektur-koncept"
+      },
+      "devicetypes": {
+        "title": "Enhetstyper",
+        "description": "Olika typer av grafikhårdvara och deras egenskaper"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "Benchmark-verktyg som använder WebGL-volym-ray-marching för att mäta GPU-prestanda genom realtids-3D-fractal-rendering.",
+          "related": "Ray Marching, WebGL, Benchmark"
+        },
+        "volumeRayMarching": {
+          "term": "Volume Ray Marching",
+          "definition": "3D-rendering-teknik som följer strålar genom matematiskt rum för att rendera volymmätriska objekt, ofta använd för medicinsk bildbehandling och fractal-generering.",
+          "related": "3D-rendering, Fraktaler, GPU-computing"
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulb-fraktal",
+          "definition": "Komplext 3D-matematiskt objekt skapat genom iterativa beräkningar, fungerar som idealiskt testfall för GPU-parallellbearbetningsmöjligheter.",
+          "related": "Fraktaler, Matematisk Rendering, GPU-stresstest"
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Frames Per Sekund)",
+          "definition": "Mätning av hur många ramar din GPU kan rendera per sekund. Högre FPS betyder bättre prestanda, där 60+ FPS anses smidigt för realtidsrendering.",
+          "related": "Ramtid, GPU-användning, Prestanda"
+        },
+        "frameTime": {
+          "term": "Ramtid",
+          "definition": "Tid för att rendera en enskild ram, mätt i millisekunder. Lägre ramtider (under 16.6ms) krävs för 60 FPS smidig prestanda.",
+          "related": "FPS, Rendering-pipeline, Prestandaflaskhals"
+        },
+        "gpuUtilization": {
+          "term": "GPU-användning",
+          "definition": "Procentandel av GPU-bearbetningskraft som används under benchmarken. Hög användning visar att testet effektivt belastar grafikkortet.",
+          "related": "Prestandaövervakning, Hårdvarueffektivitet, Benchmark-noggrannhet"
+        },
+        "stabilityScore": {
+          "term": "Stabilitetsscore",
+          "definition": "Mått som indikerar prestandakonsistens över flera testkörningar. Högre stabilitet betyder mer tillförlitlig och förutsägbar GPU-prestanda.",
+          "related": "Prestandakonsistens, Benchmark-tillförlitlighet, Termisk Strypning"
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "JavaScript-API för att rendera 3D-grafik i webbläsare utan plugins. Volume Shader BM använder WebGL 2.0 för avancerade GPU-tester.",
+          "related": "WebGPU, Webbläsargrafik, Hårdvaruacceleration"
+        },
+        "fragmentShader": {
+          "term": "Fragment-shader",
+          "definition": "GPU-program som beräknar färgen på individuella pixlar i en 3D-scen. Volume Shader BM belastar fragment-shaders med komplexa beräkningar.",
+          "related": "Vertex-shader, GPU-pipeline, Parallel-computing"
+        },
+        "kernelIterations": {
+          "term": "Kernel-iterationer",
+          "definition": "Antal beräkningsloopar per pixel. Högre iterationer skapar mer detaljerade fraktaler men kräver mer GPU-bearbetningskraft.",
+          "related": "Rendering-kvalitet, Prestandainställningar, GPU-belastning"
+        },
+        "stepSize": {
+          "term": "Stegstorlek",
+          "definition": "Avståndsökning som används vid ray-marching-beräkningar. Mindre steg skapar mer exakta renderingar men påverkar prestandan avsevärt.",
+          "related": "Ray Marching, Rendering-precision, Prestandakompromiss"
+        },
+        "resolutionScale": {
+          "term": "Upplösningsskala",
+          "definition": "Multiplicator för renderingsupplösning relativt till skärmstorlek. Lägre skalor förbättrar prestandan men sänker den visuella kvaliteten.",
+          "related": "Rendering-upplösning, Prestandaoptimering, Visuell Kvalitet"
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Graphics Processing Unit)",
+          "definition": "Specialiserad processor designad för parallell grafikberäkning. Moderna GPU:er utmärker sig genom de simultana beräkningar som krävs för 3D-rendering.",
+          "related": "Parallel-computing, Grafikkort, Hårdvaruacceleration"
+        },
+        "vram": {
+          "term": "VRAM (Video-RAM)",
+          "definition": "Minne dedikerat till grafikoperationer. Tillräckligt VRAM krävs för högupplöst volymrendering och komplexa fraktaler.",
+          "related": "Minnesbandbredd, Textur-minne, GPU-arkitektur"
+        },
+        "shaderCores": {
+          "term": "Shader-kärnor",
+          "definition": "Bearbetningsenheter inuti GPU:n som kör shader-program. Fler kärnor betyder generellt bättre parallellbearbetningsprestanda.",
+          "related": "GPU-arkitektur, Parallelbearbetning, Compute-enheter"
+        },
+        "thermalThrottling": {
+          "term": "Termisk strypning",
+          "definition": "Automatisk sänkning av GPU-prestanda när temperaturer blir för höga, skyddar hårdvara men kan påverka benchmark-resultat.",
+          "related": "Temperaturhantering, Prestanda-degradering, Kylsystem"
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "Desktop-GPU",
+          "definition": "Grafikkort designat för stationära datorer, erbjuder vanligtvis högre prestanda och bättre kylning än mobila alternativ.",
+          "related": "Workstation-GPU, Gaming-grafik, Professionell Rendering"
+        },
+        "mobileGpu": {
+          "term": "Mobil GPU",
+          "definition": "Grafikprocessor designad för bärbara datorer och mobila enheter, optimerad för energieffektivitet istället för maximal prestanda.",
+          "related": "Integrerad Grafik, Energieffektivitet, Mobilt Computing"
+        },
+        "integratedGraphics": {
+          "term": "Integrerad Grafik",
+          "definition": "GPU integrerad i huvudprocessorn (CPU). Generellt lägre prestanda men energieffektiv, vanlig i budget-system.",
+          "related": "APU, System-on-Chip, Nybörjargrafik"
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Fortsätt Lära",
+      "gpuTest": {
+        "title": "GPU-prestandatest",
+        "description": "Testa ditt grafikkort med realtids-volymrendering",
+        "cta": "Kör test"
+      },
+      "howToUse": {
+        "title": "Användarguide",
+        "description": "Fullständig guide för att komma igång med Volume Shader BM",
+        "cta": "Visa guide"
+      },
+      "devices": {
+        "title": "GPU-rankningar",
+        "description": "Jämför prestandan hos olika grafikkort",
+        "cta": "Visa rankningar"
+      }
+    }
+  },
+  "meta": {
+    "title": "Volume Shader BM - GPU-prestandatest",
+    "description": "Testa GPU-prestanda med vår WebGL volym-shader benchmark. Realtids-3D-volymrendering i webbläsaren med FPS-analys för professionell grafikkortsutvärdering."
+  },
+  "gpuTest": {
+    "pageTitle": "Volume Shader GPU-benchmark",
+    "pageDescription": "Välkommen till Volume Shader BM (Benchmark) - en webbaserad GPU-prestandatest som mäter möjligheterna hos ditt grafikkort genom realtids-3D-volymrendering.",
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "Vad betyder \"BM\"?",
+        "content": "BM står för \"Benchmark\" - ett standardiserat test som utvärderar render-prestandan hos din GPU. Denna volym-shader benchmark körs exklusivt på din GPU (inte på CPU:n) och använder WebGL-fragment-shaders för att rendera komplexa Mandelbulb-fraktaler via raymarching."
+      },
+      "howItWorks": {
+        "trigger": "Hur fungerar det?",
+        "content": "Varje pixel på din skärm följer en stråle genom 3D-rummet och utvärderar matematiska funktioner för att detektera ytor. Denna GPU-intensiva process stressar parallellbearbetningsmöjligheten hos ditt grafikkort och levererar realtids FPS-mått och ramtidsmätningar."
+      },
+      "gpuVsCpu": {
+        "trigger": "GPU- vs. CPU-rendering",
+        "content": "Till skillnad från CPU-rendering som använder sekventiell bearbetning, använder GPU-rendering tusentals parallella kärnor för att beräkna pixlar samtidigt. Detta gör GPU:er 10- till 100 gånger snabbare för shader-arbetsbelastningar som volymrendering, varför moderna grafikapplikationer förlitar sig på GPU-acceleration för realtidsprestanda."
+      }
+    },
+    "aboutSection": {
+      "title": "Om Volume Shader BM Benchmark",
+      "expand": "Klicka för att expandera",
+      "collapse": "Klicka för att komprimera",
+      "description": "Volume Shader BM (Benchmark) är ett avancerat, WebGL-baserat GPU-prestandatest-verktyg som använder realtids-3D-volym-ray-marching för att mäta möjligheterna hos ditt grafikkort. Till skillnad från traditionella syntetiska benchmarks omfattar vårt test komplexa Mandelbulb-fraktalberäkningar som maximalt stressar shader-bearbetningsenheterna i din GPU.",
+      "howItWorks": {
+        "title": "Hur Volym-Ray-Marching fungerar",
+        "description": "Volym-Ray-Marching följer strålar genom 3D-matematiskt rum för att rendera volymmätriska fraktaler. Varje pixel på din skärm representerar tusentals parallella beräkningar som testar din GPUs förmåga att hantera komplexa shader-arbetsbelastningar, liknande de i moderna spel och kreativa applikationer."
+      },
+      "whyItMatters": {
+        "title": "Varför detta är viktigt för verklig prestanda",
+        "description": "Volym-shader prestanda korrelerar direkt med gaming-framerates, 3D-render-hastigheter och vetenskaplig visualiseringsförmåga. Grafikkort som utmärker sig i volym-ray-marching har generellt bättre prestanda vid ray-tracing, compute-shaders och andra avancerade GPU-arbetsbelastningar."
+      },
+      "understandingResults": {
+        "title": "Förstå dina resultat",
+        "description": "Benchmarken mäter FPS (bilder per sekund), ramtider och stabilitet över olika kvalitetsförinställningar. Högre FPS indikerar bättre prestanda, medan stabilitetsvärden visar konsistens över flera testkörningar. Använd dessa resultat för att jämföra GPU:er och optimera dina grafikinställningar."
+      }
+    },
+    "presets": {
+      "ultraLow": "Ultra Låg",
+      "low": "Låg",
+      "balanced": "Balanserad",
+      "high": "Hög",
+      "veryHigh": "Mycket Hög",
+      "reset": "Återställ"
+    },
+    "controls": {
+      "startBenchmark": "Starta benchmark",
+      "stop": "Stopp",
+      "initializingGraphics": "Initierar grafik...",
+      "settingUpContext": "Konfigurerar {api}-kontext...",
+      "presets": "Förinställningar",
+      "advancedSettings": "Avancerade Inställningar",
+      "renderingApi": "Rendering-API",
+      "renderingApiDescription": "Välj grafik-API för rendering",
+      "kernelIterations": "Kernel-iterationer: {value}",
+      "kernelIterationsDescription": "Högre = mer detaljer, men lägre FPS",
+      "stepSize": "Stegstorlek: {value}",
+      "stepSizeDescription": "Mindre = mer exakt, men långsammare",
+      "resolutionScale": "Upplösningsskala: {value}x",
+      "resolutionScaleDescription": "Högre = skarpare, men tyngre",
+      "zoom": "Zoom: {value}x",
+      "dragToRotate": "Dra för att rotera • Scrolla för att zooma"
+    },
+    "environmentPerformance": {
+      "title": "Miljö och Prestanda",
+      "api": "API:",
+      "browser": "Webbläsare:",
+      "gpu": "GPU:",
+      "backend": "Backend:",
+      "os": "Operativsystem:",
+      "performanceMetrics": "Prestandamått",
+      "fpsAvg": "FPS (medel):",
+      "frameMs": "Ram (ms):",
+      "fpsMin": "FPS min:",
+      "fpsMax": "FPS max:"
+    },
+    "exportShare": {
+      "shareOnFacebook": "Dela på Facebook",
+      "shareOnX": "Dela på X",
+      "copyLinkForInstagram": "Kopiera länk för Instagram",
+      "copyLinkForTiktok": "Kopiera länk för TikTok",
+      "exportToCSV": "Exportera benchmark-data som CSV",
+      "csv": "CSV",
+      "exportToJSON": "Exportera benchmark-data som JSON",
+      "json": "JSON",
+      "submitData": "Skicka data",
+      "submitDataTooltip": "Skicka anonym data till community-databas",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "Skickar..."
+    },
+    "howToUseSection": {
+      "title": "Hur man använder benchmarken",
+      "steps": [
+        "Välj en förinställning (börja med Ultra Låg på enheter med lägre prestanda)",
+        "Justera iterationer, stegstorlek och upplösning tills ramtiden är stabil",
+        "Se GPU-statistik i canvas-overlay eller i kontrollpanelen",
+        "Exportera resultat som CSV för jämförelse",
+        "Stäng andra applikationer för noggranna resultat"
+      ],
+      "viewFullTutorial": "Visa komplett tutorial ?"
+    },
+    "understandingResults": {
+      "title": "Förstå dina resultat",
+      "fpsAvg": {
+        "title": "FPS (medel)",
+        "description": "Högre är bättre. Genomsnittliga bilder per sekund."
+      },
+      "frameTime": {
+        "title": "Ramtid (ms)",
+        "description": "Lägre är bättre. Tid för att rendera varje ram."
+      },
+      "fpsMinMax": {
+        "title": "FPS min/max",
+        "description": "Stabilitetsindikator. Ju närmare varandra, desto jämnare prestanda."
+      },
+      "compareResults": "Jämför GPU-resultat ?"
+    },
+    "howBenchmarkWorks": {
+      "title": "Hur Volume Shader Benchmark fungerar",
+      "description": "Denna benchmark raymarchar en Mandelbulb-fraktal i en WebGL-fragment-shader. Varje pixel följer en stråle genom 3D-rummet och utvärderar fractal-kärnan för att detektera ytor. Kameran cirkulerar konstant för att generera en konsekvent belastning.",
+      "kernelIterations": {
+        "title": "Kernel-iterationer",
+        "description": "Kontrollerar fractal-detaljnivå. Högre = mer detaljer, men långsammare."
+      },
+      "stepSize": {
+        "title": "Stegstorlek",
+        "description": "Sample-avstånd längs strålen. Större = snabbare, men grovare."
+      },
+      "resolutionScale": {
+        "title": "Upplösningsskala",
+        "description": "Renderar i skald upplösning. Högre = skarpare, men tyngre."
+      }
+    },
+    "dataCollection": {
+      "title": "Datainsamling och Integritet",
+      "intro": "Anonym Datainsamling: När du skickar in benchmark-data samlar vi uteslutande in anonyma prestandamått och systeminformation för att förbättra GPU-kompatibilitet och prestanda-insikter för communityn.",
+      "dataWeCollect": {
+        "title": "Vilken data vi samlar",
+        "items": [
+          "GPU-modellnamn och WebGL-möjligheter",
+          "Prestandamått (FPS, ramtid)",
+          "Testkonfiguration och inställningar",
+          "Skärmupplösning och webbläsarinformation",
+          "Tidsstämpel från benchmark-session"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "Vilken data vi inte samlar",
+        "items": [
+          "Personliga identifierare eller användarkonton",
+          "IP-adresser eller positionsdata",
+          "Webbläsarhistorik eller spårnings-cookies",
+          "Serienummer eller unika system-ID:n",
+          "Eventuell personlig information"
+        ]
+      },
+      "note": "Alla dataöverföringar är frivilliga och anonyma. Dina exporterade CSV/JSON-filer förblir helt på din enhet."
+    },
+    "importantNotes": {
+      "title": "Viktiga Noteringar",
+      "items": [
+        "Stäng andra applikationer för noggranna resultat",
+        "Se till att dina GPU-drivrutiner är uppdaterade",
+        "Testet kan värma din GPU",
+        "Resultat kan variera beroende på systemkonfiguration",
+        "Använd samma förinställning på alla enheter för rättvis jämförelse"
+      ]
+    },
+    "toasts": {
+      "graphicsApiError": "Grafik API-fel",
+      "webgpuFallback": "WebGPU-reserv",
+      "noDataToExport": "Ingen data att exportera",
+      "runBenchmarkFirst": "Kör benchmarken först för att generera data",
+      "exportSuccess": "{format} export lyckades",
+      "noDataToSubmit": "Ingen data att skicka",
+      "dataSubmitSuccess": "Data skickades framgångsrikt",
+      "dataSubmitSuccessDescription": "Tack för ditt bidrag! Sample-ID: {sampleId}",
+      "submitFailed": "Sändning misslyckades",
+      "submitFailedDescription": "Försök igen senare. Om problemet kvarstår, kontakta support.",
+      "networkError": "Nätverksfel",
+      "networkErrorDescription": "Kontrollera din nätverksanslutning och försök igen",
+      "linkCopied": "Länk kopierad",
+      "linkCopiedDescription": "Du kan dela dina GPU-benchmark-resultat på sociala medier!"
+    },
+    "sustainedBenchmark": {
+      "title": "Vill du ha Avancerade Tester?",
+      "description": "Prova vår långvariga benchmark för detaljerad termisk analys och professionella mått.",
+      "cta": "Testa Långvarig Benchmark →"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Använda Volume Shader BM",
+    "pageDescription": "Omfattande guide för GPU-benchmarking med WebGL-volymrendering. Lär dig hur du testar prestandan hos ditt grafikkort och optimerar inställningar.",
+    "quickStart": {
+      "title": "Snabbstart",
+      "step1": {
+        "title": "Öppna benchmark",
+        "description": "Gå till GPU-testsidan. Ingen installation behövs - körs direkt i webbläsaren med WebGL-stöd.",
+        "cta": "Till test ?"
+      },
+      "step2": {
+        "title": "Välj förinställning",
+        "description": "Välj från Ultra Låg till Mycket Hög beroende på din GPU. Börja med Ultra Låg för svagare hårdvara, Hög för entusiast-GPU:er."
+      },
+      "step3": {
+        "title": "Starta och analysera",
+        "description": "Klicka på Starta Benchmark och observera FPS-måtten. Låt testet köra i 30-60 sekunder för stabila värden. Exportera resultaten som CSV."
+      }
+    },
+    "understandingControls": {
+      "title": "Förstå kontrollerna",
+      "kernelIterations": {
+        "title": "Kernel-iterationer (1-15)",
+        "description": "Kontrollerar fractal-detaljnivån vid Mandelbulb-rendering. Högre värden skapar mer detaljer men påverkar prestandan avsevärt.",
+        "low": {
+          "title": "Låg (2-4)",
+          "description": "Mjuk look, bästa FPS"
+        },
+        "medium": {
+          "title": "Medel (5-7)",
+          "description": "Balanserad mellan detaljer och prestanda"
+        },
+        "high": {
+          "title": "Hög (10-15)",
+          "description": "Maximala detaljer, stresstest för GPU:n"
+        }
+      },
+      "stepSize": {
+        "title": "Stegstorlek (0.0005 - 0.01)",
+        "description": "Avstånd mellan samples vid raymarching. Kontrollerar avståndet mellan varje sample-punkt längs strålen.",
+        "smaller": "Mindre (0.0005): Mer exakta skärningspunkter, långsammare rendering",
+        "larger": "Större (0.01): Snabbare prestanda, möjliga artefakter"
+      },
+      "resolutionScale": {
+        "title": "Upplösningsskala (0.25x - 2.0x)",
+        "description": "Multiplicator för render-upplösning. Basupplösning är 1024×1024 pixlar.",
+        "table": {
+          "scale": "Skala",
+          "resolution": "Upplösning",
+          "useCase": "Användnings-scenario",
+          "row1": {
+            "scale": "0.25x",
+            "resolution": "256×256",
+            "useCase": "Mobil GPU:er, integrerad grafik"
+          },
+          "row2": {
+            "scale": "1.0x",
+            "resolution": "1024×1024",
+            "useCase": "Standard benchmark-bas"
+          },
+          "row3": {
+            "scale": "2.0x",
+            "resolution": "2048×2048",
+            "useCase": "Stresstest för high-end GPU:er"
+          }
+        }
+      }
+    },
+    "optimization": {
+      "title": "Gör Volume Shader BM snabbare",
+      "subtitle": "7 steg för prestandaoptimering",
+      "steps": [
+        {
+          "title": "Börja med Ultra Låg",
+          "description": "Använd 2 kernel-iterationer och 0.25x upplösning för svagare GPU:er"
+        },
+        {
+          "title": "Stäng bakgrundsapplikationer",
+          "description": "Frigör GPU-resurser genom att stänga andra GPU-intensiva appar och flikar"
+        },
+        {
+          "title": "Sänk upplösningsskalan",
+          "description": "Sänk till 0.5x eller 0.75x för omedelbar FPS-boost"
+        },
+        {
+          "title": "Minska kernel-iterationer",
+          "description": "Ställ in 2-4 iterationer för jämn prestanda på mellan-nivå hårdvara"
+        },
+        {
+          "title": "Uppdatera GPU-drivrutiner",
+          "description": "Installera de senaste grafikdrivrutinarna för optimal WebGL-prestanda"
+        },
+        {
+          "title": "Använd Chrome eller Edge",
+          "description": "Bästa WebGL-prestanda med ANGLE-renderer backend"
+        },
+        {
+          "title": "Aktivera hårdvaruacceleration",
+          "description": "Kontrollera i webbläsarinställningar: chrome://settings ? Avancerat ? System"
+        }
+      ],
+      "mobileTips": {
+        "title": "Tips för mobila enheter",
+        "items": [
+          "Använd touch-gester: Ett finger för att rotera, pinch för att zooma",
+          "Aktivera högprestandaläge i enhetsinställningar",
+          "Anslut till laddare för att undvika termisk strypning",
+          "Börja med Ultra-Låg förinställning på smartphones och surfplattor"
+        ]
+      }
+    },
+    "troubleshooting": {
+      "title": "Lös vanliga problem",
+      "lowFps": {
+        "title": "Låg FPS på high-end GPU?",
+        "description": "Kontrollera om andra applikationer använder GPU-resurser. Se till att GPU-drivrutiner är uppdaterade och hårdvaruacceleration är aktiverad.",
+        "solution": "Lösning: Stäng bakgrundsappar, uppdatera drivrutiner, kontrollera GPU-användning i Aktivitetshanteraren"
+      },
+      "webglNotSupported": {
+        "title": "WebGL stöds inte?",
+        "description": "Din webbläsare har kanske inte WebGL aktiverat eller din GPU stöder det inte.",
+        "solution": "Lösning: Uppdatera webbläsare, aktivera WebGL i chrome://flags eller prova en annan webbläsare"
+      },
+      "blackScreen": {
+        "title": "Svart skärm eller ingen rendering?",
+        "description": "Eventuellt har shader-kompilering misslyckats eller det finns ett GPU-drivrutinproblem.",
+        "solution": "Lösning: Ladda om sidan, rensa webbläsarcache, uppdatera GPU-drivrutiner, testa annan förinställning"
+      },
+      "noLag": {
+        "title": "Hur gör man Volume Shader lag-fri?",
+        "description": " ihållande hackning betyder att GPU:n är överbelastad med nuvarande inställningar.",
+        "solution": "Lösning: Sänk alla inställningar (Ultra-Låg förinställning), sänk upplösning till 0.25x, öka stegstorlek till 0.008, minska iterationer till 2"
+      }
+    },
+    "understandingResults": {
+      "title": "Förstå dina resultat",
+      "fps": {
+        "title": "FPS (bilder per sekund)",
+        "description": "Högre är bättre. Visar hur många ramar din GPU renderar per sekund.",
+        "excellent": "Utmärkt",
+        "good": "Bra",
+        "needsOptimization": "Optimering behövs"
+      },
+      "frameTime": {
+        "title": "Ramtid (ms)",
+        "description": "Lägre är bättre. Tid i millisekunder per ram.",
+        "capable60fps": "60+ FPS möjligt",
+        "range30to60": "30-60 FPS intervall"
+      },
+      "fpsMinMax": {
+        "title": "FPS min/max",
+        "description": "Stabilitetsindikator. Mindre skillnad betyder jämnare prestanda."
+      },
+      "gpuInfo": {
+        "title": "GPU-information",
+        "description": "Detekterade grafikkortmodeller. Hjälper vid jämförelse med andra användares resultat."
+      }
+    },
+    "exportShare": {
+      "title": "Exportera och dela resultat",
+      "csv": {
+        "title": "Exportera som CSV",
+        "description": "Klicka på \"Exportera resultat\" för att ladda ner en CSV-fil med följande innehåll:",
+        "items": [
+          "FPS-genomsnitt, minimum, maximum",
+          "Ramtid i millisekunder",
+          "GPU-modell och drivrutinsinformation",
+          "Alla använda render-inställningar"
+        ]
+      },
+      "social": {
+        "title": "Dela på sociala medier",
+        "description": "Dela dina benchmark-resultat direkt på:",
+        "items": [
+          "Facebook - automatiskt genererat inlägg med FPS",
+          "X/Twitter - formaterad tweet med statistik",
+          "Kopiera länk - dela överallt"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Redo för GPU-testet?",
+      "description": "Sätt din kunskap i praktiken och benchmarka ditt grafikkort nu",
+      "startTest": "Starta GPU-test ?",
+      "viewFaq": "Visa FAQ"
+    }
+  },
+  "devices": {
+    "pageTitle": "GPU-prestandaresultat",
+    "pageDescription": "Volume Shader BM prestanda på över 30 stationära och mobila GPU:er. Hitta bästa förinställningen för din enhet med detaljerad FPS-analys.",
+    "performanceTiers": {
+      "title": "Prestandanivåer förklarade",
+      "ultra": {
+        "title": "Ultra Prestanda",
+        "fps": "60+ FPS vid Mycket Hög",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX"
+      },
+      "high": {
+        "title": "Hög Prestanda",
+        "fps": "45+ FPS vid Hög",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT"
+      },
+      "medium": {
+        "title": "Medel Prestanda",
+        "fps": "30+ FPS vid Balanserad",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT"
+      },
+      "low": {
+        "title": "Entry-prestanda",
+        "fps": "30+ FPS vid Ultra Låg",
+        "examples": "Integrerad grafik, äldre GPU:er"
+      }
+    },
+    "desktopGPUs": {
+      "title": "Desktop GPU-prestanda",
+      "table": {
+        "gpuModel": "GPU-modell",
+        "recommendedPreset": "Rekommenderad Förinställning",
+        "avgFps": "Medel FPS",
+        "tier": "Nivå",
+        "price": "Pris"
+      },
+      "note": "Notera: Alla tester körs med standardupplösning 1024×1024. Resultat kan variera beroende på webbläsare, drivrutin och systemkonfiguration. Prisklasser: $ = Budget (<$300), $$ = Mellanklass ($300-$800), $$$ = High-end ($800+)"
+    },
+    "mobileGPUs": {
+      "title": "Mobil GPU-prestanda",
+      "table": {
+        "mobileGpu": "Mobil GPU",
+        "recommendedPreset": "Rekommenderad Förinställning",
+        "avgFps": "Medel FPS",
+        "tier": "Nivå"
+      },
+      "testingNotes": {
+        "title": "Testnoteringar för mobil:",
+        "items": [
+          "Tester på flaggskeppsenheter med optimal kylning",
+          "Prestanda kan sjunka efter 2-3 minuter på grund av termisk strypning",
+          "20-30% skillnad möjlig mellan batteri- och laddarläge",
+          "Chrome eller Safari erbjuder bästa WebGL-prestanda på mobila enheter"
+        ]
+      }
+    },
+    "recommendedSettings": {
+      "title": "Rekommenderade inställningar per GPU",
+      "ultraPerformance": {
+        "title": "Ultra-prestanda GPU:er",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX",
+        "preset": "Förinställning:",
+        "presetValue": "Mycket Hög",
+        "kernelIterations": "Kernel-iterationer:",
+        "kernelIterationsValue": "10-15",
+        "stepSize": "Stegstorlek:",
+        "stepSizeValue": "0.0008",
+        "resolutionScale": "Upplösningsskala:",
+        "resolutionScaleValue": "1.6x - 2.0x",
+        "expectedFps": "Förväntad FPS:",
+        "expectedFpsValue": "120-165"
+      },
+      "highPerformance": {
+        "title": "Hög-prestanda GPU:er",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT",
+        "presetValue": "Hög",
+        "kernelIterationsValue": "7-10",
+        "stepSizeValue": "0.001",
+        "resolutionScaleValue": "1.0x - 1.3x",
+        "expectedFpsValue": "85-125"
+      },
+      "mediumPerformance": {
+        "title": "Mellanklass GPU:er",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT",
+        "presetValue": "Balanserad",
+        "kernelIterationsValue": "5-7",
+        "stepSizeValue": "0.002",
+        "resolutionScaleValue": "0.75x - 0.95x",
+        "expectedFpsValue": "40-75"
+      },
+      "mobile": {
+        "title": "Mobil GPU:er",
+        "examples": "Snapdragon, Dimensity, Apple Silicon",
+        "presetValue": "Ultra Låg / Låg",
+        "kernelIterationsValue": "2-4",
+        "stepSizeValue": "0.004-0.008",
+        "resolutionScaleValue": "0.25x - 0.5x",
+        "expectedFpsValue": "24-52"
+      }
+    },
+    "comparisonGuidelines": {
+      "title": "Genomför prestandajämförelser korrekt",
+      "accurate": {
+        "title": "? För noggranna resultat",
+        "items": [
+          "Använd samma förinställning på alla enheter",
+          "Stäng alla bakgrundsapplikationer",
+          "Låt testet köra minst 60 sekunder",
+          "Använd senaste GPU-drivrutiner",
+          "Testa med samma webbläsare (Chrome rekommenderas)"
+        ]
+      },
+      "avoid": {
+        "title": "? Undvik dessa fel",
+        "items": [
+          "Jämföra olika förinställningar",
+          "Testa i batteriläge (mobil)",
+          "Köra andra GPU-intensiva uppgifter parallellt",
+          "Testa när GPU:n stryps",
+          "Använda olika webbläsare"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Testa din GPU nu",
+      "description": "Upptäck hur ditt grafikkort presterar med Volume Shader BM",
+      "startBenchmark": "Starta benchmark ?",
+      "howToUse": "Visa guide"
+    }
+  },
+  "leaderboard": {
+    "title": "Volume Shader GPU-rankning",
+    "description": "Jämför grafikortsprestanda över tusentals benchmark-tester. Hitta den bästa GPU:n för dina behov.",
+    "presets": {
+      "ultralow": "Mycket Låg",
+      "low": "Låg",
+      "balanced": "Balanserad",
+      "high": "Hög",
+      "veryhigh": "Mycket Hög"
+    },
+    "deviceTypes": {
+      "phone": "📱 Mobil",
+      "pc": "💻 Desktop"
+    },
+    "qualityPreset": "Kvalitetsförinställning",
+    "deviceType": "Enhetstyp",
+    "aboutContent": {
+      "whatMakesValuable": "Till skillnad från syntetiska benchmarks som testar teoretisk prestanda, använder Volume Shader BM faktisk WebGL-volym-ray-marching för att mäta verkliga grafikkortsförmågor. Vår {preset} kvalitetsinställning testar specifikt shader-prestanda med komplex 3D-fractal-rendering och ger insikter i gaming- och kreativa arbetsbelastningar.",
+      "understandingResults": "Högre FPS (bilder per sekund) indikerar bättre prestanda vid volymrendering-arbetsbelastningar. Rankningarna visar genomsnittlig prestanda över flera testkörningar, med stabilitetsvärden som indikerar konsistens. Använd dessa rankningar för att jämföra GPU:er och fatta välgrundade köpbeslut baserat på dina specifika behov.",
+      "testingMethodology": "Varje värde representerar genomsnittliga bildfrekvenser från standardiserade Volume Shader BM-tester med konsekventa {preset} inställningar. Resultat filtreras efter kvalitet och uppdateras dagligen med nya bidrag för att säkerställa att du får de mest aktuella och noggranna GPU-prestanda-data."
+    },
+    "loading": "Laddar rankning...",
+    "retry": "Försök igen",
+    "showing": "Visar",
+    "of": "av",
+    "gpus": "GPU:er",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "filters": {
+      "allVendors": "Alla Tillverkare",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Mobil",
+      "other": "Andra",
+      "searchPlaceholder": "Sök GPU-modell...",
+      "vendorFilter": "Tillverkarfilter",
+      "searchFilter": "Sökfilter",
+      "last7Days": "Senaste 7 dagarna",
+      "last30Days": "Senaste 30 dagarna",
+      "last90Days": "Senaste 90 dagarna"
+    },
+    "stats": {
+      "totalGpus": "Totalt GPU:er",
+      "uniqueGpuModels": "Unika GPU-modeller",
+      "totalTests": "Totalt tester",
+      "benchmarkSamples": "Benchmark-prover",
+      "avgFps": "Genomsnittlig FPS",
+      "acrossAllGpus": "Över alla GPU:er",
+      "lastUpdate": "Senaste uppdatering",
+      "mostRecentTest": "Senaste test",
+      "minutesAgo": "minuter sedan",
+      "hoursAgo": "timmar sedan",
+      "daysAgo": "dagar sedan"
+    },
+    "table": {
+      "rank": "Rank",
+      "gpuModel": "GPU-modell",
+      "vendor": "Tillverkare",
+      "avgFps": "Medel FPS",
+      "stability": "Stabilitet",
+      "apiSupport": "API-stöd",
+      "tests": "Tester",
+      "samples": "Prover",
+      "actions": "Åtgärder",
+      "noResults": "Inga GPU:er matchar dina filter. Justera dina sökkriterier.",
+      "range": "Intervall"
+    },
+    "detail": {
+      "close": "Stäng",
+      "avgFps": "Genomsnittlig FPS",
+      "maxFps": "Max. FPS",
+      "p95Fps": "95:e percentil",
+      "stability": "Stabilitet",
+      "avgStability": "Genomsnittlig Stabilitet",
+      "peak": "Topp-prestanda",
+      "byApi": "Per Grafik-API",
+      "byBackend": "Per Backend",
+      "byOs": "Per Operativsystem",
+      "recentTests": "Senaste Tester",
+      "tests": "Tester",
+      "noData": "Ingen data tillgänglig för denna konfiguration",
+      "similarGpus": "Liknande Prestanda GPU:er",
+      "lastTested": "Senast testad",
+      "totalSamples": "Totalt prover"
+    },
+    "devicePhone": "Mobil",
+    "devicePC": "Desktop",
+    "metaDescription": "GPU-prestandarankning för {preset}-kvalitet på {device}-enheter. Jämför benchmark-resultat och hitta det bästa grafikkortet.",
+    "submissions": "Bidrag",
+    "resources": {
+      "title": "GPU-benchmark & Jämförelseresurser",
+      "description": "Utforska omfattande GPU-benchmarks och tekniska specifikationer från betrodda källor",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "GPU-benchmarks"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "GPU-tester"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Tekniska tester"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Community-data"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "Om {preset} GPU-rankningar",
+      "clickToExpand": "Klicka för att expandera",
+      "clickToCollapse": "Klicka för att komprimera",
+      "welcomeText": "Välkommen till våra omfattande GPU-prestandarankningar för {preset}-kvalitetsinställningar på {device}-enheter.",
+      "whatMakesValuable": "Vad Dessa Rankningar Värdefulla Gör",
+      "understandingResults": "Förstå Resultaten",
+      "testingMethodology": "Testmetodik",
+      "qualityPreset": "Kvalitetsförinställning:",
+      "deviceType": "Enhetstyp:",
+      "totalSubmissions": "Totalt bidrag",
+      "topFps": "Högsta FPS",
+      "averageFps": "Genomsnittlig FPS",
+      "topGpu": "Topp-GPU",
+      "loadingRankings": "Laddar rankningar...",
+      "showingSubmissions": "Visar {from} - {to} av {total} bidrag"
+    },
+    "errors": {
+      "fetchFailed": "Fel vid hämtning av rankning",
+      "loadFailed": "Fel vid laddning av rankning",
+      "unknownError": "Okänt fel",
+      "gpuDetailsFailed": "Fel vid hämtning av GPU-detaljer"
+    }
+  }
+}

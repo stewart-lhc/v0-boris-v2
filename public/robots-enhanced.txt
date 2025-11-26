@@ -1,0 +1,317 @@
+# Volume Shader BM - Enhanced Robots.txt
+# Optimized for crawl budget and AI crawler management
+# Last updated: 2025-11-25
+
+# Crawl delay settings for different bot types
+User-agent: *
+Crawl-delay: 1
+Allow: /
+
+# Traditional Search Engines - Full Access
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 1
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 2
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 2
+
+# Google AI - Strategic Blocking for Training, Allow Retrieval
+User-agent: Google-Extended
+Disallow: /
+# Allow access to public content for retrieval purposes
+Allow: /gpu-test
+Allow: /how-to-use
+Allow: /devices
+Allow: /leaderboard
+Allow: /glossary
+
+User-agent: GoogleOther
+Allow: /
+Crawl-delay: 1
+
+# OpenAI - Block Training, Allow Limited Retrieval
+User-agent: GPTBot
+Disallow: /
+Allow: /gpu-test
+Allow: /how-to-use
+Allow: /devices
+Allow: /leaderboard
+
+# Anthropic (Claude) - Allow User-Triggered, Block Automated Crawling
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Search
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: Claude-User
+Allow: /
+Crawl-delay: 0.5
+
+# Perplexity - Allow User Queries, Block Training
+User-agent: PerplexityBot
+Disallow: /
+Allow: /gpu-test
+Allow: /how-to-use
+Allow: /devices
+Allow: /leaderboard
+
+User-agent: Perplexity-User
+Allow: /
+Crawl-delay: 0.5
+
+# Other AI Assistants - User-Triggered Access Only
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 0.5
+
+User-agent: CCBot
+Disallow: /
+Allow: /gpu-test
+Allow: /how-to-use
+Allow: /devices
+Allow: /leaderboard
+
+User-agent: anthropic-ai
+Disallow: /
+
+# Social Media Bots - Limited Access
+User-agent: facebookexternalhit
+Allow: /
+Crawl-delay: 2
+
+User-agent: Twitterbot
+Allow: /
+Crawl-delay: 2
+
+User-agent: LinkedInBot
+Allow: /
+Crawl-delay: 2
+
+# SEO and Analytics Tools - Limited Access
+User-agent: AhrefsBot
+Allow: /
+Crawl-delay: 5
+
+User-agent: SemrushBot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Moz
+Allow: /
+Crawl-delay: 5
+
+User-agent: Screaming Frog SEO Spider
+Allow: /
+Crawl-delay: 10
+
+# Content Aggregators
+User-agent: PocketParser
+Allow: /
+Crawl-delay: 2
+
+User-agent: Pinterestbot
+Allow: /
+Crawl-delay: 2
+
+# Block Known Bad Bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: Wotbox
+Disallow: /
+
+# Block Content Scrapers
+User-agent: Scrapy
+Disallow: /
+
+User-agent: wget
+Disallow: /
+
+User-agent: curl
+Disallow: /
+
+# Block Development and Monitoring Bots
+User-agent: Nagios
+Disallow: /
+
+User-agent: Zabbix
+Disallow: /
+
+User-agent: Pingdom
+Disallow: /
+
+# Sitemap Location
+Sitemap: https://www.volumeshader.dev/sitemap.xml
+Sitemap: https://www.volumeshader.dev/sitemap-images.xml
+Sitemap: https://www.volumeshader.dev/sitemap-videos.xml
+
+# Clean Param - Remove tracking parameters
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&ref&source&campaign
+
+# Host - Specify preferred domain
+Host: https://www.volumeshader.dev
+
+# Specific Disallow Rules for Non-Essential Content
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /*.pdf$
+Disallow: /*.doc$
+Disallow: /*.docx$
+Disallow: /*.xls$
+Disallow: /*.xlsx$
+
+# Allow API endpoints that provide public data
+Allow: /api/scenes
+Allow: /api/leaderboard
+Allow: /api/samples
+
+# Block search result pages
+Disallow: /*?q=
+Disallow: /*?search=
+Disallow: /*?query=
+Disallow: /*?s=
+
+# Block user-specific pages
+Disallow: /*/user/
+Disallow: /*/profile/
+Disallow: /*/account/
+Disallow: /*/settings/
+
+# Block paginated content beyond page 5 (crawl budget optimization)
+Disallow: /*?page=6
+Disallow: /*?page=7
+Disallow: /*?page=8
+Disallow: /*?page=9
+Disallow: /*?page=10
+Disallow: /*&page=6
+Disallow: /*&page=7
+Disallow: /*&page=8
+Disallow: /*&page=9
+Disallow: /*&page=10
+
+# Block duplicate content from sorting
+Disallow: /*?sort=
+Disallow: /*&sort=
+Disallow: /*?order=
+Disallow: /*&order=
+
+# Block calendar/date archives
+Disallow: /2024/
+Disallow: /2023/
+Disallow: /2022/
+Disallow: /2021/
+Disallow: /2020/
+
+# Block feed URLs
+Disallow: /feed/
+Disallow: /rss/
+Disallow: /atom/
+Disallow: /*.xml$
+Disallow: /*.rss$
+
+# Block JavaScript and CSS source maps
+Disallow: /*.map$
+Disallow: /source/
+Disallow: /src/
+
+# Block development files
+Disallow: /*.log$
+Disallow: /*.bak$
+Disallow: /*.swp$
+Disallow: /*.tmp$
+Disallow: /*~$
+
+# Block CDN content that should be accessed directly
+Disallow: /cdn/scenes/*/reference/
+Disallow: /cdn/scenes/*/camera/
+Allow: /cdn/scenes/*/volume.npz
+Allow: /cdn/scenes/*/scene.json
+
+# Block internal API documentation
+Disallow: /docs/internal/
+Disallow: /api-docs/
+Disallow: /swagger/
+Disallow: /openapi/
+
+# Block error pages (should be handled by server)
+Disallow: /404
+Disallow: /500
+Disallow: /error
+Disallow: /maintenance
+
+# Allow essential static assets
+Allow: /favicon.ico
+Allow: /apple-touch-icon.png
+Allow: /android-chrome-*.png
+Allow: /mstile-*.png
+Allow: /safari-pinned-tab.svg
+Allow: /site.webmanifest
+Allow: /browserconfig.xml
+Allow: /robots.txt
+Allow: /sitemap.xml
+Allow: /logo-*.avif
+Allow: /logo-*.webp
+Allow: /logo-*.png
+Allow: /og-image.png
+Allow: /css/
+Allow: /js/
+Allow: /fonts/
+Allow: /images/
+Allow: /shaders/
+Allow: /workers/
+
+# Special rules for llms.txt and markdown files
+# These are for AI consumption, not search engines
+Disallow: /llms.txt
+Disallow: /home.md
+Disallow: /faq.md
+Disallow: /gpu-test.md
+Disallow: /how-to-use.md
+
+# Crawl-delay for aggressive bots
+User-agent: *
+Crawl-delay: 1
+
+# Request-rate limiting
+# Max 1 request per second for unknown bots
+Request-rate: 1/1s
+
+# Visit-time - Allow crawling during business hours (UTC)
+Visit-time: 0600-2200
+
+# Comments for bot identification and rationale
+# Google-Extended: Blocked to prevent training on our content
+# Claude-Search/Claude-User: Allowed for user-triggered queries
+# Perplexity-User: Allowed for user queries
+# Traditional search: Full access with fast crawl rates
+# SEO tools: Limited access with higher crawl delays to preserve resources

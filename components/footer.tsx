@@ -106,7 +106,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <a href="https://github.com/stewart-lhc/v0-volume-shader-clone" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" title={t('githubTitle')}>
+                  <a href="https://cznull.github.io/vsbm" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors" title={t('githubTitle')}>
                     {t('github')}
                   </a>
                 </li>

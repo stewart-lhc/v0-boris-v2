@@ -10,6 +10,10 @@ import {
   getGpuTier,
   type GpuVendor
 } from '@/lib/utils/gpu-utils'
+import {
+  normalizeGpuNameWithFallback,
+  createEnhancedGpuId
+} from '@/lib/utils/enhanced-gpu-utils'
 import type {
   LeaderboardEntry,
   LeaderboardQuery,
@@ -93,19 +97,37 @@ export async function GET(request: NextRequest) {
         frameTime: true,
         stability: true,
         presetName: true,
-        createdAt: true
+        createdAt: true,
+        // Enhanced GPU fields for ANGLE fallback
+        gpu: true,
+        glUnmaskedRenderer: true,
+        glRenderer: true,
+        wgpuAdapterDescription: true,
+        webglRenderer: true
       },
       orderBy: { createdAt: 'desc' }
     })
 
-    // Group samples by normalized GPU name
+    // Group samples by enhanced normalized GPU name
     const gpuGroups = new Map<string, typeof samples>()
 
     for (const sample of samples) {
-      if (!sample.adapterName) continue
+      // Use enhanced normalization with fallback fields
+      const normalizedName = normalizeGpuNameWithFallback(sample.adapterName, {
+        gpu: sample.gpu,
+        glUnmaskedRenderer: sample.glUnmaskedRenderer,
+        glRenderer: sample.glRenderer,
+        wgpuAdapterDescription: sample.wgpuAdapterDescription,
+        webglRenderer: sample.webglRenderer
+      })
 
-      const normalizedName = normalizeGpuName(sample.adapterName)
-      const gpuId = createGpuId(sample.adapterName)
+      const gpuId = createEnhancedGpuId(sample.adapterName, {
+        gpu: sample.gpu,
+        glUnmaskedRenderer: sample.glUnmaskedRenderer,
+        glRenderer: sample.glRenderer,
+        wgpuAdapterDescription: sample.wgpuAdapterDescription,
+        webglRenderer: sample.webglRenderer
+      })
 
       if (!gpuGroups.has(gpuId)) {
         gpuGroups.set(gpuId, [])
@@ -120,8 +142,17 @@ export async function GET(request: NextRequest) {
       if (gpuSamples.length < query.minSamples) continue
 
       const firstSample = gpuSamples[0]
-      const gpuName = normalizeGpuName(firstSample.adapterName!)
-      const vendor = extractVendor(firstSample.adapterName!)
+
+      // Use enhanced normalization for getting the best GPU name
+      const bestGpuName = normalizeGpuNameWithFallback(firstSample.adapterName, {
+        gpu: firstSample.gpu,
+        glUnmaskedRenderer: firstSample.glUnmaskedRenderer,
+        glRenderer: firstSample.glRenderer,
+        wgpuAdapterDescription: firstSample.wgpuAdapterDescription,
+        webglRenderer: firstSample.webglRenderer
+      })
+
+      const vendor = extractVendor(bestGpuName)
 
       // Apply vendor filter
       if (query.vendor && query.vendor.length > 0 && !query.vendor.includes(vendor)) {
@@ -129,14 +160,14 @@ export async function GET(request: NextRequest) {
       }
 
       // Apply search filter
-      if (query.search && !gpuName.toLowerCase().includes(query.search.toLowerCase())) {
+      if (query.search && !bestGpuName.toLowerCase().includes(query.search.toLowerCase())) {
         continue
       }
 
-      const series = extractGpuSeries(firstSample.adapterName!)
-      const tier = getGpuTier(firstSample.adapterName!)
-      const integrated = isIntegratedGpu(firstSample.adapterName!)
-      const mobile = isMobileGpu(firstSample.adapterName!)
+      const series = extractGpuSeries(bestGpuName)
+      const tier = getGpuTier(bestGpuName)
+      const integrated = isIntegratedGpu(bestGpuName)
+      const mobile = isMobileGpu(bestGpuName)
 
       // Apply tier filter
       if (query.tier && query.tier.length > 0 && !query.tier.includes(tier)) {
@@ -182,7 +213,7 @@ export async function GET(request: NextRequest) {
 
       leaderboardEntries.push({
         id: gpuId,
-        gpuName,
+        gpuName: bestGpuName,
         vendor,
         series,
         tier,

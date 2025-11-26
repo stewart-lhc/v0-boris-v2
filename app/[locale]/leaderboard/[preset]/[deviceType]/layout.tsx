@@ -50,7 +50,7 @@ export async function generateMetadata({
   const deviceDisplay = deviceType === 'phone' ? t('devicePhone') : t('devicePC')
 
   // Build title and description
-  const title = `${t('title')} - ${presetDisplay} (${deviceDisplay})`
+  const title = `${presetDisplay} (${deviceDisplay})`
   const description = t('metaDescription', {
     preset: presetDisplay,
     device: deviceDisplay
@@ -59,23 +59,25 @@ export async function generateMetadata({
   // Base URL
   const baseUrl = 'https://www.volumeshader.dev'
 
-  // Canonical URL (always points to English version)
+  // Canonical URL (ALWAYS points to English version as the canonical/master version)
   const canonicalPath = `/leaderboard/${preset}/${deviceType}`
   const canonicalUrl = `${baseUrl}${canonicalPath}`
 
   // Build alternate language URLs
+  const englishPath = `/leaderboard/${preset}/${deviceType}`
   const alternates: Record<string, string> = {
-    'x-default': canonicalUrl
+    'x-default': `${baseUrl}${englishPath}`  // x-default points to English version
   }
 
   locales.forEach(loc => {
-    const path = loc === 'en' ? canonicalPath : `/${loc}${canonicalPath}`
+    const path = loc === 'en'
+      ? englishPath  // English version doesn't have locale prefix
+      : `/${loc}${englishPath}`  // Other languages have locale prefix
     alternates[loc] = `${baseUrl}${path}`
   })
 
-  // Current page URL
-  const currentPath = locale === 'en' ? canonicalPath : `/${locale}${canonicalPath}`
-  const currentUrl = `${baseUrl}${currentPath}`
+  // Current page URL (same as canonical URL for this page)
+  const currentUrl = canonicalUrl
 
   return {
     metadataBase: new URL(baseUrl),

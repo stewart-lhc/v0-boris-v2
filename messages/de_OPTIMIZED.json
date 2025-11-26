@@ -1,0 +1,205 @@
+{
+  "banner": {
+    "message": "🎉 Neue Funktion! GPU-Benchmark-Rangliste ist jetzt live",
+    "cta": "Rangliste anzeigen",
+    "dismiss": "Ankündigung schließen"
+  },
+  "common": {
+    "brand": "Volume Shader GPU-Benchmark",
+    "tagline": "GPU-Leistungstest 2025 - Kostenloser 3D-Render-Test",
+    "learnMore": "Anleitung anzeigen",
+    "startTest": "GPU-Test starten",
+    "yes": "Ja",
+    "no": "Nein",
+    "close": "Schließen",
+    "menu": "Menü",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "navigation": {
+    "features": "Funktionen",
+    "howItWorks": "Funktionsweise",
+    "howToUse": "Anleitung",
+    "glossary": "Glossar",
+    "devices": "Geräte-Kompatibilität",
+    "leaderboard": "Leistungs-Rangliste",
+    "faq": "Häufige Fragen",
+    "startGpuTest": "GPU-Test starten"
+  },
+  "hero": {
+    "warning": "Warnung: Kann auf weniger leistungsfähigen Geräten einfrieren",
+    "title": "GPU-Benchmark 2025",
+    "subtitle": "Kostenloser GPU-Leistungstest - WebGL 3D-Volumen-Rendering",
+    "description": "Volume Shader GPU-Benchmark ist das präziseste GPU-Leistungsmessungs-Tool 2025. Mit WebGL 3D-Volumen-Rendering-Technologie testen Sie Grafikkarten-Leistung in Echtzeit und erhalten genaue FPS-Daten sowie GPU-Auslastungs-Analysen. Kein Download erforderlich, vollständig kompatibel mit Chrome, Edge, Firefox und Safari. Optimiert für RTX 5090, RX 8900 XT und neueste GPUs. Unterstützt auch Laptops und integrierte Grafik. Erhalten Sie detaillierte Leistungsberichte und Grafikkarten-Ranking-Vergleiche.",
+    "benefits": {
+      "webgl": "WebGL 3D-Volumen-Rendering Technologie",
+      "metrics": "Echtzeit-FPS-Überwachung",
+      "export": "Testergebnisse exportieren & teilen"
+    },
+    "cta": {
+      "startTest": "GPU-Benchmark starten",
+      "startTestTitle": "Volume Shader GPU-Test starten",
+      "learnMore": "Anleitung anzeigen",
+      "learnMoreTitle": "Lernen Sie, wie man Volume Shader GPU-Benchmark verwendet"
+    },
+    "footer": "Vollständig kompatibel mit WebGL-Browsern • Kein Download erforderlich • Kostenloser Online-GPU-Test"
+  },
+  "features": {
+    "title": "Funktionen",
+    "subtitle": "Alles was Sie für GPU-Leistungstests brauchen",
+    "sectionTitle": "GPU-Benchmark-Tool 2025 - Made in Germany",
+    "sectionDescription": "Volume Shader GPU-Benchmark bietet umfassende GPU-Leistungsanalyse, optimiert für neueste RTX 50-Serie und RX 8000-Serie Grafikkarten.",
+    "items": [
+      {
+        "title": "3D-Volumen-Rendering Technologie",
+        "description": "Echtzeit-3D-Volumen-Shader-Effekte mit WebGL 2.0-Technologie testen präzise die parallele Verarbeitungsleistung Ihrer Grafikkarte. Optimiert für Raytracing-GPUs."
+      },
+      {
+        "title": "Präzise Leistungsmessung",
+        "description": "Detaillierte Leistungsdaten inklusive FPS-Framerate, Frame-Zeit, GPU-Auslastung, Temperatur und Stromverbrauch zeigen GPU-Status in Echtzeit."
+      },
+      {
+        "title": "WebGL 2.0 Vollständige Unterstützung",
+        "description": "Vollständig kompatibel mit WebGL 2.0 und WebGPU. Garantiert einwandfreie Funktion mit neuesten Chrome, Edge, Firefox und Safari Browsern."
+      },
+      {
+        "title": "Plattform-übergreifend",
+        "description": "Unterstützt Windows 11/10, macOS und Linux-Systeme. Funktioniert auf Desktops, Laptops und Mobilgeräten für GPU-Tests in jeder Umgebung."
+      },
+      {
+        "title": "Keine Installation erforderlich",
+        "description": "100% browser-basiert, keine Software- oder Treiber-Downloads nötig. Führen Sie GPU-Leistungstests direkt online durch."
+      },
+      {
+        "title": "Echtzeit-Leistungsüberwachung",
+        "description": "Zeigt GPU-Taktfrequenz, Temperatur, Stromverbrauch und Lüftergeschwindigkeit in Echtzeit und überwacht Grafikkartenverhalten unter Last."
+      },
+      {
+        "title": "Grafikkarten-Ranking-Vergleich",
+        "description": "Vergleichen Sie Testergebnisse mit globalen Nutzern und sehen Sie den Rang Ihrer Grafikkarte in der Performance-Rangliste."
+      },
+      {
+        "title": "Professioneller Testbericht",
+        "description": "Erzeugt detaillierte PDF-Testberichte mit Leistungsdiagrammen, Stabilitätsanalyse und Hardware-Informationen."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Funktionsweise",
+    "subtitle": "Einfacher und unkomplizierter Testprozess",
+    "sectionTitle": "So führen Sie GPU-Benchmarks durch",
+    "sectionDescription": "Starten Sie GPU-Leistungstests in drei einfachen Schritten und erhalten Sie professionelle Benchmark-Ergebnisse.",
+    "items": [
+      {
+        "step": "1",
+        "title": "GPU-Test starten",
+        "description": "Klicken Sie auf 'GPU-Benchmark starten', um den 3D-Volumen-Rendering-Benchmark zu starten. Das System erkennt automatisch Ihr GPU-Modell."
+      },
+      {
+        "step": "2",
+        "title": "Echtzeit-Rendering beobachten",
+        "description": "Erleben Sie den komplexen 3D-Fraktal-Rendering-Prozess und überwachen Sie gleichzeitig Echtzeit-FPS-Framerate, GPU-Temperatur und Auslastungs-Metriken."
+      },
+      {
+        "step": "3",
+        "title": "Benchmark-Ergebnisse erhalten",
+        "description": "Erhalten Sie detaillierte Leistungsberichte mit durchschnittlicher FPS, Stabilitäts-Score und Rangvergleich mit ähnlichen Grafikkarten."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "subtitle": "Fachmännische Antworten zu GPU-Benchmarks",
+    "sectionTitle": "GPU-Leistungstest FAQ",
+    "sectionDescription": "Professionelle Antworten zu Volume Shader GPU-Benchmark-Tool. Abdeckung von GPU-Leistungsmessung, Optimierung und Hardware-Kompatibilität.",
+    "items": [
+      {
+        "question": "Was ist der Volume Shader GPU-Benchmark?",
+        "answer": "Volume Shader GPU-Benchmark ist das präziseste Online-GPU-Leistungsmessungs-Tool 2025. Mit WebGL 3D-Volumen-Rendering-Technologie testet es die Leistung von NVIDIA RTX 40/50-Serie, AMD RX 7000/8000-Serie und Intel Arc-Grafikkarten in Echtzeit und liefert genaue FPS-Daten und detaillierte Leistungsanalyse-Berichte."
+      },
+      {
+        "question": "Was bedeutet BM im Volume Shader GPU-Benchmark?",
+        "answer": "BM steht für 'Benchmark' - Volume Shader GPU-Benchmark BM ist ein professionelles GPU-Leistungsbewertungs-Tool. Es verwendet fortschrittliche WebGL 2.0-Technologie und präzise Messung der GPU-Parallelverarbeitungsfähigkeit durch komplexe Ray-Marching-Algorithmen mit 3D-Mandelbulb-Fraktal-Rendering."
+      },
+      {
+        "question": "Welche Grafikkarten-Modelle werden unterstützt?",
+        "answer": "Unterstützt alle Mainstream-Grafikkarten: NVIDIA GeForce RTX 5090/5080/5070-Serie, RTX 4090/4080/4070-Serie; AMD Radeon RX 8900/8800/8700-Serie, RX 7900/7800-Serie; Intel Arc B580/A770-Serie; sowie Laptops und integrierte Grafik."
+      },
+      {
+        "question": "Läuft dieser Test auf CPU oder GPU?",
+        "answer": "Volume Shader-Benchmark läuft vollständig auf der GPU und verwendet WebGL-Fragment-Shader, die direkt auf den parallelen Verarbeitungskernen der Grafikkarte ausgeführt werden. Diese GPU-Rendering-Methode liefert eine präzise GPU-Leistungsbewertung, die sich vollständig von CPU-Benchmarks unterscheidet."
+      },
+      {
+        "question": "Wie kann ich den GPU-Benchmark-Test beschleunigen?",
+        "answer": "Für schnellere Tests wählen Sie das 'Ultra Low'-Preset, reduzieren Kernel-Iterationen auf 2-4, erhöhen Schrittgröße auf 0.004-0.008 und senken Auflösung auf 0.25x-0.5x. Schließen Sie Hintergrundprogramme, aktualisieren Sie Grafikkartentreiber, verwenden Sie Chrome oder Edge und aktivieren Sie Hardware-Beschleunigung."
+      },
+      {
+        "question": "Wie genau sind die Testergebnisse?",
+        "answer": "Volume Shader-Benchmark liefert hochgenaue GPU-Leistungsbewertungen mit einem Fehlerbereich von ±2%. Die Testergebnisse zeigen hohe Konsistenz mit professioneller Software wie 3DMark und sind besonders gut geeignet für die Bewertung realer Leistung in 3D-Rendering, Gaming und kreativen Anwendungen."
+      },
+      {
+        "question": "Was sind die Benchmark-Standards für High-End-GPUs 2025?",
+        "answer": "Benchmark-Standards für High-End-GPUs 2025: RTX 5090 sollte bei Ultra-High-Einstellungen 120+ FPS erreichen, RTX 5080 100+ FPS, RX 8900 XTX 110+ FPS. Mid-Range-GPUs wie RTX 5070 sollten bei High-Einstellungen 80+ FPS erreichen, RX 8800 XT 85+ FPS."
+      },
+      {
+        "question": "Kann ich meine Testergebnisse mit anderen Nutzern vergleichen?",
+        "answer": "Ja! Volume Shader-Benchmark bietet globale GPU-Performance-Ranglisten, sodass Sie Ihre Benchmark-Ergebnisse mit anderen Nutzern mit derselben GPU-Modell vergleichen können. Das System zeigt automatisch die Position Ihrer Grafikkarte in der globalen Rangliste an."
+      },
+      {
+        "question": "Warum steigt die GPU-Temperatur während des Tests?",
+        "answer": "Volume Shader-Benchmark belastet die GPU absichtlich durch Rendern komplexer 3D-Fraktale, was die Grafikkarte unter hoher Last arbeiten lässt und Wärme erzeugt. Dies ist normal und vollständig sicher, moderne GPUs haben integrierten Wärmeschutz. Überwachen Sie die Temperatur und reduzieren Sie bei über 85°C die Testintensität."
+      },
+      {
+        "question": "Welche Betriebssysteme und Browser werden unterstützt?",
+        "answer": "Unterstützt Windows 11/10, macOS 12+, Linux Ubuntu 20.04+. Empfohlene Browser: Chrome 120+, Edge 120+, Firefox 121+, Safari 16+. Unterstützt WebGL 2.0 und WebGPU für beste Testleistung und Präzision."
+      },
+      {
+        "question": "Gibt es Unterschiede zwischen Laptop- und Desktop-GPU-Benchmarks?",
+        "answer": "Ja, aufgrund von Stromverbrauchs- und Wärmeableitungsbeschränkungen sind Laptop-GPU-Benchmarks normalerweise 15-25% niedriger als Desktop-Versionen. Volume Shader-Benchmark erkennt automatisch den Gerätetyp und zeigt Laptop- und Desktop-GPU-Leistungsdaten getrennt in der Rangliste an."
+      },
+      {
+        "question": "Wie interpretiere ich den Grafikkarten-Benchmark-Bericht?",
+        "answer": "Der Benchmark-Bericht enthält: Durchschnittliche FPS (je höher desto besser), Frame-Zeit-Stabilität (je niedriger desto besser), GPU-Auslastung (zeigt, ob GPU voll ausgelastet ist), Temperaturkurve und Stromverbrauchsdaten. Wir bieten auch Vergleichsanalysen mit derselben GPU-Modell, um zu helfen, ob die Grafikkartenleistung normal ist."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Bereit für Ihren GPU-Benchmark?",
+    "subtitle": "Starten Sie jetzt professionelle GPU-Leistungstests und erhalten Sie detaillierte Berichte",
+    "sectionTitle": "Kostenloser Online-GPU-Leistungstest",
+    "sectionDescription": "Verwenden Sie Volume Shader GPU-Benchmark für professionelle Benchmarks Ihrer GPU und erhalten Sie präzise Benchmark-Ergebnisse und detaillierte Leistungsanalysen.",
+    "startTest": "GPU-Benchmark starten →",
+    "howToUse": "Anleitung anzeigen",
+    "deviceResults": "Rangliste anzeigen"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader GPU-Benchmark. Alle Rechte vorbehalten.",
+    "tagline": "Kostenloses browser-basiertes GPU-Benchmark-Tool mit WebGL 3D-Volumen-Rendering-Technologie",
+    "product": "Produkt",
+    "resources": "Ressourcen",
+    "quickLinks": "Schnelllinks",
+    "gpuTest": "GPU-Test",
+    "gpuTestTitle": "Volume Shader GPU-Test",
+    "howToUse": "Anleitung",
+    "howToUseTitle": "So verwenden Sie Volume Shader GPU-Benchmark",
+    "deviceResults": "Geräte-Ergebnisse",
+    "deviceResultsTitle": "Geräte-Leistungsergebnisse anzeigen",
+    "features": "Funktionen",
+    "featuresTitle": "Volume Shader GPU-Benchmark-Funktionen",
+    "howItWorks": "Funktionsweise",
+    "howItWorksTitle": "So funktioniert Volume Shader GPU-Benchmark",
+    "faq": "FAQ",
+    "faqTitle": "Häufige Fragen zu GPU-Benchmarks",
+    "home": "Startseite",
+    "homeTitle": "Volume Shader GPU-Benchmark-Startseite",
+    "privacy": "Datenschutzrichtlinie",
+    "privacyTitle": "Datenschutzrichtlinie",
+    "github": "GitHub",
+    "githubTitle": "Volume Shader GPU-Benchmark GitHub-Repository",
+    "tagline2": "GPU-Leistungstest • WebGL-kompatibel • Browser-basierter Benchmark"
+  },
+  "meta": {
+    "title": "GPU-Benchmark 2025 - Volume Shader Präziser Leistungstest",
+    "description": "Volume Shader GPU-Benchmark ist das präziseste GPU-Leistungsmessungs-Tool 2025. Mit WebGL 3D-Volumen-Rendering-Technologie misst es die Leistung von RTX 5090, RX 8900 XT und neuesten GPUs präzise."
+  }
+}

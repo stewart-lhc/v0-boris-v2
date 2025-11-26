@@ -3,6 +3,7 @@ import { z } from 'zod'
 import prisma from '@/lib/db/prisma'
 import crypto from 'crypto'
 import { normalizeGpuName } from '@/lib/utils/gpu-utils'
+import { normalizeGpuNameWithFallback } from '@/lib/utils/enhanced-gpu-utils'
 
 // Validation schema for benchmark sample data (MVP1 PRD-compliant)
 const BenchmarkSampleSchema = z.object({
@@ -85,9 +86,22 @@ function hashIp(ip: string): string {
 async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash: string): Promise<string> {
   const env = data.env || {}
 
-  // Clean GPU names before storing
-  const cleanedAdapterName = env.adapterName ? normalizeGpuName(env.adapterName) : null
-  const cleanedGpu = normalizeGpuName(data.system.gpu)
+  // Clean GPU names before storing using enhanced normalization
+  const cleanedAdapterName = env.adapterName ? normalizeGpuNameWithFallback(env.adapterName, {
+    gpu: data.system.gpu,
+    glUnmaskedRenderer: env.gl?.unmaskedRenderer,
+    glRenderer: env.gl?.renderer,
+    wgpuAdapterDescription: env.wgpu?.adapterInfo?.description,
+    webglRenderer: data.system.webgl?.renderer
+  }) : null
+
+  const cleanedGpu = normalizeGpuNameWithFallback(data.system.gpu, {
+    gpu: data.system.gpu,
+    glUnmaskedRenderer: env.gl?.unmaskedRenderer,
+    glRenderer: env.gl?.renderer,
+    wgpuAdapterDescription: env.wgpu?.adapterInfo?.description,
+    webglRenderer: data.system.webgl?.renderer
+  })
 
   const sample = await prisma.sample.create({
     data: {

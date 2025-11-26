@@ -1,0 +1,208 @@
+{
+  "banner": {
+    "message": "🎉 新功能上线！GPU性能排行榜现已开放",
+    "cta": "查看排名",
+    "dismiss": "关闭公告"
+  },
+  "common": {
+    "brand": "毒蘑菇显卡测试",
+    "tagline": "2025年专业GPU跑分工具",
+    "learnMore": "查看教程",
+    "startTest": "开始显卡跑分",
+    "yes": "是",
+    "no": "否",
+    "close": "关闭",
+    "menu": "菜单",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "navigation": {
+    "features": "功能特色",
+    "howItWorks": "工作原理",
+    "howToUse": "使用方法",
+    "glossary": "术语表",
+    "devices": "设备排行",
+    "leaderboard": "性能天梯",
+    "faq": "常见问题",
+    "startGpuTest": "开始显卡跑分"
+  },
+  "hero": {
+    "warning": "警告：可能导致低性能设备卡顿",
+    "title": "毒蘑菇显卡测试 2025",
+    "subtitle": "在线GPU性能跑分工具 - WebGL 3D渲染基准测试",
+    "description": "毒蘑菇显卡测试是2025年最专业的在线GPU跑分工具。通过WebGL 3D体积渲染技术实时测试显卡性能，提供精确的FPS数据和GPU利用率分析。无需下载安装，支持所有主流浏览器，包括Chrome、Edge、Firefox。测试RTX 4090、RX 7900 XTX等高端显卡，也支持笔记本和集成显卡。获得详细的性能报告和显卡排行对比。",
+    "benefits": {
+      "webgl": "WebGL体积渲染技术",
+      "metrics": "实时FPS帧率监控",
+      "export": "导出跑分结果分享"
+    },
+    "cta": {
+      "startTest": "开始显卡跑分",
+      "startTestTitle": "开始毒蘑菇显卡性能测试",
+      "learnMore": "查看使用教程",
+      "learnMoreTitle": "学习如何使用毒蘑菇显卡测试"
+    },
+    "footer": "兼容所有WebGL浏览器 • 无需下载安装 • 免费在线GPU测试"
+  },
+  "features": {
+    "title": "功能特色",
+    "subtitle": "GPU性能测试所需的一切功能",
+    "sectionTitle": "2025年专业显卡跑分工具",
+    "sectionDescription": "毒蘑菇显卡测试提供全面的GPU性能分析，支持最新的RTX 50系列和RX 8000系列显卡。",
+    "items": [
+      {
+        "title": "3D体积渲染技术",
+        "description": "实时3D体积着色器效果，使用WebGL 2.0技术精确测试显卡并行处理能力，支持光线追踪显卡。"
+      },
+      {
+        "title": "精确性能指标",
+        "description": "详细的性能数据包括FPS帧率、帧时间、GPU利用率、温度和功耗，实时显示显卡工作状态。"
+      },
+      {
+        "title": "WebGL 2.0支持",
+        "description": "完全兼容WebGL 2.0和WebGPU，支持最新的Chrome、Edge、Firefox、Safari浏览器。"
+      },
+      {
+        "title": "跨平台测试",
+        "description": "支持Windows 11/10、macOS、Linux系统，适用于台式机、笔记本电脑、移动设备。"
+      },
+      {
+        "title": "无需安装下载",
+        "description": "100%基于浏览器运行，无需下载软件或驱动程序，支持在线直接测试显卡性能。"
+      },
+      {
+        "title": "实时性能监控",
+        "description": "实时显示GPU工作频率、温度、功耗和风扇转速，监控显卡在压力测试下的表现。"
+      },
+      {
+        "title": "显卡排行对比",
+        "description": "与全球用户的测试结果对比，查看您的显卡在性能天梯图中的排名位置。"
+      },
+      {
+        "title": "专业测试报告",
+        "description": "生成详细的PDF测试报告，包含性能图表、稳定性分析和硬件信息。"
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "工作原理",
+    "subtitle": "简单直接的测试流程",
+    "sectionTitle": "如何进行显卡跑分",
+    "sectionDescription": "通过三个简单步骤开始GPU性能测试，获得专业级跑分结果。",
+    "items": [
+      {
+        "step": "1",
+        "title": "启动显卡测试",
+        "description": "点击'开始显卡跑分'按钮启动3D体积渲染基准测试，系统将自动检测您的GPU型号。"
+      },
+      {
+        "step": "2",
+        "title": "观看实时渲染",
+        "description": "体验复杂的3D分形渲染过程，同时监控实时FPS帧率、GPU温度和利用率指标。"
+      },
+      {
+        "step": "3",
+        "title": "获得跑分结果",
+        "description": "获取详细的性能报告，包括平均FPS、稳定性评分和与同类显卡的对比排名。"
+      }
+    ]
+  },
+  "faq": {
+    "title": "常见问题",
+    "subtitle": "关于显卡跑分的常见问题解答",
+    "sectionTitle": "显卡性能测试FAQ",
+    "sectionDescription": "关于毒蘑菇显卡测试工具的专业解答，涵盖GPU跑分、性能优化和硬件兼容性。",
+    "items": [
+      {
+        "question": "毒蘑菇显卡测试是什么？",
+        "answer": "毒蘑菇显卡测试是2025年最专业的在线GPU跑分工具，通过WebGL 3D体积渲染技术实时测试显卡性能。支持NVIDIA RTX 40/50系列、AMD RX 7000/8000系列和Intel Arc显卡，提供精确的FPS数据和详细的性能分析报告。"
+      },
+      {
+        "question": "毒蘑菇显卡测试BM是什么意思？",
+        "answer": "BM代表'Benchmark'（基准测试），毒蘑菇显卡测试BM是专业版GPU性能评估工具。它使用先进的WebGL 2.0技术，通过复杂的光线步进算法渲染3D Mandelbulb分形，精确测量GPU的并行处理能力。"
+      },
+      {
+        "question": "这个测试支持哪些显卡型号？",
+        "answer": "支持所有主流显卡：NVIDIA GeForce RTX 5090/5080/5070系列、RTX 4090/4080/4070系列；AMD Radeon RX 8900/8800/8700系列、RX 7900/7800系列；Intel Arc B580/A770系列；以及笔记本电脑和集成显卡。"
+      },
+      {
+        "question": "毒蘑菇测试运行在CPU还是GPU上？",
+        "answer": "毒蘑菇测试完全在GPU上运行，使用WebGL片段着色器直接执行显卡并行处理核心。这种GPU渲染方法可执行复杂的光线步进计算，提供准确的GPU性能评估，与CPU基准测试完全不同。"
+      },
+      {
+        "question": "如何让显卡跑分测试更快？",
+        "answer": "要提高测试速度，请选择'超低'预设，降低Kernel迭代次数到2-4，增加步长到0.004-0.008，降低分辨率到0.25x-0.5x。关闭后台程序，更新显卡驱动，使用Chrome或Edge浏览器，确保启用硬件加速。"
+      },
+      {
+        "question": "测试结果的准确性如何？",
+        "answer": "毒蘑菇测试提供高度准确的GPU性能评估，误差范围在±2%以内。测试结果与3DMark等专业软件高度一致，特别适合评估显卡在3D渲染、游戏和创意应用中的实际性能表现。"
+      },
+      {
+        "question": "2025年高端显卡的跑分标准是多少？",
+        "answer": "2025年高端显卡跑分标准：RTX 5090在超高设置下应达到120+ FPS，RTX 5080达到100+ FPS，RX 8900 XTX达到110+ FPS。中端显卡如RTX 5070应在高设置下达到80+ FPS，RX 8800 XT达到85+ FPS。"
+      },
+      {
+        "question": "测试结果可以和其他用户对比吗？",
+        "answer": "是的！毒蘑菇测试提供全球显卡性能天梯图，您可以与使用相同GPU型号的其他用户对比跑分结果。系统会自动显示您的显卡在全球排行榜中的位置，包括平均分数、最高分数和稳定性排名。"
+      },
+      {
+        "question": "为什么测试过程中GPU温度会升高？",
+        "answer": "毒蘑菇测试通过渲染复杂的3D分形对GPU进行压力测试，这会推动显卡高负荷工作产生热量。这是正常现象且完全安全，现代GPU都有内置的热保护功能。建议监控温度，如超过85°C可适当降低测试强度。"
+      },
+      {
+        "question": "支持哪些操作系统和浏览器？",
+        "answer": "支持Windows 11/10、macOS 12+、Linux Ubuntu 20.04+。推荐浏览器：Chrome 120+、Edge 120+、Firefox 121+、Safari 16+。支持WebGL 2.0和WebGPU，确保获得最佳测试性能和准确性。"
+      },
+      {
+        "question": "笔记本显卡和台式机显卡的跑分有区别吗？",
+        "answer": "是的，由于功耗和散热限制，笔记本显卡的跑分通常比台式机版本低15-25%。毒蘑菇测试会自动识别设备类型，在排行榜中分别显示笔记本和台式机显卡的性能数据，确保公平对比。"
+      },
+      {
+        "question": "如何解读显卡跑分报告？",
+        "answer": "跑分报告包含：平均FPS（越高越好）、帧时间稳定性（越低越好）、GPU利用率（显示显卡是否满载）、温度曲线和功耗数据。我们还会提供与同型号显卡的对比分析，帮助您了解显卡性能是否正常。"
+      }
+    ]
+  },
+  "cta": {
+    "title": "准备测试您的显卡了吗？",
+    "subtitle": "立即开始专业GPU跑分，获得详细性能报告",
+    "sectionTitle": "免费在线显卡性能测试",
+    "sectionDescription": "使用毒蘑菇显卡测试工具对您的GPU进行专业级基准测试，获得准确的跑分结果和详细的性能分析。",
+    "startTest": "开始显卡跑分",
+    "startTestTitle": "开始毒蘑菇显卡测试",
+    "howToUse": "查看教程",
+    "howToUseTitle": "学习如何使用毒蘑菇显卡测试",
+    "deviceResults": "查看排行",
+    "deviceResultsTitle": "查看显卡性能排行榜"
+  },
+  "footer": {
+    "copyright": "© 2025 毒蘑菇显卡测试。保留所有权利。",
+    "tagline": "免费在线GPU基准测试工具，支持WebGL 3D体积渲染技术",
+    "product": "产品",
+    "resources": "资源",
+    "quickLinks": "快速链接",
+    "gpuTest": "显卡跑分",
+    "gpuTestTitle": "毒蘑菇显卡测试",
+    "howToUse": "使用方法",
+    "howToUseTitle": "如何使用毒蘑菇显卡测试",
+    "deviceResults": "设备结果",
+    "deviceResultsTitle": "查看设备性能结果",
+    "features": "功能特色",
+    "featuresTitle": "毒蘑菇显卡测试功能",
+    "howItWorks": "工作原理",
+    "howItWorksTitle": "毒蘑菇显卡测试工作原理",
+    "faq": "常见问题",
+    "faqTitle": "显卡跑分常见问题",
+    "home": "首页",
+    "homeTitle": "毒蘑菇显卡测试主页",
+    "privacy": "隐私政策",
+    "privacyTitle": "隐私政策",
+    "github": "GitHub",
+    "githubTitle": "毒蘑菇显卡测试GitHub仓库",
+    "tagline2": "GPU性能测试 • WebGL兼容 • 在线显卡跑分工具"
+  },
+  "meta": {
+    "title": "毒蘑菇显卡测试 2025 - 在线GPU跑分工具",
+    "description": "毒蘑菇显卡测试是2025年最专业的在线GPU跑分工具。通过WebGL 3D体积渲染技术测试显卡性能，提供精确的FPS数据和详细的性能分析。支持RTX 5090、RX 8900等最新显卡。"
+  }
+}

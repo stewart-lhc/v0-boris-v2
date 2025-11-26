@@ -1,0 +1,233 @@
+{
+  "timestamp": "2025-10-28T17:15:50.891Z",
+  "backupFile": "angle-data-backup-1761671742540.json",
+  "totalSamples": 32,
+  "successCount": 32,
+  "errorCount": 0,
+  "repairLog": [
+    {
+      "id": "cmh7erfn40000l104meovsth7",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "AMD RadeonT 660M (0x00001681)",
+      "status": "success"
+    },
+    {
+      "id": "cmh6fj7ky0002ky04lv5sjsb9",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC)",
+      "status": "success"
+    },
+    {
+      "id": "cmh2t315j0000kz040chkdvgo",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 3060 (0x00002503",
+      "status": "success"
+    },
+    {
+      "id": "cmh36gv760000la04pg80pasy",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GRID P100-1Q (0x000015F8",
+      "status": "success"
+    },
+    {
+      "id": "cmh6g3eqf0003ky041tq5pkln",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)",
+      "status": "success"
+    },
+    {
+      "id": "cmh6g5gs20000js04b44nu4ew",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)",
+      "status": "success"
+    },
+    {
+      "id": "cmh7ew7ho0001l104vpjfydhe",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4050 Laptop GPU (0x000028E1)",
+      "status": "success"
+    },
+    {
+      "id": "cmh3nwzp50000jx047cfbguj6",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028E1",
+      "status": "success"
+    },
+    {
+      "id": "cmh48r2yi0000kw046la6boyd",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2",
+      "status": "success"
+    },
+    {
+      "id": "cmh48r59d0001kw04csd9jnbq",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2",
+      "status": "success"
+    },
+    {
+      "id": "cmh6kj8xl0001l504yd3q036k",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 3060 Ti (0x00002489)",
+      "status": "success"
+    },
+    {
+      "id": "cmh5w3cm30001la044o0jl6cj",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "AMD, AMD Radeon RX 9070 XT (0x00007550",
+      "status": "success"
+    },
+    {
+      "id": "cmh6tb1290000jx04jzzywxll",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 5070 (0x00002F04)",
+      "status": "success"
+    },
+    {
+      "id": "cmh3hg8ko0000l504irm5pmyi",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 3080 Ti (0x00002208",
+      "status": "success"
+    },
+    {
+      "id": "cmh3qyr2b0000l104vgsr3w18",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 4050 Laptop GPU (0x000028E1",
+      "status": "success"
+    },
+    {
+      "id": "cmh4r2do60000jo0458zk2jyt",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC",
+      "status": "success"
+    },
+    {
+      "id": "cmh66pbdq0001jm04bxytn4oq",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 3050",
+      "status": "success"
+    },
+    {
+      "id": "cmh6ava7y0000jl04levi3dnr",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4060",
+      "status": "success"
+    },
+    {
+      "id": "cmh74z4kg0001jv04sftmvw1y",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA Quadro P5000 (0x00001BB0)",
+      "status": "success"
+    },
+    {
+      "id": "cmh79xgs00000js043ufjbeku",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1)",
+      "status": "success"
+    },
+    {
+      "id": "cmh79xt7k0001js04vtbdo057",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1)",
+      "status": "success"
+    },
+    {
+      "id": "cmh79y0iu0002js04rxs2n1ji",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1)",
+      "status": "success"
+    },
+    {
+      "id": "cmh79y60p0003js04h38yuw0u",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4050 Laptop GPU (0x000028A1)",
+      "status": "success"
+    },
+    {
+      "id": "cmh7ajcla0004js04i62wkdn1",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "AMD Radeon Graphics (0x000015BF)",
+      "status": "success"
+    },
+    {
+      "id": "cmh82pxuu0000l504rrbnc4f8",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 4060 (0x00002882)",
+      "status": "success"
+    },
+    {
+      "id": "cmh8pzoqd0000js04u9qo8y5w",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2)",
+      "status": "success"
+    },
+    {
+      "id": "cmh36yxzm0001la04kn9wizjf",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0",
+      "status": "success"
+    },
+    {
+      "id": "cmh3kt1rs0001k0047nb7qgdp",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 2060 SUPER (0x00001F06",
+      "status": "success"
+    },
+    {
+      "id": "cmh3pv9b40001jx04ehm3a0wr",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803",
+      "status": "success"
+    },
+    {
+      "id": "cmh4xf8ux0000l204rynffp9t",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05",
+      "status": "success"
+    },
+    {
+      "id": "cmh553r4j0001kz04is4duijo",
+      "api": "webgpu",
+      "oldName": "ANGLE",
+      "newName": "NVIDIA, NVIDIA GeForce RTX 5050 Laptop GPU (0x00002DD8",
+      "status": "success"
+    },
+    {
+      "id": "cmh7tn7c10001la049xkrqdbv",
+      "api": "webgl2",
+      "oldName": "ANGLE",
+      "newName": "AMD Radeon HD 7700 Series (0x0000683D)",
+      "status": "success"
+    }
+  ]
+}

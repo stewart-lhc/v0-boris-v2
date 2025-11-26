@@ -1,0 +1,999 @@
+{
+  "banner": {
+    "message": "🎉 Yeni Özellik! GPU Performans Sıralaması artık mevcut",
+    "cta": "Sıralamaları Görüntüle",
+    "dismiss": "Duyuruyu kapat"
+  },
+  "common": {
+    "brand": "Volume Shader",
+    "tagline": "BM 3D Rendering ile Performans Testi",
+    "learnMore": "Daha Fazla Bilgi",
+    "startTest": "GPU Testi Başlat",
+    "yes": "Evet",
+    "no": "Hayır",
+    "close": "Kapat",
+    "menu": "Menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
+  },
+  "navigation": {
+    "features": "Özellikler",
+    "howItWorks": "Nasıl Çalışır",
+    "howToUse": "Kullanım",
+    "glossary": "Sözlük",
+    "devices": "Cihazlar",
+    "leaderboard": "Sıralama",
+    "faq": "SSS",
+    "startGpuTest": "GPU Testi Başlat"
+  },
+  "hero": {
+    "warning": "Uyarı: Düşük performanslı cihazlarda donmalara neden olabilir",
+    "title": "Volume Shader BM",
+    "subtitle": "3D Rendering ile Performans Testi",
+    "description": "Grafik kartınızı online olarak benchmarklamak için kapsamlı bir Volume Shader testi çalıştırın. Gerçek zamanlı 3D Volume Shader rendering ile WebGL tabanlı test - indirme gerekmez.",
+    "benefits": {
+      "webgl": "WebGL Volume Rendering",
+      "metrics": "Gerçek Zamanlı FPS Metrikleri",
+      "export": "Sonuçları Dışa Aktar & Paylaş"
+    },
+    "cta": {
+      "startTest": "GPU Testi Başlat",
+      "startTestTitle": "Volume Shader Testi Başlat",
+      "learnMore": "Daha Fazla Bilgi",
+      "learnMoreTitle": "Volume Shader kullanmayı öğrenin"
+    },
+    "footer": "WebGL destekli tarayıcılarla uyumlu • Kurulum gerekmez"
+  },
+  "features": {
+    "title": "Özellikler",
+    "subtitle": "GPU performans testleri için ihtiyacınız olan her şey",
+    "sectionTitle": "Ana Özellikler",
+    "sectionDescription": "3D görselleştirme ile Volume Shader performans testleri için temel özellikler.",
+    "items": [
+      {
+        "title": "3D Volume Rendering",
+        "description": "Grafik kartınızı test ederken aynı zamanda görsel geri bildirim sunan gerçek zamanlı 3D Volume Shader efektleri."
+      },
+      {
+        "title": "Performans Metrikleri",
+        "description": "Volume Shader testi sırasında FPS, frame süreleri ve kullanım metrikleri dahil olmak üzere performans verileri."
+      },
+      {
+        "title": "WebGL Desteği",
+        "description": "Web tabanlı 3D rendering'i destekleyen WebGL uyumlu tarayıcılar ve grafik kartları ile uyumlu."
+      },
+      {
+        "title": "Çoklu Platform",
+        "description": "Uyumlu web tarayıcıları ile Windows, macOS ve Linux sistemlerinde çalışır."
+      },
+      {
+        "title": "Kurulum Gerekmez",
+        "description": "Herhangi bir yazılım indirmenize veya kurmanıza gerek kalmadan doğrudan tarayıcınızda çalışır."
+      },
+      {
+        "title": "Gerçek Zamanlı Görüntüleme",
+        "description": "GPU'nuzun 3D volume efektlerini render ederken çalışırken gerçek zamanlı olarak nasıl çalıştığını görün."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Nasıl Çalışır",
+    "subtitle": "Basit ve kolay süreç",
+    "sectionTitle": "GPU'nuzu Nasıl Test Edebilirsiniz",
+    "sectionDescription": "Üç kolay adımda GPU performans testlerine başlayın.",
+    "items": [
+      {
+        "step": "1",
+        "title": "Testi Başlatın",
+        "description": "3D Volume Rendering benchmark'ını başlatmak için \"GPU Testi Başlat\" düğmesine tıklayın."
+      },
+      {
+        "step": "2",
+        "title": "Görselleştirmeyi İzleyin",
+        "description": "GPU'nuz test edilirken gerçek zamanlı 3D Volume Shader efektlerini deneyimleyin."
+      },
+      {
+        "step": "3",
+        "title": "Sonuçları Görüntüleyin",
+        "description": "FPS, frame süreleri ve GPU kullanım verileri dahil olmak üzere performans metrikleri alın."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Sıkça Sorulan Sorular",
+    "subtitle": "GPU Testleri hakkında sık sorulan sorular",
+    "sectionTitle": "Sıkça Sorulan Sorular",
+    "sectionDescription": "Volume Shader GPU testleri hakkında sık sorulan sorular.",
+    "items": [
+      {
+        "question": "Volume Shader nedir?",
+        "answer": "Volume Shader, grafik kartınızı stres test ederken görsel geri bildirim ve performans metrikleri sağlayan 3D Volume rendering kullanan web tabanlı bir GPU performans test aracıdır."
+      },
+      {
+        "question": "Volume Shader BM nedir?",
+        "answer": "Volume Shader BM, Volume Shader Benchmark'i ifade eder - gerçek zamanlı 3D rendering ile grafik kartınızın yeteneklerini ölçen bir GPU performans test aracıdır. BM 'Benchmark' anlamına gelir ve WebGL teknolojisi kullanarak karmaşık volumetrik fraktalları render ederek GPU performansını değerlendirir. Benchmark, grafik kartınızın rendering yeteneklerini anlamanıza yardımcı olmak için FPS metrikleri, frame süreleri ve GPU kullanım verileri sağlar. Tamamen tarayıcı tabanlıdır ve kurulum gerektirmez."
+      },
+      {
+        "question": "Volume Shader BM CPU mu yoksa GPU üzerinde çalışır?",
+        "answer": "Volume Shader, CPU değil, tamamen GPU (Graphics Processing Unit) üzerinde çalışır. Benchmark, doğrudan grafik kartının paralel işlem çekirdeklerinde çalışan WebGL fragment shader'larını kullanır. Bu GPU tabanlı rendering yaklaşımı, aracın volumetrik rendering için karmaşık Işın Hareketi hesaplamalarını gerçek zamanlı olarak yapmasını sağlar. CPU temel koordinasyon ve girdi işlerken, tüm yoğun rendering hesaplamaları GPU üzerinde gerçekleşir, bu da onu doğru bir GPU performans testi yapar."
+      },
+      {
+        "question": "Volume Shader BM nasıl daha hızlı yapılır?",
+        "answer": "Volume Shader BM'i daha hızlı yapmak için daha iyi performans için 'Ultra Düşük' veya 'Düşük' ön ayarı ile başlayın. Kernel iterasyonlarını (detay seviyesini kontrol eder) azaltın, adım boyutunu artırın (sampling stride) ve FPS'i iyileştirmek için çözünürlük ölçeğini düşürün. Diğer GPU yoğun uygulamaları ve tarayıcı sekmelerini kapatın. GPU sürücülerinizin en son sürüme güncellendiğinden emin olun. Dizüstü bilgisayarlarda yüksek performanslı güç modunu kullanın ve cihazı prize bağlayın. Bu optimizasyonlar, pürüzsüz rendering'i korurken kare hızını önemli ölçüde artırabilir."
+      },
+      {
+        "question": "Volume Shader'ı lag olmadan nasıl yapılır?",
+        "answer": "Volume Shader'da lag'ı ortadan kaldırmak için GPU'nuzun yeteneklerine uygun daha düşük bir ön ayar (Ultra Düşük veya Düşük) seçin. Kernel iterasyonlarını 2-4'e düşürün, adım boyutunu 0.004-0.008'e artırın ve çözünürlük ölçeğini 0.25-0.75'e düşürün. Tüm arka plan uygulamalarını, özellikle video oynatıcıları ve diğer tarayıcı sekmelerini kapatın. Grafik sürücülerinizi güncelleyin ve tarayıcı ayarlarınızda donanım ivmesi'nin etkin olduğundan emin olun. FPS sayacını izleyin - lag veya takılma olmadan pürüzsüz performans için kararlı 30+ FPS hedefleyin."
+      },
+      {
+        "question": "Kullanmak için güçlü bir GPU'ya ihtiyacım var mı?",
+        "answer": "Volume Shader, WebGL'i destekleyen most modern GPU'larla çalışır. Araç, donanım yeteneklerinize dayalı olarak karmaşıklığı uyarlar."
+      },
+      {
+        "question": "Hangi performans verilerini sağlar?",
+        "answer": "Volume Shader, 3D rendering testi sırasında FPS (saniyedeki kare sayısı), frame süreleri ve temel GPU kullanımını ölçer."
+      },
+      {
+        "question": "GPU'm için güvenli mi?",
+        "answer": "Evet, Volume Shader grafik kartınız için güvenli olan standart WebGL rendering kullanır. Aşırı overclocking yapmaz ve donanım ayarlarını değiştirmez."
+      },
+      {
+        "question": "GPU ve CPU rendering arasındaki fark nedir?",
+        "answer": "GPU rendering, grafik iş yüklerini verimli bir şekilde yönetmek için binlerce çekirdek üzerinden paralel işlem kullanır, bu da onu gerçek zamanlı 3D rendering için ideal yapar. CPU rendering daha az ancak daha güçlü çekirdekler kullanır ki bu da sıralı görevler için daha uygundur. Volume Shader, volumetrik Işın Hareketi'nin masif paralel hesaplamalar gerektirdiği için sadece GPU rendering kullanır - her piksel aynı anda işlenir. Tipik bir GPU, karmaşık shader'ları CPU tabanlı rendering'den 10-100x daha hızlı render edebilir, bu yüzden modern 3D uygulamaları ve benchmark'lar GPU ivmesi kullanır."
+      },
+      {
+        "question": "Benchmark sırasında GPU'm neden ısınıyor?",
+        "answer": "Volume Shader BM, karmaşık 3D fraktalları render ederek GPU'nuzu kasıtlı olarak zorlar, bu da grafik kartınızın yüksek kapasite ile çalışmasını sağlar. Bu yoğun rendering, GPU saniyede milyonlarca hesaplama yaparken ısı üretir. Bu normal ve güvenlidir - modern GPU'ların, sıcaklıklar güvensiz hale geldiğinde performansı düşüren veya sistemi kapatan entegre bir ısı koruması vardır. Yeterli havalandırma sağlayın, soğutma fanlarındaki tozu temizleyin ve GPU izleme yazılımı ile sıcaklıkları izleyin. Sıcaklıklar hakkında endişeleniyorsanız ön ayar kalitesini düşürmeyi düşünün."
+      },
+      {
+        "question": "Sonuçlarımı başkalarıyla karşılaştırabilir miyim?",
+        "answer": "Şu anda Volume Shader bireysel performans metrikleri sağlar. Gelecek sürümler karşılaştırma özellikleri içerebilir."
+      },
+      {
+        "question": "Hangi tarayıcılar destekleniyor?",
+        "answer": "Volume Shader, WebGL'i destekleyen modern tarayıcılarda çalışır, dahil olmak üzere Chrome, Firefox, Safari ve Edge."
+      },
+      {
+        "question": "Volume Shader Benchmark ne kadar doğru?",
+        "answer": "Volume Shader, WebGL iş yükleri için doğru GPU performans metrikleri sağlar ve gerçek zamanlı kare hızlarını ve rendering sürelerini ölçer. Ancak sonuçlar tarayıcı verimliliğine, sürücü sürümlerine ve arka plan süreçlerine göre değişebilir. Tutarlı benchmark için tüm cihazlarda aynı ön ayarı kullanın, arka plan uygulamalarını kapatın ve birden fazla test çalıştırın. GPU shader performansını doğru bir şekilde yansıtsa da, özel olarak volumetrik rendering iş yükleri için tasarlanmıştır ve oyun veya profesyonel 3D uygulamaları gibi tüm grafik senaryolarındaki performansı temsil etmeyebilir."
+      }
+    ]
+  },
+  "cta": {
+    "title": "GPU'nuzu Test Etmeye Hazır mısınız?",
+    "subtitle": "Şimdi grafik kartı performans benchmark'lamaya başlayın",
+    "sectionTitle": "GPU Performansınızı Test Edin",
+    "sectionDescription": "Grafik kartınızı WebGL Volume Rendering ile benchmarklamak için Volume Shader BM'i deneyin.",
+    "startTest": "GPU Testi Başlat",
+    "startTestTitle": "Volume Shader Testi Başlat",
+    "howToUse": "Kullanım",
+    "howToUseTitle": "Volume Shader nasıl kullanılır",
+    "deviceResults": "Cihaz Sonuçları",
+    "deviceResultsTitle": "Cihaz performans sonuçlarını görüntüle"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader BM. Tüm hakları saklıdır.",
+    "tagline": "Ücretsiz tarayıcı tabanlı GPU benchmark aracı ile WebGL 3D Volume Rendering",
+    "product": "Ürün",
+    "resources": "Kaynaklar",
+    "quickLinks": "Hızlı Linkler",
+    "gpuTest": "GPU Testi",
+    "gpuTestTitle": "Volume Shader Testi",
+    "howToUse": "Kullanım",
+    "howToUseTitle": "Volume Shader Nasıl Kullanılır",
+    "deviceResults": "Cihaz Sonuçları",
+    "deviceResultsTitle": "Cihaz Performans Sonuçları",
+    "features": "Özellikler",
+    "featuresTitle": "Volume Shader Özellikleri",
+    "howItWorks": "Nasıl Çalışır",
+    "howItWorksTitle": "Volume Shader Nasıl Çalışır",
+    "faq": "SSS",
+    "faqTitle": "Sıkça Sorulan Sorular",
+    "home": "Ana Sayfa",
+    "homeTitle": "Volume Shader Ana Sayfa",
+    "privacy": "Gizlilik Politikası",
+    "privacyTitle": "Gizlilik Politikası",
+    "github": "GitHub",
+    "githubTitle": "Volume Shader GitHub Deposu",
+    "tagline2": "GPU Performans Testi • WebGL Uyumlu • Tarayıcı Tabanlı Benchmark"
+  },
+  "glossary": {
+    "pageTitle": "GPU Performans Sözlüğü",
+    "pageDescription": "GPU benchmark, volume rendering ve 3D grafik terminolojisi için kapsamlı sözlük. Volume Shader BM ve bilgisayar grafikleri ile ilgili teknik terimleri ve kavramları öğrenin.",
+    "relatedTerms": "İlgili Terimler",
+    "startBenchmark": "Benchmark Başlat",
+    "learnMore": "Daha fazla bilgi",
+    "categories": {
+      "coreconcepts": {
+        "title": "Temel Kavramlar",
+        "description": "Volume Shader BM ve volume rendering teknolojisinin arkasındaki temel kavramlar"
+      },
+      "performancemetrics": {
+        "title": "Performans Metrikleri",
+        "description": "GPU performansını değerlendirmek için önemli ölçümler ve göstergeler"
+      },
+      "technicalterms": {
+        "title": "Teknik Terimler",
+        "description": "Teknik terminoloji ve rendering pipeline kavramları"
+      },
+      "hardwareconcepts": {
+        "title": "Donanım Kavramları",
+        "description": "Donanım bileşenleri ve GPU mimarisi kavramları"
+      },
+      "devicetypes": {
+        "title": "Cihaz Türleri",
+        "description": "Çeşitli grafik donanımı türleri ve özellikleri"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "GPU performansını gerçek zamanlı 3D fraktal rendering ile ölçmek için WebGL volume Işın Hareketi kullanan benchmark aracı.",
+          "related": "Işın Hareketi, WebGL, Benchmark"
+        },
+        "volumeRayMarching": {
+          "term": "Volume Işın Hareketi",
+          "definition": "Volumetrik nesneleri render etmek için ışınları matematiksel uzayda takip eden 3D rendering tekniği, genellikle tıbbi görüntüleme ve fraktal oluşturma için kullanılır.",
+          "related": "3D Rendering, Fraktallar, GPU Hesaplama"
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulb Fraktalı",
+          "definition": "İteratif hesaplamalarla oluşturulan karmaşık 3D matematiksel nesne, GPU paralel işlem yetenekleri için ideal test senaryosu sunar.",
+          "related": "Fraktallar, Matematiksel Rendering, GPU Stres Testi"
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Saniyedeki Kare Sayısı)",
+          "definition": "GPU'nuzun saniyede kaç kare render edebildiğini ölçer. Daha yüksek FPS daha iyi performans anlamına gelir, 60+ FPS gerçek zamanlı rendering için pürüzsüz kabul edilir.",
+          "related": "Frame Süresi, GPU Kullanımı, Performans"
+        },
+        "frameTime": {
+          "term": "Frame Süresi",
+          "definition": "Tek bir kareyi render etme süresi, milisaniye cinsinden ölçülür. Düşük frame süreleri (16.6ms'nin altında) 60 FPS pürüzsüz performans için gereklidir.",
+          "related": "FPS, Rendering Pipeline, Performans Darboğu"
+        },
+        "gpuUtilization": {
+          "term": "GPU Kullanımı",
+          "definition": "Benchmark sırasında kullanılan GPU işlem gücünün yüzdesi. Yüksek kullanım, testin grafik kartını etkili bir şekilde zorladığını gösterir.",
+          "related": "Performans İzleme, Donanım Verimliliği, Benchmark Doğruluğu"
+        },
+        "stabilityScore": {
+          "term": "Kararlılık Skoru",
+          "definition": "Birden fazla test çalışması üzerinden performans tutarlılığını belirten metrik. Daha yüksek kararlılık daha güvenilir ve öngörülebilir GPU performansı anlamına gelir.",
+          "related": "Performans Tutarlılığı, Benchmark Güvenilirliği, Termal Kısıtlama"
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "Eklentiler olmadan tarayıcılarda 3D grafik render etmek için JavaScript API'si. Volume Shader BM gelişmiş GPU testleri için WebGL 2.0 kullanır.",
+          "related": "WebGPU, Tarayıcı Grafikleri, Donanım İvmesi"
+        },
+        "fragmentShader": {
+          "term": "Fragment Shader",
+          "definition": "3D sahnede tek piksellerin rengini hesaplayan GPU programı. Volume Shader BM fragment shader'ları karmaşık hesaplamalarla zorlar.",
+          "related": "Vertex Shader, GPU Pipeline, Paralel Hesaplama"
+        },
+        "kernelIterations": {
+          "term": "Kernel İterasyonları",
+          "definition": "Piksel başına hesaplama döngü sayısı. Daha yüksek iterasyonlar daha detaylı fraktallar oluşturur ancak daha fazla GPU işlem gücü gerektirir.",
+          "related": "Rendering Kalitesi, Performans Ayarları, GPU Yükü"
+        },
+        "stepSize": {
+          "term": "Adım Boyutu",
+          "definition": "Işın Hareketi hesaplamalarında kullanılan mesafe artışı. Daha küçük adımlar daha doğru renderler oluşturur ancak performansı önemli ölçüde etkiler.",
+          "related": "Işın Hareketi, Rendering Hassasiyeti, Performans Ödünleşimi"
+        },
+        "resolutionScale": {
+          "term": "Çözünürlük Ölçeği",
+          "definition": "Ekran boyutuna göre render çözünürlüğü için çarpan. Daha düşük ölçekler performansı artırır ancak görsel kaliteyi düşürür.",
+          "related": "Rendering Çözünürlüğü, Performans Optimizasyonu, Görsel Kalite"
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Graphics Processing Unit)",
+          "definition": "Paralel grafik hesaplamaları için tasarlanmış özel işlemci. Modern GPU'lar 3D rendering için gereken aynı anda yapılan hesaplamalarla öne çıkar.",
+          "related": "Paralel Hesaplama, Grafik Kartı, Donanım İvmesi"
+        },
+        "vram": {
+          "term": "VRAM (Video-RAM)",
+          "definition": "Grafik işlemleri için ayrılmış bellek. Yüksek çözünürlüklü volume rendering ve karmaşık fraktallar için yeterli VRAM gereklidir.",
+          "related": "Bellek Bant Genişliği, Doku Belleği, GPU Mimarisi"
+        },
+        "shaderCores": {
+          "term": "Shader Çekirdekleri",
+          "definition": "GPU içinde shader programlarını çalıştıran işlem birimleri. Daha fazla çekirdek genellikle daha iyi paralel işlem performansı anlamına gelir.",
+          "related": "GPU Mimarisi, Paralel İşleme, Hesaplama Birimleri"
+        },
+        "thermalThrottling": {
+          "term": "Termal Kısıtlama",
+          "definition": "Sıcaklıklar çok yükseldiğinde GPU performansını otomatik olarak düşürme, donanımı korur ancak benchmark sonuçlarını etkileyebilir.",
+          "related": "Sıcaklık Yönetimi, Performans Degradesyonu, Soğutma Sistemleri"
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "Masaüstü GPU",
+          "definition": "Masaüstü bilgisayarlar için tasarlanmış grafik kartı, genellikle mobil alternatiflerden daha yüksek performans ve daha iyi soğutma sunar.",
+          "related": "İş İstasyonu GPU, Oyun Grafikleri, Profesyonel Rendering"
+        },
+        "mobileGpu": {
+          "term": "Mobil GPU",
+          "definition": "Dizüstü bilgisayarlar ve mobil cihazlar için tasarlanmış grafik işlemcisi, maksimum performans yerine enerji verimliliği için optimize edilmiştir.",
+          "related": "Entegre Grafik, Enerji Verimliliği, Mobil Bilgi İşlem"
+        },
+        "integratedGraphics": {
+          "term": "Entegre Grafik",
+          "definition": "Ana işlemciye (CPU) entegre edilmiş GPU. Genellikle daha düşük performans ama enerji verimli, bütçe sistemlerinde yaygındır.",
+          "related": "APU, System-on-Chip, Başlangıç Grafikleri"
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Daha Fazla Öğrenin",
+      "gpuTest": {
+        "title": "GPU Benchmark Testi",
+        "description": "Grafik kartınızı gerçek zamanlı volume rendering ile test edin",
+        "cta": "Testi çalıştır"
+      },
+      "howToUse": {
+        "title": "Kullanım Kılavuzu",
+        "description": "Volume Shader BM'e başlamak için tam öğretici",
+        "cta": "Kılavuzu göster"
+      },
+      "devices": {
+        "title": "GPU Sıralamaları",
+        "description": "Çeşitli grafik kartlarının performansını karşılaştırın",
+        "cta": "Sıralamaları göster"
+      }
+    }
+  },
+  "meta": {
+    "title": "Volume Shader BM - GPU Performans Testi",
+    "description": "Grafik kartınızın performansını WebGL tabanlı Volume Shader benchmark ile test edin. Tarayıcınızda gerçek zamanlı 3D volum rendering ile FPS analizi yapın."
+  },
+  "gpuTest": {
+    "pageTitle": "Volume Shader GPU Benchmark",
+    "pageDescription": "Volume Shader BM (Benchmark) - grafik kartınızın yeteneklerini gerçek zamanlı 3D volume rendering ile ölçen tarayıcı tabanlı GPU performans testine hoş geldiniz.",
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "\"BM\" ne anlama geliyor?",
+        "content": "BM \"Benchmark\" anlamına gelir - GPU'nuzun rendering performansını değerlendiren standartlaştırılmış bir test. Bu Volume Shader benchmark'ı sadece GPU'nuzda (CPU'da değil) çalışır ve karmaşık Mandelbulb fraktallarını Işın Hareketi ile render etmek için WebGL fragment shader'larını kullanır."
+      },
+      "howItWorks": {
+        "trigger": "Nasıl çalışıyor?",
+        "content": "Ekranınızdaki her piksel 3D uzayda bir ışın takip eder ve yüzeyleri tespit etmek için matematiksel fonksiyonları değerlendirir. Bu GPU yoğun işlem grafik kartınızın paralel işlem yeteneğini zorlar ve gerçek zamanlı FPS metrikleri ile frame süresi ölçümleri sağlar."
+      },
+      "gpuVsCpu": {
+        "trigger": "GPU vs CPU Rendering",
+        "content": "Sıralı işlem kullanan CPU rendering'in aksine, GPU rendering pikselleri aynı anda hesaplamak için binlerce paralel çekirdek kullanır. Bu da GPU'ları Volume rendering gibi shader iş yükleri için 10-100 kat daha hızlı yapar, bu yüzden modern grafik uygulamaları gerçek zamanlı performans için GPU ivmesine güvener."
+      }
+    },
+    "aboutSection": {
+      "title": "Volume Shader BM Benchmark Hakkında",
+      "expand": "Genişletmek için tıklayın",
+      "collapse": "Daraltmak için tıklayın",
+      "description": "Volume Shader BM (Benchmark), grafik kartınızın yeteneklerini ölçmek için gerçek zamanlı 3D Volume Işın Hareketi kullanan gelişmiş, WebGL tabanlı GPU performans test aracıdır. Geleneksel sentetik benchmark'lardan farklı olarak, testimiz GPU'nuzun shader işlem birimlerini zorlayan karmaşık Mandelbulb fraktal hesaplamaları içerir.",
+      "howItWorks": {
+        "title": "Volume Işın Hareketi nasıl çalışır",
+        "description": "Volume Işın Hareketi, volumetrik fraktalları render etmek için ışınları 3D matematiksel uzayda takip eder. Ekranınızdaki her piksel, modern oyunlarda ve yaratıcı uygulamalardakine benzer karmaşık shader iş yüklerini yönetme yeteneğini test eden binlerce paralel hesaplamayı temsil eder."
+      },
+      "whyItMatters": {
+        "title": "Bunun gerçek performans için neden önemli olduğu",
+        "description": "Volume Shader performansı doğrudan oyun kare hızları, 3D rendering hızı ve bilimsel görselleştirme yetenekleriyle ilişkilidir. Volume Işın Hareketinde öne çıkan grafik kartları genellikle Işın İzleme, Compute Shader'ları ve diğer gelişmiş GPU iş yüklerinde daha iyi performans gösterir."
+      },
+      "understandingResults": {
+        "title": "Sonuçlarınızı anlama",
+        "description": "Benchmark, çeşitli kalite ön ayarları üzerinden FPS (saniyedeki kare sayısı), frame süreleri ve kararlılığı ölçer. Daha yüksek FPS daha iyi performansı gösterirken, kararlılık değerleri birden fazla test çalışması üzerinden tutarlılığı gösterir. Bu sonuçları GPU'ları karşılaştırmak ve grafik ayarlarınızı optimize etmek için kullanın."
+      }
+    },
+    "presets": {
+      "ultraLow": "Ultra Düşük",
+      "low": "Düşük",
+      "balanced": "Dengeli",
+      "high": "Yüksek",
+      "veryHigh": "Çok Yüksek",
+      "reset": "Sıfırla"
+    },
+    "controls": {
+      "startBenchmark": "Benchmark Başlat",
+      "stop": "Durdur",
+      "initializingGraphics": "Grafik başlatılıyor...",
+      "settingUpContext": "{api} bağlamı kuruluyor...",
+      "presets": "Ön Ayarlar",
+      "advancedSettings": "Gelişmiş Ayarlar",
+      "renderingApi": "Rendering API",
+      "renderingApiDescription": "Rendering için grafik API seçin",
+      "kernelIterations": "Kernel İterasyonları: {value}",
+      "kernelIterationsDescription": "Daha yüksek = daha fazla detay, ancak daha düşük FPS",
+      "stepSize": "Adım Boyutu: {value}",
+      "stepSizeDescription": "Daha küçük = daha hassas, ancak daha yavaş",
+      "resolutionScale": "Çözünürlük Ölçeği: {value}x",
+      "resolutionScaleDescription": "Daha yüksek = daha keskin, ancak daha zor",
+      "zoom": "Yakınlaştırma: {value}x",
+      "dragToRotate": "Döndürmek için sürükleyin • Yakınlaştırmak için kaydırın"
+    },
+    "environmentPerformance": {
+      "title": "Ortam ve Performans",
+      "api": "API:",
+      "browser": "Tarayıcı:",
+      "gpu": "GPU:",
+      "backend": "Backend:",
+      "os": "İşletim Sistemi:",
+      "performanceMetrics": "Performans Metrikleri",
+      "fpsAvg": "FPS (Ortalama):",
+      "frameMs": "Frame (ms):",
+      "fpsMin": "FPS min:",
+      "fpsMax": "FPS max:"
+    },
+    "exportShare": {
+      "shareOnFacebook": "Facebook'ta paylaş",
+      "shareOnX": "X'te paylaş",
+      "copyLinkForInstagram": "Instagram için link kopyala",
+      "copyLinkForTikTok": "TikTok için link kopyala",
+      "exportToCSV": "Benchmark verilerini CSV olarak dışa aktar",
+      "csv": "CSV",
+      "exportToJSON": "Benchmark verilerini JSON olarak dışa aktar",
+      "json": "JSON",
+      "submitData": "Verileri gönder",
+      "submitDataTooltip": "Anonim verileri community veritabanına gönder",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "Gönderiliyor..."
+    },
+    "howToUseSection": {
+      "title": "Benchmark'ı Nasıl Kullanılır",
+      "steps": [
+        "Bir ön ayar seçin (düşük performanslı cihazlarda Ultra Düşük ile başlayın)",
+        "Frame süresi kararlı olana kadar iterasyonları, adım boyutunu ve çözünürlüğü ayarlayın",
+        "Canvas overlay veya kontrol panelinde GPU istatistiklerini görün",
+        "Karşılaştırma için sonuçları CSV olarak dışa aktarın",
+        "Doğru sonuçlar için diğer uygulamaları kapatın"
+      ],
+      "viewFullTutorial": "Tam öğreticiyi görüntüle ?"
+    },
+    "understandingResults": {
+      "title": "Sonuçlarınızı Anlama",
+      "fpsAvg": {
+        "title": "FPS (Ortalama)",
+        "description": "Daha yüksek daha iyidir. Saniyedeki ortalama kare sayısı."
+      },
+      "frameTime": {
+        "title": "Frame Süresi (ms)",
+        "description": "Daha düşük daha iyidir. Her kareyi render etme süresi."
+      },
+      "fpsMinMax": {
+        "title": "FPS min/maks",
+        "description": "Kararlılık göstergesi. Birbirine ne kadar yakınlarsa performans o kadar düzenli."
+      },
+      "compareResults": "GPU sonuçlarını karşılaştır ?"
+    },
+    "howBenchmarkWorks": {
+      "title": "Volume Shader Benchmark Nasıl Çalışır",
+      "description": "Bu benchmark bir WebGL fragment shader'ında Mandelbulb fraktalı Işın Hareketi yapar. Her piksel 3D uzayda bir ışın takip eder ve yüzeyleri tespit etmek için fraktal kernel'ini değerlendirir. Kamera tutarlı bir yük oluşturmak için sürekli döner.",
+      "kernelIterations": {
+        "title": "Kernel İterasyonları",
+        "description": "Fraktal detay seviyesini kontrol eder. Daha yüksek = daha fazla detay, ancak daha yavaş."
+      },
+      "stepSize": {
+        "title": "Adım Boyutu",
+        "description": "Işın boyunca örnekleme mesafesi. Daha büyük = daha hızlı, ancak daha kaba."
+      },
+      "resolutionScale": {
+        "title": "Çözünürlük Ölçeği",
+        "description": "Ölçeklenmiş çözünürlükte render yapar. Daha yüksek = daha keskin, ancak daha zor."
+      }
+    },
+    "dataCollection": {
+      "title": "Veri Toplama ve Gizlilik",
+      "intro": "Anonim Veri Toplama: Benchmark verilerini gönderdiğinizde, yalnızca anonim performans metrikleri ve sistem bilgileri toplarız, bu da GPU uyumluluğunu ve community için performans içgörülerini iyileştirmeye yardımcı olur.",
+      "dataWeCollect": {
+        "title": "Hangi verileri topluyoruz",
+        "items": [
+          "GPU model adı ve WebGL yetenekleri",
+          "Performans metrikleri (FPS, frame süresi)",
+          "Test konfigürasyonu ve ayarları",
+          "Ekran çözünürlüğü ve tarayıcı bilgileri",
+          "Benchmark oturumu zaman damgası"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "Hangi verileri toplamıyoruz",
+        "items": [
+          "Kişisel tanımlayıcılar veya kullanıcı hesapları",
+          "IP adresleri veya konum verileri",
+          "Tarayıcı geçmişi veya izleme çerezleri",
+          "Seri numaraları veya benzersiz sistem kimlikleri",
+          "Herhangi bir kişisel olarak tanımlanabilir bilgi"
+        ]
+      },
+      "note": "Tüm veri gönderimleri gönüllüdür ve anonimdir. Dışa aktarılan CSV/JSON dosyalarınız tamamen cihazınızda kalır."
+    },
+    "importantNotes": {
+      "title": "Önemli Notlar",
+      "items": [
+        "Doğru sonuçlar için diğer uygulamaları kapatın",
+        "GPU sürücülerinizin güncel olduğundan emin olun",
+        "Test GPU'nuzu ısıtabilir",
+        "Sonuçlar sistem konfigürasyonuna göre değişebilir",
+        "Adil karşılaştırmalar için tüm cihazlarda aynı ön ayarı kullanın"
+      ]
+    },
+    "toasts": {
+      "graphicsApiError": "Grafik API hatası",
+      "webgpuFallback": "WebGPU yedeği",
+      "noDataToExport": "Dışa aktarılacak veri yok",
+      "runBenchmarkFirst": "Lütfen veri oluşturmak için önce benchmark'ı çalıştırın",
+      "exportSuccess": "{format} dışa aktarımı başarılı",
+      "noDataToSubmit": "Gönderilecek veri yok",
+      "dataSubmitSuccess": "Veriler başarıyla gönderildi",
+      "dataSubmitSuccessDescription": "Katkınız için teşekkürler! Örnek ID: {sampleId}",
+      "submitFailed": "Gönderim başarısız",
+      "submitFailedDescription": "Lütfen daha sonra tekrar deneyin. Sorun devam ederse, destek ile iletişime geçin.",
+      "networkError": "Ağ hatası",
+      "networkErrorDescription": "Lütfen ağ bağlantınızı kontrol edin ve tekrar deneyin",
+      "linkCopied": "Link kopyalandı",
+      "linkCopiedDescription": "GPU benchmark sonuçlarınızı sosyal medyada paylaşabilirsiniz!"
+    },
+    "sustainedBenchmark": {
+      "title": "Gelişmiş Testler yapmak ister misiniz?",
+      "description": "Detaylı termal analiz ve profesyonel metrikler için sürekli benchmark'ımızı deneyin.",
+      "cta": "Sürekli Benchmark Test Et →"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Volume Shader BM Kullanımı",
+    "pageDescription": "WebGL volume rendering ile GPU benchmark için kapsamlı kılavuz. Grafik kartınızın performansını nasıl test edeceğinizi ve ayarları nasıl optimize edeceğinizi öğrenin.",
+    "quickStart": {
+      "title": "Hızlı Başlangıç",
+      "step1": {
+        "title": "Benchmark'ı açın",
+        "description": "GPU test sayfasına gidin. Kurulum gerekmez - WebGL desteği ile doğrudan tarayıcıda çalışır.",
+        "cta": "Teste git ?"
+      },
+      "step2": {
+        "title": "Ön ayar seçin",
+        "description": "GPU'nuza göre Ultra Düşük'den Çok Yüksek'e kadar seçin. Daha zayıf donanım için Ultra Düşük ile başlayın, merak GPU'ları için Yüksek seçin."
+      },
+      "step3": {
+        "title": "Başlatın ve analiz edin",
+        "description": "Benchmark Başlat'a tıklayın ve FPS metriklerini izleyin. Kararlı değerler için testi 30-60 saniye çalıştırın. Sonuçları CSV olarak dışa aktarın."
+      }
+    },
+    "understandingControls": {
+      "title": "Kontrolleri Anlama",
+      "kernelIterations": {
+        "title": "Kernel İterasyonları (1-15)",
+        "description": "Mandelbulb rendering'deki fraktal detay seviyesini kontrol eder. Daha yüksek değerler daha fazla detay oluşturur ancak performansı önemli ölçüde etkiler.",
+        "low": {
+          "title": "Düşük (2-4)",
+          "description": "Pürüzsüz görünüm, en iyi FPS"
+        },
+        "medium": {
+          "title": "Orta (5-7)",
+          "description": "Detaylar ve performans arasında dengeli"
+        },
+        "high": {
+          "title": "Yüksek (10-15)",
+          "description": "Maksimum detaylar, GPU için stres testi"
+        }
+      },
+      "stepSize": {
+        "title": "Adım Boyutu (0.0005 - 0.01)",
+        "description": "Işın hareketindeki örnekler arasındaki mesafe. Işın boyunca her örnek noktası arasındaki mesafeyi kontrol eder.",
+        "smaller": "Daha küçük (0.0005): Daha hassas kesişim noktaları, daha yavaş rendering",
+        "larger": "Daha büyük (0.01): Daha hızlı performans, olası artefaktlar"
+      },
+      "resolutionScale": {
+        "title": "Çözünürlük Ölçeği (0.25x - 2.0x)",
+        "description": "Render çözünürlüğü için çarpan. Temel çözünürlük 1024×1024 pikseldir.",
+        "table": {
+          "scale": "Ölçek",
+          "resolution": "Çözünürlük",
+          "useCase": "Kullanım Senaryosu",
+          "row1": {
+            "scale": "0.25x",
+            "resolution": "256×256",
+            "useCase": "Mobil GPU'lar, entegre grafik"
+          },
+          "row2": {
+            "scale": "1.0x",
+            "resolution": "1024×1024",
+            "useCase": "Standart benchmark temeli"
+          },
+          "row3": {
+            "scale": "2.0x",
+            "resolution": "2048×2048",
+            "useCase": "Yüksek uç GPU'lar için stres testi"
+          }
+        }
+      }
+    },
+    "optimization": {
+      "title": "Volume Shader BM'i Daha Hızlı Yapmak",
+      "subtitle": "Performans Optimizasyonu için 7 Adım",
+      "steps": [
+        {
+          "title": "Ultra Düşük ile başlayın",
+          "description": "Daha zayıf GPU'lar için 2 kernel iterasyonu ve 0.25x çözünürlük kullanın"
+        },
+        {
+          "title": "Arka plan uygulamalarını kapatın",
+          "description": "Diğer GPU yoğun uygulamaları ve sekmeleri kapatarak GPU kaynaklarını serbest bırakın"
+        },
+        {
+          "title": "Çözünürlük ölçeğini düşürün",
+          "description": "Anında FPS artışı için 0.5x veya 0.75x'e düşürün"
+        },
+        {
+          "title": "Kernel iterasyonlarını azaltın",
+          "description": "Orta sınıf donanımda pürüzsüz performans için 2-4 iterasyon ayarlayın"
+        },
+        {
+          "title": "GPU sürücülerini güncelleyin",
+          "description": "Optimal WebGL performansı için en son grafik kartı sürücülerini kurun"
+        },
+        {
+          "title": "Chrome veya Edge kullanın",
+          "description": "ANGLE renderer backend ile en iyi WebGL performansı"
+        },
+        {
+          "title": "Donanım ivmesini etkinleştirin",
+          "description": "Tarayıcı ayarlarında kontrol edin: chrome://settings ? Gelişmiş ? Sistem"
+        }
+      ],
+      "mobileTips": {
+        "title": "Mobil Cihaz İpuçları",
+        "items": [
+          "Dokunma hareketlerini kullanın: Döndürmek için bir parmak, yakınlaştırmak için pinch",
+          "Cihaz ayarlarında yüksek performans modunu etkinleştirin",
+          "Termal kısıtlamayı önlemek için prize takılı çalıştırın",
+          "Akıllı telefonlar ve tabletlerde Ultra Düşük ön ayarı ile başlayın"
+        ]
+      }
+    },
+    "troubleshooting": {
+      "title": "Yaygın Sorunları Çözme",
+      "lowFps": {
+        "title": "Yüksek uç GPU'da düşük FPS?",
+        "description": "Diğer uygulamaların GPU kaynaklarını kullanıp kullanmadığını kontrol edin. GPU sürücülerinin güncel olduğunu ve donanım ivmesinin etkin olduğundan emin olun.",
+        "solution": "Çözüm: Arka plan uygulamalarını kapatın, sürücüleri güncelleyin, Görev Yöneticisi'nde GPU kullanımını kontrol edin"
+      },
+      "webglNotSupported": {
+        "title": "WebGL desteklenmiyor?",
+        "description": "Tarayıcınızda WebGL etkin olmayabilir veya GPU'nuz desteklemiyor olabilir.",
+        "solution": "Çözüm: Tarayıcıyı güncelleyin, chrome://flags'de WebGL'i etkinleştirin veya farklı bir tarayıcı deneyin"
+      },
+      "blackScreen": {
+        "title": "Siyah ekran veya rendering yok?",
+        "description": "Shader derlemesi başarısız olmuş olabilir veya GPU sürücü sorunu olabilir.",
+        "solution": "Çözüm: Sayfayı yeniden yükleyin, tarayıcı önbelleğini temizleyin, GPU sürücülerini güncelleyin, farklı ön ayar test edin"
+      },
+      "noLag": {
+        "title": "Volume Shader'ı lag olmadan nasıl yaparım?",
+        "description": "Sürekli takılma, GPU'nun mevcut ayarlarla aşırı yüklendiği anlamına gelir.",
+        "solution": "Çözüm: Tüm ayarları düşürün (Ultra Düşük ön ayar), çözünürlüğü 0.25x'e düşürün, adım boyutunu 0.008'e artırın, iterasyonları 2'ye düşürün"
+      }
+    },
+    "understandingResults": {
+      "title": "Sonuçlarınızı Anlama",
+      "fps": {
+        "title": "FPS (Saniyedeki Kare Sayısı)",
+        "description": "Daha yüksek daha iyidir. GPU'nuzun saniyede kaç kare render ettiğini gösterir.",
+        "excellent": "Mükemmel",
+        "good": "İyi",
+        "needsOptimization": "Optimizasyon gerekli"
+      },
+      "frameTime": {
+        "title": "Frame Süresi (ms)",
+        "description": "Daha düşük daha iyidir. Kare başına milisaniye cinsinden süre.",
+        "capable60fps": "60+ FPS mümkün",
+        "range30to60": "30-60 FPS aralığı"
+      },
+      "fpsMinMax": {
+        "title": "FPS min/maks",
+        "description": "Kararlılık göstergesi. Daha küçük fark daha düzenli performans anlamına gelir."
+      },
+      "gpuInfo": {
+        "title": "GPU Bilgileri",
+        "description": "Tespit edilen grafik kartı modelleri. Diğer kullanıcıların sonuçlarıyla karşılaştırmaya yardımcı olur."
+      }
+    },
+    "exportShare": {
+      "title": "Sonuçları Dışa Aktar ve Paylaş",
+      "csv": {
+        "title": "CSV olarak dışa aktar",
+        "description": "İçeriği aşağıdaki olan bir CSV dosyasını indirmek için \"Sonuçları Dışa Aktar\"a tıklayın:",
+        "items": [
+          "FPS ortalama, minimum, maksimum",
+          "Milisaniye cinsinden frame süresi",
+          "GPU modeli ve sürücü bilgileri",
+          "Kullanılan tüm rendering ayarları"
+        ]
+      },
+      "social": {
+        "title": "Sosyal Medyada Paylaş",
+        "description": "Benchmark sonuçlarınızı doğrudan paylaşın:",
+        "items": [
+          "Facebook - FPS ile otomatik oluşturulmuş gönderi",
+          "X/Twitter - istatistiklerle formatlanmış tweet",
+          "Link kopyala - her yerde paylaş"
+        ]
+      }
+    },
+    "cta": {
+      "title": "GPU Testi için Hazır mısınız?",
+      "description": "Bilginizi pratiğe dökün ve grafik kartınızı şimdi benchmark'layın",
+      "startTest": "GPU Testi Başlat ?",
+      "viewFaq": "SSS'yi Görüntüle"
+    }
+  },
+  "devices": {
+    "pageTitle": "GPU Performans Sonuçları",
+    "pageDescription": "30'dan fazla masaüstü ve mobil GPU'da Volume Shader BM performansı. Cihazınız için en iyi ön ayarı detaylı FPS analizi ile bulun.",
+    "performanceTiers": {
+      "title": "Performans Katmanları Açıklandı",
+      "ultra": {
+        "title": "Ultra Performans",
+        "fps": "Çok Yüksek'te 60+ FPS",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX"
+      },
+      "high": {
+        "title": "Yüksek Performans",
+        "fps": "Yüksek'te 45+ FPS",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT"
+      },
+      "medium": {
+        "title": "Orta Performans",
+        "fps": "Dengeli'de 30+ FPS",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT"
+      },
+      "low": {
+        "title": "Başlangıç Performansı",
+        "fps": "Ultra Düşük'te 30+ FPS",
+        "examples": "Entegre grafik, eski GPU'lar"
+      }
+    },
+    "desktopGPUs": {
+      "title": "Masaüstü GPU Performansı",
+      "table": {
+        "gpuModel": "GPU Modeli",
+        "recommendedPreset": "Önerilen Ön Ayar",
+        "avgFps": "Ort. FPS",
+        "tier": "Seviye",
+        "price": "Fiyat"
+      },
+      "note": "Not: Tüm testler 1024×1024 standart çözünürlükte çalışır. Sonuçlar tarayıcıya, sürücüye ve sistem konfigürasyonuna göre değişebilir. Fiyat aralıkları: $ = Bütçe (<$300), $$ = Orta sınıf ($300-$800), $$$ = Yüksek uç ($800+)"
+    },
+    "mobileGPUs": {
+      "title": "Mobil GPU Performansı",
+      "table": {
+        "mobileGpu": "Mobil GPU",
+        "recommendedPreset": "Önerilen Ön Ayar",
+        "avgFps": "Ort. FPS",
+        "tier": "Seviye"
+      },
+      "testingNotes": {
+        "title": "Mobil Test Notları:",
+        "items": [
+          "Testler optimal soğutma ile amiral gemisi cihazlarda yapıldı",
+          "Performans 2-3 dakika sonra termal kısıtlama ile düşebilir",
+          "Pil modu vs prize takılı çalıştırma arasında %20-30 fark olabilir",
+          "Chrome veya Safari mobil cihazlarda en iyi WebGL performansını sunar"
+        ]
+      }
+    },
+    "recommendedSettings": {
+      "title": "GPU'ya Göre Önerilen Ayarlar",
+      "ultraPerformance": {
+        "title": "Ultra Performans GPU'ları",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX",
+        "preset": "Ön Ayar:",
+        "presetValue": "Çok Yüksek",
+        "kernelIterations": "Kernel İterasyonları:",
+        "kernelIterationsValue": "10-15",
+        "stepSize": "Adım Boyutu:",
+        "stepSizeValue": "0.0008",
+        "resolutionScale": "Çözünürlük Ölçeği:",
+        "resolutionScaleValue": "1.6x - 2.0x",
+        "expectedFps": "Beklenen FPS:",
+        "expectedFpsValue": "120-165"
+      },
+      "highPerformance": {
+        "title": "Yüksek Performans GPU'ları",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT",
+        "presetValue": "Yüksek",
+        "kernelIterationsValue": "7-10",
+        "stepSizeValue": "0.001",
+        "resolutionScaleValue": "1.0x - 1.3x",
+        "expectedFpsValue": "85-125"
+      },
+      "mediumPerformance": {
+        "title": "Orta Sınıf GPU'lar",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT",
+        "presetValue": "Dengeli",
+        "kernelIterationsValue": "5-7",
+        "stepSizeValue": "0.002",
+        "resolutionScaleValue": "0.75x - 0.95x",
+        "expectedFpsValue": "40-75"
+      },
+      "mobile": {
+        "title": "Mobil GPU'lar",
+        "examples": "Snapdragon, Dimensity, Apple Silicon",
+        "presetValue": "Ultra Düşük / Düşük",
+        "kernelIterationsValue": "2-4",
+        "stepSizeValue": "0.004-0.008",
+        "resolutionScaleValue": "0.25x - 0.5x",
+        "expectedFpsValue": "24-52"
+      }
+    },
+    "comparisonGuidelines": {
+      "title": "Performans Karşılaştırmalarını Doğru Yapma",
+      "accurate": {
+        "title": "? Doğru sonuçlar için",
+        "items": [
+          "Tüm cihazlarda aynı ön ayarı kullanın",
+          "Tüm arka plan uygulamalarını kapatın",
+          "Testi en az 60 saniye çalıştırın",
+          "En son GPU sürücülerini kullanın",
+          "Aynı tarayıcı ile test edin (Chrome önerilir)"
+        ]
+      },
+      "avoid": {
+        "title": "? Bu hatalardan kaçının",
+        "items": [
+          "Farklı ön ayarları karşılaştırmak",
+          "Pil modunda test etmek (mobil)",
+          "Diğer GPU yoğun görevleri paralel çalıştırmak",
+          "GPU kısıtlanırken test etmek",
+          "Farklı tarayıcılar kullanmak"
+        ]
+      }
+    },
+    "cta": {
+      "title": "GPU'nuzu Şimdi Test Edin",
+      "description": "Grafik kartınızın Volume Shader BM ile nasıl performans gösterdiğini öğrenin",
+      "startBenchmark": "Benchmark Başlat ?",
+      "howToUse": "Kılavuzu Görüntüle"
+    }
+  },
+  "leaderboard": {
+    "title": "Volume Shader GPU Sıralaması",
+    "description": "Binlerce benchmark testiyle grafik kartı performansını karşılaştırın. İhtiyaçlarınız için en iyi GPU'yu bulun.",
+    "presets": {
+      "ultralow": "Çok Düşük",
+      "low": "Düşük",
+      "balanced": "Dengeli",
+      "high": "Yüksek",
+      "veryhigh": "Çok Yüksek"
+    },
+    "deviceTypes": {
+      "phone": "📱 Mobil",
+      "pc": "💻 Masaüstü"
+    },
+    "qualityPreset": "Kalite Ön Ayarı",
+    "deviceType": "Cihaz Türü",
+    "aboutContent": {
+      "whatMakesValuable": "Teorik performansı test eden sentetik benchmark'lardan farklı olarak, Volume Shader BM gerçek grafik kartı yeteneklerini ölçmek için gerçek WebGL Volume Işın Hareketi kullanır. {preset} kalite ayarımız özellikle karmaşık 3D fraktal rendering ile shader performansını test eder ve oyun ve yaratıcı iş yükleri hakkında içgörüler sunar.",
+      "understandingResults": "Daha yüksek FPS (saniyedeki kare sayısı) Volume rendering iş yüklerinde daha iyi performansı gösterir. Sıralamalar birden fazla test çalışması üzerinden ortalama performansı gösterir, kararlılık değerleri tutarlılığı gösterir. Bu sıralamaları karşılaştırmak ve belirli ihtiyaçlarınıza dayalı olarak bilinçli satın alma kararları vermek için kullanın.",
+      "testingMethodology": "Her değer tutarlı {preset} ayarları ile standartlaştırılmış Volume Shader BM testlerinden gelen ortalama kare hızlarını temsil eder. Sonuçlar kaliteye göre filtrelendi ve en güncel ve doğru GPU performans verilerini aldığınızdan emin olmak için yeni gönderilerle günlük güncellenir."
+    },
+    "loading": "Sıralama yükleniyor...",
+    "retry": "Tekrar dene",
+    "showing": "Gösterilen",
+    "of": "toplam",
+    "gpus": "GPU",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "filters": {
+      "allVendors": "Tüm Üreticiler",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Mobil",
+      "other": "Diğer",
+      "searchPlaceholder": "GPU modeli ara...",
+      "vendorFilter": "Üretici Filtresi",
+      "searchFilter": "Arama Filtresi",
+      "last7Days": "Son 7 Gün",
+      "last30Days": "Son 30 Gün",
+      "last90Days": "Son 90 Gün"
+    },
+    "stats": {
+      "totalGpus": "Toplam GPU",
+      "uniqueGpuModels": "Benzersiz GPU Modelleri",
+      "totalTests": "Toplam Test",
+      "benchmarkSamples": "Benchmark Örnekleri",
+      "avgFps": "Ortalama FPS",
+      "acrossAllGpus": "Tüm GPU'larda",
+      "lastUpdate": "Son Güncelleme",
+      "mostRecentTest": "En Son Test",
+      "minutesAgo": "dakika önce",
+      "hoursAgo": "saat önce",
+      "daysAgo": "gün önce"
+    },
+    "table": {
+      "rank": "Sıra",
+      "gpuModel": "GPU Modeli",
+      "vendor": "Üretici",
+      "avgFps": "Ort. FPS",
+      "stability": "Kararlılık",
+      "apiSupport": "API Desteği",
+      "tests": "Testler",
+      "samples": "Örnekler",
+      "actions": "Eylemler",
+      "noResults": "GPU'lar filtrelerinize uymuyor. Arama kriterlerinizi ayarlayın.",
+      "range": "Aralık"
+    },
+    "detail": {
+      "close": "Kapat",
+      "avgFps": "Ortalama FPS",
+      "maxFps": "Maks. FPS",
+      "p95Fps": "95. Percentil",
+      "stability": "Kararlılık",
+      "avgStability": "Ortalama Kararlılık",
+      "peak": "Zirve Performans",
+      "byApi": "Grafik API'ye Göre",
+      "byBackend": "Backend'e Göre",
+      "byOs": "İşletim Sistemine Göre",
+      "recentTests": "Son Testler",
+      "tests": "Testler",
+      "noData": "Bu konfigürasyon için veri yok",
+      "similarGpus": "Benzer Performans GPU'ları",
+      "lastTested": "Son Test Edilme",
+      "totalSamples": "Toplam Örnek"
+    },
+    "devicePhone": "Mobil",
+    "devicePC": "Masaüstü",
+    "metaDescription": "{device} cihazlarda {preset} kalitesi için GPU performans sıralaması. Benchmark sonuçlarını karşılaştırın ve en iyi grafik kartını bulun.",
+    "submissions": "Gönderiler",
+    "resources": {
+      "title": "GPU Benchmark & Karşılaştırma Kaynakları",
+      "description": "Güvenilir kaynaklardan kapsamlı GPU benchmark'ları ve teknik özellikleri keşfedin",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "GPU benchmark'ları"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "GPU testleri"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Teknik testler"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Community verileri"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "{preset} GPU Sıralamaları Hakkında",
+      "clickToExpand": "Genişletmek için tıklayın",
+      "clickToCollapse": "Daraltmak için tıklayın",
+      "welcomeText": "{device} cihazlarda {preset} kalite ayarları için kapsamlı GPU performans sıralamalarımıza hoş geldiniz.",
+      "whatMakesValuable": "Bu Sıralamaları Değerli Yapan",
+      "understandingResults": "Sonuçları Anlama",
+      "testingMethodology": "Test Metodolojisi",
+      "qualityPreset": "Kalite Ön Ayarı:",
+      "deviceType": "Cihaz Türü:",
+      "totalSubmissions": "Toplam Gönderi",
+      "topFps": "En Yüksek FPS",
+      "averageFps": "Ortalama FPS",
+      "topGpu": "En İyi GPU",
+      "loadingRankings": "Sıralamalar yükleniyor...",
+      "showingSubmissions": "{total} gönderiden {from} - {to} gösteriliyor"
+    },
+    "errors": {
+      "fetchFailed": "Sıralama alınırken hata",
+      "loadFailed": "Sıralama yüklenirken hata",
+      "unknownError": "Bilinmeyen hata",
+      "gpuDetailsFailed": "GPU detayları alınırken hata"
+    }
+  }
+}
