@@ -82,7 +82,7 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
     }
   }
 
-  const categoryIcons = {
+  const categoryIcons: Record<string, React.ReactNode> = {
     coreconcepts: <BookOpen className="w-5 h-5" />,
     performancemetrics: <Zap className="w-5 h-5" />,
     technicalterms: <Settings className="w-5 h-5" />,
@@ -92,23 +92,23 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
 
   const glossaryCategories = [
     {
-      key: 'coreconcepts',
+      key: 'coreconcepts' as const,
       terms: ['volumeShaderBM', 'volumeRayMarching', 'mandelbulbFractal']
     },
     {
-      key: 'performancemetrics',
+      key: 'performancemetrics' as const,
       terms: ['fps', 'frameTime', 'gpuUtilization', 'stabilityScore']
     },
     {
-      key: 'technicalterms',
+      key: 'technicalterms' as const,
       terms: ['webgl', 'fragmentShader', 'kernelIterations', 'stepSize', 'resolutionScale']
     },
     {
-      key: 'hardwareconcepts',
+      key: 'hardwareconcepts' as const,
       terms: ['gpu', 'vram', 'shaderCores', 'thermalThrottling']
     },
     {
-      key: 'devicetypes',
+      key: 'devicetypes' as const,
       terms: ['desktopGpu', 'mobileGpu', 'integratedGraphics']
     }
   ]
