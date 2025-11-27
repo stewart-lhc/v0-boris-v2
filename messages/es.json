@@ -1,231 +1,183 @@
 {
   "banner": {
-    "message": "🎉 新功能上线！GPU性能排行榜现已开放",
-    "cta": "查看排名",
-    "dismiss": "关闭公告"
+    "message": "🎉 ¡Nuevas funciones! La tabla de clasificación de rendimiento de GPU ahora está abierta",
+    "cta": "Ver clasificaciones",
+    "dismiss": "Cerrar anuncio"
   },
   "common": {
-    "brand": "毒蘑菇",
-    "tagline": "显卡性能测试与3D渲染",
-    "learnMore": "了解更多",
-    "startTest": "开始GPU测试",
-    "yes": "是",
-    "no": "否",
-    "close": "关闭",
-    "menu": "菜单",
-    "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单"
+    "brand": "Volume Shader",
+    "tagline": "Prueba de rendimiento de GPU con renderizado 3D",
+    "learnMore": "Aprende más",
+    "startTest": "Iniciar prueba de GPU",
+    "yes": "Sí",
+    "no": "No",
+    "close": "Cerrar",
+    "menu": "Menú",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "navigation": {
-    "features": "功能特色",
-    "howItWorks": "工作原理",
-    "howToUse": "使用方法",
-    "glossary": "术语表",
-    "devices": "设备兼容",
-    "leaderboard": "排行榜",
-    "faq": "常见问题",
-    "startGpuTest": "开始GPU测试"
+    "features": "Características",
+    "howItWorks": "Cómo funciona",
+    "howToUse": "Cómo usar",
+    "glossary": "Glosario",
+    "devices": "Dispositivos",
+    "leaderboard": "Clasificación",
+    "faq": "Preguntas frecuentes",
+    "startGpuTest": "Iniciar prueba de GPU"
   },
   "hero": {
-    "warning": "警告：可能导致低性能设备卡顿",
-    "title": "毒蘑菇测试 BM",
-    "subtitle": "3D渲染性能测试",
-    "description": "运行综合毒蘑菇测试来在线基准测试您的显卡。基于浏览器的WebGL测试，具有实时3D体积渲染 - 无需下载。",
+    "warning": "Advertencia: Puede causar bloqueos en dispositivos de bajo rendimiento",
+    "title": "Volume Shader BM",
+    "subtitle": "Prueba de rendimiento con renderizado 3D",
+    "description": "Ejecute una prueba completa de Volume Shader para hacer benchmark de su tarjeta de gráficos en línea. Prueba WebGL basada en navegador con renderizado 3D de volumen en tiempo real: sin descarga necesaria.",
     "benefits": {
-      "webgl": "WebGL体积渲染",
-      "metrics": "实时FPS指标",
-      "export": "导出和分享结果"
+      "webgl": "Renderizado de volumen WebGL",
+      "metrics": "Métricas de FPS en tiempo real",
+      "export": "Exportar y compartir resultados"
     },
     "cta": {
-      "startTest": "开始GPU测试",
-      "startTestTitle": "开始毒蘑菇显卡测试",
-      "learnMore": "了解更多",
-      "learnMoreTitle": "学习如何使用毒蘑菇测试"
+      "startTest": "Iniciar prueba de GPU",
+      "startTestTitle": "Iniciar prueba de Volume Shader",
+      "learnMore": "Aprende más",
+      "learnMoreTitle": "Aprende a usar Volume Shader"
     },
-    "footer": "兼容支持WebGL的浏览器 • 无需安装"
+    "footer": "Compatible con navegadores que soportan WebGL • Sin instalación requerida"
   },
   "features": {
-    "title": "功能特色",
-    "subtitle": "GPU性能测试所需的一切",
-    "sectionTitle": "核心功能",
-    "sectionDescription": "毒蘑菇显卡性能测试的基本功能与3D可视化。",
+    "title": "Características",
+    "subtitle": "Todo lo que necesita para pruebas de rendimiento de GPU",
+    "sectionTitle": "Características clave",
+    "sectionDescription": "Características esenciales para pruebas de rendimiento de Volume Shader con visualización 3D.",
     "items": [
       {
-        "title": "3D体积渲染",
-        "description": "实时3D渲染效果，在提供视觉反馈的同时测试您的显卡。"
+        "title": "Renderizado de volumen 3D",
+        "description": "Efectos de Volume Shader 3D en tiempo real que prueban su tarjeta de gráficos mientras proporcionan retroalimentación visual."
       },
       {
-        "title": "性能指标",
-        "description": "毒蘑菇测试期间的性能数据，包括FPS、帧时间和利用率指标。"
+        "title": "Métricas de rendimiento",
+        "description": "Datos de rendimiento incluyendo FPS, tiempos de fotograma y métricas de utilización durante las pruebas de Volume Shader."
       },
       {
-        "title": "WebGL支持",
-        "description": "兼容支持WebGL的浏览器和支持网页3D渲染的显卡。"
+        "title": "Soporte WebGL",
+        "description": "Compatible con navegadores que soportan WebGL y tarjetas gráficas que soportan renderizado 3D basado en web."
       },
       {
-        "title": "跨平台",
-        "description": "适用于Windows、macOS和Linux系统及兼容的网页浏览器。"
+        "title": "Multiplataforma",
+        "description": "Funciona en sistemas Windows, macOS y Linux con navegadores web compatibles."
       },
       {
-        "title": "无需安装",
-        "description": "直接在浏览器中运行，无需下载或安装任何软件。"
+        "title": "Sin instalación",
+        "description": "Ejecute directamente en su navegador sin descargar o instalar ningún software."
       },
       {
-        "title": "实时显示",
-        "description": "实时查看GPU工作状态，渲染3D体积效果。"
+        "title": "Visualización en tiempo real",
+        "description": "Vea cómo funciona su GPU en tiempo real mientras renderiza los efectos de volumen 3D."
       }
     ]
   },
   "howItWorks": {
-    "title": "工作原理",
-    "subtitle": "简单直接的流程",
-    "sectionTitle": "如何测试您的GPU",
-    "sectionDescription": "三个简单步骤开始GPU性能测试。",
+    "title": "Cómo funciona",
+    "subtitle": "Proceso simple y directo",
+    "sectionTitle": "Cómo probar su GPU",
+    "sectionDescription": "Comience con las pruebas de rendimiento de GPU en tres simples pasos.",
     "items": [
       {
         "step": "1",
-        "title": "开始测试",
-        "description": "点击\"开始GPU测试\"按钮开始3D体积渲染基准测试。"
+        "title": "Inicie la prueba",
+        "description": "Haga clic en el botón \"Iniciar prueba de GPU\" para comenzar el benchmark de renderizado de volumen 3D."
       },
       {
         "step": "2",
-        "title": "观看可视化",
-        "description": "在GPU测试过程中体验实时3D体积着色器效果。"
+        "title": "Observe la visualización",
+        "description": "Experimente efectos de Volume Shader 3D en tiempo real mientras se prueba su GPU."
       },
       {
         "step": "3",
-        "title": "查看结果",
-        "description": "获取性能指标，包括FPS、帧时间和GPU利用率数据。"
+        "title": "Vea los resultados",
+        "description": "Obtenga métricas de rendimiento incluyendo FPS, tiempos de fotograma y datos de utilización de la GPU."
       }
     ]
   },
   "faq": {
-    "title": "常见问题",
-    "subtitle": "关于GPU测试的常见问题",
-    "sectionTitle": "常见问题",
-    "sectionDescription": "关于毒蘑菇显卡测试的常见问题。",
+    "title": "Preguntas frecuentes",
+    "subtitle": "Preguntas comunes sobre la prueba de GPU",
+    "sectionTitle": "Preguntas frecuentes",
+    "sectionDescription": "Preguntas frecuentes sobre Volume Shader BM.",
     "items": [
       {
-        "question": "什么是毒蘑菇测试？",
-        "answer": "毒蘑菇测试是一款基于网页的GPU性能测试工具，使用3D体积渲染对显卡进行压力测试，同时提供视觉反馈和性能指标。"
+        "question": "¿Qué es Volume Shader BM?",
+        "answer": "Volume Shader BM es una herramienta de benchmarking de rendimiento GPU basada en web que usa renderizado de volumen 3D para hacer estrés a la tarjeta gráfica, proporcionando retroalimentación visual y métricas de rendimiento."
       },
       {
-        "question": "什么是毒蘑菇显卡测试？",
-        "answer": "毒蘑菇显卡测试是一款通过实时3D渲染来测量显卡性能的GPU基准测试工具。通过使用WebGL技术渲染复杂的体积分形来评估GPU性能。该测试提供FPS指标、帧时间和GPU利用率数据，帮助您了解显卡的渲染能力。它完全基于浏览器，无需安装。"
-      },
-      {
-        "question": "毒蘑菇测试 BM 是什么意思？",
-        "answer": "BM代表'Benchmark'（基准测试），毒蘑菇测试BM就是毒蘑菇显卡基准测试的简称。这是一个专门用于测试GPU 3D渲染性能的工具，通过WebGL技术渲染复杂的分形图形来评估显卡能力。"
-      },
-      {
-        "question": "毒蘑菇测试在CPU还是GPU上运行？",
-        "answer": "毒蘑菇测试完全在您的GPU（图形处理单元）上运行，而不是在CPU上。该基准测试使用WebGL片段着色器，直接在显卡的并行处理核心上执行。这种基于GPU的渲染方法使工具能够以实时速度执行复杂的体积渲染光线步进计算。虽然CPU处理基本协调和输入，但所有密集的渲染计算都发生在GPU上，使其成为准确的GPU性能测试。"
-      },
-      {
-        "question": "如何让毒蘑菇测试运行更快？",
-        "answer": "要让毒蘑菇测试运行更快，请从\"超低\"或\"低\"预设开始以获得更好的性能。减少Kernel迭代次数（控制细节级别），增加步长大小（采样步幅），并降低分辨率比例以提高FPS。关闭其他GPU密集型应用程序和浏览器标签页。确保您的GPU驱动程序已更新到最新版本。对于笔记本电脑，使用高性能电源模式并插入电源。这些优化可以显著提高帧率，同时保持流畅的渲染。"
-      },
-      {
-        "question": "如何让毒蘑菇测试不卡顿？",
-        "answer": "要消除毒蘑菇测试中的卡顿，请选择与您的GPU能力相匹配的较低预设（超低或低）。将Kernel迭代次数减少到2-4，将步长大小增加到0.004-0.008，并将分辨率比例降低到0.25-0.75。关闭所有后台应用程序，特别是视频播放器和其他浏览器标签页。更新您的显卡驱动程序，并确保在浏览器设置中启用硬件加速。监控FPS计数器 - 目标是稳定在30+ FPS以获得流畅的性能，无卡顿或抖动。"
-      },
-      {
-        "question": "我需要强大的GPU才能使用吗？",
-        "answer": "毒蘑菇测试适用于大多数支持WebGL的现代GPU。该工具将根据您的硬件能力调整复杂度。"
-      },
-      {
-        "question": "它提供什么性能数据？",
-        "answer": "毒蘑菇测试在3D渲染测试期间测量FPS（每秒帧数）、帧时间和基本GPU利用率。"
-      },
-      {
-        "question": "对我的GPU安全吗？",
-        "answer": "是的，毒蘑菇测试使用标准的WebGL渲染，对您的显卡是安全的。它不会超频或修改您的硬件设置。"
-      },
-      {
-        "question": "GPU渲染和CPU渲染有什么区别？",
-        "answer": "GPU渲染使用数千个核心的并行处理来高效处理图形工作负载，非常适合实时3D渲染。CPU渲染使用更少但更强大的核心，更适合顺序任务。Volume Shader专门使用GPU渲染，因为体积光线步进需要大量并行计算 - 同时处理每个像素。典型的GPU可以比基于CPU的渲染快10-100倍渲染复杂的着色器，这就是现代3D应用程序和基准测试利用GPU加速的原因。"
-      },
-      {
-        "question": "为什么在基准测试期间我的GPU会发热？",
-        "answer": "毒蘑菇测试通过渲染复杂的3D分形来有意对您的GPU进行压力测试，这会推动您的显卡高负荷工作。这种密集的渲染会在GPU每秒处理数百万次计算时产生热量。这是正常和安全的 - 现代GPU具有内置的热保护功能，如果温度变得不安全，会限制性能或关闭。确保适当的通风，清洁冷却风扇上的灰尘，并使用GPU监控软件监控温度。如果温度令您担忧，请考虑降低预设质量。"
-      },
-      {
-        "question": "我可以将我的结果与其他人比较吗？",
-        "answer": "目前，毒蘑菇测试提供个人性能指标。未来版本可能包括比较功能。"
-      },
-      {
-        "question": "支持哪些浏览器？",
-        "answer": "毒蘑菇测试适用于支持WebGL的现代浏览器，包括Chrome、Firefox、Safari和Edge。"
-      },
-      {
-        "question": "毒蘑菇测试的准确性如何？",
-        "answer": "毒蘑菇测试为WebGL工作负载提供准确的GPU性能指标，测量实时帧率和渲染时间。但是，结果会因浏览器效率、驱动程序版本和后台进程而异。为了保持一致的基准测试，请在不同设备上使用相同的预设，关闭后台应用程序，并运行多次测试。虽然它准确反映了GPU着色器性能，但它专门设计用于体积渲染工作负载，可能无法代表游戏或专业3D应用程序等所有图形场景中的性能。"
+        "question": "¿Qué es la prueba de Volume Shader?",
+        "answer": "La prueba de Volume Shader es una herramienta de benchmarking de GPU que mide el rendimiento de la tarjeta gráficos a través de renderizado 3D en tiempo real. Usa tecnología WebGL para renderizar fractales de volumen complejos para evaluar el rendimiento de la GPU. La prueba proporciona métricas de FPS, tiempo de fotograma y datos de utilización de la GPU, ayudándole a entender las capacidades de renderizado de su tarjeta gráfica. Es completamente basada en navegador y no requiere instalación."
       }
     ]
   },
   "cta": {
-    "title": "准备测试您的GPU了吗？",
-    "subtitle": "立即开始基准测试您的显卡性能",
-    "sectionTitle": "测试您的GPU性能",
-    "sectionDescription": "尝试毒蘑菇测试使用WebGL体积渲染对您的显卡进行基准测试。",
-    "startTest": "开始GPU测试",
-    "startTestTitle": "开始体积着色器测试",
-    "howToUse": "使用方法",
-    "howToUseTitle": "学习如何使用体积着色器",
-    "deviceResults": "设备结果",
-    "deviceResultsTitle": "查看设备性能结果"
+    "title": "¿Listo para probar su GPU?",
+    "subtitle": "Comience el benchmarking del rendimiento de su tarjeta gráficos ahora mismo",
+    "sectionTitle": "Pruebe el rendimiento de su GPU",
+    "sectionDescription": "Pruebe Volume Shader BM para hacer benchmark de su tarjeta gráficos usando renderizado de volumen WebGL.",
+    "startTest": "Iniciar prueba de GPU",
+    "startTestTitle": "Iniciar prueba de Volume Shader",
+    "howToUse": "Cómo usar",
+    "howToUseTitle": "Aprende a usar Volume Shader",
+    "deviceResults": "Resultados de dispositivos",
+    "deviceResultsTitle": "Ver resultados de rendimiento de dispositivos"
   },
   "footer": {
-    "copyright": "© 2025 毒蘑菇测试。保留所有权利。",
-    "tagline": "免费基于浏览器的GPU基准测试工具，配备WebGL 3D体积渲染",
-    "product": "产品",
-    "resources": "资源",
-    "quickLinks": "快速链接",
-    "gpuTest": "GPU测试",
-    "gpuTestTitle": "毒蘑菇显卡测试",
-    "howToUse": "使用方法",
-    "howToUseTitle": "如何使用毒蘑菇测试",
-    "deviceResults": "设备结果",
-    "deviceResultsTitle": "设备性能结果",
-    "features": "功能特色",
-    "featuresTitle": "毒蘑菇测试功能",
-    "howItWorks": "工作原理",
-    "howItWorksTitle": "毒蘑菇测试工作原理",
-    "faq": "常见问题",
-    "faqTitle": "常见问题",
-    "home": "首页",
-    "homeTitle": "毒蘑菇测试主页",
-    "privacy": "隐私政策",
-    "privacyTitle": "隐私政策",
+    "copyright": "© 2025 Volume Shader BM. Todos los derechos reservados.",
+    "tagline": "Herramienta gratuita de benchmarking de GPU basada en navegador con renderizado de volumen WebGL 3D",
+    "product": "Producto",
+    "resources": "Recursos",
+    "quickLinks": "Enlaces rápidos",
+    "gpuTest": "Prueba de GPU",
+    "gpuTestTitle": "Prueba de tarjeta gráficos Volume Shader",
+    "howToUse": "Cómo usar",
+    "howToUseTitle": "Cómo usar Volume Shader",
+    "deviceResults": "Resultados de dispositivos",
+    "deviceResultsTitle": "Resultados de rendimiento de dispositivos",
+    "features": "Características",
+    "featuresTitle": "Características de Volume Shader",
+    "howItWorks": "Cómo funciona",
+    "howItWorksTitle": "Cómo funciona Volume Shader",
+    "faq": "Preguntas frecuentes",
+    "faqTitle": "Preguntas frecuentes",
+    "home": "Inicio",
+    "homeTitle": "Página de inicio de Volume Shader",
+    "privacy": "Política de privacidad",
+    "privacyTitle": "Política de privacidad",
     "github": "GitHub",
-    "githubTitle": "毒蘑菇测试GitHub仓库",
-    "tagline2": "GPU性能测试 • WebGL兼容 • 基于浏览器的基准测试"
+    "githubTitle": "Repositorio GitHub de Volume Shader",
+    "tagline2": "Prueba de rendimiento de GPU • Compatible con WebGL • Benchmarking basado en navegador"
   },
   "glossary": {
-    "pageTitle": "GPU性能术语表",
-    "pageDescription": "GPU基准测试、体积渲染和3D图形术语的综合术语表。学习与Volume Shader BM和计算机图形学相关的技术术语和概念。",
-    "relatedTerms": "相关术语",
-    "startBenchmark": "开始基准测试",
-    "learnMore": "了解更多",
+    "pageTitle": "Glosario de rendimiento de GPU",
+    "pageDescription": "Glosario completo de términos de benchmarking de GPU, renderizado volumétrico y gráficos 3D. Aprenda terminología técnica y conceptos relacionados con Volume Shader BM y gráficos por computadora.",
+    "relatedTerms": "Términos relacionados",
+    "startBenchmark": "Iniciar benchmark",
+    "learnMore": "Aprende más",
     "categories": {
       "coreconcepts": {
-        "title": "Conceptos Fundamentales",
+        "title": "Conceptos fundamentales",
         "description": "Conceptos fundamentales detrás de Volume Shader BM y la tecnología de renderizado volumétrico"
       },
       "performancemetrics": {
-        "title": "Métricas de Rendimiento",
+        "title": "Métricas de rendimiento",
         "description": "Mediciones clave e indicadores utilizados para evaluar el rendimiento de la GPU"
       },
       "technicalterms": {
-        "title": "Términos Técnicos",
+        "title": "Términos técnicos",
         "description": "Terminología técnica y conceptos del pipeline de renderizado"
       },
       "hardwareconcepts": {
-        "title": "Conceptos de Hardware",
+        "title": "Conceptos de hardware",
         "description": "Componentes de hardware y conceptos de arquitectura de GPU"
       },
       "devicetypes": {
-        "title": "Tipos de Dispositivos",
+        "title": "Tipos de dispositivos",
         "description": "Diferentes tipos de hardware gráfico y sus características"
       }
     },
@@ -234,807 +186,243 @@
         "volumeShaderBM": {
           "term": "Volume Shader BM",
           "definition": "Herramienta de benchmark que utiliza ray marching volumétrico WebGL para medir el rendimiento de la GPU mediante renderizado 3D de fractales en tiempo real.",
-          "related": ["Ray Marching", "WebGL", "Benchmark"]
+          "related": [
+            "Ray Marching",
+            "WebGL",
+            "Benchmark"
+          ]
         },
         "volumeRayMarching": {
-          "term": "Ray Marching Volumétrico",
+          "term": "Ray Marching volumétrico",
           "definition": "Técnica de renderizado 3D que traza rayos a través del espacio matemático para renderizar objetos volumétricos, comúnmente utilizada para imágenes médicas y generación de fractales.",
-          "related": ["Renderizado 3D", "Fractales", "Computación GPU"]
+          "related": [
+            "Renderizado 3D",
+            "Fractales",
+            "Computación GPU"
+          ]
         },
         "mandelbulbFractal": {
           "term": "Fractal Mandelbulb",
-          "definition": "Objeto matemático 3D complejo creado mediante cálculos iterativos, sirviendo como caso de prueba ideal para las capacidades de procesamiento paralelo de la GPU.",
-          "related": ["Fractales", "Renderizado Matemático", "Prueba de Estrés GPU"]
+          "definition": "Objeto matemático 3D complejo creado a través de cálculos iterativos, sirviendo como caso de prueba ideal para las capacidades de procesamiento paralelo de la GPU.",
+          "related": [
+            "Fractales",
+            "Renderizado matemático",
+            "Prueba de estrés de GPU"
+          ]
         }
       },
       "performancemetrics": {
         "fps": {
-          "term": "FPS (Frames Por Segundo)",
-          "definition": "Medición de cuántos cuadros puede renderizar tu GPU por segundo. FPS más altos indican mejor rendimiento, con 60+ FPS considerado suave para renderizado en tiempo real.",
-          "related": ["Tiempo de Frame", "Utilización GPU", "Rendimiento"]
+          "term": "FPS (Fotogramas por segundo)",
+          "definition": "Medición de cuántos fotogramas su GPU puede renderizar por segundo. FPS más altos indican mejor rendimiento, con 60+ FPS considerado suave para renderizado en tiempo real.",
+          "related": [
+            "Tiempo de fotograma",
+            "Utilización de GPU",
+            "Rendimiento"
+          ]
         },
         "frameTime": {
-          "term": "Tiempo de Frame",
-          "definition": "Tiempo para renderizar un solo frame, medido en milisegundos. Tiempos de frame más bajos (debajo de 16.6ms) se necesitan para rendimiento suave de 60 FPS.",
-          "related": ["FPS", "Pipeline de Renderizado", "Cuello de Botella de Rendimiento"]
+          "term": "Tiempo de fotograma",
+          "definition": "Tiempo tomado para renderizar un solo fotograma, medido en milisegundos. Tiempos de fotograma más bajos (bajo 16.6ms) son necesarios para un rendimiento suave de 60 FPS.",
+          "related": [
+            "FPS",
+            "Pipeline de renderizado",
+            "Cuello de botella de rendimiento"
+          ]
         },
         "gpuUtilization": {
           "term": "Utilización de GPU",
-          "definition": "Porcentaje de poder de procesamiento GPU siendo utilizado durante el benchmark. Alta utilización indica que la prueba está ejercitando efectivamente la tarjeta gráfica.",
-          "related": ["Monitoreo de Rendimiento", "Eficiencia de Hardware", "Precisión del Benchmark"]
+          "definition": "Porcentaje de poder de procesamiento de la GPU siendo utilizado durante el benchmark. Alta utilización indica que la prueba está estresando efectivamente la tarjeta gráfica.",
+          "related": [
+            "Monitoreo de rendimiento",
+            "Eficiencia de hardware",
+            "Precisión del benchmark"
+          ]
         },
         "stabilityScore": {
-          "term": "Puntuación de Estabilidad",
-          "definition": "Métrica que indica consistencia de rendimiento a través de múltiples ejecuciones de prueba. Mayor estabilidad significa rendimiento de GPU más fiable y predecible.",
-          "related": ["Consistencia de Rendimiento", "Fiabilidad del Benchmark", "Thermal Throttling"]
+          "term": "Puntuación de estabilidad",
+          "definition": "Métrica que indica consistencia de rendimiento a través de múltiples ejecuciones de prueba. Mayor estabilidad significa rendimiento de la GPU más confiable y predecible.",
+          "related": [
+            "Consistencia de rendimiento",
+            "Confiabilidad del benchmark",
+            "Thermal throttling"
+          ]
         }
       },
       "technicalterms": {
         "webgl": {
           "term": "WebGL (Web Graphics Library)",
-          "definition": "API JavaScript para renderizar gráficos 3D en navegadores sin plugins. Volume Shader BM utiliza WebGL 2.0 para pruebas avanzadas de GPU.",
-          "related": ["WebGPU", "Gráficos de Navegador", "Aceleración de Hardware"]
+          "definition": "API JavaScript para renderizar gráficos 3D en navegadores sin plugins. Volume Shader BM usa WebGL 2.0 para pruebas avanzadas de GPU.",
+          "related": [
+            "WebGPU",
+            "Gráficos de navegador",
+            "Aceleración de hardware"
+          ]
         },
         "fragmentShader": {
-          "term": "Fragment Shader",
-          "definition": "Programa GPU que calcula el color de píxeles individuales en una escena 3D. Volume Shader BM ejercita los fragment shaders con cálculos complejos.",
-          "related": ["Vertex Shader", "Pipeline GPU", "Computación Paralela"]
+          "term": "Shader de fragmento",
+          "definition": "Programa de GPU que calcula el color de píxeles individuales en una escena 3D. Volume Shader BM estresa los shaders de fragmento con cálculos complejos.",
+          "related": [
+            "Shader de vértice",
+            "Pipeline de GPU",
+            "Computación paralela"
+          ]
         },
         "kernelIterations": {
-          "term": "Iteraciones del Kernel",
-          "definition": "Número de bucles de cálculo realizados por píxel. Iteraciones más altas crean fractales más detallados pero requieren más poder de procesamiento GPU.",
-          "related": ["Calidad de Renderizado", "Configuraciones de Rendimiento", "Carga GPU"]
+          "term": "Iteraciones del kernel",
+          "definition": "Número de bucles de cálculo realizados por píxel. Iteraciones más altas crean fractales más detallados pero requieren más poder de procesamiento de la GPU.",
+          "related": [
+            "Calidad de renderizado",
+            "Configuraciones de rendimiento",
+            "Carga de GPU"
+          ]
         },
         "stepSize": {
-          "term": "Tamaño de Paso",
-          "definition": "Incremento de distancia utilizado en cálculos de ray marching. Pasos más pequeños crean renderizados más precisos pero impactan significativamente el rendimiento.",
-          "related": ["Ray Marching", "Precisión de Renderizado", "Compromiso de Rendimiento"]
+          "term": "Tamaño de paso",
+          "definition": "Incremento de distancia utilizado en cálculos de ray marching. Pasos más pequeños crean renders más precisos pero impactan significativamente el rendimiento.",
+          "related": [
+            "Ray Marching",
+            "Precisión de renderizado",
+            "Compromiso de rendimiento"
+          ]
         },
         "resolutionScale": {
-          "term": "Escala de Resolución",
-          "definition": "Multiplicador para resolución de renderizado relativa al tamaño de pantalla. Escalas más bajas mejoran el rendimiento pero reducen la calidad visual.",
-          "related": ["Resolución de Renderizado", "Optimización de Rendimiento", "Calidad Visual"]
+          "term": "Escala de resolución",
+          "definition": "Multiplicador para resolución de renderizado relativo al tamaño de pantalla. Escalas más bajas mejoran el rendimiento pero reducen la calidad visual.",
+          "related": [
+            "Resolución de renderizado",
+            "Optimización de rendimiento",
+            "Calidad visual"
+          ]
         }
       },
       "hardwareconcepts": {
         "gpu": {
-          "term": "GPU (Unidad de Procesamiento Gráfico)",
-          "definition": "Procesador especializado diseñado para cálculos gráficos paralelos. Las GPUs modernas destacan en los cálculos simultáneos necesarios para renderizado 3D.",
-          "related": ["Computación Paralela", "Tarjeta Gráfica", "Aceleración de Hardware"]
+          "term": "GPU (Unidad de procesamiento gráfico)",
+          "definition": "Procesador especializado diseñado para cálculos gráficos paralelos. Las GPU modernas sobresalen en los cálculos simultáneos necesarios para renderizado 3D.",
+          "related": [
+            "Computación paralela",
+            "Tarjeta gráfica",
+            "Aceleración de hardware"
+          ]
         },
         "vram": {
-          "term": "VRAM (Memoria de Video)",
-          "definition": "Memoria dedicada a operaciones gráficas. VRAM suficiente es necesaria para renderizado volumétrico de alta resolución y fractales complejos.",
-          "related": ["Ancho de Banda de Memoria", "Memoria de Texturas", "Arquitectura GPU"]
+          "term": "VRAM (RAM de video)",
+          "definition": "Memoria dedicada a operaciones gráficas. Suficiente VRAM es necesaria para renderizado volumétrico de alta resolución y fractales complejos.",
+          "related": [
+            "Ancho de banda de memoria",
+            "Memoria de textura",
+            "Arquitectura de GPU"
+          ]
         },
         "shaderCores": {
-          "term": "Shader Cores",
+          "term": "Núcleos de shader",
           "definition": "Unidades de procesamiento dentro de la GPU que ejecutan programas de shader. Más núcleos generalmente significan mejor rendimiento de procesamiento paralelo.",
-          "related": ["Arquitectura GPU", "Procesamiento Paralelo", "Unidades de Computación"]
+          "related": [
+            "Arquitectura de GPU",
+            "Procesamiento paralelo",
+            "Unidades de cómputo"
+          ]
         },
         "thermalThrottling": {
-          "term": "Thermal Throttling",
-          "definition": "Reducción automática del rendimiento de la GPU cuando las temperaturas se vuelven demasiado altas, protegiendo el hardware pero potencialmente afectando resultados del benchmark.",
-          "related": ["Gestión de Temperatura", "Degradación de Rendimiento", "Sistemas de Enfriamiento"]
+          "term": "Thermal throttling",
+          "definition": "Reducción automática del rendimiento de la GPU cuando las temperaturas se vuelven demasiado altas, protegiendo el hardware pero potencialmente afectando los resultados del benchmark.",
+          "related": [
+            "Gestión térmica",
+            "Degradación de rendimiento",
+            "Sistemas de enfriamiento"
+          ]
         }
       },
       "devicetypes": {
         "desktopGpu": {
-          "term": "GPU de Escritorio",
+          "term": "GPU de escritorio",
           "definition": "Tarjeta gráfica diseñada para computadoras de escritorio, típicamente ofreciendo mayor rendimiento y mejor enfriamiento que alternativas móviles.",
-          "related": ["GPU de Estación de Trabajo", "Gráficos de Gaming", "Renderizado Profesional"]
+          "related": [
+            "GPU de estación de trabajo",
+            "Gráficos de gaming",
+            "Renderizado profesional"
+          ]
         },
         "mobileGpu": {
-          "term": "GPU Móvil",
+          "term": "GPU móvil",
           "definition": "Procesador gráfico diseñado para laptops y dispositivos móviles, optimizado para eficiencia energética en lugar de rendimiento máximo.",
-          "related": ["Gráficos Integrados", "Eficiencia Energética", "Computación Móvil"]
+          "related": [
+            "Gráficos integrados",
+            "Eficiencia energética",
+            "Computación móvil"
+          ]
         },
         "integratedGraphics": {
-          "term": "Gráficos Integrados",
-          "definition": "GPU incorporada en el procesador principal (CPU). Generalmente menor rendimiento pero eficiente en energía, común en sistemas de presupuesto.",
-          "related": ["APU", "System-on-Chip", "Gráficos de Nivel de Entrada"]
+          "term": "Gráficos integrados",
+          "definition": "GPU construida en el procesador principal (CPU). Generalmente menor rendimiento pero energéticamente eficiente, común en sistemas de presupuesto.",
+          "related": [
+            "APU",
+            "System-on-Chip",
+            "Gráficos de nivel de entrada"
+          ]
         }
       }
     },
     "additionalResources": {
-      "title": "继续学习",
+      "title": "Continuar aprendiendo",
       "gpuTest": {
-        "title": "GPU基准测试",
-        "description": "使用实时体积渲染测试您的显卡",
-        "cta": "运行测试"
+        "title": "Prueba de rendimiento de GPU",
+        "description": "Pruebe su tarjeta gráfica con renderizado volumétrico en tiempo real",
+        "cta": "Ejecutar prueba"
       },
       "howToUse": {
-        "title": "使用指南",
-        "description": "Volume Shader BM入门完整教程",
-        "cta": "查看指南"
+        "title": "Guía de uso",
+        "description": "Tutorial completo para comenzar con Volume Shader BM",
+        "cta": "Ver guía"
       },
       "devices": {
-        "title": "GPU排名",
-        "description": "比较不同显卡的性能",
-        "cta": "查看排名"
+        "title": "Clasificaciones de GPU",
+        "description": "Compare el rendimiento a través de diferentes tarjetas gráficas",
+        "cta": "Ver clasificaciones"
       }
     }
   },
   "meta": {
-    "title": "毒蘑菇测试 - GPU性能测试",
-    "description": "使用毒蘑菇显卡测试工具基准测试您的GPU性能。在浏览器中进行实时3D体积渲染测试，无需下载安装。支持WebGL的在线GPU基准测试工具，提供详细的FPS数据和性能分析。"
+    "title": "Volume Shader BM - Prueba de rendimiento de GPU",
+    "description": "Haga benchmark del rendimiento de su GPU con Volume Shader BM. Prueba de renderizado volumétrico 3D en tiempo real en el navegador sin descarga ni instalación. Herramienta online de benchmarking de GPU compatible con WebGL que proporciona datos detallados de FPS y análisis de rendimiento."
   },
   "gpuTest": {
-    "pageTitle": "毒蘑菇显卡测试",
-    "pageDescription": "欢迎使用毒蘑菇显卡测试 - 一款基于浏览器的GPU性能测试工具，通过实时3D体积渲染精确测量您的显卡性能。提供详细的FPS、帧时间和GPU使用率数据，无需下载安装即可获得专业级基准测试结果。",
-    "accordionItems": {
-      "whatIsBM": {
-        "trigger": "什么是\"BM\"？",
-        "content": "BM代表\"基准测试\" - 一种评估GPU渲染性能的标准化测试。这个体积着色器基准测试完全在您的GPU（而非CPU）上运行，使用WebGL片段着色器通过光线步进算法渲染复杂的Mandelbulb分形。"
-      },
-      "howItWorks": {
-        "trigger": "工作原理",
-        "content": "屏幕上的每个像素通过3D空间追踪一条光线，评估数学函数以检测表面交点。这个GPU密集型过程对显卡的并行处理能力进行压力测试，提供实时FPS指标和帧时间测量。"
-      },
-      "gpuVsCpu": {
-        "trigger": "GPU渲染 vs CPU渲染",
-        "content": "与使用顺序处理的CPU渲染不同，GPU渲染利用数千个并行核心同时计算像素。这使得GPU在体积渲染等基于着色器的工作负载上比CPU快10-100倍，这就是现代图形应用程序依赖GPU加速实现实时性能的原因。"
-      }
-    },
-    "aboutSection": {
-      "title": "关于体积着色器 BM 基准测试",
-      "expand": "点击展开",
-      "collapse": "点击收起",
-      "description": "体积着色器 BM（基准测试）是一款先进的基于WebGL的GPU性能测试工具，使用实时3D体积光线步进来测量显卡能力。与传统的合成基准测试不同，我们的测试涉及复杂的Mandelbulb分形计算，对您GPU的着色器处理单元进行压力测试。",
-      "howItWorks": {
-        "title": "体积光线步进如何工作",
-        "description": "体积光线步进通过3D数学空间追踪光线来渲染体积分形。您屏幕上的每个像素都代表着数千个并行计算，测试您GPU处理复杂着色器工作负载的能力，类似于现代游戏和创意应用中的工作负载。"
-      },
-      "whyItMatters": {
-        "title": "为什么这对实际性能很重要",
-        "description": "体积着色器性能与游戏帧率、3D渲染速度和科学可视化能力直接相关。在体积光线步进方面表现出色的显卡通常在光线追踪、计算着色器和其他高级GPU工作负载方面表现更好。"
-      },
-      "understandingResults": {
-        "title": "理解您的结果",
-        "description": "基准测试测量FPS（每秒帧数）、帧时间和不同质量预设下的稳定性。更高的FPS表示更好的性能，而稳定性分数显示多次测试运行中的一致性。使用这些结果来比较GPU并优化您的图形设置。"
-      }
-    },
+    "pageTitle": "Prueba de tarjeta gráfica Volume Shader",
+    "pageDescription": "Bienvenido a la prueba de tarjeta gráfica Volume Shader: herramienta de benchmarking de rendimiento GPU basada en navegador que mide con precisión el rendimiento de su tarjeta gráfica a través de renderizado volumétrico 3D en tiempo real. Proporciona datos detallados de FPS, tiempo de fotograma y utilización de GPU sin descarga ni instalación para obtener resultados profesionales de benchmarking.",
     "presets": {
-      "ultraLow": "超低",
-      "low": "低",
-      "balanced": "平衡",
-      "high": "高",
-      "veryHigh": "超高",
-      "reset": "重置"
-    },
-    "controls": {
-      "startBenchmark": "开始基准测试",
-      "stop": "停止",
-      "initializingGraphics": "正在初始化图形...",
-      "settingUpContext": "正在设置 {api} 上下文...",
-      "presets": "预设",
-      "advancedSettings": "高级设置",
-      "renderingApi": "渲染API",
-      "renderingApiDescription": "选择用于渲染的图形API",
-      "kernelIterations": "Kernel迭代次数: {value}",
-      "kernelIterationsDescription": "更高 = 更多细节但更低FPS",
-      "stepSize": "步长大小: {value}",
-      "stepSizeDescription": "更低 = 更准确但更慢",
-      "resolutionScale": "分辨率比例: {value}x",
-      "resolutionScaleDescription": "更高 = 更清晰但更重",
-      "zoom": "缩放: {value}x",
-      "dragToRotate": "拖动旋转 • 滚动缩放"
-    },
-    "environmentPerformance": {
-      "title": "环境与性能",
-      "api": "API:",
-      "browser": "浏览器:",
-      "gpu": "GPU:",
-      "backend": "后端:",
-      "os": "操作系统:",
-      "performanceMetrics": "性能指标",
-      "fpsAvg": "FPS (平均):",
-      "frameMs": "帧 (ms):",
-      "fpsMin": "FPS 最小:",
-      "fpsMax": "FPS 最大:"
-    },
-    "exportShare": {
-      "shareOnFacebook": "在Facebook上分享",
-      "shareOnX": "在X上分享",
-      "copyLinkForInstagram": "复制链接到Instagram",
-      "copyLinkForTikTok": "复制链接到TikTok",
-      "exportToCSV": "将基准测试数据导出为CSV",
-      "csv": "CSV",
-      "exportToJSON": "将基准测试数据导出为JSON",
-      "json": "JSON",
-      "submitData": "提交数据",
-      "submitDataTooltip": "向社区数据库提交匿名数据",
-      "facebook": "Facebook",
-      "instagram": "Instagram",
-      "tiktok": "TikTok",
-      "submitting": "正在提交..."
-    },
-    "howToUseSection": {
-      "title": "使用方法",
-      "steps": [
-        "选择预设（在普通设备上从超低开始）",
-        "调整迭代次数、步长大小和分辨率以达到稳定的帧时间",
-        "在画布覆盖层或控制面板中查看GPU统计信息",
-        "导出结果到CSV以进行比较",
-        "关闭其他应用程序以获得准确结果"
-      ],
-      "viewFullTutorial": "查看完整教程 →"
-    },
-    "understandingResults": {
-      "title": "理解您的结果",
-      "fpsAvg": {
-        "title": "FPS（平均）",
-        "description": "越高越好。平均每秒帧数。"
-      },
-      "frameTime": {
-        "title": "帧时间（ms）",
-        "description": "越低越好。渲染每帧所需时间。"
-      },
-      "fpsMinMax": {
-        "title": "FPS 最小/最大",
-        "description": "稳定性指标。越接近 = 性能越稳定。"
-      },
-      "compareResults": "比较GPU结果 →"
-    },
-    "howBenchmarkWorks": {
-      "title": "毒蘑菇测试的工作原理",
-      "description": "该基准测试在WebGL片段着色器中对Mandelbulb分形进行光线步进。每个像素通过3D空间追踪一条光线，并评估分形核函数以检测表面交点。相机持续旋转以提供一致的工作负载。",
-      "kernelIterations": {
-        "title": "Kernel迭代次数",
-        "description": "控制分形细节。更高 = 更多细节但更慢。"
-      },
-      "stepSize": {
-        "title": "步长大小",
-        "description": "沿光线的采样步幅。更高 = 更快但更粗糙。"
-      },
-      "resolutionScale": {
-        "title": "分辨率比例",
-        "description": "以缩放分辨率渲染。更高 = 更清晰但更重。"
-      }
-    },
-    "dataCollection": {
-      "title": "数据收集与隐私",
-      "intro": "匿名数据收集：当您提交基准测试数据时，我们仅收集匿名性能指标和系统信息，以帮助改进GPU兼容性和为社区提供性能洞察。",
-      "sustainedBenchmark": "Para análisis térmico detallado y métricas profesionales, pruebe nuestro benchmark sostenido en volumeshader-bm.com",
-      "dataWeCollect": {
-        "title": "我们收集的数据",
-        "items": [
-          "GPU型号名称和WebGL功能",
-          "性能指标（FPS、帧时间）",
-          "测试配置设置",
-          "屏幕分辨率和浏览器信息",
-          "基准测试会话时间戳"
-        ]
-      },
-      "dataWeDontCollect": {
-        "title": "我们不收集的数据",
-        "items": [
-          "个人标识符或用户帐户",
-          "IP地址或位置数据",
-          "浏览器历史记录或跟踪Cookie",
-          "系统序列号或唯一ID",
-          "任何可识别个人身份的信息"
-        ]
-      },
-      "note": "所有数据提交都是自愿和匿名的。您导出的CSV/JSON文件在您的设备上完全私密。"
-    },
-    "importantNotes": {
-      "title": "重要说明",
-      "items": [
-        "关闭其他应用程序以获得准确结果",
-        "确保您的GPU驱动程序已更新至最新版本",
-        "测试可能导致GPU发热",
-        "结果可能因系统配置而异",
-        "在不同设备上使用相同预设以进行公平比较"
-      ]
-    },
-    "toasts": {
-      "graphicsApiError": "图形API错误",
-      "webgpuFallback": "WebGPU回退",
-      "noDataToExport": "无数据可导出",
-      "runBenchmarkFirst": "请先运行基准测试以生成数据",
-      "exportSuccess": "{format} 导出成功",
-      "noDataToSubmit": "无数据可提交",
-      "dataSubmitSuccess": "数据提交成功",
-      "dataSubmitSuccessDescription": "感谢您的贡献！样本ID：{sampleId}",
-      "submitFailed": "提交失败",
-      "submitFailedDescription": "请稍后重试。如问题持续，请联系支持团队。",
-      "networkError": "网络错误",
-      "networkErrorDescription": "请检查网络连接后重试",
-      "linkCopied": "链接已复制",
-      "linkCopiedDescription": "可在社交平台分享您的GPU基准测试结果！"
-    },
-    "sustainedBenchmark": {
-      "title": "¿Deseas pruebas avanzadas?",
-      "description": "Prueba nuestro benchmark sostenido para análisis térmico detallado y métricas profesionales.",
-      "cta": "Probar Benchmark Sostenido →"
+      "ultraLow": "Ultra bajo",
+      "low": "Bajo",
+      "balanced": "Balanceado",
+      "high": "Alto",
+      "veryHigh": "Muy alto",
+      "reset": "Reiniciar"
     }
   },
   "howToUse": {
-    "pageTitle": "如何使用毒蘑菇测试",
-    "pageDescription": "使用毒蘑菇显卡测试工具进行 GPU 基准测试的完整指南。了解如何测试显卡性能并优化设置。",
-    "quickStart": {
-      "title": "快速入门指南",
-      "step1": {
-        "title": "访问基准测试",
-        "description": "导航到 GPU 测试页面。无需安装 - 直接在支持 WebGL 的浏览器中运行。",
-        "cta": "前往测试 →"
-      },
-      "step2": {
-        "title": "选择您的预设",
-        "description": "根据您的 GPU 从超低到非常高中选择。普通硬件从超低开始，发烧级显卡使用高。"
-      },
-      "step3": {
-        "title": "运行并分析",
-        "description": "点击开始基准测试并观察 FPS 指标。让其运行 30-60 秒以获得稳定读数。将结果导出为 CSV。"
-      }
-    },
-    "understandingControls": {
-      "title": "理解控制选项",
-      "kernelIterations": {
-        "title": "Kernel 迭代次数 (1-15)",
-        "description": "控制 Mandelbulb 渲染中的分形细节级别。较高的值创建更复杂的细节，但会显著影响性能。",
-        "low": {
-          "title": "低 (2-4)",
-          "description": "平滑近似，最佳 FPS"
-        },
-        "medium": {
-          "title": "中 (5-7)",
-          "description": "细节和性能的平衡"
-        },
-        "high": {
-          "title": "高 (10-15)",
-          "description": "最大细节，GPU 压力测试"
-        }
-      },
-      "stepSize": {
-        "title": "步长大小 (0.0005 - 0.01)",
-        "description": "光线步进采样步幅。控制沿光线每个采样点之间的距离。",
-        "smaller": "较小 (0.0005)：更准确的交点，更慢的渲染",
-        "larger": "较大 (0.01)：更快的性能，可能出现瑕疵"
-      },
-      "resolutionScale": {
-        "title": "分辨率比例 (0.25x - 2.0x)",
-        "description": "渲染分辨率乘数。基础分辨率为 1024×1024 像素。",
-        "table": {
-          "scale": "比例",
-          "resolution": "分辨率",
-          "useCase": "使用场景",
-          "row1": {
-            "scale": "0.25x",
-            "resolution": "256×256",
-            "useCase": "移动 GPU、集成显卡"
-          },
-          "row2": {
-            "scale": "1.0x",
-            "resolution": "1024×1024",
-            "useCase": "标准基准测试基线"
-          },
-          "row3": {
-            "scale": "2.0x",
-            "resolution": "2048×2048",
-            "useCase": "高端 GPU 压力测试"
-          }
-        }
-      }
-    },
-    "optimization": {
-      "title": "如何让毒蘑菇测试更快",
-      "subtitle": "优化性能的 7 个步骤",
-      "steps": [
-        {
-          "title": "从超低预设开始",
-          "description": "对于普通 GPU 使用 2 次 kernel 迭代和 0.25x 分辨率"
-        },
-        {
-          "title": "关闭后台应用程序",
-          "description": "通过关闭其他 GPU 密集型应用程序和浏览器标签页来释放 GPU 资源"
-        },
-        {
-          "title": "降低分辨率比例",
-          "description": "减少到 0.5x 或 0.75x 以立即提升 FPS"
-        },
-        {
-          "title": "减少 Kernel 迭代次数",
-          "description": "设置为 2-4 以在中端硬件上获得流畅性能"
-        },
-        {
-          "title": "更新 GPU 驱动程序",
-          "description": "确保最新的显卡驱动程序以获得最佳 WebGL 性能"
-        },
-        {
-          "title": "使用 Chrome 或 Edge 浏览器",
-          "description": "使用 ANGLE 渲染器后端获得最佳 WebGL 性能"
-        },
-        {
-          "title": "启用硬件加速",
-          "description": "检查浏览器设置：chrome://settings → 高级 → 系统"
-        }
-      ],
-      "mobileTips": {
-        "title": "移动设备技巧",
-        "items": [
-          "使用触摸手势：单指旋转，双指捏合缩放",
-          "在设备设置中启用高性能模式",
-          "插入电源以防止热节流",
-          "在手机和平板电脑上从超低预设开始"
-        ]
-      }
-    },
-    "troubleshooting": {
-      "title": "常见问题故障排除",
-      "lowFps": {
-        "title": "高端 GPU 上 FPS 低？",
-        "description": "检查其他应用程序是否正在使用 GPU 资源。确保 GPU 驱动程序已更新，并在浏览器设置中启用了硬件加速。",
-        "solution": "解决方案：关闭后台应用程序，更新驱动程序，在任务管理器中检查 GPU 使用率"
-      },
-      "webglNotSupported": {
-        "title": "WebGL 不支持错误？",
-        "description": "您的浏览器可能未启用 WebGL，或者您的 GPU 可能不支持它。",
-        "solution": "解决方案：将浏览器更新到最新版本，在 chrome://flags 中启用 WebGL，或尝试其他浏览器"
-      },
-      "blackScreen": {
-        "title": "黑屏或无渲染？",
-        "description": "着色器编译可能失败或 GPU 驱动程序问题。",
-        "solution": "解决方案：刷新页面，清除浏览器缓存，更新 GPU 驱动程序，尝试不同的预设"
-      },
-      "noLag": {
-        "title": "如何让毒蘑菇测试不卡顿？",
-        "description": "持续卡顿表明 GPU 被当前设置压倒。",
-        "solution": "解决方案：降低所有设置（超低预设），将分辨率降至 0.25x，将步长增加到 0.008，将迭代次数减少到 2"
-      }
-    },
-    "understandingResults": {
-      "title": "理解您的结果",
-      "fps": {
-        "title": "FPS（每秒帧数）",
-        "description": "越高越好。表示您的 GPU 每秒可以渲染多少帧。",
-        "excellent": "优秀",
-        "good": "良好",
-        "needsOptimization": "需要优化"
-      },
-      "frameTime": {
-        "title": "帧时间（ms）",
-        "description": "越低越好。以毫秒为单位渲染每帧的时间。",
-        "capable60fps": "60+ FPS 能力",
-        "range30to60": "30-60 FPS 范围"
-      },
-      "fpsMinMax": {
-        "title": "FPS 最小/最大",
-        "description": "性能稳定性指标。值越接近表示性能越稳定。大差距表示帧传送不一致。"
-      },
-      "gpuInfo": {
-        "title": "GPU 信息",
-        "description": "检测到的显卡型号。帮助识别您的硬件以与其他用户的结果进行比较。"
-      }
-    },
-    "exportShare": {
-      "title": "导出和分享结果",
-      "csv": {
-        "title": "导出到 CSV",
-        "description": "点击\"导出结果\"下载包含以下内容的 CSV 文件：",
-        "items": [
-          "FPS 平均值、最小值、最大值",
-          "以毫秒为单位的帧时间",
-          "GPU 型号和驱动程序信息",
-          "使用的所有渲染设置"
-        ]
-      },
-      "social": {
-        "title": "在社交媒体上分享",
-        "description": "直接分享您的基准测试结果到：",
-        "items": [
-          "Facebook - 自动生成带 FPS 的帖子",
-          "X/Twitter - 格式化的带统计数据的推文",
-          "复制链接 - 分享到任何地方"
-        ]
-      }
-    },
-    "cta": {
-      "title": "准备测试您的 GPU 了吗？",
-      "description": "将您的知识付诸实践，立即对您的显卡进行基准测试",
-      "startTest": "开始 GPU 测试 →",
-      "viewFaq": "查看常见问题"
-    }
+    "pageTitle": "Cómo usar Volume Shader",
+    "pageDescription": "Guía completa para probar el rendimiento de la GPU con Volume Shader BM. Aprenda cómo probar el rendimiento de su tarjeta gráfica y optimizar la configuración."
   },
   "devices": {
-    "pageTitle": "GPU 性能结果",
-    "pageDescription": "毒蘑菇测试在 30+ 台式机和移动 GPU 上的性能。为您的设备找到最佳预设。",
-    "performanceTiers": {
-      "title": "性能等级说明",
-      "ultra": {
-        "title": "超强性能",
-        "fps": "非常高设置下 60+ FPS",
-        "examples": "RTX 4090、RTX 4080、RX 7900 XTX"
-      },
-      "high": {
-        "title": "高性能",
-        "fps": "高设置下 45+ FPS",
-        "examples": "RTX 4070、RTX 3080、RX 7800 XT"
-      },
-      "medium": {
-        "title": "中等性能",
-        "fps": "平衡设置下 30+ FPS",
-        "examples": "RTX 3060 Ti、GTX 1660 Ti、RX 6700 XT"
-      },
-      "low": {
-        "title": "入门级性能",
-        "fps": "超低设置下 30+ FPS",
-        "examples": "集成显卡、旧款 GPU"
-      }
-    },
-    "desktopGPUs": {
-      "title": "台式机 GPU 性能",
-      "table": {
-        "gpuModel": "GPU 型号",
-        "recommendedPreset": "推荐预设",
-        "avgFps": "平均 FPS",
-        "tier": "等级",
-        "price": "价格"
-      },
-      "note": "注意：所有测试在标准 1024×1024 分辨率下运行。结果可能因浏览器、驱动程序和系统配置而异。价格范围：$ = 预算级（<$300），$$ = 中端（$300-$800），$$$ = 高端（$800+）"
-    },
-    "mobileGPUs": {
-      "title": "移动 GPU 性能",
-      "table": {
-        "mobileGpu": "移动 GPU",
-        "recommendedPreset": "推荐预设",
-        "avgFps": "平均 FPS",
-        "tier": "等级"
-      },
-      "testingNotes": {
-        "title": "移动测试注意事项：",
-        "items": [
-          "测试在具有最佳冷却的旗舰设备上进行",
-          "由于热节流，性能可能在 2-3 分钟后下降",
-          "电池模式与插电模式可能显示 20-30% 的性能差异",
-          "在移动设备上使用 Chrome 或 Safari 以获得最佳 WebGL 性能"
-        ]
-      }
-    },
-    "recommendedSettings": {
-      "title": "按 GPU 推荐的设置",
-      "ultraPerformance": {
-        "title": "超强性能 GPU",
-        "examples": "RTX 4090、RTX 4080、RX 7900 XTX",
-        "preset": "预设：",
-        "presetValue": "非常高",
-        "kernelIterations": "Kernel 迭代次数：",
-        "kernelIterationsValue": "10-15",
-        "stepSize": "步长大小：",
-        "stepSizeValue": "0.0008",
-        "resolutionScale": "分辨率比例：",
-        "resolutionScaleValue": "1.6x - 2.0x",
-        "expectedFps": "预期 FPS：",
-        "expectedFpsValue": "120-165"
-      },
-      "highPerformance": {
-        "title": "高性能 GPU",
-        "examples": "RTX 4070、RTX 3080、RX 7800 XT",
-        "presetValue": "高",
-        "kernelIterationsValue": "7-10",
-        "stepSizeValue": "0.001",
-        "resolutionScaleValue": "1.0x - 1.3x",
-        "expectedFpsValue": "85-125"
-      },
-      "mediumPerformance": {
-        "title": "中等性能 GPU",
-        "examples": "RTX 3060 Ti、GTX 1660 Ti、RX 6700 XT",
-        "presetValue": "平衡",
-        "kernelIterationsValue": "5-7",
-        "stepSizeValue": "0.002",
-        "resolutionScaleValue": "0.75x - 0.95x",
-        "expectedFpsValue": "40-75"
-      },
-      "mobile": {
-        "title": "移动 GPU",
-        "examples": "骁龙、天玑、Apple Silicon",
-        "presetValue": "超低 / 低",
-        "kernelIterationsValue": "2-4",
-        "stepSizeValue": "0.004-0.008",
-        "resolutionScaleValue": "0.25x - 0.5x",
-        "expectedFpsValue": "24-52"
-      }
-    },
-    "comparisonGuidelines": {
-      "title": "公平比较指南",
-      "accurate": {
-        "title": "✅ 获得准确结果",
-        "items": [
-          "在所有设备上使用相同的预设",
-          "关闭所有后台应用程序",
-          "至少运行测试 60 秒",
-          "使用最新的 GPU 驱动程序",
-          "使用相同的浏览器测试（推荐 Chrome）"
-        ]
-      },
-      "avoid": {
-        "title": "❌ 避免这些错误",
-        "items": [
-          "比较不同的预设",
-          "在电池电源下测试（移动）",
-          "运行其他 GPU 密集型任务",
-          "在 GPU 节流时测试",
-          "使用不同的浏览器"
-        ]
-      }
-    },
-    "cta": {
-      "title": "立即测试您的 GPU",
-      "description": "使用毒蘑菇测试了解您的显卡性能如何",
-      "startBenchmark": "开始基准测试 →",
-      "howToUse": "使用方法指南"
-    }
+    "pageTitle": "Resultados de rendimiento de GPU",
+    "pageDescription": "Rendimiento de Volume Shader en 30+ GPU de escritorio y móviles. Encuentre la configuración óptima para su dispositivo."
   },
   "leaderboard": {
-    "title": "Clasificación GPU de Volume Shader",
-    "description": "Compara el rendimiento de tarjetas gráficas a través de miles de pruebas de benchmark. Encuentra la mejor GPU para tus necesidades.",
+    "title": "Clasificación de Volume Shader",
+    "description": "Compare el rendimiento de tarjetas gráficas en miles de benchmarks. Encuentre la mejor GPU para sus necesidades.",
     "presets": {
-      "ultralow": "Ultra Bajo",
+      "ultralow": "Ultra bajo",
       "low": "Bajo",
-      "balanced": "Equilibrado",
+      "balanced": "Balanceado",
       "high": "Alto",
-      "veryhigh": "Muy Alto",
+      "veryhigh": "Muy alto",
       "extreme": "Extremo",
       "insane": "Insano",
-      "reset": "Restablecer"
+      "reset": "Reiniciar"
     },
-    "presetDescriptions": {
-      "ultralow": "Carga mínima para GPUs de gama baja",
-      "low": "Carga de renderizado ligera",
-      "balanced": "Calidad y rendimiento moderados",
-      "high": "Calidad visual mejorada",
-      "veryhigh": "Escaparate de GPUs de alta gama",
-      "extreme": "Renderizado de máxima calidad",
-      "insane": "Prueba de estrés definitiva",
-      "reset": "Volver a configuración predeterminada"
-    },
-    "filterBy": "Filtrar por",
-    "tapToChange": "Toca para cambiar",
-    "filterOptions": "Opciones de Filtro",
-    "applyFilters": "Aplicar Filtros",
     "deviceTypes": {
-      "phone": "📱 Móvil",
-      "pc": "💻 Escritorio"
-    },
-    "qualityPreset": "Calidad de Renderizado",
-    "deviceType": "Tipo de Dispositivo",
-    "devicePhone": "Móvil",
-    "devicePC": "Escritorio",
-    "metaDescription": "Rankings de rendimiento GPU para calidad {preset} en dispositivos {device}. Compara puntuaciones de benchmark y encuentra la mejor tarjeta gráfica.",
-    "aboutContent": {
-      "whatMakesValuable": "A diferencia de los benchmarks sintéticos que prueban el rendimiento teórico, Volume Shader BM utiliza ray marching volumétrico WebGL real para medir las capacidades reales de las tarjetas gráficas. Nuestro preset de calidad {preset} prueba específicamente el rendimiento de shaders con renderizado de fractales 3D complejos, proporcionando información sobre cargas de trabajo de juegos y creatividad.",
-      "understandingResults": "FPS más altos (fotogramas por segundo) indican mejor rendimiento en cargas de trabajo de renderizado volumétrico. Las clasificaciones muestran el rendimiento promedio en múltiples ejecuciones de prueba, con puntuaciones de estabilidad indicando consistencia. Usa estas clasificaciones para comparar GPUs y tomar decisiones de compra informadas basadas en tus necesidades específicas.",
-      "testingMethodology": "Cada puntuación representa tasas de fotogramas promedio de pruebas estandarizadas de Volume Shader BM con configuraciones {preset} consistentes. Los resultados se filtran por calidad y se actualizan diariamente con nuevas presentaciones, asegurando que obtengas los datos de rendimiento GPU más actuales y precisos disponibles."
-    },
-    "loading": "Cargando clasificación...",
-    "retry": "Reintentar",
-    "showing": "Mostrando",
-    "of": "de",
-    "gpus": "GPUs",
-    "submissions": "presentaciones",
-    "previous": "Anterior",
-    "next": "Siguiente",
-    "filters": {
-      "title": "Filtros",
-      "active": "activo",
-      "reset": "Restablecer Filtros",
-      "searchPlaceholder": "Buscar modelo de GPU...",
-      "vendor": "Fabricante",
-      "api": "API Gráfica",
-      "backend": "Backend",
-      "os": "Sistema Operativo",
-      "tier": "Nivel de Rendimiento",
-      "dateRange": "Rango de Fechas",
-      "minSamples": "Muestras Mínimas",
-      "last7Days": "Últimos 7 Días",
-      "last30Days": "Últimos 30 Días",
-      "last90Days": "Últimos 90 Días",
-      "allTime": "Todo el Tiempo",
-      "performanceLevel": "Nivel de Rendimiento",
-      "gpuSeries": "Serie GPU",
-      "architecture": "Arquitectura",
-      "marketSegment": "Segmento de Mercado",
-      "minFps": "FPS Mínimo",
-      "advancedFilters": "Filtros Avanzados",
-      "show": "Mostrar",
-      "hide": "Ocultar",
-      "allVendors": "Todos los Fabricantes",
-      "nvidia": "NVIDIA",
-      "amd": "AMD",
-      "intel": "Intel",
-      "apple": "Apple",
-      "armMobile": "ARM/Móvil",
-      "other": "Otro",
-      "vendorFilter": "Filtro de Fabricante",
-      "searchFilter": "Filtro de Búsqueda"
-    },
-    "stats": {
-      "totalGpus": "GPUs Totales",
-      "uniqueGpuModels": "Modelos de GPU únicos",
-      "totalTests": "Pruebas Totales",
-      "benchmarkSamples": "Muestras de benchmark",
-      "avgFps": "FPS Promedio",
-      "acrossAllGpus": "En todas las GPUs",
-      "lastUpdate": "Última Actualización",
-      "mostRecentTest": "Prueba más reciente",
-      "minutesAgo": "minutos atrás",
-      "hoursAgo": "horas atrás",
-      "daysAgo": "días atrás"
-    },
-    "table": {
-      "rank": "Rango",
-      "gpuModel": "Modelo de GPU",
-      "vendor": "Fabricante",
-      "avgFps": "FPS Promedio",
-      "stability": "Estabilidad",
-      "apiSupport": "Soporte API",
-      "tests": "Pruebas",
-      "samples": "muestras",
-      "actions": "Acciones",
-      "noResults": "Ninguna GPU coincide con tus filtros. Intenta ajustar tus criterios de búsqueda.",
-      "range": "Rango"
-    },
-    "detail": {
-      "close": "Cerrar",
-      "avgFps": "FPS Promedio",
-      "maxFps": "FPS Máximo",
-      "p95Fps": "Percentil 95",
-      "stability": "Estabilidad",
-      "avgStability": "Estabilidad Promedio",
-      "peak": "Rendimiento Máximo",
-      "byApi": "Por API Gráfica",
-      "byBackend": "Por Backend",
-      "byOs": "Por Sistema Operativo",
-      "recentTests": "Pruebas Recientes",
-      "tests": "pruebas",
-      "noData": "No hay datos disponibles para esta configuración",
-      "similarGpus": "GPUs de Rendimiento Similar",
-      "lastTested": "Última Prueba",
-      "totalSamples": "Muestras Totales"
-    },
-    "resources": {
-      "title": "Recursos de Benchmark y Comparación GPU",
-      "description": "Explora benchmarks GPU completos y especificaciones técnicas de fuentes confiables",
-      "3dmark": {
-        "name": "3DMark",
-        "description": "Benchmarks GPU"
-      },
-      "tomsHardware": {
-        "name": "Tom's Hardware",
-        "description": "Reseñas GPU"
-      },
-      "gamersNexus": {
-        "name": "Gamers Nexus",
-        "description": "Reseñas Técnicas"
-      },
-      "userBenchmark": {
-        "name": "UserBenchmark",
-        "description": "Datos de la Comunidad"
-      }
-    },
-    "seoContent": {
-      "aboutRankings": "Acerca de las Clasificaciones GPU {preset}",
-      "clickToExpand": "Haz clic para expandir",
-      "clickToCollapse": "Haz clic para colapsar",
-      "welcomeText": "Bienvenido a nuestras clasificaciones completas de rendimiento GPU para configuraciones de calidad {preset} en dispositivos {device}.",
-      "whatMakesValuable": "Qué Hace Valiosas Estas Clasificaciones",
-      "understandingResults": "Comprendiendo los Resultados",
-      "testingMethodology": "Metodología de Prueba",
-      "qualityPreset": "Preset de Calidad:",
-      "deviceType": "Tipo de Dispositivo:",
-      "totalSubmissions": "Presentaciones Totales",
-      "topFps": "FPS Máximo",
-      "averageFps": "FPS Promedio",
-      "topGpu": "Mejor GPU",
-      "loadingRankings": "Cargando clasificaciones...",
-      "showingSubmissions": "Mostrando {from} - {to} de {total} presentaciones"
-    },
-    "errors": {
-      "fetchFailed": "Error al obtener la clasificación",
-      "loadFailed": "Error al cargar la clasificación",
-      "unknownError": "Error desconocido",
-      "gpuDetailsFailed": "Error al obtener detalles de GPU"
+      "phone": "📱 Dispositivo móvil",
+      "pc": "💻 Dispositivo de escritorio"
     }
   }
 }

@@ -339,19 +339,19 @@
     "additionalResources": {
       "title": "继续学习",
       "gpuTest": {
-        "title": "GPU基准测试",
-        "description": "使用实时体积渲染测试您的显卡",
-        "cta": "运行测试"
+        "title": "GPU 性能测试",
+        "description": "使用实时体积渲染测试您的显卡性能",
+        "cta": "开始测试"
       },
       "howToUse": {
         "title": "使用指南",
-        "description": "Volume Shader BM入门完整教程",
+        "description": "Volume Shader BM 完整入门教程",
         "cta": "查看指南"
       },
       "devices": {
-        "title": "GPU排名",
-        "description": "比较不同显卡的性能",
-        "cta": "查看排名"
+        "title": "GPU 排行榜",
+        "description": "比较不同显卡的性能表现",
+        "cta": "查看排行榜"
       }
     }
   },
