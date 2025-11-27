@@ -174,7 +174,6 @@ export function BreadcrumbListSchema({ items }: BreadcrumbListSchemaProps) {
         __html: JSON.stringify(breadcrumbSchema)
       }}
     />
-  />
   )
 }
 
@@ -480,7 +479,6 @@ export function ReviewSchema({
         __html: JSON.stringify(reviewSchema)
       }}
     />
-  />
   )
 }
 

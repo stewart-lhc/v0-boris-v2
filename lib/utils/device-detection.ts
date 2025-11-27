@@ -223,7 +223,9 @@ export function denormalizePresetName(urlPreset: string): string {
     'low': 'Low',
     'balanced': 'Balanced',
     'high': 'High',
-    'veryhigh': 'Very High'
+    'veryhigh': 'Very High',
+    'extreme': 'Extreme',
+    'insane': 'Insane'
   }
 
   return presetMap[urlPreset.toLowerCase()] || urlPreset
@@ -233,7 +235,7 @@ export function denormalizePresetName(urlPreset: string): string {
  * Get all valid preset names (URL format)
  */
 export function getValidPresets(): string[] {
-  return ['ultralow', 'low', 'balanced', 'high', 'veryhigh']
+  return ['ultralow', 'low', 'balanced', 'high', 'veryhigh', 'extreme', 'insane']
 }
 
 /**

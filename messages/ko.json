@@ -869,8 +869,25 @@
       "low": "저품질",
       "balanced": "균형",
       "high": "고품질",
-      "veryhigh": "최고품질"
+      "veryhigh": "최고품질",
+      "extreme": "익스트림",
+      "insane": "인세인",
+      "reset": "초기화"
     },
+    "presetDescriptions": {
+      "ultralow": "저사양 GPU용 최소 부하",
+      "low": "가벼운 렌더링 부하",
+      "balanced": "적절한 품질과 성능",
+      "high": "향상된 시각 품질",
+      "veryhigh": "하이엔드 GPU 쇼케이스",
+      "extreme": "최대 품질 렌더링",
+      "insane": "궁극의 스트레스 테스트",
+      "reset": "기본 설정으로 돌아가기"
+    },
+    "filterBy": "필터 기준",
+    "tapToChange": "탭하여 변경",
+    "filterOptions": "필터 옵션",
+    "applyFilters": "필터 적용",
     "deviceTypes": {
       "phone": "📱 모바일",
       "pc": "💻 데스크톱"

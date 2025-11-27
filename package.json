@@ -10,7 +10,10 @@
     "start": "next start",
     "postinstall": "prisma generate",
     "optimize:images": "node scripts/optimize-logo.mjs",
-    "verify:perf": "node scripts/verify-optimizations.mjs"
+    "verify:perf": "node scripts/verify-optimizations.mjs",
+    "perf:monitor": "tsx scripts/performance-monitor.ts",
+    "perf:analyze": "ANALYZE=true next build",
+    "perf:lighthouse": "lighthouse http://localhost:3000 --output=html --output-path=./reports/lighthouse.html"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

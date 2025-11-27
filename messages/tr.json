@@ -869,8 +869,25 @@
       "low": "Düşük",
       "balanced": "Dengeli",
       "high": "Yüksek",
-      "veryhigh": "Çok Yüksek"
+      "veryhigh": "Çok Yüksek",
+      "extreme": "Ekstrem",
+      "insane": "Çılgın",
+      "reset": "Sıfırla"
     },
+    "presetDescriptions": {
+      "ultralow": "Düşük seviye GPU'lar için minimum yük",
+      "low": "Hafif rendering yükü",
+      "balanced": "Orta düzeyde kalite ve performans",
+      "high": "Geliştirilmiş görsel kalite",
+      "veryhigh": "Üst düzey GPU vitrini",
+      "extreme": "Maksimum kalite rendering",
+      "insane": "Nihai stres testi",
+      "reset": "Varsayılan ayarlara dön"
+    },
+    "filterBy": "Filtrele",
+    "tapToChange": "Değiştirmek için dokun",
+    "filterOptions": "Filtre Seçenekleri",
+    "applyFilters": "Filtreleri Uygula",
     "deviceTypes": {
       "phone": "📱 Mobil",
       "pc": "💻 Masaüstü"

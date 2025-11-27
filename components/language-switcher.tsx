@@ -38,9 +38,12 @@ export function LanguageSwitcher() {
 
   const pathWithoutLocale = useMemo(() => {
     const segments = pathname.split('/').filter(Boolean)
-    if (segments.length > 0 && locales.includes(segments[0] as Locale)) {
+
+    // 移除所有连续的语言前缀，处理双前缀情况如 /it/it/gpu-test
+    while (segments.length > 0 && locales.includes(segments[0] as Locale)) {
       segments.shift()
     }
+
     const path = segments.join('/')
     return path ? `/${path}` : '/'
   }, [pathname])
@@ -51,19 +54,9 @@ export function LanguageSwitcher() {
       return
     }
 
-    const basePath = pathWithoutLocale
-    const query = searchParams?.toString()
-    const target = query ? `${basePath}?${query}` : basePath
-
-    // Always use explicit locale prefix to avoid routing issues
-    // This ensures English uses /en/ instead of /
-    const localePath = newLocale === 'en' ? '/en' : `/${newLocale}`
-    const fullPath = `${localePath}${basePath === '/' ? '' : basePath}`
-
-    const yearInSeconds = 60 * 60 * 24 * 365
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=${yearInSeconds}; sameSite=Lax`
-
-    router.push(fullPath, { locale: newLocale })
+    // Use the pathWithoutLocale to ensure correct routing
+    // This prevents double locale prefixes like /it/it/
+    router.push(pathWithoutLocale, { locale: newLocale })
     setIsOpen(false)
   }
 

@@ -869,8 +869,25 @@
       "low": "Laag",
       "balanced": "Gebalanceerd",
       "high": "Hoog",
-      "veryhigh": "Zeer Hoog"
+      "veryhigh": "Zeer Hoog",
+      "extreme": "Extreem",
+      "insane": "Gek",
+      "reset": "Resetten"
     },
+    "presetDescriptions": {
+      "ultralow": "Minimale belasting voor entry-level GPU's",
+      "low": "Lichte renderingbelasting",
+      "balanced": "Gematigde kwaliteit en prestaties",
+      "high": "Verbeterde visuele kwaliteit",
+      "veryhigh": "High-end GPU showcase",
+      "extreme": "Maximale kwaliteitsrendering",
+      "insane": "Ultieme stresstest",
+      "reset": "Terugkeren naar standaardinstellingen"
+    },
+    "filterBy": "Filteren op",
+    "tapToChange": "Tik om te wijzigen",
+    "filterOptions": "Filteropties",
+    "applyFilters": "Filters toepassen",
     "deviceTypes": {
       "phone": "📱 Mobiel",
       "pc": "💻 Desktop"

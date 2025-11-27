@@ -1,14 +1,14 @@
 {
   "banner": {
-    "message": "🎉 新功能上线！GPU性能排行榜现已开放",
-    "cta": "查看排名",
+    "message": "🔥 全新极限&疯狂GPU预设！测试RTX 5090性能极限",
+    "cta": "体验极限模式",
     "dismiss": "关闭公告"
   },
   "common": {
-    "brand": "毒蘑菇",
-    "tagline": "显卡性能测试与3D渲染",
-    "learnMore": "了解更多",
-    "startTest": "开始GPU测试",
+    "brand": "毒蘑菇显卡测试",
+    "tagline": "2025年专业GPU跑分工具",
+    "learnMore": "查看教程",
+    "startTest": "开始显卡跑分",
     "yes": "是",
     "no": "否",
     "close": "关闭",
@@ -21,10 +21,10 @@
     "howItWorks": "工作原理",
     "howToUse": "使用方法",
     "glossary": "术语表",
-    "devices": "设备兼容",
-    "leaderboard": "排行榜",
+    "devices": "设备排行",
+    "leaderboard": "性能天梯",
     "faq": "常见问题",
-    "startGpuTest": "开始GPU测试"
+    "startGpuTest": "开始显卡跑分"
   },
   "hero": {
     "warning": "警告：可能导致低性能设备卡顿",
@@ -400,6 +400,8 @@
       "balanced": "平衡",
       "high": "高",
       "veryHigh": "超高",
+      "extreme": "极限",
+      "insane": "疯狂",
       "reset": "重置"
     },
     "controls": {
@@ -417,6 +419,10 @@
       "stepSizeDescription": "更低 = 更准确但更慢",
       "resolutionScale": "分辨率比例: {value}x",
       "resolutionScaleDescription": "更高 = 更清晰但更重",
+      "maxRaySteps": "最大光线步数: {value}",
+      "maxRayStepsDescription": "每像素最大光线追踪数（更高 = 更深的体积遍历）",
+      "bisectIterations": "二分迭代: {value}",
+      "bisectIterationsDescription": "表面细分迭代次数（更高 = 更精确）",
       "zoom": "缩放: {value}x",
       "dragToRotate": "拖动旋转 • 滚动缩放"
     },
@@ -874,7 +880,20 @@
       "low": "低",
       "balanced": "平衡",
       "high": "高",
-      "veryhigh": "超高"
+      "veryhigh": "超高",
+      "extreme": "极限",
+      "insane": "疯狂",
+      "reset": "重置"
+    },
+    "presetDescriptions": {
+      "ultralow": "低端GPU最低负载",
+      "low": "轻度渲染工作负载",
+      "balanced": "平衡的画质和性能",
+      "high": "增强的视觉质量",
+      "veryhigh": "高端GPU展示",
+      "extreme": "最高画质渲染",
+      "insane": "终极压力测试",
+      "reset": "恢复默认设置"
     },
     "deviceTypes": {
       "phone": "📱 移动设备",
@@ -882,6 +901,10 @@
     },
     "qualityPreset": "质量预设",
     "deviceType": "设备类型",
+    "filterBy": "筛选条件",
+    "tapToChange": "点击更改",
+    "filterOptions": "筛选选项",
+    "applyFilters": "应用筛选",
     "aboutContent": {
       "whatMakesValuable": "与测试理论性能的合成基准测试不同，Volume Shader BM使用实际的WebGL体积光线行进来测量真实显卡性能。我们的{preset}质量预设专门测试着色器在复杂3D分形渲染中的性能，为游戏和创意工作负载提供洞察。",
       "understandingResults": "更高的FPS（每秒帧数）表示在体积渲染工作负载中性能更好。排行榜显示多次测试运行的平均性能，稳定性分数表示一致性。使用这些排行榜来比较GPU，并根据您的特定需求做出明智的购买决策。",

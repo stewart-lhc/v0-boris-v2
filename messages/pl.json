@@ -869,8 +869,25 @@
       "low": "Niskie",
       "balanced": "Zrównoważone",
       "high": "Wysokie",
-      "veryhigh": "Bardzo wysokie"
+      "veryhigh": "Bardzo wysokie",
+      "extreme": "Ekstremalny",
+      "insane": "Szalony",
+      "reset": "Resetuj"
     },
+    "presetDescriptions": {
+      "ultralow": "Minimalne obciążenie dla słabych GPU",
+      "low": "Lekkie obciążenie renderowania",
+      "balanced": "Umiarkowana jakość i wydajność",
+      "high": "Ulepszona jakość wizualna",
+      "veryhigh": "Pokaz high-endowych GPU",
+      "extreme": "Renderowanie maksymalnej jakości",
+      "insane": "Ostateczny test obciążeniowy",
+      "reset": "Przywróć ustawienia domyślne"
+    },
+    "filterBy": "Filtruj według",
+    "tapToChange": "Dotknij aby zmienić",
+    "filterOptions": "Opcje filtrowania",
+    "applyFilters": "Zastosuj filtry",
     "deviceTypes": {
       "phone": "📱 Mobilne",
       "pc": "💻 Stacjonarne"

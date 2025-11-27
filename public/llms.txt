@@ -60,6 +60,11 @@ Based on traffic analytics, we support these major language markets:
 - [Русский](https://www.volumeshader.dev/ru?utm_source=llms-txt) - Русская домашняя страница (1.92% traffic)
 - [हिन्दी](https://www.volumeshader.dev/hi?utm_source=llms-txt) - हिन्दी होमपेज (Hindi homepage)
 
+## Additional Features (English)
+- [GPU Performance Rankings](https://www.volumeshader.dev/leaderboard-gpus?utm_source=llms-txt) - Detailed GPU rankings with filters and specifications
+- [Glossary](https://www.volumeshader.dev/glossary?utm_source=llms-txt) - Technical terms, definitions, and GPU performance concepts
+- [FAQ in Markdown](https://www.volumeshader.dev/faq.md?utm_source=llms.txt) - Comprehensive frequently asked questions
+
 ## Technical Information
 - **Technology**: WebGL 1.0, Next.js 14, TypeScript, next-intl (11 languages)
 - **Rendering**: Ray marching Mandelbulb fractals
@@ -99,4 +104,4 @@ Based on traffic analytics, we support these major language markets:
 - [Technical Docs](https://www.volumeshader.dev/how-to-use#technical?utm_source=llms-txt) - WebGL implementation details
 
 ---
-Last updated: 2025-10-25 (Added GPU performance leaderboards with individual sample rankings, 10 preset/device combinations)
+Last updated: 2025-11-27 (Added GPU Performance Rankings and Glossary pages with enhanced LLM navigation support)

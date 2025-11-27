@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/how-to-use': '2025-10-10T00:00:00Z', // 使用教程
     '/devices': '2025-10-18T00:00:00Z',   // 设备列表 - 基准测试结果
     '/privacy': '2025-09-01T00:00:00Z',   // 隐私政策 - 很少变化
+    '/leaderboard-gpus': '2025-11-27T00:00:00Z', // GPU排行榜 - 今日新增
+    '/glossary': '2025-11-27T00:00:00Z',   // 术语表 - 今日新增
   }
 
   // Add leaderboard last modified dates (all set to implementation date)
@@ -31,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/how-to-use', priority: 0.8, changeFreq: 'monthly' as const }, // 教程内容
     { path: '/devices', priority: 0.8, changeFreq: 'daily' as const },    // 设备数据每日更新
     { path: '/privacy', priority: 0.5, changeFreq: 'yearly' as const },   // 法律内容很少变化
+    { path: '/leaderboard-gpus', priority: 0.7, changeFreq: 'hourly' as const }, // GPU排行榜实时更新
+    { path: '/glossary', priority: 0.6, changeFreq: 'monthly' as const },   // 术语表每月更新
   ]
 
   // Leaderboard pages - 10 preset × deviceType combinations

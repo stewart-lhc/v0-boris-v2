@@ -870,12 +870,29 @@
     "title": "毒蘑菇排行榜",
     "description": "对比数千次基准测试中的显卡性能。找到最适合您需求的GPU。",
     "presets": {
-      "ultralow": "超低",
-      "low": "低",
-      "balanced": "平衡",
-      "high": "高",
-      "veryhigh": "超高"
+      "ultralow": "Ultra Baixo",
+      "low": "Baixo",
+      "balanced": "Equilibrado",
+      "high": "Alto",
+      "veryhigh": "Muito Alto",
+      "extreme": "Extremo",
+      "insane": "Insano",
+      "reset": "Redefinir"
     },
+    "presetDescriptions": {
+      "ultralow": "Carga mínima para GPUs de baixo desempenho",
+      "low": "Carga de renderização leve",
+      "balanced": "Qualidade e desempenho moderados",
+      "high": "Qualidade visual aprimorada",
+      "veryhigh": "Showcase de GPUs de alta performance",
+      "extreme": "Renderização de qualidade máxima",
+      "insane": "Teste de estresse definitivo",
+      "reset": "Retornar às configurações padrão"
+    },
+    "filterBy": "Filtrar por",
+    "tapToChange": "Toque para alterar",
+    "filterOptions": "Opções de Filtro",
+    "applyFilters": "Aplicar Filtros",
     "deviceTypes": {
       "phone": "📱 移动设备",
       "pc": "💻 桌面设备"

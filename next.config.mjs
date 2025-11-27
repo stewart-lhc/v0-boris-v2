@@ -4,11 +4,66 @@ const withNextIntl = createNextIntlPlugin('./i18n.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
+  // Webpack optimization for bundle size reduction
+  webpack: (config, { isServer, dev }) => {
+    // Optimize bundle splitting
+    if (!dev && !isServer) {
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: 'all',
+          minSize: 20000,
+          maxSize: 244000,
+          cacheGroups: {
+            default: {
+              minChunks: 2,
+              priority: -20,
+              reuseExistingChunk: true,
+            },
+            vendor: {
+              test: /[\\/]node_modules[\\/]/,
+              name: 'vendors',
+              priority: -10,
+              chunks: 'all',
+            },
+            ui: {
+              test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)/,
+              name: 'ui',
+              priority: 20,
+              chunks: 'all',
+            },
+            three: {
+              test: /[\\/]node_modules[\\/](three|@react-three)/,
+              name: 'three',
+              priority: 30,
+              chunks: 'all',
+            },
+          },
+        },
+      }
+    }
+
+    // Reduce bundle size with aliases
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@radix-ui/react-accordion': '@radix-ui/react-accordion/dist/index.js',
+      '@radix-ui/react-dialog': '@radix-ui/react-dialog/dist/index.js',
+      '@radix-ui/react-dropdown-menu': '@radix-ui/react-dropdown-menu/dist/index.js',
+      '@radix-ui/react-select': '@radix-ui/react-select/dist/index.js',
+      '@radix-ui/react-tabs': '@radix-ui/react-tabs/dist/index.js',
+      '@radix-ui/react-toast': '@radix-ui/react-toast/dist/index.js',
+    }
+
+    return config
   },
+  // Temporarily keep TypeScript warnings for development, but allow build
   typescript: {
-    ignoreBuildErrors: true,
+    // ignoreBuildErrors: false, // Enable checking in development
+  },
+
+  // Keep ESLint for code quality
+  eslint: {
+    // ignoreDuringBuilds: false, // Enable checking in development
   },
 
   // Performance optimizations
@@ -29,7 +84,17 @@ const nextConfig = {
       '@radix-ui/react-accordion',
       '@radix-ui/react-dialog',
       '@radix-ui/react-dropdown-menu',
+      '@radix-ui/react-select',
+      '@radix-ui/react-tabs',
+      '@radix-ui/react-toast',
+      'recharts',
     ],
+
+    // Enable webpack bundle analyzer
+    webpackBuildWorker: true,
+
+    // Enable server components for better performance
+    serverComponentsExternalPackages: ['sharp', 'canvas'],
   },
 
   images: {

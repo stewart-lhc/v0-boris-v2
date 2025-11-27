@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { BookOpen, Cpu, Zap, Monitor, Smartphone, Settings, AlertCircle } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -130,12 +130,12 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
               {t('pageDescription')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href={locale === 'en' ? '/gpu-test' : `/${locale}/gpu-test`} title="Start GPU Benchmark Test">
+              <Link href="/gpu-test" title="Start GPU Benchmark Test">
                 <Button size="lg" className="text-lg px-8">
                   {t('startBenchmark')}
                 </Button>
               </Link>
-              <Link href={locale === 'en' ? '/how-to-use' : `/${locale}/how-to-use`} title="Learn How to Use Volume Shader">
+              <Link href="/how-to-use" title="Learn How to Use Volume Shader">
                 <Button size="lg" variant="outline" className="text-lg px-8">
                   {t('learnMore')}
                 </Button>
@@ -208,7 +208,7 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
                   <p className="text-sm text-muted-foreground mb-4">
                     {t('additionalResources.gpuTest.description')}
                   </p>
-                  <Link href={locale === 'en' ? '/gpu-test' : `/${locale}/gpu-test`} title="Start GPU Test">
+                  <Link href="/gpu-test" title="Start GPU Test">
                     <Button variant="outline" size="sm">
                       {t('additionalResources.gpuTest.cta')}
                     </Button>
@@ -221,7 +221,7 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
                   <p className="text-sm text-muted-foreground mb-4">
                     {t('additionalResources.howToUse.description')}
                   </p>
-                  <Link href={locale === 'en' ? '/how-to-use' : `/${locale}/how-to-use`} title="How to Use Guide">
+                  <Link href="/how-to-use" title="How to Use Guide">
                     <Button variant="outline" size="sm">
                       {t('additionalResources.howToUse.cta')}
                     </Button>
@@ -234,7 +234,7 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
                   <p className="text-sm text-muted-foreground mb-4">
                     {t('additionalResources.devices.description')}
                   </p>
-                  <Link href={locale === 'en' ? '/devices' : `/${locale}/devices`} title="GPU Performance Results">
+                  <Link href="/devices" title="GPU Performance Results">
                     <Button variant="outline" size="sm">
                       {t('additionalResources.devices.cta')}
                     </Button>

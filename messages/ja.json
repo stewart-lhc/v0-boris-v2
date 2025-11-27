@@ -874,8 +874,25 @@
       "low": "低",
       "balanced": "バランス",
       "high": "高",
-      "veryhigh": "超高"
+      "veryhigh": "超高",
+      "extreme": "エクストリーム",
+      "insane": "インセイン",
+      "reset": "リセット"
     },
+    "presetDescriptions": {
+      "ultralow": "低スペックGPU向けの最小負荷",
+      "low": "軽量なレンダリング負荷",
+      "balanced": "バランスの取れた画質とパフォーマンス",
+      "high": "強化された視覚品質",
+      "veryhigh": "ハイエンドGPUのショーケース",
+      "extreme": "最高画質レンダリング",
+      "insane": "究極のストレステスト",
+      "reset": "デフォルト設定に戻す"
+    },
+    "filterBy": "フィルター",
+    "tapToChange": "タップして変更",
+    "filterOptions": "フィルターオプション",
+    "applyFilters": "フィルターを適用",
     "deviceTypes": {
       "phone": "📱 モバイル",
       "pc": "💻 デスクトップ"

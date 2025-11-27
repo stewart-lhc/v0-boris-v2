@@ -873,8 +873,25 @@
       "low": "Bas",
       "balanced": "Équilibré",
       "high": "Élevé",
-      "veryhigh": "Très Élevé"
+      "veryhigh": "Très Élevé",
+      "extreme": "Extrême",
+      "insane": "Insane",
+      "reset": "Réinitialiser"
     },
+    "presetDescriptions": {
+      "ultralow": "Charge minimale pour les GPU bas de gamme",
+      "low": "Charge de rendu légère",
+      "balanced": "Qualité et performances équilibrées",
+      "high": "Qualité visuelle améliorée",
+      "veryhigh": "Vitrine des GPU haut de gamme",
+      "extreme": "Rendu de qualité maximale",
+      "insane": "Test de stress ultime",
+      "reset": "Revenir aux paramètres par défaut"
+    },
+    "filterBy": "Filtrer par",
+    "tapToChange": "Appuyez pour modifier",
+    "filterOptions": "Options de Filtre",
+    "applyFilters": "Appliquer les Filtres",
     "deviceTypes": {
       "phone": "📱 Mobile",
       "pc": "💻 Bureau"

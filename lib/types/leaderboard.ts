@@ -277,7 +277,7 @@ export type DeviceType = 'phone' | 'pc'
 /**
  * Valid preset names (URL-safe format)
  */
-export type PresetName = 'ultralow' | 'low' | 'balanced' | 'high' | 'veryhigh'
+export type PresetName = 'ultralow' | 'low' | 'balanced' | 'high' | 'veryhigh' | 'extreme' | 'insane'
 
 /**
  * Individual sample entry for leaderboard

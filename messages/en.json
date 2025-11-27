@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 New Feature! GPU Performance Leaderboard is now live",
-    "cta": "View Rankings",
+    "message": "🔥 New Extreme & Insane GPU presets! Test RTX 5090 performance limits",
+    "cta": "Try Extreme Mode",
     "dismiss": "Dismiss announcement"
   },
   "common": {
@@ -400,6 +400,8 @@
       "balanced": "Balanced",
       "high": "High",
       "veryHigh": "Very High",
+      "extreme": "Extreme",
+      "insane": "Insane",
       "reset": "Reset"
     },
     "controls": {
@@ -417,6 +419,10 @@
       "stepSizeDescription": "Lower = more accurate but slower",
       "resolutionScale": "Resolution Scale: {value}x",
       "resolutionScaleDescription": "Higher = sharper but heavier",
+      "maxRaySteps": "Max Ray Steps: {value}",
+      "maxRayStepsDescription": "Maximum rays traced per pixel (higher = deeper volume)",
+      "bisectIterations": "Bisect Iterations: {value}",
+      "bisectIterationsDescription": "Surface refinement iterations (higher = more accurate)",
       "zoom": "Zoom: {value}x",
       "dragToRotate": "Drag to rotate • Scroll to zoom"
     },
@@ -874,7 +880,20 @@
       "low": "Low",
       "balanced": "Balanced",
       "high": "High",
-      "veryhigh": "Very High"
+      "veryhigh": "Very High",
+      "extreme": "Extreme",
+      "insane": "Insane",
+      "reset": "Reset"
+    },
+    "presetDescriptions": {
+      "ultralow": "Minimal load for low-end GPUs",
+      "low": "Light rendering workload",
+      "balanced": "Moderate quality and performance",
+      "high": "Enhanced visual quality",
+      "veryhigh": "High-end GPU showcase",
+      "extreme": "Maximum quality rendering",
+      "insane": "Ultimate stress test",
+      "reset": "Return to default settings"
     },
     "deviceTypes": {
       "phone": "📱 Mobile",
@@ -882,6 +901,10 @@
     },
     "qualityPreset": "Quality Preset",
     "deviceType": "Device Type",
+    "filterBy": "Filter by",
+    "tapToChange": "Tap to change",
+    "filterOptions": "Filter Options",
+    "applyFilters": "Apply Filters",
     "devicePhone": "Mobile",
     "devicePC": "Desktop",
     "metaDescription": "GPU performance rankings for {preset} quality on {device} devices. Compare benchmark scores and find the best graphics card.",

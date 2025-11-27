@@ -59,7 +59,7 @@ export function normalizeGpuName(name: string): string {
     // Build meaningful name from extracted parts
     if (vendor && gpuModel) {
       // Clean up the GPU model string
-      const cleanGpu = gpuModel
+      let cleanGpu = gpuModel
         .replace(/\s*,.*$/i, '')          // Remove everything after comma
         .replace(/\s*Direct3D.*$/i, '')   // Remove D3D version info
         .replace(/\s*OpenGL.*$/i, '')     // Remove OpenGL version info
@@ -69,6 +69,9 @@ export function normalizeGpuName(name: string): string {
         .replace(/\s+/g, ' ')             // Normalize whitespace
         .trim()
 
+      // Remove vendor duplication in the model itself (e.g., "AMD, AMD Radeon" -> "AMD Radeon")
+      cleanGpu = cleanGpu.replace(new RegExp(`^${vendor}\\s*,\\s*${vendor}\\s+`, 'i'), `${vendor} `)
+
       // Combine vendor and model (remove vendor duplication)
       const vendorLower = vendor.toLowerCase()
       const modelLower = cleanGpu.toLowerCase()
@@ -76,6 +79,9 @@ export function normalizeGpuName(name: string): string {
       if (modelLower.startsWith(vendorLower)) {
         // Avoid duplication: "NVIDIA NVIDIA GeForce" -> "NVIDIA GeForce"
         return cleanGpu
+      } else if (modelLower.includes(', ') && modelLower.split(',')[0].trim().toLowerCase() === vendorLower) {
+        // Handle comma-separated duplication: "NVIDIA, NVIDIA GeForce" -> "NVIDIA GeForce"
+        return modelLower.split(',').slice(1).join(',').trim()
       } else {
         return `${vendor} ${cleanGpu}`
       }
@@ -129,7 +135,8 @@ export function normalizeGpuName(name: string): string {
       .replace(/\(TM\)/gi, '')
       .replace(/\(R\)/gi, '')
       // Remove vendor duplication and normalize
-      .replace(/^(\w+)\s+\1\s+/i, '$1 ')
+      .replace(/^(\w+)\s*,\s*\1\s+/i, '$1 ')  // Handle comma-separated duplication
+      .replace(/^(\w+)\s+\1\s+/i, '$1 ')      // Handle space-separated duplication
       .replace(/\s+/g, ' ')
       .trim()
 
@@ -172,8 +179,9 @@ export function normalizeGpuName(name: string): string {
     // Remove trailing version numbers
     .replace(/\s+v?\d+\.\d+.*$/i, '')
 
-    // Remove vendor duplication (e.g., "NVIDIA NVIDIA GeForce")
-    .replace(/^(\w+)\s+\1\s+/i, '$1 ')
+    // Remove vendor duplication (e.g., "NVIDIA NVIDIA GeForce" and "NVIDIA, NVIDIA GeForce")
+    .replace(/^(\w+)\s*,\s*\1\s+/i, '$1 ')  // Handle "AMD, AMD Radeon"
+    .replace(/^(\w+)\s+\1\s+/i, '$1 ')     // Handle "AMD AMD Radeon"
 
     // Normalize whitespace
     .replace(/\s+/g, ' ')

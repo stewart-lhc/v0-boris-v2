@@ -873,14 +873,36 @@
       "low": "Basso",
       "balanced": "Bilanciato",
       "high": "Alto",
-      "veryhigh": "Molto Alto"
+      "veryhigh": "Molto Alto",
+      "extreme": "Estremo",
+      "insane": "Insano",
+      "reset": "Ripristina"
     },
+    "presetDescriptions": {
+      "ultralow": "Carico minimo per GPU di fascia bassa",
+      "low": "Carico di rendering leggero",
+      "balanced": "Qualità e prestazioni moderate",
+      "high": "Qualità visiva migliorata",
+      "veryhigh": "Vetrina di GPU di fascia alta",
+      "extreme": "Rendering di massima qualità",
+      "insane": "Test di stress definitivo",
+      "reset": "Ripristina alle impostazioni predefinite"
+    },
+    "filterBy": "Filtra per",
+    "tapToChange": "Tocca per modificare",
+    "filterOptions": "Opzioni di Filtro",
+    "applyFilters": "Applica Filtri",
     "deviceTypes": {
       "phone": "📱 Mobile",
       "pc": "💻 Desktop"
     },
     "qualityPreset": "Preset Qualità",
     "deviceType": "Tipo Dispositivo",
+    "aboutContent": {
+      "whatMakesValuable": "A differenza dei benchmark sintetici che testano le prestazioni teoriche, Volume Shader BM utilizza il ray marching volumetrico WebGL reale per misurare le capacità effettive delle schede grafiche. Il nostro preset di qualità {preset} testa specificamente le prestazioni degli shader con rendering di frattali 3D complessi, fornendo approfondimenti sui carichi di lavoro di gaming e creativi.",
+      "understandingResults": "FPS più elevati (fotogrammi al secondo) indicano prestazioni migliori nei carichi di lavoro di rendering volumetrico. Le classifiche mostrano le prestazioni medie su più esecuzioni di test, con punteggi di stabilità che indicano la coerenza. Usa queste classifiche per confrontare le GPU e prendere decisioni di acquisto informate in base alle tue esigenze specifiche.",
+      "testingMethodology": "Ogni punteggio rappresenta i frame rate medi dai test standardizzati di Volume Shader BM con impostazioni {preset} coerenti. I risultati sono filtrati per qualità e aggiornati quotidianamente con nuove sottomissioni, garantendo che tu ottenga i dati sulle prestazioni GPU più attuali e accurati disponibili."
+    },
     "loading": "Caricamento classifica...",
     "retry": "Riprova",
     "showing": "Mostrando",

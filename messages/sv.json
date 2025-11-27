@@ -869,8 +869,25 @@
       "low": "Låg",
       "balanced": "Balanserad",
       "high": "Hög",
-      "veryhigh": "Mycket Hög"
+      "veryhigh": "Mycket Hög",
+      "extreme": "Extrem",
+      "insane": "Sinnesjukt",
+      "reset": "Återställ"
     },
+    "presetDescriptions": {
+      "ultralow": "Minimal belastning för lågpresterande GPU:er",
+      "low": "Lätt renderingsbelastning",
+      "balanced": "Måttlig kvalitet och prestanda",
+      "high": "Förbättrad visuell kvalitet",
+      "veryhigh": "Avancerad GPU-visning",
+      "extreme": "Maximal kvalitetsrendering",
+      "insane": "Ultimat stresstest",
+      "reset": "Återgå till standardinställningar"
+    },
+    "filterBy": "Filtrera efter",
+    "tapToChange": "Tryck för att ändra",
+    "filterOptions": "Filteralternativ",
+    "applyFilters": "Tillämpa filter",
     "deviceTypes": {
       "phone": "📱 Mobil",
       "pc": "💻 Desktop"

@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useSearchParams } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Footer } from "@/components/footer"
@@ -39,10 +40,12 @@ import { showToast } from "@/components/ui/use-toast"
 import { useTranslations } from 'next-intl'
 
 type PresetConfig = {
-  nameKey: 'ultraLow' | 'low' | 'balanced' | 'high' | 'veryHigh' | 'reset'
+  nameKey: 'ultraLow' | 'low' | 'balanced' | 'high' | 'veryHigh' | 'extreme' | 'insane' | 'reset'
   kernelIterations: number
   stepSize: number
   resolutionScale: number
+  maxRaySteps?: number
+  bisectIterations?: number
 }
 
 const PRESETS: PresetConfig[] = [
@@ -51,6 +54,8 @@ const PRESETS: PresetConfig[] = [
   { nameKey: "balanced", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
   { nameKey: "high", kernelIterations: 7, stepSize: 0.001, resolutionScale: 1.3 },
   { nameKey: "veryHigh", kernelIterations: 10, stepSize: 0.0008, resolutionScale: 1.6 },
+  { nameKey: "extreme", kernelIterations: 15, stepSize: 0.0005, resolutionScale: 2.0, maxRaySteps: 1500, bisectIterations: 12 },
+  { nameKey: "insane", kernelIterations: 20, stepSize: 0.0003, resolutionScale: 2.5, maxRaySteps: 2500, bisectIterations: 16 },
   { nameKey: "reset", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
 ]
 
@@ -62,6 +67,8 @@ const getPresetEnglishName = (nameKey: PresetConfig['nameKey']): string => {
     balanced: 'Balanced',
     high: 'High',
     veryHigh: 'Very High',
+    extreme: 'Extreme',
+    insane: 'Insane',
     reset: 'Reset'
   }
   return nameMap[nameKey]
@@ -69,6 +76,7 @@ const getPresetEnglishName = (nameKey: PresetConfig['nameKey']): string => {
 
 export default function GPUBenchmarkPage() {
   const t = useTranslations('gpuTest')
+  const searchParams = useSearchParams()
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   // New WebGPU/WebGL2 system integration
@@ -82,6 +90,8 @@ export default function GPUBenchmarkPage() {
   const [kernelIterations, setKernelIterations] = useState(2)
   const [stepSize, setStepSize] = useState(0.008)
   const [resolutionScale, setResolutionScale] = useState(0.25)
+  const [maxRaySteps, setMaxRaySteps] = useState(1002)
+  const [bisectIterations, setBisectIterations] = useState(8)
   const [zoom, setZoom] = useState(1.6)
   const [selectedPreset, setSelectedPreset] = useState(0)
 
@@ -143,6 +153,23 @@ export default function GPUBenchmarkPage() {
       }
     }
   }, [graphicsError, t])
+
+  // Apply preset from URL parameter if present
+  useEffect(() => {
+    const presetParam = searchParams?.get('preset')
+    if (presetParam) {
+      const presetIndex = PRESETS.findIndex(p => p.nameKey === presetParam)
+      if (presetIndex !== -1 && presetIndex !== selectedPreset) {
+        const preset = PRESETS[presetIndex]
+        setKernelIterations(preset.kernelIterations)
+        setStepSize(preset.stepSize)
+        setResolutionScale(preset.resolutionScale)
+        setMaxRaySteps(preset.maxRaySteps ?? 1002)
+        setBisectIterations(preset.bisectIterations ?? 8)
+        setSelectedPreset(presetIndex)
+      }
+    }
+  }, [searchParams, selectedPreset])
 
   // Sync isRunning to ref for event handlers
   useEffect(() => {
@@ -344,7 +371,7 @@ export default function GPUBenchmarkPage() {
       float kernal(vec3 ver) {
         vec3 a = ver;
         float b, c, d;
-        
+
         for(int i = 0; i < ${iterations}; i++) {
           b = length(a);
           c = atan(a.y, a.x) * 8.0;
@@ -355,7 +382,7 @@ export default function GPUBenchmarkPage() {
             break;
           }
         }
-        
+
         return 4.0 - a.x * a.x - a.y * a.y - a.z * a.z;
       }
     `
@@ -367,7 +394,7 @@ export default function GPUBenchmarkPage() {
       uniform float len;
       varying vec3 dir;
       const float step = ${stepSize};
-      
+
       void main() {
         vec3 color = vec3(0.0);
         float v1 = kernal(origin + dir * (step * len));
@@ -375,18 +402,18 @@ export default function GPUBenchmarkPage() {
         int sign = 0;
         float r1, r2, r3, m1, m2, m3;
         vec3 ver, n;
-        
-        for (int k = 2; k < 1002; k++) {
+
+        for (int k = 2; k < ${maxRaySteps}; k++) {
           ver = origin + dir * (step * len * float(k));
           float v = kernal(ver);
-          
+
           if (v > 0.0 && v1 < 0.0) {
             r1 = step * len * float(k - 1);
             r2 = step * len * float(k);
             m1 = kernal(origin + dir * r1);
             m2 = kernal(origin + dir * r2);
-            
-            for (int l = 0; l < 8; l++) {
+
+            for (int l = 0; l < ${bisectIterations}; l++) {
               r3 = r1 * 0.5 + r2 * 0.5;
               m3 = kernal(origin + dir * r3);
               if (m3 > 0.0) {
@@ -397,36 +424,36 @@ export default function GPUBenchmarkPage() {
                 m1 = m3;
               }
             }
-            
+
             if (r3 < 2.0 * len) {
               sign = 1;
               break;
             }
           }
-          
+
           v2 = v1;
           v1 = v;
         }
-        
+
         if (sign == 1) {
           ver = origin + dir * r3;
           r1 = ver.x * ver.x + ver.y * ver.y + ver.z * ver.z;
-          
+
           n.x = kernal(ver - right * (r3 * 0.00025)) - kernal(ver + right * (r3 * 0.00025));
           n.y = kernal(ver - up * (r3 * 0.00025)) - kernal(ver + up * (r3 * 0.00025));
           n.z = kernal(ver + dir * (r3 * 0.00025)) - kernal(ver - dir * (r3 * 0.00025));
           n = normalize(n);
-          
+
           vec3 lightDir = normalize(vec3(0.276, 0.920, 0.276));
           float diffuse = max(0.0, dot(n, lightDir));
           diffuse = diffuse * diffuse * diffuse * diffuse;
           diffuse = diffuse * 0.45 + dot(n, lightDir) * 0.25 + 0.3;
-          
+
           color.r = (sin(r1 * 10.0) * 0.5 + 0.5) * diffuse;
           color.g = (sin(r1 * 10.0 + 2.05) * 0.5 + 0.5) * diffuse;
           color.b = (sin(r1 * 10.0 - 2.05) * 0.5 + 0.5) * diffuse;
         }
-        
+
         gl_FragColor = vec4(color, 1.0);
       }
     ` + generateKernel(kernelIterations)
@@ -489,6 +516,8 @@ export default function GPUBenchmarkPage() {
     setKernelIterations(preset.kernelIterations)
     setStepSize(preset.stepSize)
     setResolutionScale(preset.resolutionScale)
+    setMaxRaySteps(preset.maxRaySteps ?? 1002)
+    setBisectIterations(preset.bisectIterations ?? 8)
     setSelectedPreset(index)
 
     if (needsRestart) {
@@ -496,7 +525,9 @@ export default function GPUBenchmarkPage() {
         startBenchmark({
           iterations: preset.kernelIterations,
           step: preset.stepSize,
-          resolution: preset.resolutionScale
+          resolution: preset.resolutionScale,
+          maxRaySteps: preset.maxRaySteps,
+          bisectIterations: preset.bisectIterations
         })
       }, 100)
     }
@@ -507,7 +538,7 @@ export default function GPUBenchmarkPage() {
     zoomRef.current = value
   }
 
-  const startBenchmark = (config?: { iterations?: number; step?: number; resolution?: number }) => {
+  const startBenchmark = (config?: { iterations?: number; step?: number; resolution?: number; maxRaySteps?: number; bisectIterations?: number }) => {
     console.log("Starting benchmark...")
     if (!glRef.current || !canvasRef.current) {
       console.error("GL or canvas not available")
@@ -537,7 +568,15 @@ export default function GPUBenchmarkPage() {
 
     // Defer heavy initialization to avoid blocking interaction
     requestIdleCallback(() => {
-      initializeBenchmark(gl, canvas, useIterations, useStepSize, useResolution)
+      initializeBenchmark(
+        gl,
+        canvas,
+        useIterations,
+        useStepSize,
+        useResolution,
+        config?.maxRaySteps ?? maxRaySteps,
+        config?.bisectIterations ?? bisectIterations
+      )
     }, { timeout: 100 })
   }
 
@@ -546,7 +585,9 @@ export default function GPUBenchmarkPage() {
     canvas: HTMLCanvasElement,
     useIterations: number,
     useStepSize: number,
-    useResolution: number
+    useResolution: number,
+    useMaxRaySteps: number,
+    useBisectIterations: number
   ) => {
 
     const size = Math.floor(1024 * useResolution)
@@ -571,7 +612,7 @@ export default function GPUBenchmarkPage() {
       float kernal(vec3 ver) {
         vec3 a = ver;
         float b, c, d;
-        
+
         for(int i = 0; i < ${iterations}; i++) {
           b = length(a);
           c = atan(a.y, a.x) * 8.0;
@@ -582,12 +623,14 @@ export default function GPUBenchmarkPage() {
             break;
           }
         }
-        
+
         return 4.0 - a.x * a.x - a.y * a.y - a.z * a.z;
       }
     `
 
     const stepSizeValue = useStepSize;
+    const maxRayStepsValue = useMaxRaySteps;
+    const bisectIterationsValue = useBisectIterations;
     const FSHADER_SOURCE = `
       precision mediump float;
       float kernal(vec3 ver);
@@ -595,7 +638,7 @@ export default function GPUBenchmarkPage() {
       uniform float len;
       varying vec3 dir;
       const float step = ${stepSizeValue};
-      
+
       void main() {
         vec3 color = vec3(0.0);
         float v1 = kernal(origin + dir * (step * len));
@@ -603,18 +646,18 @@ export default function GPUBenchmarkPage() {
         int sign = 0;
         float r1, r2, r3, m1, m2, m3;
         vec3 ver, n;
-        
-        for (int k = 2; k < 1002; k++) {
+
+        for (int k = 2; k < ${maxRayStepsValue}; k++) {
           ver = origin + dir * (step * len * float(k));
           float v = kernal(ver);
-          
+
           if (v > 0.0 && v1 < 0.0) {
             r1 = step * len * float(k - 1);
             r2 = step * len * float(k);
             m1 = kernal(origin + dir * r1);
             m2 = kernal(origin + dir * r2);
-            
-            for (int l = 0; l < 8; l++) {
+
+            for (int l = 0; l < ${bisectIterationsValue}; l++) {
               r3 = r1 * 0.5 + r2 * 0.5;
               m3 = kernal(origin + dir * r3);
               if (m3 > 0.0) {
@@ -625,36 +668,36 @@ export default function GPUBenchmarkPage() {
                 m1 = m3;
               }
             }
-            
+
             if (r3 < 2.0 * len) {
               sign = 1;
               break;
             }
           }
-          
+
           v2 = v1;
           v1 = v;
         }
-        
+
         if (sign == 1) {
           ver = origin + dir * r3;
           r1 = ver.x * ver.x + ver.y * ver.y + ver.z * ver.z;
-          
+
           n.x = kernal(ver - right * (r3 * 0.00025)) - kernal(ver + right * (r3 * 0.00025));
           n.y = kernal(ver - up * (r3 * 0.00025)) - kernal(ver + up * (r3 * 0.00025));
           n.z = kernal(ver + dir * (r3 * 0.00025)) - kernal(ver - dir * (r3 * 0.00025));
           n = normalize(n);
-          
+
           vec3 lightDir = normalize(vec3(0.276, 0.920, 0.276));
           float diffuse = max(0.0, dot(n, lightDir));
           diffuse = diffuse * diffuse * diffuse * diffuse;
           diffuse = diffuse * 0.45 + dot(n, lightDir) * 0.25 + 0.3;
-          
+
           color.r = (sin(r1 * 10.0) * 0.5 + 0.5) * diffuse;
           color.g = (sin(r1 * 10.0 + 2.05) * 0.5 + 0.5) * diffuse;
           color.b = (sin(r1 * 10.0 - 2.05) * 0.5 + 0.5) * diffuse;
         }
-        
+
         gl_FragColor = vec4(color, 1.0);
       }
     ` + generateKernel(useIterations)
@@ -1132,7 +1175,7 @@ export default function GPUBenchmarkPage() {
                         <input
                           type="range"
                           min="1"
-                          max="15"
+                          max="20"
                           value={kernelIterations}
                           onChange={(e) => setKernelIterations(parseInt(e.target.value))}
                           className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
@@ -1144,9 +1187,9 @@ export default function GPUBenchmarkPage() {
                         <label className="text-sm font-medium">{t('controls.stepSize', { value: stepSize.toFixed(4) })}</label>
                         <input
                           type="range"
-                          min="0.0005"
+                          min="0.0003"
                           max="0.01"
-                          step="0.0005"
+                          step="0.0001"
                           value={stepSize}
                           onChange={(e) => setStepSize(parseFloat(e.target.value))}
                           className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
@@ -1159,13 +1202,41 @@ export default function GPUBenchmarkPage() {
                         <input
                           type="range"
                           min="0.25"
-                          max="2.0"
+                          max="2.5"
                           step="0.05"
                           value={resolutionScale}
                           onChange={(e) => setResolutionScale(parseFloat(e.target.value))}
                           className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
                         />
                         <p className="text-xs text-muted-foreground mt-1">{t('controls.resolutionScaleDescription')}</p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium">{t('controls.maxRaySteps', { value: maxRaySteps })}</label>
+                        <input
+                          type="range"
+                          min="500"
+                          max="3000"
+                          step="100"
+                          value={maxRaySteps}
+                          onChange={(e) => setMaxRaySteps(parseInt(e.target.value))}
+                          className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">{t('controls.maxRayStepsDescription')}</p>
+                      </div>
+
+                      <div>
+                        <label className="text-sm font-medium">{t('controls.bisectIterations', { value: bisectIterations })}</label>
+                        <input
+                          type="range"
+                          min="4"
+                          max="20"
+                          step="1"
+                          value={bisectIterations}
+                          onChange={(e) => setBisectIterations(parseInt(e.target.value))}
+                          className="w-full cursor-pointer accent-primary hover:accent-primary/80 transition-all"
+                        />
+                        <p className="text-xs text-muted-foreground mt-1">{t('controls.bisectIterationsDescription')}</p>
                       </div>
 
                       <div>

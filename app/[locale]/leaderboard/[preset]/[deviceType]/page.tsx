@@ -7,6 +7,7 @@ import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight, RefreshCw, Trophy, Medal } from 'lucide-react'
 import Link from 'next/link'
+import { MobileFilterSheet } from '@/components/leaderboard/MobileFilterSheet'
 import {
   getValidPresets,
   getValidDeviceTypes,
@@ -182,10 +183,18 @@ export default function SampleLeaderboardPage() {
           </div>
         </div>
 
-        {/* Navigation Tabs */}
+        {/* Navigation Tabs / Mobile Filter */}
         <div className="mb-6">
-          {/* Preset and Device Type Tabs - Same Row on Desktop, Stacked on Mobile */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-center gap-6">
+          {/* Mobile: Compact Filter Sheet */}
+          <div className="md:hidden max-w-2xl mx-auto">
+            <MobileFilterSheet
+              currentPreset={preset}
+              currentDeviceType={deviceType}
+            />
+          </div>
+
+          {/* Desktop: Traditional Tabs */}
+          <div className="hidden md:flex flex-col lg:flex-row lg:items-center lg:justify-center gap-6">
             {/* Preset Tabs */}
             <div className="text-center">
               <p className="text-sm text-muted-foreground mb-2">{t('qualityPreset')}</p>
@@ -324,7 +333,10 @@ export default function SampleLeaderboardPage() {
                         <td className="px-4 py-3">
                           <div>
                             <p className="font-medium text-sm">{entry.gpuName}</p>
-                            <p className="text-xs text-muted-foreground">{entry.vendor}</p>
+                            {/* Only show vendor if it's not already included in gpuName */}
+                            {!entry.gpuName.toLowerCase().startsWith(entry.vendor.toLowerCase()) && (
+                              <p className="text-xs text-muted-foreground">{entry.vendor}</p>
+                            )}
                           </div>
                         </td>
                         <td className="px-4 py-3">
