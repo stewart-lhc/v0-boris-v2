@@ -253,9 +253,7 @@ export function WebGLPerformanceOptimizer({
     // Cleanup
     return () => {
       // Force cleanup on unmount
-      if (memoryOpts?.handleMemoryPressure) {
-        memoryOpts.handleMemoryPressure()
-      }
+      // Note: memoryOpts was removed during refactoring
     }
   }, [optimizeTextureUpload, optimizeShaderCompilation, optimizeMemoryUsage, optimizeRendering, onOptimized])
 

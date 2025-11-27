@@ -139,7 +139,7 @@ export async function GET(request: NextRequest) {
     const leaderboardEntries: LeaderboardEntry[] = []
 
     for (const [gpuId, gpuSamples] of gpuGroups.entries()) {
-      if (gpuSamples.length < query.minSamples) continue
+      if (gpuSamples.length < (query.minSamples || 1)) continue
 
       const firstSample = gpuSamples[0]
 

@@ -57,7 +57,9 @@ export async function generateMetadata({
 
     // Canonical URL points to the localized version with full path
     // This fixes Google Search Console "non-canonical page" warnings
-    canonical: canonicalUrl,
+    alternates: {
+      canonical: canonicalUrl,
+    },
 
     icons: {
       icon: [
@@ -238,7 +240,7 @@ export default async function LocaleLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`} style={{ fontDisplay: 'swap' }}>
+      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`} style={{ fontDisplay: 'swap' } as React.CSSProperties}>
         <NextIntlClientProvider messages={messages} locale={locale}>
           {/* Schema markup移至body内，避免hydration不匹配 */}
           <script

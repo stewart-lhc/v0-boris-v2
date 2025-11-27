@@ -122,7 +122,7 @@ export function LeaderboardTable({
               <SortableHeader column="gpuName" label={t('gpuModel')} />
               <TableHead className="w-[120px]">{t('vendor')}</TableHead>
               <SortableHeader column="avgFps" label={t('avgFps')} />
-              <SortableHeader column="stability" label={t('stability')} />
+              <SortableHeader column="avgStability" label={t('stability')} />
               <TableHead className="w-[100px]">{t('apiSupport')}</TableHead>
               <SortableHeader column="sampleCount" label={t('tests')} />
               <TableHead className="w-[100px]">{t('actions')}</TableHead>

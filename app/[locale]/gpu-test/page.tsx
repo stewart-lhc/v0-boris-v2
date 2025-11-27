@@ -20,6 +20,7 @@ import {
   exportBenchmarkJSON,
   calculateStability,
   type AdapterSnapshot,
+  type BenchmarkSnapshot,
   type BenchmarkMetrics,
   type RenderConfig
 } from "@/lib/utils/export"
@@ -38,6 +39,13 @@ import { ApiSelector } from "@/components/ApiSelector"
 import { ResultHeader } from "@/components/ResultHeader"
 import { showToast } from "@/components/ui/use-toast"
 import { useTranslations } from 'next-intl'
+
+// WebGPU type declarations for missing types
+declare global {
+  interface GPUDevice {}
+  interface GPUCanvasContext {}
+  interface GPUAdapter {}
+}
 
 type PresetConfig = {
   nameKey: 'ultraLow' | 'low' | 'balanced' | 'high' | 'veryHigh' | 'extreme' | 'insane' | 'reset'
@@ -97,7 +105,7 @@ export default function GPUBenchmarkPage() {
 
   // New state for data collection - now using the new env from useGraphicsApi
   const [benchmarkStartTime, setBenchmarkStartTime] = useState<number>(0)
-  const [currentSnapshot, setCurrentSnapshot] = useState<AdapterSnapshot | null>(null)
+  const [currentSnapshot, setCurrentSnapshot] = useState<BenchmarkSnapshot | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isTechExpanded, setIsTechExpanded] = useState(false)
   const [sessionId] = useState<string>(() => {
@@ -838,7 +846,7 @@ export default function GPUBenchmarkPage() {
         presetName: PRESETS[selectedPreset] ? getPresetEnglishName(PRESETS[selectedPreset].nameKey) : 'Custom'
       }
 
-      const snapshot = createBenchmarkSnapshot(metrics, config, glRef.current, env)
+      const snapshot = createBenchmarkSnapshot(metrics, config, glRef.current, env || undefined)
 
       setCurrentSnapshot(snapshot)
 

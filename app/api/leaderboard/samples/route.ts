@@ -171,7 +171,7 @@ export async function GET(request: NextRequest) {
         frameTime: sample.frameTime,
         stability: sample.stability,
         gpuName: normalizeGpuName(sample.adapterName || sample.gpu), // Normalize display name
-        vendor: extractVendor(sample.gpu || sample.adapterName),
+        vendor: extractVendor(sample.gpu || sample.adapterName || ''),
         api: sample.api || 'unknown',
         backend: sample.backend || undefined,
         os: sample.os || undefined,

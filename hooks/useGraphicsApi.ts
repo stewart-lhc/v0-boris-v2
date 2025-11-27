@@ -20,6 +20,11 @@ import type {
   GlSnapshot,
   GraphicsError
 } from '../lib/types/graphics';
+
+// WebGPU type declarations for missing types
+declare global {
+  interface GPUAdapter {}
+}
 import {
   detectBrowserOsSync,
   guessBackendFromAngle,
@@ -127,7 +132,7 @@ export function useGraphicsApi(): UseGraphicsApiResult {
     }
 
     // Collect features - device.features is a Set<string>
-    const features = Array.from(device.features);
+    const features = Array.from(device.features) as string[];
 
     // Collect limits - GPUSupportedLimits requires manual property extraction
     const limits: Record<string, number> = {};

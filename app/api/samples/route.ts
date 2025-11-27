@@ -84,7 +84,7 @@ function hashIp(ip: string): string {
  * Insert sample into database
  */
 async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash: string): Promise<string> {
-  const env = data.env || {}
+  const env = (data.env || {}) as any
 
   // Clean GPU names before storing using enhanced normalization
   const cleanedAdapterName = env.adapterName ? normalizeGpuNameWithFallback(env.adapterName, {
