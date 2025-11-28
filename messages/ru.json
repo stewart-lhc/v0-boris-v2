@@ -400,12 +400,123 @@
     }
   },
   "howToUse": {
-    "pageTitle": "Как использовать Volume Shader",
-    "pageDescription": "Полное руководство по тестированию производительности GPU с помощью Volume Shader BM. Узнайте, как протестировать производительность видеокарты и оптимизировать настройки."
+    "pageTitle": "How to Use Volume Shader BM",
+    "pageDescription": "Complete guide to GPU benchmarking with WebGL volume rendering.",
+    "quickStart": {
+      "title": "Quick Start Guide",
+      "step1": {
+        "title": "Access the Benchmark",
+        "description": "Navigate to the GPU test page. No installation required.",
+        "cta": "Go to Test →"
+      },
+      "step2": {
+        "title": "Choose Your Preset",
+        "description": "Select from Ultra Low to Very High based on your GPU."
+      },
+      "step3": {
+        "title": "Run & Analyze",
+        "description": "Click Start Benchmark and watch FPS metrics."
+      }
+    },
+    "understandingControls": {
+      "title": "Understanding the Controls",
+      "kernelIterations": {
+        "title": "Kernel Iterations (1-15)",
+        "description": "Controls the fractal detail level.",
+        "low": { "title": "Low (2-4)", "description": "Smooth approximation, best FPS" },
+        "medium": { "title": "Medium (5-7)", "description": "Balanced detail and performance" },
+        "high": { "title": "High (10-15)", "description": "Maximum detail, GPU stress test" }
+      },
+      "stepSize": {
+        "title": "Step Size (0.0005 - 0.01)",
+        "description": "Ray marching sampling stride.",
+        "smaller": "Smaller (0.0005): More accurate, slower",
+        "larger": "Larger (0.01): Faster, possible artifacts"
+      },
+      "resolutionScale": {
+        "title": "Resolution Scale (0.25x - 2.0x)",
+        "description": "Rendering resolution multiplier.",
+        "table": {
+          "scale": "Scale",
+          "resolution": "Resolution",
+          "useCase": "Use Case",
+          "row1": { "scale": "0.25x", "resolution": "256×256", "useCase": "Mobile GPUs" },
+          "row2": { "scale": "1.0x", "resolution": "1024×1024", "useCase": "Standard baseline" },
+          "row3": { "scale": "2.0x", "resolution": "2048×2048", "useCase": "High-end GPUs" }
+        }
+      }
+    },
+    "optimization": {
+      "title": "How to Make Volume Shader BM Fast",
+      "subtitle": "7 Steps to Optimize Performance",
+      "steps": [
+        { "title": "Start with Ultra Low Preset", "description": "Use 2 kernel iterations and 0.25x resolution" },
+        { "title": "Close Background Applications", "description": "Free up GPU resources" },
+        { "title": "Lower Resolution Scale", "description": "Reduce to 0.5x or 0.75x for FPS boost" },
+        { "title": "Decrease Kernel Iterations", "description": "Set to 2-4 for smooth performance" },
+        { "title": "Update GPU Drivers", "description": "Ensure latest drivers" },
+        { "title": "Use Chrome or Edge Browser", "description": "Best WebGL performance" },
+        { "title": "Enable Hardware Acceleration", "description": "Check browser settings" }
+      ],
+      "mobileTips": {
+        "title": "Mobile Device Tips",
+        "items": ["Use touch gestures", "Enable high-performance mode", "Plug into AC power", "Start with Ultra Low preset"]
+      }
+    },
+    "troubleshooting": {
+      "title": "Troubleshooting Common Issues",
+      "lowFps": { "title": "Low FPS on high-end GPU?", "description": "Check GPU resources.", "solution": "Close background apps, update drivers" },
+      "webglNotSupported": { "title": "WebGL not supported?", "description": "Browser may not support WebGL.", "solution": "Update browser or try different one" },
+      "blackScreen": { "title": "Black screen?", "description": "Shader compilation may have failed.", "solution": "Refresh page, clear cache" },
+      "noLag": { "title": "How to reduce lag?", "description": "GPU is overwhelmed.", "solution": "Lower all settings" }
+    },
+    "understandingResults": {
+      "title": "Understanding Your Results",
+      "fps": { "title": "FPS", "description": "Higher is better.", "excellent": "Excellent", "good": "Good", "needsOptimization": "Needs Optimization" },
+      "frameTime": { "title": "Frame Time (ms)", "description": "Lower is better.", "capable60fps": "60+ FPS capable", "range30to60": "30-60 FPS range" },
+      "fpsMinMax": { "title": "FPS Min/Max", "description": "Stability indicator." },
+      "gpuInfo": { "title": "GPU Information", "description": "Detected graphics card model." }
+    },
+    "exportShare": {
+      "title": "Exporting and Sharing Results",
+      "csv": { "title": "Export to CSV", "description": "Download CSV file:", "items": ["FPS data", "Frame time", "GPU info", "Settings"] },
+      "social": { "title": "Share on Social Media", "description": "Share results:", "items": ["Facebook", "X/Twitter", "Copy link"] }
+    },
+    "cta": { "title": "Ready to Test Your GPU?", "description": "Benchmark your graphics card now", "startTest": "Start GPU Test →", "viewFaq": "View FAQ" }
   },
   "devices": {
-    "pageTitle": "Результаты производительности GPU",
-    "pageDescription": "Производительность Volume Shader на 30+ настольных и мобильных GPU. Найдите лучшие настройки для вашего устройства."
+    "pageTitle": "GPU Performance Results",
+    "pageDescription": "Volume Shader BM performance rankings across 30+ GPUs.",
+    "performanceTiers": {
+      "title": "Performance Tiers",
+      "ultra": { "title": "Ultra Performance", "fps": "60+ FPS on Very High", "examples": "RTX 4090, RTX 4080" },
+      "high": { "title": "High Performance", "fps": "45+ FPS on High", "examples": "RTX 4070, RTX 3080" },
+      "medium": { "title": "Medium Performance", "fps": "30+ FPS on Balanced", "examples": "RTX 3060 Ti, GTX 1660 Ti" },
+      "low": { "title": "Entry Performance", "fps": "30+ FPS on Ultra Low", "examples": "Integrated graphics" }
+    },
+    "desktopGPUs": {
+      "title": "Desktop GPU Performance",
+      "table": { "gpuModel": "GPU Model", "recommendedPreset": "Recommended Preset", "avgFps": "Avg FPS", "tier": "Tier", "price": "Price" },
+      "note": "Results may vary based on system configuration."
+    },
+    "mobileGPUs": {
+      "title": "Mobile GPU Performance",
+      "table": { "mobileGpu": "Mobile GPU", "recommendedPreset": "Recommended Preset", "avgFps": "Avg FPS", "tier": "Tier" },
+      "testingNotes": { "title": "Mobile Testing Notes:", "items": ["Optimal cooling tests", "Thermal throttling after 2-3 min", "Battery vs plugged difference", "Use Chrome or Safari"] }
+    },
+    "recommendedSettings": {
+      "title": "Recommended Settings by GPU",
+      "ultraPerformance": { "title": "Ultra Performance GPUs", "examples": "RTX 4090, RTX 4080", "preset": "Preset:", "presetValue": "Very High", "kernelIterations": "Kernel Iterations:", "kernelIterationsValue": "10-15", "stepSize": "Step Size:", "stepSizeValue": "0.0008", "resolutionScale": "Resolution Scale:", "resolutionScaleValue": "1.6x - 2.0x", "expectedFps": "Expected FPS:", "expectedFpsValue": "120-165" },
+      "highPerformance": { "title": "High Performance GPUs", "examples": "RTX 4070, RTX 3080", "presetValue": "High", "kernelIterationsValue": "7-10", "stepSizeValue": "0.001", "resolutionScaleValue": "1.0x - 1.3x", "expectedFpsValue": "85-125" },
+      "mediumPerformance": { "title": "Medium Performance GPUs", "examples": "RTX 3060 Ti, GTX 1660 Ti", "presetValue": "Balanced", "kernelIterationsValue": "5-7", "stepSizeValue": "0.002", "resolutionScaleValue": "0.75x - 0.95x", "expectedFpsValue": "40-75" },
+      "mobile": { "title": "Mobile GPUs", "examples": "Snapdragon, Apple Silicon", "presetValue": "Ultra Low / Low", "kernelIterationsValue": "2-4", "stepSizeValue": "0.004-0.008", "resolutionScaleValue": "0.25x - 0.5x", "expectedFpsValue": "24-52" }
+    },
+    "comparisonGuidelines": {
+      "title": "Fair Comparison Guidelines",
+      "accurate": { "title": "✅ For Accurate Results", "items": ["Same preset across devices", "Close background apps", "60 seconds minimum", "Latest GPU drivers", "Same browser"] },
+      "avoid": { "title": "❌ Avoid These Mistakes", "items": ["Different presets", "Battery power", "Other GPU tasks", "Throttling", "Different browsers"] }
+    },
+    "cta": { "title": "Test Your GPU Now", "description": "Find out how your GPU performs", "startBenchmark": "Start Benchmark →", "howToUse": "How to Use Guide" }
   },
   "leaderboard": {
     "title": "Рейтинг Volume Shader",
@@ -423,6 +534,9 @@
     "deviceTypes": {
       "phone": "📱 Мобильное устройство",
       "pc": "💻 Настольное устройство"
-    }
+    },
+    "devicePhone": "Mobile",
+    "devicePC": "Desktop",
+    "metaDescription": "GPU performance rankings for {preset} quality on {device} devices. Compare benchmark scores and find the best graphics card."
   }
 }
