@@ -9,6 +9,8 @@ import { Toaster } from "@/components/Toaster"
 import { WebVitals } from "@/components/web-vitals"
 import { Header } from "@/components/header"
 import { AnnouncementBanner } from "@/components/announcement-banner"
+import { HeaderAdBanner } from "@/components/ads"
+import { AdScripts, getAdProvider } from "@/components/ads"
 import { locales, type Locale } from '@/i18n';
 import { notFound } from 'next/navigation';
 import { GeistSans } from "geist/font/sans"
@@ -223,9 +225,20 @@ export default async function LocaleLayout({
       <head>
         {/* DNS prefetch for third-party domains - mobile network optimization */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+        {/* Ad provider DNS prefetch - dynamic based on NEXT_PUBLIC_AD_PROVIDER */}
+        {getAdProvider() === 'adsense' && (
+          <>
+            <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+            <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
+          </>
+        )}
+        {getAdProvider() === 'adsterra' && (
+          <>
+            <link rel="dns-prefetch" href="https://unwindjokerago.com" />
+            <link rel="preconnect" href="https://unwindjokerago.com" />
+          </>
+        )}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://pagead2.googlesyndication.com" />
 
         <script
           id="Cookiebot"
@@ -265,6 +278,8 @@ export default async function LocaleLayout({
           <Suspense fallback={null}>
             <Header />
             <AnnouncementBanner />
+            {/* 响应式广告位: 桌面728x90 / 移动320x50 */}
+            <HeaderAdBanner />
           </Suspense>
 
           <Suspense fallback={null}>
@@ -294,11 +309,8 @@ export default async function LocaleLayout({
             `,
           }}
         />
-        <Script
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2180978564190653"
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
+        {/* 广告SDK - 根据 NEXT_PUBLIC_AD_PROVIDER 动态加载 */}
+        <AdScripts />
       </body>
     </html>
   )

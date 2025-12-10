@@ -1,6 +1,7 @@
 "use client"
 import { useTranslations } from 'next-intl'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { FaqAdBanner } from "@/components/ads"
 
 type FaqItem = {
   question: string
@@ -53,6 +54,9 @@ export function FAQSection() {
               </AccordionItem>
             ))}
           </Accordion>
+
+          {/* FAQ 区域广告 300x250 */}
+          <FaqAdBanner className="mt-8" />
         </div>
       </div>
     </section>

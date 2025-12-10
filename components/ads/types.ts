@@ -1,0 +1,65 @@
+// 广告提供商类型
+export type AdProvider = 'adsense' | 'adsterra' | 'none'
+
+// 广告位置类型
+export type AdSlot = 'header-desktop' | 'header-mobile' | 'faq-sidebar'
+
+// 广告尺寸配置
+export interface AdSize {
+  width: number
+  height: number
+}
+
+// 广告配置
+export interface AdConfig {
+  provider: AdProvider
+  slots: Record<AdSlot, AdSlotConfig>
+}
+
+// 单个广告位配置
+export interface AdSlotConfig {
+  adsense?: {
+    slot: string
+    format?: string
+  }
+  adsterra?: {
+    key: string
+  }
+  size: AdSize
+}
+
+// Adsterra 配置
+export const ADSTERRA_CONFIG = {
+  'header-desktop': {
+    key: '239c05be326e9aad97211cad78d43bac',
+    size: { width: 728, height: 90 }
+  },
+  'header-mobile': {
+    key: '2de58ba8105db20cff888499a723bd95',
+    size: { width: 320, height: 50 }
+  },
+  'faq-sidebar': {
+    key: '810b84ab27dab2198ff88dccc6e17037',
+    size: { width: 300, height: 250 }
+  }
+} as const
+
+// AdSense 配置 (保留原有配置，方便切换回来)
+export const ADSENSE_CONFIG = {
+  clientId: 'ca-pub-2180978564190653',
+  slots: {
+    'header-desktop': { slot: 'header-desktop-slot', format: 'horizontal' },
+    'header-mobile': { slot: 'header-mobile-slot', format: 'horizontal' },
+    'faq-sidebar': { slot: 'faq-sidebar-slot', format: 'rectangle' }
+  }
+} as const
+
+// 获取当前广告提供商
+export function getAdProvider(): AdProvider {
+  const provider = process.env.NEXT_PUBLIC_AD_PROVIDER as AdProvider
+  if (provider === 'adsense' || provider === 'adsterra' || provider === 'none') {
+    return provider
+  }
+  // 默认使用 adsterra（因为 adsense 被停了）
+  return 'adsterra'
+}

@@ -145,6 +145,54 @@ Landing page (`app/page.tsx`) composed of sections:
 - Modern browserslist targeting ES2020+ browsers
 - Third-party scripts deferred to improve render performance
 
+## Ad System Configuration
+
+### Provider Switching
+The site supports dynamic ad provider switching via environment variable:
+
+```bash
+# .env or Vercel Environment Variables
+NEXT_PUBLIC_AD_PROVIDER="adsterra"  # Options: 'adsense' | 'adsterra' | 'none'
+```
+
+### Quick Switch Guide
+| Scenario | Action |
+|----------|--------|
+| AdSense suspended → Adsterra | Set `NEXT_PUBLIC_AD_PROVIDER=adsterra` → Deploy |
+| AdSense restored → Switch back | Set `NEXT_PUBLIC_AD_PROVIDER=adsense` → Deploy |
+| Disable all ads | Set `NEXT_PUBLIC_AD_PROVIDER=none` → Deploy |
+
+### Ad Placements
+| Location | Desktop | Mobile | Component |
+|----------|---------|--------|-----------|
+| Header下方 | 728×90 | 320×50 | `<HeaderAdBanner />` |
+| FAQ区域 | 300×250 | 300×250 | `<FaqAdBanner />` |
+
+### File Structure
+```
+components/ads/
+├── types.ts          # Type definitions & config
+├── ad-banner.tsx     # Unified banner component
+├── adsterra-ad.tsx   # Adsterra implementation
+├── adsense-ad.tsx    # AdSense implementation
+├── ad-scripts.tsx    # SDK loader
+└── index.ts          # Exports
+```
+
+### Usage Example
+```tsx
+import { AdBanner, HeaderAdBanner, FaqAdBanner } from '@/components/ads'
+
+// Responsive header ad (auto-switches desktop/mobile)
+<HeaderAdBanner />
+
+// FAQ section ad
+<FaqAdBanner className="mt-8" />
+
+// Direct slot usage
+<AdBanner slot="header-desktop" className="hidden md:flex" />
+```
+
 ## UI Component Library
 
 shadcn/ui configuration in `components.json`:
