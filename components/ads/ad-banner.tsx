@@ -81,3 +81,22 @@ export function FaqAdBanner({ className = "" }: { className?: string }) {
     </div>
   )
 }
+
+/**
+ * 内容中插广告组件
+ * 300x250 中等矩形广告，用于长文档内容中间
+ * 适用于 how-to-use, devices, glossary, privacy 等页面
+ */
+export function ContentAdBanner({ className = "" }: { className?: string }) {
+  const provider = getAdProvider()
+
+  if (provider === 'none') {
+    return null
+  }
+
+  return (
+    <div className={`flex justify-center py-8 my-8 ${className}`}>
+      <AdBanner slot="content-mid" />
+    </div>
+  )
+}

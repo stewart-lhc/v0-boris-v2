@@ -18,7 +18,7 @@ export function HeroSection() {
   ]
 
   return (
-    <Section className="relative overflow-hidden pt-8">
+    <Section size="small" className="relative overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-20" aria-hidden="true" />
 
       <SectionContainer className="relative">

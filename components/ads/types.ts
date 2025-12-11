@@ -2,7 +2,7 @@
 export type AdProvider = 'adsense' | 'adsterra' | 'none'
 
 // 广告位置类型
-export type AdSlot = 'header-desktop' | 'header-mobile' | 'faq-sidebar'
+export type AdSlot = 'header-desktop' | 'header-mobile' | 'faq-sidebar' | 'content-mid'
 
 // 广告尺寸配置
 export interface AdSize {
@@ -41,6 +41,10 @@ export const ADSTERRA_CONFIG = {
   'faq-sidebar': {
     key: '810b84ab27dab2198ff88dccc6e17037',
     size: { width: 300, height: 250 }
+  },
+  'content-mid': {
+    key: '810b84ab27dab2198ff88dccc6e17037', // 复用同一个300x250 key
+    size: { width: 300, height: 250 }
   }
 } as const
 
@@ -50,7 +54,8 @@ export const ADSENSE_CONFIG = {
   slots: {
     'header-desktop': { slot: 'header-desktop-slot', format: 'horizontal' },
     'header-mobile': { slot: 'header-mobile-slot', format: 'horizontal' },
-    'faq-sidebar': { slot: 'faq-sidebar-slot', format: 'rectangle' }
+    'faq-sidebar': { slot: 'faq-sidebar-slot', format: 'rectangle' },
+    'content-mid': { slot: 'content-mid-slot', format: 'rectangle' }
   }
 } as const
 

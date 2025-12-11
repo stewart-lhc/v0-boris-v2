@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Cpu, Smartphone, Trophy, Zap, TrendingUp } from "lucide-react"
 import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
-import { GoogleAd } from "@/components/google-adsense"
+import { ContentAdBanner } from "@/components/ads"
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'devices' })
@@ -281,6 +281,9 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
             </div>
           </section>
 
+          {/* 广告位 1 - Desktop GPUs 后 */}
+          <ContentAdBanner />
+
           {/* Mobile GPUs */}
           <section className="mb-20 bg-muted/30 py-16 -mx-4 px-4">
             <div className="max-w-6xl mx-auto">
@@ -392,6 +395,9 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
               </Card>
             </div>
           </section>
+
+          {/* 广告位 2 - Mobile GPUs 后 */}
+          <ContentAdBanner />
 
           {/* Recommended Settings */}
           <section className="mb-20">

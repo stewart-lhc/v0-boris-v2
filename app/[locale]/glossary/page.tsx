@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { BookOpen, Cpu, Zap, Monitor, Settings, AlertCircle } from "lucide-react"
 import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
+import { ContentAdBanner } from "@/components/ads"
 
 // Hardcoded English content - no i18n for glossary page
 const glossaryContent = {
@@ -282,7 +283,8 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
               const termsData = glossaryContent.terms[category.key]
 
               return (
-                <section key={categoryIndex}>
+                <div key={categoryIndex}>
+                <section>
                   <div className="flex items-center gap-3 mb-8">
                     <div className="p-3 bg-primary/10 rounded-lg text-primary">
                       {categoryIcons[category.key]}
@@ -330,6 +332,13 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
                     })}
                   </div>
                 </section>
+
+                {/* 广告位 1 - Performance Metrics 后 */}
+                {categoryIndex === 1 && <ContentAdBanner />}
+
+                {/* 广告位 2 - Hardware Concepts 后 */}
+                {categoryIndex === 3 && <ContentAdBanner />}
+                </div>
               )
             })}
           </div>

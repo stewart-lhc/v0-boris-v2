@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card"
 import { CheckCircle2, Zap, Settings, Download, AlertCircle } from "lucide-react"
 import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
-import { GoogleAd } from "@/components/google-adsense"
+import { ContentAdBanner } from "@/components/ads"
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'howToUse' })
@@ -211,6 +211,9 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
               </div>
             </div>
           </section>
+
+          {/* 广告位 1 - Understanding Controls 后 */}
+          <ContentAdBanner />
 
           {/* Performance Optimization */}
           <section className="mb-20">
@@ -425,6 +428,9 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
               </div>
             </div>
           </section>
+
+          {/* 广告位 2 - Understanding Results 后 */}
+          <ContentAdBanner />
 
           {/* Export & Share */}
           <section className="mb-20">

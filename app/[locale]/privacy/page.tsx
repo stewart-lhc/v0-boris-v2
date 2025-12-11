@@ -3,7 +3,7 @@ import { locales, type Locale } from '@/i18n'
 import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
-import { GoogleAd } from "@/components/google-adsense"
+import { ContentAdBanner } from "@/components/ads"
 
 type Props = {
   params: { locale: string }
@@ -171,6 +171,9 @@ export default function PrivacyPage() {
                   </p>
                 </section>
 
+                {/* 广告位 1 - Section 6 后 */}
+                <ContentAdBanner />
+
                 <section>
                   <h2 className="text-2xl font-bold mb-4">7. Your Rights</h2>
                   <p className="text-muted-foreground">
@@ -205,6 +208,9 @@ export default function PrivacyPage() {
                     The Site may link to external sites we do not control. This Policy does not cover those sites.
                   </p>
                 </section>
+
+                {/* 广告位 2 - Section 11 后 */}
+                <ContentAdBanner />
 
                 <section>
                   <h2 className="text-2xl font-bold mb-4">12. Children's Privacy</h2>
