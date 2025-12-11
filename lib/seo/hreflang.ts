@@ -19,22 +19,25 @@ function normalizePath(pathname: string): string {
 export function buildCanonicalUrl(locale: Locale, pathname: string): string {
   const segment = normalizePath(pathname)
 
-  // Canonical URL ALWAYS points to English (master/default) version
-  // regardless of current locale
-  return `${BASE_URL}${segment === '' ? '/' : segment}`
+  // Canonical URL points to the CURRENT locale version
+  // Since middleware uses localePrefix: 'always', ALL locales have prefix including 'en'
+  const path = segment === '' ? '' : segment
+  return `${BASE_URL}/${locale}${path}`
 }
 
 export function buildHreflangMap(pathname: string): Record<string, string> {
   const segment = normalizePath(pathname)
   const map: Record<string, string> = {}
+  const path = segment === '' ? '' : segment
 
+  // Since middleware uses localePrefix: 'always', ALL locales have URL prefix
+  // e.g., /en/gpu-test, /zh-CN/gpu-test, /ja/gpu-test
   for (const locale of locales) {
-    map[locale] = locale === defaultLocale
-      ? `${BASE_URL}${segment === '' ? '/' : segment}`
-      : `${BASE_URL}/${locale}${segment}`
+    map[locale] = `${BASE_URL}/${locale}${path}`
   }
 
-  map['x-default'] = `${BASE_URL}${segment === '' ? '/' : segment}`
+  // x-default points to English version (the default/master content)
+  map['x-default'] = `${BASE_URL}/${defaultLocale}${path}`
 
   return map
 }

@@ -14,6 +14,10 @@ export const locales = [
   'pl',    // 波兰文 - 1.46%
   'ru',    // 俄文 - 1.92%
   'hi',    // 印地文 - 印度市场新增
+  'ko',    // 韩文 - 韩国市场
+  'nl',    // 荷兰文 - 荷兰、比利时市场
+  'sv',    // 瑞典文 - 瑞典市场
+  'tr',    // 土耳其文 - 土耳其市场
 ] as const;
 
 export type Locale = typeof locales[number];
