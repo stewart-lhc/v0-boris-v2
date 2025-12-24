@@ -4,64 +4,91 @@ const withNextIntl = createNextIntlPlugin('./i18n.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Webpack optimization for bundle size reduction
+  // Unified Webpack optimization configuration
   webpack: (config, { isServer, dev }) => {
-    // Optimize bundle splitting
-    if (!dev && !isServer) {
+    // Only apply optimizations in production client build
+    if (!isServer && !dev) {
       config.optimization = {
         ...config.optimization,
+        // Tree-shaking improvements
+        usedExports: true,
+        sideEffects: false,
+        providedExports: true,
+        innerGraph: true,
+        // Optimized chunk splitting strategy
         splitChunks: {
           chunks: 'all',
           minSize: 20000,
           maxSize: 244000,
           cacheGroups: {
+            // Framework chunk (React, Next.js) - highest priority
+            framework: {
+              name: 'framework',
+              chunks: 'all',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|next)[\\/]/,
+              priority: 50,
+              enforce: true,
+            },
+            // Three.js chunk (if used)
+            three: {
+              test: /[\\/]node_modules[\\/](three|@react-three)[\\/]/,
+              name: 'three',
+              priority: 40,
+              chunks: 'all',
+            },
+            // UI libraries chunk (Radix UI, Lucide)
+            ui: {
+              test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)[\\/]/,
+              name: 'ui',
+              priority: 30,
+              chunks: 'all',
+              reuseExistingChunk: true,
+            },
+            // Remaining vendor modules
+            vendors: {
+              test: /[\\/]node_modules[\\/]/,
+              name: 'vendors',
+              priority: 10,
+              chunks: 'all',
+              reuseExistingChunk: true,
+            },
+            // Common modules used across pages
+            commons: {
+              name: 'commons',
+              minChunks: 2,
+              priority: 5,
+              reuseExistingChunk: true,
+            },
             default: {
               minChunks: 2,
               priority: -20,
               reuseExistingChunk: true,
             },
-            vendor: {
-              test: /[\\/]node_modules[\\/]/,
-              name: 'vendors',
-              priority: -10,
-              chunks: 'all',
-            },
-            ui: {
-              test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)/,
-              name: 'ui',
-              priority: 20,
-              chunks: 'all',
-            },
-            three: {
-              test: /[\\/]node_modules[\\/](three|@react-three)/,
-              name: 'three',
-              priority: 30,
-              chunks: 'all',
-            },
           },
         },
-      }
+        // Minimize runtime chunk size
+        runtimeChunk: {
+          name: 'runtime',
+        },
+      };
+
+      // Remove polyfills for modern browsers (optional - reduces bundle size)
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        'core-js': false,
+        'regenerator-runtime': false,
+      };
     }
 
-    // Reduce bundle size with aliases
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      '@radix-ui/react-accordion': '@radix-ui/react-accordion/dist/index.js',
-      '@radix-ui/react-dialog': '@radix-ui/react-dialog/dist/index.js',
-      '@radix-ui/react-dropdown-menu': '@radix-ui/react-dropdown-menu/dist/index.js',
-      '@radix-ui/react-select': '@radix-ui/react-select/dist/index.js',
-      '@radix-ui/react-tabs': '@radix-ui/react-tabs/dist/index.js',
-      '@radix-ui/react-toast': '@radix-ui/react-toast/dist/index.js',
-    }
-
-    return config
+    return config;
   },
-  // Temporarily keep TypeScript warnings for development, but allow build
+
+  // TypeScript configuration
   typescript: {
     // ignoreBuildErrors: false, // Enable checking in development
   },
 
-  // Keep ESLint for code quality
+  // ESLint configuration
   eslint: {
     // ignoreDuringBuilds: false, // Enable checking in development
   },
@@ -87,7 +114,7 @@ const nextConfig = {
       '@radix-ui/react-select',
       '@radix-ui/react-tabs',
       '@radix-ui/react-toast',
-      'recharts',
+      'date-fns',
     ],
 
     // Enable webpack bundle analyzer
@@ -101,19 +128,19 @@ const nextConfig = {
     // Enable image optimization with sharp
     unoptimized: false,
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 828, 1200, 1920], // 减少设备尺寸变体
-    imageSizes: [32, 64, 128, 256], // 减少图片尺寸变体
-    minimumCacheTTL: 60 * 60 * 24 * 7, // 7天缓存
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [32, 64, 128, 256],
+    minimumCacheTTL: 60 * 60 * 24 * 7, // 7 days cache
     dangerouslyAllowSVG: false,
-    // 自定义loader以优化Edge Requests
+    // Custom loader for Edge optimization
     loader: 'custom',
     loaderFile: './lib/image-loader.js',
   },
 
-  // Cache headers for static assets - 优化Edge Requests
+  // Cache headers for static assets - Edge optimization
   async headers() {
     return [
-      // 静态资源 - 长期缓存
+      // Static assets - long-term immutable cache (1 year)
       {
         source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico|woff|woff2|ttf|eot)',
         headers: [
@@ -127,7 +154,7 @@ const nextConfig = {
           },
         ],
       },
-      // Next.js静态文件
+      // Next.js static files
       {
         source: '/_next/static/:path*',
         headers: [
@@ -141,7 +168,7 @@ const nextConfig = {
           },
         ],
       },
-      // 图片优化缓存
+      // Optimized images cache (7 days)
       {
         source: '/_next/image/:path*',
         headers: [
@@ -155,7 +182,7 @@ const nextConfig = {
           },
         ],
       },
-      // 数据文件 - 中期缓存
+      // CDN data files - medium cache (7 days)
       {
         source: '/cdn/:path*',
         headers: [
@@ -169,9 +196,9 @@ const nextConfig = {
           },
         ],
       },
-      // HTML页面 - 短期缓存
+      // HTML pages - short cache (1 hour) with stale-while-revalidate
       {
-        source: '/(en|zh-CN|ja|es|it|de|fr|pt|pl|ru|hi)/:path*',
+        source: '/(en|zh-CN|ja|es|it|de|fr|pt|pl|ru|hi|ko|ar|vi)/:path*',
         headers: [
           {
             key: 'Cache-Control',
@@ -179,7 +206,7 @@ const nextConfig = {
           },
         ],
       },
-      // 根页面
+      // Root page
       {
         source: '/',
         headers: [
@@ -189,7 +216,7 @@ const nextConfig = {
           },
         ],
       },
-      // API路由 - 默认不缓存，除非特别指定
+      // API routes - no cache
       {
         source: '/api/:path*',
         headers: [
@@ -201,63 +228,6 @@ const nextConfig = {
       },
     ];
   },
-
-  // Webpack optimizations for mobile
-  webpack: (config, { isServer, dev }) => {
-    // Only apply optimizations in production build
-    if (!isServer && !dev) {
-      config.optimization = {
-        ...config.optimization,
-        usedExports: true,
-        sideEffects: false,
-        // Tree-shaking improvements
-        providedExports: true,
-        innerGraph: true,
-        // Split chunks for better caching and parallel loading
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            // Framework chunk (React, Next.js)
-            framework: {
-              name: 'framework',
-              chunks: 'all',
-              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|next)[\\/]/,
-              priority: 40,
-              enforce: true,
-            },
-            // UI libraries chunk
-            lib: {
-              test: /[\\/]node_modules[\\/](@radix-ui|lucide-react)[\\/]/,
-              name: 'lib',
-              priority: 30,
-              reuseExistingChunk: true,
-            },
-            // Common modules used across pages
-            commons: {
-              name: 'commons',
-              minChunks: 2,
-              priority: 20,
-            },
-          },
-        },
-        // Minimize runtime chunk size
-        runtimeChunk: {
-          name: 'runtime',
-        },
-      };
-
-      // Remove polyfills for modern browsers
-      config.resolve.alias = {
-        ...config.resolve.alias,
-        // Prevent core-js polyfills
-        'core-js': false,
-        'regenerator-runtime': false,
-      };
-    }
-    return config;
-  },
-}
+};
 
 export default withNextIntl(nextConfig);

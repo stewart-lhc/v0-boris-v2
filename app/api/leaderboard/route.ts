@@ -24,8 +24,8 @@ import type {
 // Force dynamic rendering (uses request.url)
 export const dynamic = 'force-dynamic'
 
-// Cache for 5 minutes
-const CACHE_TTL = 5 * 60 * 1000
+// Cache for 10 minutes (排行榜数据不需要实时更新)
+const CACHE_TTL = 10 * 60 * 1000
 let cachedData: { data: LeaderboardResponse; timestamp: number } | null = null
 
 /**
@@ -324,8 +324,9 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json(response, {
       headers: {
-        'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=60',
-        'Vercel-CDN-Cache-Control': 'public, max-age=300',
+        // 10分钟边缘缓存 + 5分钟 stale-while-revalidate
+        'Cache-Control': 'public, max-age=600, s-maxage=600, stale-while-revalidate=300',
+        'Vercel-CDN-Cache-Control': 'public, max-age=600, stale-while-revalidate=300',
       }
     })
 

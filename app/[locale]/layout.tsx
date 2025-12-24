@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { Toaster } from "@/components/Toaster"
 import { WebVitals } from "@/components/web-vitals"
+import { ServiceWorkerRegister } from "@/components/service-worker-register"
 import { Header } from "@/components/header"
 import { AnnouncementBanner } from "@/components/announcement-banner"
 import { HeaderAdBanner } from "@/components/ads"
@@ -223,6 +224,19 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="dark" suppressHydrationWarning>
       <head>
+        {/* Critical resource preloading for LCP optimization */}
+        <link
+          rel="preload"
+          href="/logo-192.avif"
+          as="image"
+          type="image/avif"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+
         {/* DNS prefetch for third-party domains - mobile network optimization */}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         {/* Ad provider DNS prefetch - dynamic based on NEXT_PUBLIC_AD_PROVIDER */}
@@ -240,12 +254,12 @@ export default async function LocaleLayout({
         )}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
 
-        <script
+        {/* Cookiebot - lazy loaded to avoid blocking FCP/LCP */}
+        <Script
           id="Cookiebot"
           src="https://consent.cookiebot.com/uc.js"
           data-cbid="65f7dfd0-abb7-4be2-9363-a9ae86e24ef6"
-          type="text/javascript"
-          async
+          strategy="lazyOnload"
         />
 
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -288,6 +302,7 @@ export default async function LocaleLayout({
           <WebVitals />
           <Toaster />
           <Analytics />
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
 
         {/* Load third-party scripts after user interaction - improves FCP/LCP */}

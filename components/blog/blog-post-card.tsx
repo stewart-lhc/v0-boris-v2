@@ -83,23 +83,3 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
     </article>
   );
 }
-
-// Add CSS for line-clamp if not already available
-if (typeof document !== 'undefined') {
-  const style = document.createElement('style');
-  style.textContent = `
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-  `;
-  document.head.appendChild(style);
-}

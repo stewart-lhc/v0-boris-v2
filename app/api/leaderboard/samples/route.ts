@@ -21,8 +21,8 @@ import type {
 // Force dynamic rendering (uses request.url)
 export const dynamic = 'force-dynamic'
 
-// Cache for 2 minutes (shorter than GPU leaderboard since updates are more frequent)
-const CACHE_TTL = 2 * 60 * 1000
+// Cache for 5 minutes (sample leaderboard 数据更新频率适中)
+const CACHE_TTL = 5 * 60 * 1000
 const cache = new Map<string, { data: SampleLeaderboardResponse; timestamp: number }>()
 
 /**
@@ -247,7 +247,13 @@ export async function GET(request: NextRequest) {
       entries.slice(0, 100).forEach(([key, value]) => cache.set(key, value))
     }
 
-    return NextResponse.json(response)
+    return NextResponse.json(response, {
+      headers: {
+        // 5分钟边缘缓存 + 2分钟 stale-while-revalidate
+        'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=120',
+        'Vercel-CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=120',
+      }
+    })
 
   } catch (error) {
     console.error('Error fetching sample leaderboard:', error)

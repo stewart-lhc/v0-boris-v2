@@ -67,6 +67,9 @@ const PRESETS: PresetConfig[] = [
   { nameKey: "reset", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
 ]
 
+const FRAME_WINDOW = 60
+const STATS_UPDATE_INTERVAL_MS = 250
+
 // Helper function to get English preset name for analytics/export
 const getPresetEnglishName = (nameKey: PresetConfig['nameKey']): string => {
   const nameMap = {
@@ -127,7 +130,9 @@ export default function GPUBenchmarkPage() {
   const ang1Ref = useRef(2.8)
   const ang2Ref = useRef(0.4)
   const frameTimesRef = useRef<number[]>([])
+  const frameIndexRef = useRef(0)
   const lastFrameTimeRef = useRef(performance.now())
+  const lastStatsUpdateRef = useRef(0)
   const mouseDownRef = useRef(false)
   const lastMouseXRef = useRef(0)
   const lastMouseYRef = useRef(0)
@@ -762,6 +767,8 @@ export default function GPUBenchmarkPage() {
 
     frameTimesRef.current = []
     lastFrameTimeRef.current = performance.now()
+    frameIndexRef.current = 0
+    lastStatsUpdateRef.current = 0
 
     // Start rendering after brief delay to ensure UI update is painted
     setTimeout(() => startRenderLoop(), 0)
@@ -775,17 +782,33 @@ export default function GPUBenchmarkPage() {
       const deltaTime = currentTime - lastFrameTimeRef.current
       lastFrameTimeRef.current = currentTime
 
-      frameTimesRef.current.push(deltaTime)
-      if (frameTimesRef.current.length > 60) {
-        frameTimesRef.current.shift()
+      if (frameTimesRef.current.length < FRAME_WINDOW) {
+        frameTimesRef.current.push(deltaTime)
+      } else {
+        frameTimesRef.current[frameIndexRef.current] = deltaTime
+        frameIndexRef.current = (frameIndexRef.current + 1) % FRAME_WINDOW
       }
 
-      if (frameTimesRef.current.length > 10) {
-        const avgFrameTime = frameTimesRef.current.reduce((a, b) => a + b, 0) / frameTimesRef.current.length
-        const currentFps = 1000 / avgFrameTime
-        const minFps = 1000 / Math.max(...frameTimesRef.current)
-        const maxFps = 1000 / Math.min(...frameTimesRef.current)
+      if (
+        frameTimesRef.current.length > 10 &&
+        currentTime - lastStatsUpdateRef.current >= STATS_UPDATE_INTERVAL_MS
+      ) {
+        let sum = 0
+        let min = Number.POSITIVE_INFINITY
+        let max = 0
 
+        for (const value of frameTimesRef.current) {
+          sum += value
+          if (value < min) min = value
+          if (value > max) max = value
+        }
+
+        const avgFrameTime = sum / frameTimesRef.current.length
+        const currentFps = 1000 / avgFrameTime
+        const minFps = 1000 / max
+        const maxFps = 1000 / min
+
+        lastStatsUpdateRef.current = currentTime
         setFps(parseFloat(currentFps.toFixed(1)))
         setFrameTime(parseFloat(avgFrameTime.toFixed(2)))
         setFpsMin(parseFloat(minFps.toFixed(1)))
