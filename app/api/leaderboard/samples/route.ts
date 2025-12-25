@@ -75,8 +75,11 @@ export async function GET(request: NextRequest) {
       sortOrder: (searchParams.get('sortOrder') as 'asc' | 'desc') || 'desc'
     }
 
-    // Check cache
-    const cacheKey = JSON.stringify(query)
+    // Fair competition filter: default to showing only relevant samples
+    const showAll = searchParams.get('showAll') === 'true'
+
+    // Check cache (include showAll in cache key)
+    const cacheKey = JSON.stringify({ ...query, showAll })
     const cached = cache.get(cacheKey)
     if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
       return NextResponse.json({
@@ -92,6 +95,9 @@ export async function GET(request: NextRequest) {
     const where: any = {
       // Preset filter only
       presetName: displayPresetName,
+
+      // Fair competition filter: only show relevant samples unless showAll=true
+      ...(showAll ? {} : { isRelevantForPreset: true }),
 
       // Optional API filter
       ...(query.api && query.api.length > 0 && { api: { in: query.api } })
@@ -119,7 +125,10 @@ export async function GET(request: NextRequest) {
         screenWidth: true,
         screenHeight: true,
         pixelRatio: true,
-        createdAt: true
+        createdAt: true,
+        // Fair competition fields
+        detectedTier: true,
+        isRelevantForPreset: true
       },
       orderBy: { createdAt: 'desc' } // Get recent samples first, we'll sort by GPU average later
     })
@@ -179,7 +188,10 @@ export async function GET(request: NextRequest) {
         preset: sample.presetName || displayPresetName,
         deviceType: query.deviceType,
         createdAt: sample.createdAt,
-        sampleCount: 1 // Individual sample, not aggregated
+        sampleCount: 1, // Individual sample, not aggregated
+        // Fair competition info
+        detectedTier: sample.detectedTier || undefined,
+        isRelevantForPreset: sample.isRelevantForPreset ?? true
       }
     })
 
@@ -227,7 +239,8 @@ export async function GET(request: NextRequest) {
           preset: displayPresetName,
           deviceType: query.deviceType,
           vendors: vendors as GpuVendor[],
-          apis
+          apis,
+          showAll // Include fair competition filter status
         }
       },
       timestamp: new Date().toISOString()

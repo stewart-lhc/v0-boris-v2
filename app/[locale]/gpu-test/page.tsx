@@ -32,6 +32,8 @@ import {
   trackExportAction,
   trackEnvSubmit
 } from "@/lib/utils/analytics"
+import { getGpuTier } from "@/lib/utils/gpu-utils"
+import { isPresetRelevantForTier, getRecommendedTierDescriptionZh, type GpuTier } from "@/lib/config/preset-tier-mapping"
 
 // New imports for WebGPU/WebGL2 system
 import { useGraphicsApi } from "@/hooks"
@@ -105,6 +107,14 @@ export default function GPUBenchmarkPage() {
   const [bisectIterations, setBisectIterations] = useState(8)
   const [zoom, setZoom] = useState(1.6)
   const [selectedPreset, setSelectedPreset] = useState(0)
+
+  // Fair competition warning state
+  const [tierWarning, setTierWarning] = useState<{
+    show: boolean
+    gpuTier: string
+    presetName: string
+    recommendedPresets: string
+  } | null>(null)
 
   // New state for data collection - now using the new env from useGraphicsApi
   const [benchmarkStartTime, setBenchmarkStartTime] = useState<number>(0)
@@ -525,6 +535,23 @@ export default function GPUBenchmarkPage() {
 
     // Track preset selection
     trackPresetSelection(getPresetEnglishName(preset.nameKey), index)
+
+    // Check GPU tier vs preset compatibility for fair competition warning
+    const gpuName = env?.adapterName || ''
+    const gpuTier = getGpuTier(gpuName) as GpuTier
+    const presetName = getPresetEnglishName(preset.nameKey).toLowerCase().replace(/\s/g, '')
+    const isRelevant = isPresetRelevantForTier(presetName, gpuTier)
+
+    if (!isRelevant && gpuTier !== 'Unknown') {
+      setTierWarning({
+        show: true,
+        gpuTier,
+        presetName: getPresetEnglishName(preset.nameKey),
+        recommendedPresets: getRecommendedTierDescriptionZh(presetName)
+      })
+    } else {
+      setTierWarning(null)
+    }
 
     setKernelIterations(preset.kernelIterations)
     setStepSize(preset.stepSize)
@@ -1180,6 +1207,25 @@ export default function GPUBenchmarkPage() {
                         )
                       })}
                     </div>
+                    {/* Fair Competition Warning */}
+                    {tierWarning?.show && (
+                      <div className="mt-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs">
+                        <div className="flex items-start gap-2">
+                          <span className="text-amber-400 text-sm">⚠️</span>
+                          <div>
+                            <p className="font-medium">
+                              您的GPU（<span className="font-mono">{tierWarning.gpuTier}</span>级别）不在{tierWarning.presetName}的公平竞争范围内
+                            </p>
+                            <p className="mt-1 text-amber-300/80">
+                              该预设推荐：{tierWarning.recommendedPresets}
+                            </p>
+                            <p className="mt-1 text-amber-300/60">
+                              您的成绩仍会被记录，但不会出现在公平竞争排行榜中。
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>

@@ -312,6 +312,10 @@ export interface SampleLeaderboardEntry {
   preset: string               // Preset name
   deviceType: DeviceType       // phone | pc
 
+  // Fair Competition (公平竞争)
+  detectedTier?: string        // GPU tier: Entry | Mid-Range | High-End | Enthusiast | Unknown
+  isRelevantForPreset?: boolean // Whether GPU tier matches preset difficulty
+
   // Timestamp
   createdAt: Date
 }
@@ -352,6 +356,7 @@ export interface SampleLeaderboardResponse {
       deviceType: DeviceType
       vendors: GpuVendor[]
       apis: string[]
+      showAll?: boolean          // Whether showing all samples or only fair competition
     }
   }
   timestamp: string

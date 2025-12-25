@@ -41,6 +41,7 @@ export default function SampleLeaderboardPage() {
   const [error, setError] = useState<string | null>(null)
   const [currentPage, setCurrentPage] = useState(1)
   const [isSeoExpanded, setIsSeoExpanded] = useState(false)
+  const [showAll, setShowAll] = useState(false) // Fair competition filter
   const pageSize = 10
 
   // Fetch leaderboard data
@@ -54,6 +55,9 @@ export default function SampleLeaderboardPage() {
       params.append('deviceType', deviceType)
       params.append('page', currentPage.toString())
       params.append('limit', pageSize.toString())
+      if (showAll) {
+        params.append('showAll', 'true')
+      }
 
       const response = await fetch(`/api/leaderboard/samples?${params.toString()}`)
       const result: SampleLeaderboardResponse = await response.json()
@@ -69,7 +73,7 @@ export default function SampleLeaderboardPage() {
     } finally {
       setLoading(false)
     }
-  }, [preset, deviceType, currentPage, pageSize])
+  }, [preset, deviceType, currentPage, pageSize, showAll])
 
   // Fetch on mount and when dependencies change
   useEffect(() => {
@@ -228,6 +232,35 @@ export default function SampleLeaderboardPage() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Fair Competition Toggle */}
+        <div className="flex justify-center mb-4">
+          <div className="flex items-center gap-3 bg-muted/30 rounded-lg px-4 py-2 border">
+            <span className="text-sm text-muted-foreground">
+              {showAll ? '📊 显示全部' : '⚖️ 公平竞争'}
+            </span>
+            <button
+              onClick={() => {
+                setShowAll(!showAll)
+                setCurrentPage(1)
+              }}
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                showAll ? 'bg-primary' : 'bg-muted'
+              }`}
+            >
+              <span
+                className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-lg transition-transform ${
+                  showAll ? 'translate-x-6' : 'translate-x-1'
+                }`}
+              />
+            </button>
+            <span className="text-xs text-muted-foreground max-w-[200px]">
+              {showAll
+                ? '包含所有GPU（含不匹配tier）'
+                : '仅显示与预设难度匹配的GPU'}
+            </span>
           </div>
         </div>
 

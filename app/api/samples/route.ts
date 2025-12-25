@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import prisma from '@/lib/db/prisma'
 import crypto from 'crypto'
-import { normalizeGpuName } from '@/lib/utils/gpu-utils'
+import { normalizeGpuName, getGpuTier } from '@/lib/utils/gpu-utils'
 import { normalizeGpuNameWithFallback } from '@/lib/utils/enhanced-gpu-utils'
+import { isPresetRelevantForTier, type GpuTier } from '@/lib/config/preset-tier-mapping'
 
 // Validation schema for benchmark sample data (MVP1 PRD-compliant)
 const BenchmarkSampleSchema = z.object({
@@ -103,6 +104,11 @@ async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash:
     webglRenderer: data.system.webgl?.renderer
   })
 
+  // Calculate GPU tier and preset relevance for fair leaderboard filtering
+  const gpuNameForTier = cleanedAdapterName || cleanedGpu
+  const detectedTier = getGpuTier(gpuNameForTier) as GpuTier
+  const isRelevantForPreset = isPresetRelevantForTier(data.config.presetName, detectedTier)
+
   const sample = await prisma.sample.create({
     data: {
       // Graphics environment (PRD-aligned)
@@ -156,7 +162,11 @@ async function insertSample(data: z.infer<typeof BenchmarkSampleSchema>, ipHash:
 
       // Privacy & analytics
       ipHash,
-      sessionId: data.sessionId
+      sessionId: data.sessionId,
+
+      // GPU tier & fair competition
+      detectedTier,
+      isRelevantForPreset
     }
   })
 

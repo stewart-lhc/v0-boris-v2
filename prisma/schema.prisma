@@ -113,6 +113,14 @@ model Sample {
   /// Session identifier for grouping related samples
   sessionId         String?  @db.Text
 
+  // === GPU Tier & Fair Competition (排行榜公平竞争) ===
+
+  /// Detected GPU tier: 'Entry' | 'Mid-Range' | 'High-End' | 'Enthusiast' | 'Unknown'
+  detectedTier          String?  @db.Text
+
+  /// Whether GPU tier matches the preset difficulty (for fair leaderboard filtering)
+  isRelevantForPreset   Boolean  @default(true)
+
   // === Indexes for performance ===
 
   @@index([api])
@@ -128,6 +136,11 @@ model Sample {
   @@index([adapterName, os], name: "adapter_os")
   @@index([wgpuAdapterVendor], name: "wgpu_vendor")
   @@index([glUnmaskedRenderer], name: "gl_renderer")
+
+  // === NEW: Fair competition indexes ===
+  @@index([detectedTier], name: "detected_tier")
+  @@index([isRelevantForPreset], name: "is_relevant")
+  @@index([presetName, isRelevantForPreset], name: "preset_relevant")
 
   @@map("samples")
 }
