@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { Filter, Check } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 import { getValidPresets, getValidDeviceTypes, denormalizePresetName, type DeviceType } from '@/lib/utils/device-detection'
 import { cn } from '@/lib/utils'
 

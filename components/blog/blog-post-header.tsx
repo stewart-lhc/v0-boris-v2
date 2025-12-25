@@ -1,5 +1,5 @@
 import { Calendar, Clock, Tag, ArrowLeft } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/navigation"
 import { notFound } from "next/navigation"
 
 interface BlogPost {

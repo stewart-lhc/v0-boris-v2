@@ -4,6 +4,7 @@ import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { ContentAdBanner } from "@/components/ads"
+import { EmailStrong } from "@/components/obfuscated-email"
 
 type Props = {
   params: { locale: string }
@@ -76,7 +77,7 @@ export default function PrivacyPage() {
                     Welcome to volumeshader.dev ("we", "us", "our", or the "Site"). We respect your privacy and are committed to protecting it. This Policy explains what information we collect, how we use it, and the choices you have.
                   </p>
                   <p className="text-muted-foreground">
-                    If you have questions, contact us at <strong>support@volumeshader.dev</strong>.
+                    If you have questions, contact us at <EmailStrong user="support" domain="volumeshader.dev" />.
                   </p>
                 </div>
 
@@ -161,7 +162,7 @@ export default function PrivacyPage() {
                     <li>Opt-out of "sale"/"sharing" or targeted advertising.</li>
                   </ul>
                   <p className="text-muted-foreground mb-4">
-                    <strong>To exercise rights or opt-out:</strong> Use the "Do Not Sell or Share My Personal Information" link (footer), the CMP preferences, or email <strong>privacy@volumeshader.dev</strong>.
+                    <strong>To exercise rights or opt-out:</strong> Use the "Do Not Sell or Share My Personal Information" link (footer), the CMP preferences, or email <EmailStrong user="privacy" domain="volumeshader.dev" />.
                   </p>
                   <p className="text-muted-foreground mb-4">
                     Authorized agents may submit requests with proof of authorization.
@@ -177,7 +178,7 @@ export default function PrivacyPage() {
                 <section>
                   <h2 className="text-2xl font-bold mb-4">7. Your Rights</h2>
                   <p className="text-muted-foreground">
-                    Depending on your location, you may have rights to access, correct, delete, restrict, object to processing, withdraw consent, or request portability. To exercise these rights, contact <strong>privacy@volumeshader.dev</strong>. We may need to verify your identity.
+                    Depending on your location, you may have rights to access, correct, delete, restrict, object to processing, withdraw consent, or request portability. To exercise these rights, contact <EmailStrong user="privacy" domain="volumeshader.dev" />. We may need to verify your identity.
                   </p>
                 </section>
 
@@ -226,11 +227,11 @@ export default function PrivacyPage() {
                   </p>
                 </section>
 
-                <section>
+                <section id="contact-us">
                   <h2 className="text-2xl font-bold mb-4">14. Contact Us</h2>
                   <div className="space-y-2 text-muted-foreground">
                     <p><strong>Website:</strong> volumeshader.dev</p>
-                    <p><strong>Email:</strong> privacy@volumeshader.dev</p>
+                    <p><strong>Email:</strong> <EmailStrong user="privacy" domain="volumeshader.dev" /></p>
                   </div>
                 </section>
               </div>

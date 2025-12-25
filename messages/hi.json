@@ -215,8 +215,6 @@
       "high": "उच्च",
       "veryHigh": "बहुत उच्च",
       "reset": "रीसेट",
-      "ultralow": "अल्ट्रा लो",
-      "veryhigh": "बहुत उच्च",
       "extreme": "चरम",
       "insane": "पागल"
     },
@@ -236,7 +234,11 @@
       "resolutionScale": "रिज़ॉल्यूशन स्केल: {value}x",
       "resolutionScaleDescription": "उच्च = अधिक स्पष्ट पर भारी",
       "zoom": "ज़ूम: {value}x",
-      "dragToRotate": "घुमाने के लिए खींचें • ज़ूम करने के लिए स्क्रॉल करें"
+      "dragToRotate": "घुमाने के लिए खींचें • ज़ूम करने के लिए स्क्रॉल करें",
+      "maxRaySteps": "अधिकतम रे स्टेप्स: {value}",
+      "maxRayStepsDescription": "प्रति पिक्सेल अधिकतम ट्रेस्ड किरणें (उच्च = गहरा वॉल्यूम)",
+      "bisectIterations": "द्विभाजन पुनरावृत्तियाँ: {value}",
+      "bisectIterationsDescription": "सतह शोधन पुनरावृत्तियाँ (उच्च = अधिक सटीक)"
     },
     "environmentPerformance": {
       "title": "वातावरण और प्रदर्शन",
@@ -333,7 +335,8 @@
           "कोई भी व्यक्तिगत रूप से पहचानकारक जानकारी"
         ]
       },
-      "note": "सभी डेटा जमा करना स्वैच्छिक है और अज्ञात है। आपके निर्यात किए गए CSV/JSON फ़ाइलें आपके डिवाइस पर पूरी तरह से निजी रहती हैं।"
+      "note": "सभी डेटा जमा करना स्वैच्छिक है और अज्ञात है। आपके निर्यात किए गए CSV/JSON फ़ाइलें आपके डिवाइस पर पूरी तरह से निजी रहती हैं।",
+      "sustainedBenchmark": "विस्तृत थर्मल विश्लेषण और पेशेवर मेट्रिक्स के लिए, volumeshader-bm.com पर हमारा निरंतर बेंचमार्क आज़माएं"
     },
     "importantNotes": {
       "title": "महत्वपूर्ण नोट्स",
@@ -860,6 +863,13 @@
     "relatedTerms": "संबंधित शर्तें",
     "startBenchmark": "बेंचमार्क शुरू करें",
     "learnMore": "और जानें",
+    "keywords": {
+      "volumeShaderTerms": "वॉल्यूम शेडर शब्द",
+      "gpuBenchmarkingGlossary": "GPU बेंचमार्किंग शब्दावली",
+      "webglTerminology": "WebGL शब्दावली",
+      "renderingDictionary": "3D रेंडरिंग शब्दकोश",
+      "graphicsConcepts": "कंप्यूटर ग्राफिक्स अवधारणाएं"
+    },
     "categories": {
       "coreconcepts": {
         "title": "मूलभूत अवधारण",

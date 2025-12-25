@@ -207,6 +207,13 @@
     "relatedTerms": "相关术语",
     "startBenchmark": "开始基准测试",
     "learnMore": "了解更多",
+    "keywords": {
+      "volumeShaderTerms": "体积着色器术语",
+      "gpuBenchmarkingGlossary": "GPU基准测试词汇表",
+      "webglTerminology": "WebGL术语",
+      "renderingDictionary": "3D渲染词典",
+      "graphicsConcepts": "计算机图形学概念"
+    },
     "categories": {
       "coreconcepts": {
         "title": "核心概念",
@@ -234,105 +241,181 @@
         "volumeShaderBM": {
           "term": "Volume Shader BM",
           "definition": "使用WebGL体积光线行进算法通过实时3D分形渲染来测量GPU性能的基准测试工具。",
-          "related": ["光线行进", "WebGL", "基准测试"]
+          "related": [
+            "光线行进",
+            "WebGL",
+            "基准测试"
+          ]
         },
         "volumeRayMarching": {
           "term": "体积光线行进",
           "definition": "在数学空间中追踪光线来渲染体积对象的3D渲染技术，常用于医学成像和分形生成。",
-          "related": ["3D渲染", "分形", "GPU计算"]
+          "related": [
+            "3D渲染",
+            "分形",
+            "GPU计算"
+          ]
         },
         "mandelbulbFractal": {
           "term": "Mandelbulb分形",
           "definition": "通过迭代计算创建的复杂3D数学对象，是GPU并行处理能力的理想测试案例。",
-          "related": ["分形", "数学渲染", "GPU压力测试"]
+          "related": [
+            "分形",
+            "数学渲染",
+            "GPU压力测试"
+          ]
         }
       },
       "performancemetrics": {
         "fps": {
           "term": "FPS (每秒帧数)",
           "definition": "GPU每秒可以渲染的帧数测量。更高的FPS表示更好的性能，60+ FPS被认为是实时渲染的流畅标准。",
-          "related": ["帧时间", "GPU利用率", "性能"]
+          "related": [
+            "帧时间",
+            "GPU利用率",
+            "性能"
+          ]
         },
         "frameTime": {
           "term": "帧时间",
           "definition": "渲染单帧所需的时间，以毫秒为单位。更低的帧时间（低于16.6ms）是实现60 FPS流畅性能所必需的。",
-          "related": ["FPS", "渲染管线", "性能瓶颈"]
+          "related": [
+            "FPS",
+            "渲染管线",
+            "性能瓶颈"
+          ]
         },
         "gpuUtilization": {
           "term": "GPU利用率",
           "definition": "基准测试期间GPU处理能力使用的百分比。高利用率表明测试有效地对显卡进行压力测试。",
-          "related": ["性能监控", "硬件效率", "基准测试准确性"]
+          "related": [
+            "性能监控",
+            "硬件效率",
+            "基准测试准确性"
+          ]
         },
         "stabilityScore": {
           "term": "稳定性评分",
           "definition": "表示多次测试运行中性能一致性的指标。更高的稳定性意味着更可靠和可预测的GPU性能。",
-          "related": ["性能一致性", "基准测试可靠性", "热降频"]
+          "related": [
+            "性能一致性",
+            "基准测试可靠性",
+            "热降频"
+          ]
         }
       },
       "technicalterms": {
         "webgl": {
           "term": "WebGL (Web图形库)",
           "definition": "用于在浏览器中渲染3D图形的JavaScript API，无需插件。Volume Shader BM使用WebGL 2.0进行高级GPU测试。",
-          "related": ["WebGPU", "浏览器图形", "硬件加速"]
+          "related": [
+            "WebGPU",
+            "浏览器图形",
+            "硬件加速"
+          ]
         },
         "fragmentShader": {
           "term": "片段着色器",
           "definition": "计算3D场景中单个像素颜色的GPU程序。Volume Shader BM通过复杂计算对片段着色器进行压力测试。",
-          "related": ["顶点着色器", "GPU管线", "并行计算"]
+          "related": [
+            "顶点着色器",
+            "GPU管线",
+            "并行计算"
+          ]
         },
         "kernelIterations": {
           "term": "内核迭代",
           "definition": "每个像素执行的计算循环次数。更高的迭代创建更详细的分形，但需要更多GPU处理能力。",
-          "related": ["渲染质量", "性能设置", "GPU负载"]
+          "related": [
+            "渲染质量",
+            "性能设置",
+            "GPU负载"
+          ]
         },
         "stepSize": {
           "term": "步长",
           "definition": "光线行进计算中使用的距离增量。更小的步长创建更精确的渲染，但会显著影响性能。",
-          "related": ["光线行进", "渲染精度", "性能权衡"]
+          "related": [
+            "光线行进",
+            "渲染精度",
+            "性能权衡"
+          ]
         },
         "resolutionScale": {
           "term": "分辨率缩放",
           "definition": "相对于屏幕尺寸的渲染分辨率倍增器。较低的缩放提高性能但降低视觉质量。",
-          "related": ["渲染分辨率", "性能优化", "视觉质量"]
+          "related": [
+            "渲染分辨率",
+            "性能优化",
+            "视觉质量"
+          ]
         }
       },
       "hardwareconcepts": {
         "gpu": {
           "term": "GPU (图形处理单元)",
           "definition": "专为并行图形计算设计的处理器。现代GPU擅长3D渲染所需的同步计算。",
-          "related": ["并行计算", "显卡", "硬件加速"]
+          "related": [
+            "并行计算",
+            "显卡",
+            "硬件加速"
+          ]
         },
         "vram": {
           "term": "VRAM (视频内存)",
           "definition": "专用于图形操作的内存。足够的VRAM是高分辨率体积渲染和复杂分形所必需的。",
-          "related": ["内存带宽", "纹理内存", "GPU架构"]
+          "related": [
+            "内存带宽",
+            "纹理内存",
+            "GPU架构"
+          ]
         },
         "shaderCores": {
           "term": "着色器核心",
           "definition": "GPU内执行着色器程序的处理单元。更多核心通常意味着更好的并行处理性能。",
-          "related": ["GPU架构", "并行处理", "计算单元"]
+          "related": [
+            "GPU架构",
+            "并行处理",
+            "计算单元"
+          ]
         },
         "thermalThrottling": {
           "term": "热降频",
           "definition": "当温度过高时自动降低GPU性能，保护硬件但可能影响基准测试结果。",
-          "related": ["温度管理", "性能下降", "散热系统"]
+          "related": [
+            "温度管理",
+            "性能下降",
+            "散热系统"
+          ]
         }
       },
       "devicetypes": {
         "desktopGpu": {
           "term": "桌面GPU",
           "definition": "为台式计算机设计的显卡，通常比移动设备提供更高性能和更好的散热。",
-          "related": ["工作站GPU", "游戏图形", "专业渲染"]
+          "related": [
+            "工作站GPU",
+            "游戏图形",
+            "专业渲染"
+          ]
         },
         "mobileGpu": {
           "term": "移动GPU",
           "definition": "为笔记本电脑和移动设备设计的图形处理器，优化功耗效率而非最大性能。",
-          "related": ["集成显卡", "功耗效率", "移动计算"]
+          "related": [
+            "集成显卡",
+            "功耗效率",
+            "移动计算"
+          ]
         },
         "integratedGraphics": {
           "term": "集成显卡",
           "definition": "内置在主处理器(CPU)中的GPU。通常性能较低但功耗效率高，常见于预算系统。",
-          "related": ["APU", "系统芯片", "入门级显卡"]
+          "related": [
+            "APU",
+            "系统芯片",
+            "入门级显卡"
+          ]
         }
       }
     },
@@ -930,7 +1013,26 @@
       "searchFilter": "搜索筛选",
       "last7Days": "最近7天",
       "last30Days": "最近30天",
-      "last90Days": "最近90天"
+      "last90Days": "最近90天",
+      "title": "筛选",
+      "active": "活跃",
+      "reset": "重置筛选",
+      "vendor": "厂商",
+      "api": "图形API",
+      "backend": "后端",
+      "os": "操作系统",
+      "tier": "性能等级",
+      "dateRange": "日期范围",
+      "minSamples": "最小样本数",
+      "allTime": "全部时间",
+      "performanceLevel": "性能级别",
+      "gpuSeries": "GPU系列",
+      "architecture": "架构",
+      "marketSegment": "市场细分",
+      "minFps": "最低FPS",
+      "advancedFilters": "高级筛选",
+      "show": "显示",
+      "hide": "隐藏"
     },
     "stats": {
       "totalGpus": "GPU总数",

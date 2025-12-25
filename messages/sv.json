@@ -203,6 +203,13 @@
     "relatedTerms": "Relaterade Termer",
     "startBenchmark": "Starta benchmark",
     "learnMore": "Lär dig mer",
+    "keywords": {
+      "volumeShaderTerms": "volume shader termer",
+      "gpuBenchmarkingGlossary": "GPU benchmarking ordlista",
+      "webglTerminology": "WebGL terminologi",
+      "renderingDictionary": "3D-rendering ordbok",
+      "graphicsConcepts": "datorgrafik koncept"
+    },
     "categories": {
       "coreconcepts": {
         "title": "Grundkoncept",
@@ -396,7 +403,9 @@
       "balanced": "Balanserad",
       "high": "Hög",
       "veryHigh": "Mycket Hög",
-      "reset": "Återställ"
+      "reset": "Återställ",
+      "extreme": "Extrem",
+      "insane": "Sinnesjukt"
     },
     "controls": {
       "startBenchmark": "Starta benchmark",
@@ -414,7 +423,11 @@
       "resolutionScale": "Upplösningsskala: {value}x",
       "resolutionScaleDescription": "Högre = skarpare, men tyngre",
       "zoom": "Zoom: {value}x",
-      "dragToRotate": "Dra för att rotera • Scrolla för att zooma"
+      "dragToRotate": "Dra för att rotera • Scrolla för att zooma",
+      "maxRaySteps": "Max strålsteg: {value}",
+      "maxRayStepsDescription": "Max strålar per pixel (högre = djupare volym)",
+      "bisectIterations": "Bisektionsiterationer: {value}",
+      "bisectIterationsDescription": "Ytförfining (högre = mer exakt)"
     },
     "environmentPerformance": {
       "title": "Miljö och Prestanda",
@@ -433,7 +446,6 @@
       "shareOnFacebook": "Dela på Facebook",
       "shareOnX": "Dela på X",
       "copyLinkForInstagram": "Kopiera länk för Instagram",
-      "copyLinkForTiktok": "Kopiera länk för TikTok",
       "exportToCSV": "Exportera benchmark-data som CSV",
       "csv": "CSV",
       "exportToJSON": "Exportera benchmark-data som JSON",
@@ -443,7 +455,8 @@
       "facebook": "Facebook",
       "instagram": "Instagram",
       "tiktok": "TikTok",
-      "submitting": "Skickar..."
+      "submitting": "Skickar...",
+      "copyLinkForTikTok": "Kopiera länk för TikTok"
     },
     "howToUseSection": {
       "title": "Hur man använder benchmarken",
@@ -511,7 +524,8 @@
           "Eventuell personlig information"
         ]
       },
-      "note": "Alla dataöverföringar är frivilliga och anonyma. Dina exporterade CSV/JSON-filer förblir helt på din enhet."
+      "note": "Alla dataöverföringar är frivilliga och anonyma. Dina exporterade CSV/JSON-filer förblir helt på din enhet.",
+      "sustainedBenchmark": "För detaljerad termisk analys och professionella mätvärden, prova vårt uthållighetstest på volumeshader-bm.com"
     },
     "importantNotes": {
       "title": "Viktiga Noteringar",
@@ -919,7 +933,26 @@
       "searchFilter": "Sökfilter",
       "last7Days": "Senaste 7 dagarna",
       "last30Days": "Senaste 30 dagarna",
-      "last90Days": "Senaste 90 dagarna"
+      "last90Days": "Senaste 90 dagarna",
+      "title": "Filter",
+      "active": "aktiv",
+      "reset": "Återställ filter",
+      "vendor": "Tillverkare",
+      "api": "Grafik-API",
+      "backend": "Backend",
+      "os": "Operativsystem",
+      "tier": "Prestandanivå",
+      "dateRange": "Datumintervall",
+      "minSamples": "Min. sampel",
+      "allTime": "Hela tiden",
+      "performanceLevel": "Prestandanivå",
+      "gpuSeries": "GPU-serie",
+      "architecture": "Arkitektur",
+      "marketSegment": "Marknadssegment",
+      "minFps": "Min FPS",
+      "advancedFilters": "Avancerade filter",
+      "show": "Visa",
+      "hide": "Dölj"
     },
     "stats": {
       "totalGpus": "Totalt GPU:er",

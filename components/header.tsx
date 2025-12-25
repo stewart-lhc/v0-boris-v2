@@ -24,20 +24,20 @@ export function Header() {
 
         {/* Center - Navigation (absolute positioned for perfect centering) */}
         <nav className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center space-x-6">
-          <a
+          <Link
             href="/#features"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title={t('features')}
           >
             {t('features')}
-          </a>
-          <a
+          </Link>
+          <Link
             href="/#how-it-works"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title={t('howItWorks')}
           >
             {t('howItWorks')}
-          </a>
+          </Link>
           <Link
             href="/how-to-use"
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
@@ -69,9 +69,9 @@ export function Header() {
               NEW
             </span>
           </Link>
-          <a href="/#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
+          <Link href="/#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
             {t('faq')}
-          </a>
+          </Link>
         </nav>
 
         {/* Right - Language and CTA button */}
@@ -101,22 +101,22 @@ export function Header() {
         <div className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur">
           <nav className="container mx-auto px-4 py-4 flex flex-col space-y-3">
             {/* Regular navigation items */}
-            <a
+            <Link
               href="/#features"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
               onClick={() => setMobileMenuOpen(false)}
               title={t('features')}
             >
               {t('features')}
-            </a>
-            <a
+            </Link>
+            <Link
               href="/#how-it-works"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
               onClick={() => setMobileMenuOpen(false)}
               title={t('howItWorks')}
             >
               {t('howItWorks')}
-            </a>
+            </Link>
             <Link
               href="/how-to-use"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
@@ -160,14 +160,14 @@ export function Header() {
               </span>
             </div>
 
-            <a
+            <Link
               href="/#faq"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
               onClick={() => setMobileMenuOpen(false)}
               title={t('faq')}
             >
               {t('faq')}
-            </a>
+            </Link>
 
             {/* CTA Button */}
             <div className="pt-3 border-t border-border/40">

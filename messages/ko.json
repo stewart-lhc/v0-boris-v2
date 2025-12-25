@@ -203,6 +203,13 @@
     "relatedTerms": "관련 용어",
     "startBenchmark": "벤치마크 시작",
     "learnMore": "더 자세히 알아보기",
+    "keywords": {
+      "volumeShaderTerms": "볼륨 셰이더 용어",
+      "gpuBenchmarkingGlossary": "GPU 벤치마킹 용어집",
+      "webglTerminology": "WebGL 용어",
+      "renderingDictionary": "3D 렌더링 사전",
+      "graphicsConcepts": "컴퓨터 그래픽 개념"
+    },
     "categories": {
       "coreconcepts": {
         "title": "핵심 개념",
@@ -396,7 +403,9 @@
       "balanced": "균형",
       "high": "고품질",
       "veryHigh": "최고품질",
-      "reset": "재설정"
+      "reset": "재설정",
+      "extreme": "익스트림",
+      "insane": "인세인"
     },
     "controls": {
       "startBenchmark": "벤치마크 시작",
@@ -414,7 +423,11 @@
       "resolutionScale": "해상도 스케일: {value}x",
       "resolutionScaleDescription": "더 높음 = 더 선명, 하지만 더 무거움",
       "zoom": "확대: {value}x",
-      "dragToRotate": "회전하려면 드래그 • 스크롤하여 확대"
+      "dragToRotate": "회전하려면 드래그 • 스크롤하여 확대",
+      "maxRaySteps": "최대 레이 스텝: {value}",
+      "maxRayStepsDescription": "픽셀당 최대 추적 광선 수 (높을수록 더 깊은 볼륨)",
+      "bisectIterations": "이분 반복: {value}",
+      "bisectIterationsDescription": "표면 정제 반복 횟수 (높을수록 정확)"
     },
     "environmentPerformance": {
       "title": "환경 및 성능",
@@ -511,7 +524,8 @@
           "모든 개인 식별 정보"
         ]
       },
-      "note": "모든 데이터 제출은 자발적이며 익명입니다. 내보낸 CSV/JSON 파일은 완전히 기기에 남아있습니다."
+      "note": "모든 데이터 제출은 자발적이며 익명입니다. 내보낸 CSV/JSON 파일은 완전히 기기에 남아있습니다.",
+      "sustainedBenchmark": "상세한 열 분석 및 전문 메트릭을 원하시면 volumeshader-bm.com에서 지속 벤치마크를 사용해 보세요"
     },
     "importantNotes": {
       "title": "중요 참고사항",
@@ -919,7 +933,26 @@
       "searchFilter": "검색 필터",
       "last7Days": "최근 7일",
       "last30Days": "최근 30일",
-      "last90Days": "최근 90일"
+      "last90Days": "최근 90일",
+      "title": "필터",
+      "active": "활성",
+      "reset": "필터 초기화",
+      "vendor": "제조사",
+      "api": "그래픽 API",
+      "backend": "백엔드",
+      "os": "운영 체제",
+      "tier": "성능 등급",
+      "dateRange": "기간",
+      "minSamples": "최소 샘플",
+      "allTime": "전체 기간",
+      "performanceLevel": "성능 레벨",
+      "gpuSeries": "GPU 시리즈",
+      "architecture": "아키텍처",
+      "marketSegment": "시장 세그먼트",
+      "minFps": "최소 FPS",
+      "advancedFilters": "고급 필터",
+      "show": "표시",
+      "hide": "숨기기"
     },
     "stats": {
       "totalGpus": "전체 GPU",

@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import { Link } from '@/navigation'
 
 interface BlogPostNavigationProps {
   prev?: {

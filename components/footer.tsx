@@ -47,19 +47,19 @@ export function Footer() {
               <h3 className="font-semibold mb-3 text-sm">{t('resources')}</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>
-                  <a href="/#features" className="hover:text-foreground transition-colors" title={t('featuresTitle')}>
+                  <Link href="/#features" className="hover:text-foreground transition-colors" title={t('featuresTitle')}>
                     {t('features')}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#how-it-works" className="hover:text-foreground transition-colors" title={t('howItWorksTitle')}>
+                  <Link href="/#how-it-works" className="hover:text-foreground transition-colors" title={t('howItWorksTitle')}>
                     {t('howItWorks')}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/#faq" className="hover:text-foreground transition-colors" title={t('faqTitle')}>
+                  <Link href="/#faq" className="hover:text-foreground transition-colors" title={t('faqTitle')}>
                     {t('faq')}
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a

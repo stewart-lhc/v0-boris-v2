@@ -9,7 +9,7 @@ Learn how to benchmark your GPU, interpret results, and optimize performance set
 ## Getting Started
 
 ### Step 1: Access the Benchmark
-Visit https://www.volumeshader.dev/gpu-test in a WebGL-supported browser.
+Visit https://www.volumeshader.dev/en/gpu-test in a WebGL-supported browser.
 
 ### Step 2: Choose a Preset
 Select a performance preset based on your GPU:
@@ -199,8 +199,8 @@ Downloaded file includes:
 Visit /devices to see 30+ GPU benchmarks for reference.
 
 ---
-Start testing: https://www.volumeshader.dev/gpu-test
-View FAQ: https://www.volumeshader.dev/faq.md
+Start testing: https://www.volumeshader.dev/en/gpu-test
+View FAQ: https://www.volumeshader.dev/en/faq.md
 `
 
 export async function GET() {

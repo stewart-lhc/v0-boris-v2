@@ -207,6 +207,13 @@
     "relatedTerms": "Termini Correlati",
     "startBenchmark": "Avvia Benchmark",
     "learnMore": "Scopri di Più",
+    "keywords": {
+      "volumeShaderTerms": "termini volume shader",
+      "gpuBenchmarkingGlossary": "glossario benchmarking GPU",
+      "webglTerminology": "terminologia WebGL",
+      "renderingDictionary": "dizionario rendering 3D",
+      "graphicsConcepts": "concetti di computer graphics"
+    },
     "categories": {
       "coreconcepts": {
         "title": "Concetti Fondamentali",
@@ -234,105 +241,181 @@
         "volumeShaderBM": {
           "term": "Volume Shader BM",
           "definition": "Strumento di benchmark che utilizza ray marching volumetrico WebGL per misurare le prestazioni GPU tramite rendering 3D di fractal in tempo reale.",
-          "related": ["Ray Marching", "WebGL", "Benchmark"]
+          "related": [
+            "Ray Marching",
+            "WebGL",
+            "Benchmark"
+          ]
         },
         "volumeRayMarching": {
           "term": "Ray Marching Volumetrico",
           "definition": "Tecnica di rendering 3D che traccia raggi attraverso lo spazio matematico per renderizzare oggetti volumetrici, comunemente usata per imaging medico e generazione di fractal.",
-          "related": ["Rendering 3D", "Fractal", "Calcolo GPU"]
+          "related": [
+            "Rendering 3D",
+            "Fractal",
+            "Calcolo GPU"
+          ]
         },
         "mandelbulbFractal": {
           "term": "Fractal Mandelbulb",
           "definition": "Oggetto matematico 3D complesso creato attraverso calcoli iterativi, ideale come caso di test per le capacità di elaborazione parallela della GPU.",
-          "related": ["Fractal", "Rendering Matematico", "Stress Test GPU"]
+          "related": [
+            "Fractal",
+            "Rendering Matematico",
+            "Stress Test GPU"
+          ]
         }
       },
       "performancemetrics": {
         "fps": {
           "term": "FPS (Frame al Secondo)",
           "definition": "Misurazione di quanti frame la tua GPU può renderizzare al secondo. FPS più alti indicano prestazioni migliori, con 60+ FPS considerati fluidi per il rendering in tempo reale.",
-          "related": ["Tempo di Frame", "Utilizzazione GPU", "Prestazioni"]
+          "related": [
+            "Tempo di Frame",
+            "Utilizzazione GPU",
+            "Prestazioni"
+          ]
         },
         "frameTime": {
           "term": "Tempo di Frame",
           "definition": "Tempo necessario per renderizzare un singolo frame, misurato in millisecondi. Tempi di frame più bassi (sotto 16.6ms) sono necessari per prestazioni fluide a 60 FPS.",
-          "related": ["FPS", "Pipeline di Rendering", "Collo di Bottiglia Prestazionale"]
+          "related": [
+            "FPS",
+            "Pipeline di Rendering",
+            "Collo di Bottiglia Prestazionale"
+          ]
         },
         "gpuUtilization": {
           "term": "Utilizzazione GPU",
           "definition": "Percentuale della potenza di elaborazione GPU utilizzata durante il benchmark. Alta utilizzazione indica che il test sta stressando efficacemente la scheda grafica.",
-          "related": ["Monitoraggio Prestazioni", "Efficienza Hardware", "Accuratezza Benchmark"]
+          "related": [
+            "Monitoraggio Prestazioni",
+            "Efficienza Hardware",
+            "Accuratezza Benchmark"
+          ]
         },
         "stabilityScore": {
           "term": "Punteggio di Stabilità",
           "definition": "Metrica che indica la coerenza delle prestazioni attraverso multiple esecuzioni di test. Maggiore stabilità significa prestazioni GPU più affidabili e prevedibili.",
-          "related": ["Coerenza Prestazioni", "Affidabilità Benchmark", "Thermal Throttling"]
+          "related": [
+            "Coerenza Prestazioni",
+            "Affidabilità Benchmark",
+            "Thermal Throttling"
+          ]
         }
       },
       "technicalterms": {
         "webgl": {
           "term": "WebGL (Web Graphics Library)",
           "definition": "API JavaScript per il rendering di grafica 3D nei browser senza plugin. Volume Shader BM utilizza WebGL 2.0 per test GPU avanzati.",
-          "related": ["WebGPU", "Grafica Browser", "Accelerazione Hardware"]
+          "related": [
+            "WebGPU",
+            "Grafica Browser",
+            "Accelerazione Hardware"
+          ]
         },
         "fragmentShader": {
           "term": "Fragment Shader",
           "definition": "Programma GPU che calcola il colore di pixel individuali in una scena 3D. Volume Shader BM stressa i fragment shader con calcoli complessi.",
-          "related": ["Vertex Shader", "Pipeline GPU", "Calcolo Parallelo"]
+          "related": [
+            "Vertex Shader",
+            "Pipeline GPU",
+            "Calcolo Parallelo"
+          ]
         },
         "kernelIterations": {
           "term": "Iterazioni del Kernel",
           "definition": "Numero di cicli di calcolo eseguiti per pixel. Iterazioni più alte creano fractal più dettagliati ma richiedono più potenza di elaborazione GPU.",
-          "related": ["Qualità Rendering", "Impostazioni Prestazioni", "Carico GPU"]
+          "related": [
+            "Qualità Rendering",
+            "Impostazioni Prestazioni",
+            "Carico GPU"
+          ]
         },
         "stepSize": {
           "term": "Dimensione Passo",
           "definition": "Incremento di distanza utilizzato nei calcoli di ray marching. Passi più piccoli creano rendering più accurati ma impattano significativamente le prestazioni.",
-          "related": ["Ray Marching", "Precisione Rendering", "Compromesso Prestazioni"]
+          "related": [
+            "Ray Marching",
+            "Precisione Rendering",
+            "Compromesso Prestazioni"
+          ]
         },
         "resolutionScale": {
           "term": "Scala Risoluzione",
           "definition": "Moltiplicatore per la risoluzione di rendering relativa alla dimensione dello schermo. Scale più basse migliorano le prestazioni ma riducono la qualità visiva.",
-          "related": ["Risoluzione Rendering", "Ottimizzazione Prestazioni", "Qualità Visiva"]
+          "related": [
+            "Risoluzione Rendering",
+            "Ottimizzazione Prestazioni",
+            "Qualità Visiva"
+          ]
         }
       },
       "hardwareconcepts": {
         "gpu": {
           "term": "GPU (Graphics Processing Unit)",
           "definition": "Processore specializzato progettato per calcoli grafici paralleli. Le GPU moderne eccellono nei calcoli simultanei necessari per il rendering 3D.",
-          "related": ["Calcolo Parallelo", "Scheda Grafica", "Accelerazione Hardware"]
+          "related": [
+            "Calcolo Parallelo",
+            "Scheda Grafica",
+            "Accelerazione Hardware"
+          ]
         },
         "vram": {
           "term": "VRAM (Video RAM)",
           "definition": "Memoria dedicata alle operazioni grafiche. VRAM sufficiente è necessaria per rendering volumetrico ad alta risoluzione e fractal complessi.",
-          "related": ["Larghezza di Banda Memoria", "Memoria Texture", "Architettura GPU"]
+          "related": [
+            "Larghezza di Banda Memoria",
+            "Memoria Texture",
+            "Architettura GPU"
+          ]
         },
         "shaderCores": {
           "term": "Shader Cores",
           "definition": "Unità di elaborazione all'interno della GPU che eseguono programmi shader. Più core generalmente significano migliori prestazioni di elaborazione parallela.",
-          "related": ["Architettura GPU", "Elaborazione Parallela", "Unità di Calcolo"]
+          "related": [
+            "Architettura GPU",
+            "Elaborazione Parallela",
+            "Unità di Calcolo"
+          ]
         },
         "thermalThrottling": {
           "term": "Thermal Throttling",
           "definition": "Riduzione automatica delle prestazioni GPU quando le temperature diventano troppo alte, proteggendo l'hardware ma potenzialmente influenzando i risultati del benchmark.",
-          "related": ["Gestione Temperatura", "Degradazione Prestazioni", "Sistemi di Raffreddamento"]
+          "related": [
+            "Gestione Temperatura",
+            "Degradazione Prestazioni",
+            "Sistemi di Raffreddamento"
+          ]
         }
       },
       "devicetypes": {
         "desktopGpu": {
           "term": "GPU Desktop",
           "definition": "Scheda grafica progettata per computer desktop, tipicamente offrendo prestazioni migliori e raffreddamento superiore rispetto alle alternative mobili.",
-          "related": ["GPU Workstation", "Grafica Gaming", "Rendering Professionale"]
+          "related": [
+            "GPU Workstation",
+            "Grafica Gaming",
+            "Rendering Professionale"
+          ]
         },
         "mobileGpu": {
           "term": "GPU Mobile",
           "definition": "Processore grafico progettato per laptop e dispositivi mobili, ottimizzato per l'efficienza energetica piuttosto che le prestazioni massime.",
-          "related": ["Grafica Integrata", "Efficienza Energetica", "Calcolo Mobile"]
+          "related": [
+            "Grafica Integrata",
+            "Efficienza Energetica",
+            "Calcolo Mobile"
+          ]
         },
         "integratedGraphics": {
           "term": "Grafica Integrata",
           "definition": "GPU incorporata nel processore principale (CPU). Generalmente prestazioni inferiori ma efficiente dal punto di vista energetico, comune nei sistemi di fascia bassa.",
-          "related": ["APU", "System-on-Chip", "Grafica Entry-Level"]
+          "related": [
+            "APU",
+            "System-on-Chip",
+            "Grafica Entry-Level"
+          ]
         }
       }
     },
@@ -400,7 +483,9 @@
       "balanced": "Bilanciato",
       "high": "Alto",
       "veryHigh": "Molto Alto",
-      "reset": "Ripristina"
+      "reset": "Ripristina",
+      "extreme": "Estremo",
+      "insane": "Insano"
     },
     "controls": {
       "startBenchmark": "Avvia benchmark",
@@ -418,7 +503,11 @@
       "resolutionScale": "Scala risoluzione: {value}x",
       "resolutionScaleDescription": "Più alto = immagine più nitida ma più pesante",
       "zoom": "Zoom: {value}x",
-      "dragToRotate": "Trascina per ruotare • Scroll per zoomare"
+      "dragToRotate": "Trascina per ruotare • Scroll per zoomare",
+      "maxRaySteps": "Passi massimi raggi: {value}",
+      "maxRayStepsDescription": "Raggi massimi tracciati per pixel (più alto = volume più profondo)",
+      "bisectIterations": "Iterazioni di bisezione: {value}",
+      "bisectIterationsDescription": "Raffinamento della superficie (più alto = più accurato)"
     },
     "environmentPerformance": {
       "title": "Ambiente e prestazioni",
@@ -515,7 +604,8 @@
           "Qualsiasi informazione personale identificabile"
         ]
       },
-      "note": "Tutti gli invii sono volontari e anonimi. I file CSV/JSON esportati restano completamente sul tuo dispositivo."
+      "note": "Tutti gli invii sono volontari e anonimi. I file CSV/JSON esportati restano completamente sul tuo dispositivo.",
+      "sustainedBenchmark": "Per un'analisi termica dettagliata e metriche professionali, prova il nostro benchmark sostenuto su volumeshader-bm.com"
     },
     "importantNotes": {
       "title": "Note importanti",
@@ -923,7 +1013,26 @@
       "searchFilter": "Filtro Ricerca",
       "last7Days": "Ultimi 7 Giorni",
       "last30Days": "Ultimi 30 Giorni",
-      "last90Days": "Ultimi 90 Giorni"
+      "last90Days": "Ultimi 90 Giorni",
+      "title": "Filtri",
+      "active": "attivo",
+      "reset": "Reimposta filtri",
+      "vendor": "Produttore",
+      "api": "API Grafica",
+      "backend": "Backend",
+      "os": "Sistema Operativo",
+      "tier": "Livello prestazioni",
+      "dateRange": "Periodo",
+      "minSamples": "Campioni minimi",
+      "allTime": "Tutto il tempo",
+      "performanceLevel": "Livello prestazioni",
+      "gpuSeries": "Serie GPU",
+      "architecture": "Architettura",
+      "marketSegment": "Segmento di mercato",
+      "minFps": "FPS min",
+      "advancedFilters": "Filtri avanzati",
+      "show": "Mostra",
+      "hide": "Nascondi"
     },
     "stats": {
       "totalGpus": "GPU Totali",

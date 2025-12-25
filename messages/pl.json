@@ -203,6 +203,13 @@
     "relatedTerms": "Powiązane terminy",
     "startBenchmark": "Rozpocznij benchmark",
     "learnMore": "Dowiedz się więcej",
+    "keywords": {
+      "volumeShaderTerms": "terminy volume shader",
+      "gpuBenchmarkingGlossary": "słownik benchmarkingu GPU",
+      "webglTerminology": "terminologia WebGL",
+      "renderingDictionary": "słownik renderowania 3D",
+      "graphicsConcepts": "koncepcje grafiki komputerowej"
+    },
     "categories": {
       "coreconcepts": {
         "title": "Koncepcje podstawowe",
@@ -396,7 +403,9 @@
       "balanced": "Zrównoważone",
       "high": "Wysokie",
       "veryHigh": "Bardzo wysokie",
-      "reset": "Resetuj"
+      "reset": "Resetuj",
+      "extreme": "Ekstremalny",
+      "insane": "Szalony"
     },
     "controls": {
       "startBenchmark": "Rozpocznij benchmark",
@@ -414,7 +423,11 @@
       "resolutionScale": "Skala rozdzielczości: {value}x",
       "resolutionScaleDescription": "Wyżej = ostrzeżej, ale ciężej",
       "zoom": "Powiększenie: {value}x",
-      "dragToRotate": "Przeciągnij, aby obrócić • Przewiń, aby powiększyć"
+      "dragToRotate": "Przeciągnij, aby obrócić • Przewiń, aby powiększyć",
+      "maxRaySteps": "Maks. kroki promieni: {value}",
+      "maxRayStepsDescription": "Maksymalna liczba promieni na piksel (wyżej = głębsza objętość)",
+      "bisectIterations": "Iteracje bisekcji: {value}",
+      "bisectIterationsDescription": "Udoskonalenie powierzchni (wyżej = dokładniej)"
     },
     "environmentPerformance": {
       "title": "Środowisko i wydajność",
@@ -511,7 +524,8 @@
           "Jakiekolwiek dane osobowe"
         ]
       },
-      "note": "Wszystkie przesyły danych są dobrowolne i anonimowe. Twoje eksportowane pliki CSV/JSON pozostają w całości na Twoim urządzeniu."
+      "note": "Wszystkie przesyły danych są dobrowolne i anonimowe. Twoje eksportowane pliki CSV/JSON pozostają w całości na Twoim urządzeniu.",
+      "sustainedBenchmark": "Aby uzyskać szczegółową analizę termiczną i profesjonalne metryki, wypróbuj nasz trwały benchmark na volumeshader-bm.com"
     },
     "importantNotes": {
       "title": "Ważne uwagi",
@@ -919,7 +933,26 @@
       "searchFilter": "Filtr wyszukiwania",
       "last7Days": "Ostatnie 7 dni",
       "last30Days": "Ostatnie 30 dni",
-      "last90Days": "Ostatnie 90 dni"
+      "last90Days": "Ostatnie 90 dni",
+      "title": "Filtry",
+      "active": "aktywny",
+      "reset": "Resetuj filtry",
+      "vendor": "Producent",
+      "api": "API graficzne",
+      "backend": "Backend",
+      "os": "System operacyjny",
+      "tier": "Poziom wydajności",
+      "dateRange": "Zakres dat",
+      "minSamples": "Min. próbki",
+      "allTime": "Cały czas",
+      "performanceLevel": "Poziom wydajności",
+      "gpuSeries": "Seria GPU",
+      "architecture": "Architektura",
+      "marketSegment": "Segment rynku",
+      "minFps": "Min FPS",
+      "advancedFilters": "Zaawansowane filtry",
+      "show": "Pokaż",
+      "hide": "Ukryj"
     },
     "stats": {
       "totalGpus": "Wszystkie GPU",

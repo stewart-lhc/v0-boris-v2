@@ -9,6 +9,7 @@ import {
   isValidLeaderboardRoute,
   type DeviceType
 } from '@/lib/utils/device-detection'
+import { buildCanonicalUrl, buildHreflangMap, BASE_URL } from '@/lib/seo/hreflang'
 
 type Props = {
   children: React.ReactNode
@@ -56,31 +57,17 @@ export async function generateMetadata({
     device: deviceDisplay
   })
 
-  // Base URL
-  const baseUrl = 'https://www.volumeshader.dev'
+  // Build canonical URL and hreflang alternates using SEO helpers
+  // Since middleware uses localePrefix: 'always', ALL locales need prefix including 'en'
+  const leaderboardPath = `/leaderboard/${preset}/${deviceType}`
+  const canonicalUrl = buildCanonicalUrl(locale as Locale, leaderboardPath)
+  const alternates = buildHreflangMap(leaderboardPath)
 
-  // Canonical URL (ALWAYS points to English version as the canonical/master version)
-  const canonicalPath = `/leaderboard/${preset}/${deviceType}`
-  const canonicalUrl = `${baseUrl}${canonicalPath}`
-
-  // Build alternate language URLs
-  const englishPath = `/leaderboard/${preset}/${deviceType}`
-  const alternates: Record<string, string> = {
-    'x-default': `${baseUrl}${englishPath}`  // x-default points to English version
-  }
-
-  locales.forEach(loc => {
-    const path = loc === 'en'
-      ? englishPath  // English version doesn't have locale prefix
-      : `/${loc}${englishPath}`  // Other languages have locale prefix
-    alternates[loc] = `${baseUrl}${path}`
-  })
-
-  // Current page URL (same as canonical URL for this page)
+  // Current page URL (same as canonical for this locale version)
   const currentUrl = canonicalUrl
 
   return {
-    metadataBase: new URL(baseUrl),
+    metadataBase: new URL(BASE_URL),
 
     title: {
       default: title,

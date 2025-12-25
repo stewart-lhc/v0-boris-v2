@@ -1,12 +1,12 @@
 "use client"
 
 import { useState, useEffect, useCallback } from 'react'
-import { useParams, useRouter } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight, RefreshCw, Trophy, Medal } from 'lucide-react'
-import Link from 'next/link'
+import { Link, useRouter } from '@/navigation'
 import { MobileFilterSheet } from '@/components/leaderboard/MobileFilterSheet'
 import {
   getValidPresets,

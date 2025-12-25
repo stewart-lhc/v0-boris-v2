@@ -265,7 +265,7 @@ export function InternalLinking({
       links: [
         { label: 'Privacy Policy', href: '/privacy', description: 'Data protection' },
         { label: 'Terms of Service', href: '/terms', description: 'Usage terms' },
-        { label: 'Contact', href: 'mailto:support@volumeshader.dev', description: 'Get help', external: true },
+        { label: 'Contact', href: '/privacy#contact-us', description: 'Get help' },
         { label: 'FAQ', href: '/#faq', description: 'Frequently asked questions' }
       ]
     }

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { ArrowRight, Zap, BarChart3, Monitor } from "lucide-react"
-import Link from "next/link"
+import { Link } from "@/navigation"
 
 export function GPUBenchmarkHero() {
   return (

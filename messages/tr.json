@@ -203,6 +203,13 @@
     "relatedTerms": "İlgili Terimler",
     "startBenchmark": "Benchmark Başlat",
     "learnMore": "Daha fazla bilgi",
+    "keywords": {
+      "volumeShaderTerms": "volume shader terimleri",
+      "gpuBenchmarkingGlossary": "GPU benchmark sözlüğü",
+      "webglTerminology": "WebGL terminolojisi",
+      "renderingDictionary": "3D render sözlüğü",
+      "graphicsConcepts": "bilgisayar grafikleri kavramları"
+    },
     "categories": {
       "coreconcepts": {
         "title": "Temel Kavramlar",
@@ -396,7 +403,9 @@
       "balanced": "Dengeli",
       "high": "Yüksek",
       "veryHigh": "Çok Yüksek",
-      "reset": "Sıfırla"
+      "reset": "Sıfırla",
+      "extreme": "Ekstrem",
+      "insane": "Çılgın"
     },
     "controls": {
       "startBenchmark": "Benchmark Başlat",
@@ -414,7 +423,11 @@
       "resolutionScale": "Çözünürlük Ölçeği: {value}x",
       "resolutionScaleDescription": "Daha yüksek = daha keskin, ancak daha zor",
       "zoom": "Yakınlaştırma: {value}x",
-      "dragToRotate": "Döndürmek için sürükleyin • Yakınlaştırmak için kaydırın"
+      "dragToRotate": "Döndürmek için sürükleyin • Yakınlaştırmak için kaydırın",
+      "maxRaySteps": "Maks. Işın Adımı: {value}",
+      "maxRayStepsDescription": "Piksel başına maksimum izlenen ışın (yüksek = derin hacim)",
+      "bisectIterations": "İkiye Bölme İterasyonları: {value}",
+      "bisectIterationsDescription": "Yüzey iyileştirme iterasyonları (yüksek = daha doğru)"
     },
     "environmentPerformance": {
       "title": "Ortam ve Performans",
@@ -511,7 +524,8 @@
           "Herhangi bir kişisel olarak tanımlanabilir bilgi"
         ]
       },
-      "note": "Tüm veri gönderimleri gönüllüdür ve anonimdir. Dışa aktarılan CSV/JSON dosyalarınız tamamen cihazınızda kalır."
+      "note": "Tüm veri gönderimleri gönüllüdür ve anonimdir. Dışa aktarılan CSV/JSON dosyalarınız tamamen cihazınızda kalır.",
+      "sustainedBenchmark": "Ayrıntılı termal analiz ve profesyonel metrikler için volumeshader-bm.com'daki sürekli benchmark'ımızı deneyin"
     },
     "importantNotes": {
       "title": "Önemli Notlar",
@@ -919,7 +933,26 @@
       "searchFilter": "Arama Filtresi",
       "last7Days": "Son 7 Gün",
       "last30Days": "Son 30 Gün",
-      "last90Days": "Son 90 Gün"
+      "last90Days": "Son 90 Gün",
+      "title": "Filtreler",
+      "active": "aktif",
+      "reset": "Filtreleri Sıfırla",
+      "vendor": "Üretici",
+      "api": "Grafik API",
+      "backend": "Backend",
+      "os": "İşletim Sistemi",
+      "tier": "Performans Seviyesi",
+      "dateRange": "Tarih Aralığı",
+      "minSamples": "Min. Örnek",
+      "allTime": "Tüm Zamanlar",
+      "performanceLevel": "Performans Seviyesi",
+      "gpuSeries": "GPU Serisi",
+      "architecture": "Mimari",
+      "marketSegment": "Pazar Segmenti",
+      "minFps": "Min FPS",
+      "advancedFilters": "Gelişmiş Filtreler",
+      "show": "Göster",
+      "hide": "Gizle"
     },
     "stats": {
       "totalGpus": "Toplam GPU",

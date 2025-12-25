@@ -203,6 +203,13 @@
     "relatedTerms": "Gerelateerde Termen",
     "startBenchmark": "Benchmark starten",
     "learnMore": "Meer leren",
+    "keywords": {
+      "volumeShaderTerms": "volume shader termen",
+      "gpuBenchmarkingGlossary": "GPU benchmarking woordenlijst",
+      "webglTerminology": "WebGL terminologie",
+      "renderingDictionary": "3D rendering woordenboek",
+      "graphicsConcepts": "computergraphics concepten"
+    },
     "categories": {
       "coreconcepts": {
         "title": "Kernconcepten",
@@ -396,7 +403,9 @@
       "balanced": "Gebalanceerd",
       "high": "Hoog",
       "veryHigh": "Zeer Hoog",
-      "reset": "Resetten"
+      "reset": "Resetten",
+      "extreme": "Extreem",
+      "insane": "Gek"
     },
     "controls": {
       "startBenchmark": "Benchmark starten",
@@ -414,7 +423,11 @@
       "resolutionScale": "Resolutieschaal: {value}x",
       "resolutionScaleDescription": "Hoger = scherper, maar zwaarder",
       "zoom": "Zoom: {value}x",
-      "dragToRotate": "Sleep om te draaien • Scroll om te zoomen"
+      "dragToRotate": "Sleep om te draaien • Scroll om te zoomen",
+      "maxRaySteps": "Max. Straalstappen: {value}",
+      "maxRayStepsDescription": "Maximaal getraceerde stralen per pixel (hoger = dieper volume)",
+      "bisectIterations": "Bisectie-iteraties: {value}",
+      "bisectIterationsDescription": "Oppervlakteverfijning (hoger = nauwkeuriger)"
     },
     "environmentPerformance": {
       "title": "Omgeving en Prestaties",
@@ -433,7 +446,6 @@
       "shareOnFacebook": "Delen op Facebook",
       "shareOnX": "Delen op X",
       "copyLinkForInstagram": "Link kopiëren voor Instagram",
-      "copyLinkForTiktok": "Link kopiëren voor TikTok",
       "exportToCSV": "Benchmark-gegevens exporteren als CSV",
       "csv": "CSV",
       "exportToJSON": "Benchmark-gegevens exporteren als JSON",
@@ -443,7 +455,8 @@
       "facebook": "Facebook",
       "instagram": "Instagram",
       "tiktok": "TikTok",
-      "submitting": "Indienen..."
+      "submitting": "Indienen...",
+      "copyLinkForTikTok": "Link kopiëren voor TikTok"
     },
     "howToUseSection": {
       "title": "Hoe de benchmark te gebruiken",
@@ -511,7 +524,8 @@
           "Eventuele persoonlijke gegevens"
         ]
       },
-      "note": "Alle gegevensinzendingen zijn vrijwillig en anoniem. Uw geëxporteerde CSV/JSON-bestanden blijven volledig op uw apparaat."
+      "note": "Alle gegevensinzendingen zijn vrijwillig en anoniem. Uw geëxporteerde CSV/JSON-bestanden blijven volledig op uw apparaat.",
+      "sustainedBenchmark": "Voor gedetailleerde thermische analyse en professionele statistieken, probeer onze duurzame benchmark op volumeshader-bm.com"
     },
     "importantNotes": {
       "title": "Belangrijke Opmerkingen",
@@ -919,7 +933,26 @@
       "searchFilter": "Zoekfilter",
       "last7Days": "Laatste 7 dagen",
       "last30Days": "Laatste 30 dagen",
-      "last90Days": "Laatste 90 dagen"
+      "last90Days": "Laatste 90 dagen",
+      "title": "Filters",
+      "active": "actief",
+      "reset": "Filters resetten",
+      "vendor": "Fabrikant",
+      "api": "Grafische API",
+      "backend": "Backend",
+      "os": "Besturingssysteem",
+      "tier": "Prestatieniveau",
+      "dateRange": "Periode",
+      "minSamples": "Minimum samples",
+      "allTime": "Altijd",
+      "performanceLevel": "Prestatieniveau",
+      "gpuSeries": "GPU-serie",
+      "architecture": "Architectuur",
+      "marketSegment": "Marktsegment",
+      "minFps": "Min FPS",
+      "advancedFilters": "Geavanceerde filters",
+      "show": "Tonen",
+      "hide": "Verbergen"
     },
     "stats": {
       "totalGpus": "Totaal GPU's",

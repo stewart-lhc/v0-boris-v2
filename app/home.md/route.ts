@@ -54,7 +54,7 @@ Each pixel on your screen traces a ray through 3D space using ray marching algor
 - No tracking cookies (Vercel Analytics only)
 
 ---
-Start testing: https://www.volumeshader.dev/gpu-test
+Start testing: https://www.volumeshader.dev/en/gpu-test
 `
 
 export async function GET() {
