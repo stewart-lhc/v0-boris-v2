@@ -288,42 +288,178 @@ export function isMobileGpu(adapterName: string): boolean {
 
 /**
  * Get GPU tier category (Entry/Mid/High/Enthusiast)
+ *
+ * Tier definitions:
+ * - Entry: Integrated GPUs, old discrete GPUs, mobile GPUs
+ * - Mid-Range: Budget discrete GPUs, high-end integrated
+ * - High-End: Performance discrete GPUs
+ * - Enthusiast: Flagship GPUs
  */
 export function getGpuTier(adapterName: string): 'Entry' | 'Mid-Range' | 'High-End' | 'Enthusiast' | 'Unknown' {
   const normalized = adapterName.toUpperCase()
   const vendor = extractVendor(adapterName)
 
-  // NVIDIA
+  // ==================== NVIDIA ====================
   if (vendor === 'NVIDIA') {
-    if (/RTX\s*40[789]0|RTX\s*3090|TITAN/i.test(normalized)) return 'Enthusiast'
-    if (/RTX\s*40[56]0|RTX\s*30[67]0/i.test(normalized)) return 'High-End'
-    if (/RTX\s*40[34]0|RTX\s*30[45]0|GTX\s*16[56]0/i.test(normalized)) return 'Mid-Range'
-    if (/RTX\s*30[23]0|GTX\s*16[0234]0/i.test(normalized)) return 'Entry'
+    // RTX 50 Series (2025)
+    if (/RTX\s*50[89]0/i.test(normalized)) return 'Enthusiast'
+    if (/RTX\s*5070\s*TI/i.test(normalized)) return 'High-End'
+    if (/RTX\s*50[67]0/i.test(normalized)) return 'High-End'
+    if (/RTX\s*50[45]0/i.test(normalized)) return 'Mid-Range'
+
+    // RTX 40 Series
+    if (/RTX\s*40[89]0|TITAN/i.test(normalized)) return 'Enthusiast'
+    if (/RTX\s*4070\s*TI|RTX\s*4070\s*SUPER/i.test(normalized)) return 'High-End'
+    if (/RTX\s*40[67]0/i.test(normalized)) return 'High-End'
+    if (/RTX\s*40[56]0/i.test(normalized)) return 'Mid-Range'
+    if (/RTX\s*40[34]0/i.test(normalized)) return 'Mid-Range'
+
+    // RTX 30 Series
+    if (/RTX\s*3090|RTX\s*3080\s*TI/i.test(normalized)) return 'Enthusiast'
+    if (/RTX\s*3080|RTX\s*3070\s*TI/i.test(normalized)) return 'High-End'
+    if (/RTX\s*30[67]0/i.test(normalized)) return 'High-End'
+    if (/RTX\s*30[45]0/i.test(normalized)) return 'Mid-Range'
+    if (/RTX\s*30[23]0/i.test(normalized)) return 'Entry'
+
+    // RTX 20 Series
+    if (/RTX\s*2080\s*TI/i.test(normalized)) return 'High-End'
+    if (/RTX\s*2080|RTX\s*2070\s*SUPER/i.test(normalized)) return 'High-End'
+    if (/RTX\s*20[67]0/i.test(normalized)) return 'Mid-Range'
+    if (/RTX\s*20[56]0/i.test(normalized)) return 'Mid-Range'
+
+    // GTX 16 Series
+    if (/GTX\s*16[89]0/i.test(normalized)) return 'Mid-Range'
+    if (/GTX\s*16[567]0/i.test(normalized)) return 'Mid-Range'
+    if (/GTX\s*16[0-4]0/i.test(normalized)) return 'Entry'
+
+    // GTX 10 Series
+    if (/GTX\s*1080\s*TI/i.test(normalized)) return 'High-End'
+    if (/GTX\s*1080|GTX\s*1070/i.test(normalized)) return 'Mid-Range'
+    if (/GTX\s*10[56]0/i.test(normalized)) return 'Mid-Range'
+    if (/GTX\s*10[34]0|GTX\s*1030/i.test(normalized)) return 'Entry'
+
+    // Older GTX (9xx, 7xx, etc.) and GT Series - all Entry
+    if (/GTX\s*[97]\d{2}/i.test(normalized)) return 'Entry'
+    if (/GT\s*\d{3,4}/i.test(normalized)) return 'Entry'
+
+    // MX Series (laptop) - Entry
+    if (/MX\s*\d{3}/i.test(normalized)) return 'Entry'
+
+    // Quadro (workstation)
+    if (/QUADRO\s*RTX\s*[8A]/i.test(normalized)) return 'Enthusiast'
+    if (/QUADRO\s*RTX\s*[56]/i.test(normalized)) return 'High-End'
+    if (/QUADRO\s*RTX\s*[34]/i.test(normalized)) return 'Mid-Range'
+    if (/QUADRO/i.test(normalized)) return 'Entry'
+
+    // GRID (cloud GPU)
+    if (/GRID/i.test(normalized)) return 'Mid-Range'
+
+    // Tesla (compute)
+    if (/TESLA/i.test(normalized)) return 'High-End'
+
+    // Generic NVIDIA fallback
+    return 'Entry'
   }
 
-  // AMD
+  // ==================== AMD ====================
   if (vendor === 'AMD') {
-    if (/RX\s*79[05]0|RX\s*69[05]0/i.test(normalized)) return 'Enthusiast'
-    if (/RX\s*78[05]0|RX\s*68[05]0/i.test(normalized)) return 'High-End'
-    if (/RX\s*77[05]0|RX\s*67[05]0/i.test(normalized)) return 'Mid-Range'
-    if (/RX\s*76[05]0|RX\s*66[05]0/i.test(normalized)) return 'Entry'
+    // RX 7000 Series (RDNA 3)
+    if (/RX\s*79[05]0/i.test(normalized)) return 'Enthusiast'
+    if (/RX\s*7[89]00/i.test(normalized)) return 'High-End'
+    if (/RX\s*77[05]0|RX\s*7700/i.test(normalized)) return 'Mid-Range'
+    if (/RX\s*76[05]0|RX\s*7600/i.test(normalized)) return 'Mid-Range'
+
+    // RX 6000 Series (RDNA 2)
+    if (/RX\s*69[05]0/i.test(normalized)) return 'Enthusiast'
+    if (/RX\s*6[89]00/i.test(normalized)) return 'High-End'
+    if (/RX\s*67[05]0|RX\s*6700/i.test(normalized)) return 'Mid-Range'
+    if (/RX\s*66[05]0|RX\s*6[56]00/i.test(normalized)) return 'Entry'
+    if (/RX\s*6[45]00/i.test(normalized)) return 'Entry'
+
+    // RX 5000 Series (RDNA 1)
+    if (/RX\s*5[78]00/i.test(normalized)) return 'Mid-Range'
+    if (/RX\s*5[56]00/i.test(normalized)) return 'Entry'
+
+    // Older RX (4xx, 5xx)
+    if (/RX\s*[45]\d{2}/i.test(normalized)) return 'Entry'
+
+    // Radeon integrated graphics (APU) - commonly "AMD Radeon Graphics" or "780M" etc
+    if (/RADEON\s*7[89]0M|RADEON\s*680M|RADEON\s*660M/i.test(normalized)) return 'Mid-Range'
+    if (/RADEON\s*\d{3}M/i.test(normalized)) return 'Entry'
+    if (/RADEON\s*GRAPHICS/i.test(normalized)) return 'Entry'
+    if (/RADEON\s*VEGA/i.test(normalized)) return 'Entry'
+
+    // Generic AMD discrete fallback
+    if (/RX\s/i.test(normalized)) return 'Entry'
+
+    // AMD integrated fallback
+    return 'Entry'
   }
 
-  // Intel Arc
+  // ==================== Intel ====================
   if (vendor === 'Intel') {
-    if (/ARC\s*A7/i.test(normalized)) return 'High-End'
-    if (/ARC\s*A5/i.test(normalized)) return 'Mid-Range'
-    if (/ARC\s*A3/i.test(normalized)) return 'Entry'
+    // Arc discrete GPUs
+    if (/ARC\s*A7[78]0/i.test(normalized)) return 'High-End'
+    if (/ARC\s*A[57]/i.test(normalized)) return 'Mid-Range'
+    if (/ARC\s*A[3]/i.test(normalized)) return 'Entry'
+    if (/ARC\s*\d{3}/i.test(normalized)) return 'Entry'
+    if (/ARC/i.test(normalized)) return 'Entry'
+
+    // Iris Xe (12th gen+) - decent integrated
+    if (/IRIS\s*XE/i.test(normalized)) return 'Entry'
+    if (/IRIS\s*PLUS/i.test(normalized)) return 'Entry'
+    if (/IRIS\s*PRO/i.test(normalized)) return 'Entry'
+    if (/IRIS/i.test(normalized)) return 'Entry'
+
+    // UHD Graphics (integrated)
+    if (/UHD/i.test(normalized)) return 'Entry'
+    if (/HD\s*GRAPHICS/i.test(normalized)) return 'Entry'
+
+    // Generic Intel fallback (likely integrated)
+    return 'Entry'
   }
 
-  // Apple (all considered high-end)
+  // ==================== Apple ====================
   if (vendor === 'Apple') {
-    if (/ULTRA/i.test(normalized)) return 'Enthusiast'
-    if (/MAX/i.test(normalized)) return 'High-End'
-    if (/PRO/i.test(normalized)) return 'High-End'
-    return 'Mid-Range'
+    if (/M[234]\s*ULTRA/i.test(normalized)) return 'Enthusiast'
+    if (/M[234]\s*MAX/i.test(normalized)) return 'Enthusiast'
+    if (/M[234]\s*PRO/i.test(normalized)) return 'High-End'
+    if (/M[234]/i.test(normalized)) return 'Mid-Range'
+    if (/M1\s*ULTRA/i.test(normalized)) return 'High-End'
+    if (/M1\s*MAX/i.test(normalized)) return 'High-End'
+    if (/M1\s*PRO/i.test(normalized)) return 'Mid-Range'
+    if (/M1/i.test(normalized)) return 'Entry'
+    // Older Apple GPUs
+    return 'Entry'
   }
 
+  // ==================== ARM/Mobile GPUs ====================
+  if (vendor === 'ARM/Mobile') {
+    // Qualcomm Adreno (Snapdragon)
+    if (/ADRENO\s*7[5-9]0/i.test(normalized)) return 'Mid-Range'  // Snapdragon 8 Gen 2/3
+    if (/ADRENO\s*7[0-4]0/i.test(normalized)) return 'Entry'      // Snapdragon 8 Gen 1
+    if (/ADRENO\s*6[5-9]0/i.test(normalized)) return 'Entry'      // Snapdragon 8xx
+    if (/ADRENO\s*6[0-4]0/i.test(normalized)) return 'Entry'      // Snapdragon 7xx
+    if (/ADRENO/i.test(normalized)) return 'Entry'
+
+    // ARM Mali
+    if (/MALI-G7[789]/i.test(normalized)) return 'Mid-Range'      // Flagship Mali
+    if (/MALI-G7[0-6]/i.test(normalized)) return 'Entry'
+    if (/MALI-G[56]/i.test(normalized)) return 'Entry'
+    if (/MALI/i.test(normalized)) return 'Entry'
+
+    // PowerVR
+    if (/POWERVR/i.test(normalized)) return 'Entry'
+
+    // Generic mobile fallback
+    return 'Entry'
+  }
+
+  // ==================== Other/Unknown ====================
+  // Try to detect integrated graphics from generic strings
+  if (/INTEGRATED|ONBOARD|IGP/i.test(normalized)) return 'Entry'
+
+  // Unknown GPU - could be anything
   return 'Unknown'
 }
 

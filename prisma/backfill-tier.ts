@@ -5,19 +5,29 @@
  */
 
 import { PrismaClient } from '@prisma/client'
+
+// 增加连接池超时和限制
+const prisma = new PrismaClient({
+  datasources: {
+    db: {
+      url: process.env.DATABASE_URL,
+    },
+  },
+})
 import { getGpuTier } from '../lib/utils/gpu-utils'
 import { isPresetRelevantForTier, type GpuTier } from '../lib/config/preset-tier-mapping'
 import { normalizeGpuNameWithFallback } from '../lib/utils/enhanced-gpu-utils'
 
-const prisma = new PrismaClient()
-
 async function backfillTiers() {
   console.log('🚀 开始回填GPU Tier数据...')
 
-  // 获取所有未处理的样本（detectedTier为null）
+  // 获取所有样本重新计算（包括之前标记为Unknown的）
   const samples = await prisma.sample.findMany({
     where: {
-      detectedTier: null
+      OR: [
+        { detectedTier: null },
+        { detectedTier: 'Unknown' }
+      ]
     },
     select: {
       id: true,
@@ -47,51 +57,54 @@ async function backfillTiers() {
     notRelevant: 0
   }
 
-  // 批量处理，每100个一批
-  const batchSize = 100
+  // 批量处理，每50个一批，使用事务避免连接池问题
+  const batchSize = 50
   for (let i = 0; i < samples.length; i += batchSize) {
     const batch = samples.slice(i, i + batchSize)
 
-    const updates = batch.map(sample => {
-      try {
-        // 使用多字段回退逻辑获取最佳GPU名称
-        const gpuName = normalizeGpuNameWithFallback(sample.adapterName || sample.gpu, {
-          gpu: sample.gpu,
-          glUnmaskedRenderer: sample.glUnmaskedRenderer || undefined,
-          glRenderer: sample.glRenderer || undefined,
-          wgpuAdapterDescription: sample.wgpuAdapterDescription || undefined,
-          webglRenderer: sample.webglRenderer || undefined
-        })
+    // 先计算所有tier信息
+    const updateData = batch.map(sample => {
+      // 使用多字段回退逻辑获取最佳GPU名称
+      const gpuName = normalizeGpuNameWithFallback(sample.adapterName || sample.gpu, {
+        gpu: sample.gpu,
+        glUnmaskedRenderer: sample.glUnmaskedRenderer || undefined,
+        glRenderer: sample.glRenderer || undefined,
+        wgpuAdapterDescription: sample.wgpuAdapterDescription || undefined,
+        webglRenderer: sample.webglRenderer || undefined
+      })
 
-        // 计算GPU Tier
-        const tier = getGpuTier(gpuName) as GpuTier
-        tierStats[tier]++
+      // 计算GPU Tier
+      const tier = getGpuTier(gpuName) as GpuTier
+      tierStats[tier]++
 
-        // 计算是否与preset匹配
-        const isRelevant = isPresetRelevantForTier(sample.presetName, tier)
-        if (isRelevant) {
-          relevanceStats.relevant++
-        } else {
-          relevanceStats.notRelevant++
-        }
-
-        return prisma.sample.update({
-          where: { id: sample.id },
-          data: {
-            detectedTier: tier,
-            isRelevantForPreset: isRelevant
-          }
-        })
-      } catch (error) {
-        console.error(`❌ 处理样本 ${sample.id} 失败:`, error)
-        errors++
-        return null
+      // 计算是否与preset匹配
+      const isRelevant = isPresetRelevantForTier(sample.presetName, tier)
+      if (isRelevant) {
+        relevanceStats.relevant++
+      } else {
+        relevanceStats.notRelevant++
       }
+
+      return { id: sample.id, tier, isRelevant }
     })
 
-    // 过滤掉null并执行批量更新
-    const validUpdates = updates.filter(u => u !== null)
-    await Promise.all(validUpdates)
+    // 使用事务批量更新
+    try {
+      await prisma.$transaction(
+        updateData.map(data =>
+          prisma.sample.update({
+            where: { id: data.id },
+            data: {
+              detectedTier: data.tier,
+              isRelevantForPreset: data.isRelevant
+            }
+          })
+        )
+      )
+    } catch (error) {
+      console.error(`❌ 批次处理失败:`, error)
+      errors += batch.length
+    }
 
     processed += batch.length
     console.log(`✅ 已处理 ${processed}/${samples.length} (${((processed / samples.length) * 100).toFixed(1)}%)`)
