@@ -549,3 +549,158 @@ export function parseOs(userAgent: string): string {
   if (/iOS/.test(userAgent)) return 'iOS'
   return 'Unknown'
 }
+
+/**
+ * Validate if a string looks like a legitimate GPU name
+ * Returns validation result with reason if invalid
+ *
+ * This prevents spam injection attacks where users submit
+ * fake GPU names like "INSTAGRAM 218XL" for advertising
+ */
+export function validateGpuName(gpuName: string): {
+  isValid: boolean
+  reason?: string
+  sanitized?: string
+} {
+  if (!gpuName || typeof gpuName !== 'string') {
+    return { isValid: false, reason: 'GPU name is required' }
+  }
+
+  const trimmed = gpuName.trim()
+
+  // Check minimum length
+  if (trimmed.length < 3) {
+    return { isValid: false, reason: 'GPU name too short' }
+  }
+
+  // Check maximum length (prevent abuse)
+  if (trimmed.length > 200) {
+    return { isValid: false, reason: 'GPU name too long' }
+  }
+
+  // Spam/advertising keyword blacklist
+  const spamPatterns = [
+    /instagram/i,
+    /twitter/i,
+    /facebook/i,
+    /tiktok/i,
+    /youtube/i,
+    /telegram/i,
+    /discord/i,
+    /whatsapp/i,
+    /wechat/i,
+    /weibo/i,
+    /subscribe/i,
+    /follow\s*(me|us)/i,
+    /@\w+/,  // Social media handles
+    /\.(com|net|org|io|gg|xyz|me)\b/i,  // Domain names
+    /https?:\/\//i,  // URLs
+    /free\s*(money|gift|prize)/i,
+    /crypto|bitcoin|ethereum|nft/i,
+    /casino|gambling|bet\s*\d/i,
+  ]
+
+  for (const pattern of spamPatterns) {
+    if (pattern.test(trimmed)) {
+      return { isValid: false, reason: 'GPU name contains prohibited content' }
+    }
+  }
+
+  // Must contain at least one known GPU-related keyword or pattern
+  const gpuPatterns = [
+    // NVIDIA
+    /nvidia|geforce|rtx|gtx|quadro|tesla|titan|mx\s*\d|grid/i,
+    // AMD
+    /amd|radeon|rx\s*\d|vega|navi|rdna|firepro/i,
+    // Intel
+    /intel|uhd|iris|arc\s*[a-z]?\d|xe/i,
+    // Apple
+    /apple|m[1-4](\s*(pro|max|ultra))?/i,
+    // ARM/Mobile
+    /mali|adreno|powervr|arm|snapdragon|mediatek|dimensity/i,
+    // Qualcomm
+    /qualcomm/i,
+    // Generic GPU terms
+    /graphics|gpu|renderer|angle|vulkan|opengl|directx|direct3d|metal|webgl|webgpu/i,
+    // Known GPU model patterns
+    /\d{3,4}\s*(ti|xt|super|xtx|gre)?/i,  // Model numbers like 4090, 7900 XT
+  ]
+
+  const hasGpuKeyword = gpuPatterns.some(pattern => pattern.test(trimmed))
+
+  if (!hasGpuKeyword) {
+    // Additional check: if it looks like ANGLE format, it's probably valid
+    const isAngleFormat = /^ANGLE\s*\(/i.test(trimmed) ||
+                          /ANGLE\s*Metal/i.test(trimmed) ||
+                          /,\s*ANGLE/i.test(trimmed)
+
+    if (!isAngleFormat) {
+      return {
+        isValid: false,
+        reason: 'GPU name does not match any known GPU pattern'
+      }
+    }
+  }
+
+  return { isValid: true, sanitized: trimmed }
+}
+
+/**
+ * Check if GPU name is suspicious (but not necessarily invalid)
+ * Used for flagging/logging purposes
+ */
+export function isGpuNameSuspicious(gpuName: string): {
+  isSuspicious: boolean
+  suspicionLevel: 'low' | 'medium' | 'high'
+  reasons: string[]
+} {
+  const reasons: string[] = []
+  let suspicionLevel: 'low' | 'medium' | 'high' = 'low'
+
+  const normalized = gpuName.toLowerCase()
+
+  // Check for unusual characters
+  if (/[^\w\s\-().,:;\/\\@#&+*'"\[\]<>|~`!$%^={}]/u.test(gpuName)) {
+    reasons.push('Contains unusual special characters')
+    suspicionLevel = 'medium'
+  }
+
+  // Check for excessive numbers that don't look like model numbers
+  if (/\d{6,}/.test(gpuName)) {
+    reasons.push('Contains unusually long number sequences')
+    suspicionLevel = 'medium'
+  }
+
+  // Check for repeated patterns (spam indicator)
+  if (/(.{3,})\1{2,}/.test(gpuName)) {
+    reasons.push('Contains repeated patterns')
+    suspicionLevel = 'high'
+  }
+
+  // Check if it's mostly uppercase (spam indicator)
+  const upperCount = (gpuName.match(/[A-Z]/g) || []).length
+  const letterCount = (gpuName.match(/[a-zA-Z]/g) || []).length
+  if (letterCount > 10 && upperCount / letterCount > 0.8) {
+    reasons.push('Excessive uppercase usage')
+    suspicionLevel = 'medium'
+  }
+
+  // Check for known spam-like structures
+  if (/^\d+[a-z]+$/i.test(gpuName.replace(/\s/g, ''))) {
+    reasons.push('Looks like spam pattern (numbers + random letters)')
+    suspicionLevel = 'high'
+  }
+
+  // Vendor not recognized
+  const vendor = extractVendor(gpuName)
+  if (vendor === 'Other') {
+    reasons.push('Unknown GPU vendor')
+    if (suspicionLevel === 'low') suspicionLevel = 'medium'
+  }
+
+  return {
+    isSuspicious: reasons.length > 0,
+    suspicionLevel,
+    reasons
+  }
+}

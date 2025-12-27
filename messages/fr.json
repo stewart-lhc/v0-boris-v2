@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Nouvelle Fonctionnalité ! Classement des performances GPU maintenant disponible",
-    "cta": "Voir les Classements",
+    "message": "⚖️ NOUVEAU: Compétition équitable par niveau GPU! Affrontez des GPU similaires",
+    "cta": "Voir le Classement",
     "dismiss": "Fermer l'annonce"
   },
   "common": {
@@ -160,6 +160,18 @@
       {
         "question": "Quelle est la précision du benchmark Volume Shader ?",
         "answer": "Volume Shader fournit des métriques de performance GPU précises pour les charges de travail WebGL, mesurant les taux de trame en temps réel et les temps de rendu. Cependant, les résultats varient en fonction de l'efficacité du navigateur, des versions de pilotes et des processus en arrière-plan. Pour un benchmarking cohérent, utilisez le même préréglage sur tous les appareils, fermez les applications en arrière-plan et exécutez plusieurs tests. Bien qu'il reflète avec précision les performances des shaders GPU, il est spécifiquement conçu pour les charges de travail de rendu volumétrique et peut ne pas représenter les performances dans tous les scénarios graphiques comme les jeux ou les applications 3D professionnelles."
+      },
+      {
+        "question": "Pourquoi les paramètres de préréglage sont-ils différents sur mobile vs bureau ?",
+        "answer": "Volume Shader utilise des paramètres de préréglage spécifiques à chaque appareil pour garantir un benchmarking équitable. Les GPU mobiles (comme Adreno, Mali, Apple série A) ont des caractéristiques de performance fondamentalement différentes des GPU de bureau (comme NVIDIA RTX, AMD RX). Le même nom de préréglage (par exemple, 'Balanced') utilise automatiquement des paramètres optimisés pour votre type d'appareil. Les appareils mobiles obtiennent des paramètres plus légers (itérations de kernel plus faibles, échelle de résolution) pour garantir des performances fluides, tandis que les ordinateurs de bureau obtiennent des paramètres de qualité supérieure. Cela permet des comparaisons significatives au sein de chaque catégorie d'appareil - les scores mobiles se comparent équitablement avec d'autres appareils mobiles, bureau avec bureau."
+      },
+      {
+        "question": "Que signifie 'Mode Bureau' ou 'Mode Mobile' ?",
+        "answer": "Volume Shader détecte automatiquement si vous utilisez un ordinateur de bureau/portable ou un téléphone mobile/tablette et ajuste les paramètres de préréglage en conséquence. Vous verrez un badge indiquant '💻 Mode Bureau' ou '📱 Mode Mobile' près du sélecteur de préréglages. Cela garantit que les paramètres de benchmark sont appropriés pour les capacités de votre appareil. Le classement sépare également les résultats par type d'appareil, vous pouvez donc comparer les performances de votre téléphone avec d'autres téléphones, ou votre PC avec d'autres PC."
+      },
+      {
+        "question": "Comment fonctionne la compétition équitable dans le classement ?",
+        "answer": "Le classement utilise la classification des niveaux de GPU et le type d'appareil pour garantir une compétition équitable. Pour chaque niveau de difficulté de préréglage, seuls les GPU du niveau approprié peuvent apparaître dans la vue 'Compétition Équitable'. Par exemple, sur bureau, le préréglage 'Extreme' n'affiche que les résultats des GPU haut de gamme (RTX 4080+, M3 Ultra, etc.), empêchant un GPU puissant de dominer les classements des niveaux inférieurs. Sur mobile, le préréglage 'Extreme' affiche les résultats des téléphones phares (Adreno 750+, Apple A17 Pro). Vous pouvez basculer sur 'Afficher Tout' pour voir tous les résultats indépendamment de la correspondance des niveaux."
       }
     ]
   },
@@ -494,6 +506,16 @@
       "settingUpContext": "Configuration du contexte {api}...",
       "presets": "Préréglages",
       "advancedSettings": "Paramètres avancés",
+      "deviceMode": {
+        "pc": "Mode Bureau",
+        "phone": "Mode Mobile",
+        "badge": "{mode}",
+        "infoTitle": "Préréglages Spécifiques à l'Appareil",
+        "infoDescription": "Les paramètres de préréglage sont optimisés pour votre type d'appareil. Les appareils mobiles utilisent des paramètres plus légers pour des performances fluides, tandis que les PC de bureau utilisent des paramètres de qualité supérieure.",
+        "comparisonTitle": "Pourquoi des paramètres différents?",
+        "comparisonText": "Les GPU mobiles ont des caractéristiques de performance différentes des GPU de bureau. Le même nom de préréglage utilise des paramètres adaptés à chaque type d'appareil, garantissant des comparaisons équitables au sein de la même catégorie.",
+        "learnMore": "En savoir plus sur la compétition équitable"
+      },
       "renderingApi": "API de rendu",
       "renderingApiDescription": "Choisissez l'API graphique pour le rendu",
       "kernelIterations": "Itérations du kernel : {value}",
@@ -1124,6 +1146,12 @@
       "loadFailed": "Échec du chargement du classement",
       "unknownError": "Erreur inconnue",
       "gpuDetailsFailed": "Échec de la récupération des détails GPU"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Afficher tout",
+      "fairMode": "⚖️ Compétition équitable",
+      "showAllDescription": "Inclure tous les GPU (y compris les niveaux incompatibles)",
+      "fairModeDescription": "Afficher uniquement les GPU correspondant à la difficulté du préréglage"
     }
   }
 }

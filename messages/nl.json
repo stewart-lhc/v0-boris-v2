@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Nieuwe functie! GPU-prestatieranglijst is nu beschikbaar",
-    "cta": "Bekijk Rankings",
+    "message": "⚖️ NIEUW: Eerlijke competitie op GPU-niveau! Concurreer met vergelijkbare GPU's",
+    "cta": "Bekijk Ranglijst",
     "dismiss": "Sluit aankondiging"
   },
   "common": {
@@ -1044,6 +1044,12 @@
       "loadFailed": "Fout bij laden ranglijst",
       "unknownError": "Onbekende fout",
       "gpuDetailsFailed": "Fout bij ophalen GPU-details"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Alles tonen",
+      "fairMode": "⚖️ Eerlijke competitie",
+      "showAllDescription": "Alle GPU's tonen (inclusief niveau-afwijkingen)",
+      "fairModeDescription": "Alleen GPU's tonen die passen bij de preset-moeilijkheid"
     }
   }
 }

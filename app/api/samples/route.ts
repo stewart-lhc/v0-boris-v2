@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import prisma from '@/lib/db/prisma'
 import crypto from 'crypto'
-import { normalizeGpuName, getGpuTier } from '@/lib/utils/gpu-utils'
+import { normalizeGpuName, getGpuTier, validateGpuName, isGpuNameSuspicious } from '@/lib/utils/gpu-utils'
 import { normalizeGpuNameWithFallback } from '@/lib/utils/enhanced-gpu-utils'
 import { isPresetRelevantForTier, type GpuTier } from '@/lib/config/preset-tier-mapping'
 
@@ -261,6 +261,47 @@ export async function POST(request: NextRequest) {
         },
         { status: 400 }
       )
+    }
+
+    // GPU name validation - prevent spam/advertising injection
+    const gpuSources = [
+      validatedData.env?.adapterName,
+      validatedData.system.gpu,
+      validatedData.env?.gl?.unmaskedRenderer,
+      validatedData.env?.gl?.renderer,
+      validatedData.system.webgl?.renderer
+    ].filter(Boolean) as string[]
+
+    // Validate all GPU-related fields
+    for (const gpuName of gpuSources) {
+      const validation = validateGpuName(gpuName)
+      if (!validation.isValid) {
+        console.warn('🚫 Rejected GPU submission:', {
+          gpuName: gpuName.substring(0, 100),
+          reason: validation.reason,
+          ip: ipHash.substring(0, 8) + '...'
+        })
+        return NextResponse.json(
+          {
+            success: false,
+            message: 'Invalid GPU name detected',
+            error: 'INVALID_GPU_NAME'
+          },
+          { status: 400 }
+        )
+      }
+    }
+
+    // Check for suspicious GPU names (log but don't reject)
+    const primaryGpu = validatedData.env?.adapterName || validatedData.system.gpu
+    const suspicionCheck = isGpuNameSuspicious(primaryGpu)
+    if (suspicionCheck.isSuspicious && suspicionCheck.suspicionLevel === 'high') {
+      console.warn('⚠️ Suspicious GPU submission:', {
+        gpu: primaryGpu.substring(0, 100),
+        level: suspicionCheck.suspicionLevel,
+        reasons: suspicionCheck.reasons,
+        ip: ipHash.substring(0, 8) + '...'
+      })
     }
 
     // Check if database is available (dev environment without DATABASE_URL)

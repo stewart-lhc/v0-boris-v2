@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Nuova Funzione! Classifica delle prestazioni GPU ora disponibile",
-    "cta": "Vedi Classifiche",
+    "message": "⚖️ NUOVO: Competizione equa per livello GPU! Gareggia con GPU simili nella classifica",
+    "cta": "Vedi Classifica",
     "dismiss": "Chiudi annuncio"
   },
   "common": {
@@ -160,6 +160,18 @@
       {
         "question": "Quanto è accurato il benchmark di Volume Shader?",
         "answer": "Volume Shader fornisce metriche accurate delle prestazioni GPU per i carichi di lavoro WebGL, misurando le frequenze di fotogramma in tempo reale e i tempi di rendering. Tuttavia, i risultati variano in base all'efficienza del browser, alle versioni dei driver e ai processi in background. Per un benchmarking coerente, usa lo stesso preset su tutti i dispositivi, chiudi le app in background ed esegui più test. Sebbene rifletta accuratamente le prestazioni degli shader GPU, è specificamente progettato per carichi di lavoro di rendering volumetrico e potrebbe non rappresentare le prestazioni in tutti gli scenari grafici come giochi o applicazioni 3D professionali."
+      },
+      {
+        "question": "Perché i parametri dei preset sono diversi su mobile rispetto a desktop?",
+        "answer": "Volume Shader utilizza parametri preset specifici per dispositivo per garantire un benchmarking equo. Le GPU mobili (come Adreno, Mali, Apple serie A) hanno caratteristiche prestazionali fondamentalmente diverse dalle GPU desktop (come NVIDIA RTX, AMD RX). Lo stesso nome preset (ad es. 'Bilanciato') utilizza automaticamente parametri ottimizzati per il tuo tipo di dispositivo. I dispositivi mobili ottengono impostazioni più leggere (iterazioni kernel più basse, scala di risoluzione) per garantire prestazioni fluide, mentre i desktop ottengono impostazioni di qualità superiore. Questo consente confronti significativi all'interno di ogni categoria di dispositivo - i punteggi mobili si confrontano equamente con altri dispositivi mobili, desktop con desktop."
+      },
+      {
+        "question": "Cosa significa 'Modalità Desktop' o 'Modalità Mobile'?",
+        "answer": "Volume Shader rileva automaticamente se stai usando un computer desktop/laptop o un telefono/tablet e regola di conseguenza i parametri del preset. Vedrai un badge che mostra '💻 Modalità Desktop' o '📱 Modalità Mobile' vicino al selettore dei preset. Questo assicura che le impostazioni del benchmark siano appropriate per le capacità del tuo dispositivo. La classifica separa anche i risultati per tipo di dispositivo, così puoi confrontare le prestazioni del tuo telefono con altri telefoni, o il tuo PC con altri PC."
+      },
+      {
+        "question": "Come funziona la competizione equa nella classifica?",
+        "answer": "La classifica utilizza la classificazione per livello GPU e il tipo di dispositivo per garantire una competizione equa. Per ogni livello di difficoltà del preset, solo le GPU del livello appropriato possono apparire nella vista 'Competizione Equa'. Ad esempio, su desktop, il preset 'Extreme' mostra solo risultati dalle GPU di fascia alta (RTX 4080+, M3 Ultra, ecc.), impedendo a una GPU potente di dominare le classifiche dei livelli inferiori. Su mobile, il preset 'Extreme' mostra risultati dai telefoni di punta (Adreno 750+, Apple A17 Pro). Puoi attivare 'Mostra Tutto' per vedere tutti i risultati indipendentemente dalla corrispondenza del livello."
       }
     ]
   },
@@ -504,6 +516,16 @@
       "resolutionScaleDescription": "Più alto = immagine più nitida ma più pesante",
       "zoom": "Zoom: {value}x",
       "dragToRotate": "Trascina per ruotare • Scroll per zoomare",
+      "deviceMode": {
+        "pc": "Modalità Desktop",
+        "phone": "Modalità Mobile",
+        "badge": "{mode}",
+        "infoTitle": "Preset specifici per dispositivo",
+        "infoDescription": "I parametri dei preset sono ottimizzati per il tuo tipo di dispositivo. Le GPU desktop e mobile hanno caratteristiche di prestazioni diverse, quindi utilizziamo configurazioni su misura per garantire test equi e risultati significativi su tutti i dispositivi.",
+        "comparisonTitle": "Perché parametri diversi?",
+        "comparisonText": "Le GPU mobile hanno architetture diverse e limiti termici rispetto alle GPU desktop. Lo stesso nome di preset utilizza parametri più leggeri sui dispositivi mobili per tenere conto di queste differenze, garantendo che 'Bilanciato' su un telefono rappresenti un carico di lavoro comparabile a 'Bilanciato' su un PC.",
+        "learnMore": "Scopri di più sulla competizione equa"
+      },
       "maxRaySteps": "Passi massimi raggi: {value}",
       "maxRayStepsDescription": "Raggi massimi tracciati per pixel (più alto = volume più profondo)",
       "bisectIterations": "Iterazioni di bisezione: {value}",
@@ -1124,6 +1146,12 @@
       "loadFailed": "Caricamento classifica fallito",
       "unknownError": "Errore sconosciuto",
       "gpuDetailsFailed": "Recupero dettagli GPU fallito"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Mostra tutto",
+      "fairMode": "⚖️ Competizione equa",
+      "showAllDescription": "Includi tutte le GPU (incluse discrepanze di livello)",
+      "fairModeDescription": "Mostra solo GPU corrispondenti alla difficoltà del preset"
     }
   }
 }

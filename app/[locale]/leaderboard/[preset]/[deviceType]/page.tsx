@@ -239,7 +239,7 @@ export default function SampleLeaderboardPage() {
         <div className="flex justify-center mb-4">
           <div className="flex items-center gap-3 bg-muted/30 rounded-lg px-4 py-2 border">
             <span className="text-sm text-muted-foreground">
-              {showAll ? '📊 显示全部' : '⚖️ 公平竞争'}
+              {showAll ? t('fairCompetition.showAll') : t('fairCompetition.fairMode')}
             </span>
             <button
               onClick={() => {
@@ -258,8 +258,8 @@ export default function SampleLeaderboardPage() {
             </button>
             <span className="text-xs text-muted-foreground max-w-[200px]">
               {showAll
-                ? '包含所有GPU（含不匹配tier）'
-                : '仅显示与预设难度匹配的GPU'}
+                ? t('fairCompetition.showAllDescription')
+                : t('fairCompetition.fairModeDescription')}
             </span>
           </div>
         </div>

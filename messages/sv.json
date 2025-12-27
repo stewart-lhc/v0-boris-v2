@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Ny funktion! GPU-prestandarankning är nu tillgänglig",
-    "cta": "Visa Rankningar",
+    "message": "⚖️ NYHET: Rättvis tävling baserad på GPU-nivå! Tävla med liknande GPU:er",
+    "cta": "Visa Rankning",
     "dismiss": "Stäng tillkännagivande"
   },
   "common": {
@@ -1044,6 +1044,12 @@
       "loadFailed": "Fel vid laddning av rankning",
       "unknownError": "Okänt fel",
       "gpuDetailsFailed": "Fel vid hämtning av GPU-detaljer"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Visa alla",
+      "fairMode": "⚖️ Rättvis tävling",
+      "showAllDescription": "Visa alla GPU:er (inklusive nivåavvikelser)",
+      "fairModeDescription": "Visa endast GPU:er som matchar förinställningens svårighetsgrad"
     }
   }
 }

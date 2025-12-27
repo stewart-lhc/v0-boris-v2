@@ -36,7 +36,7 @@ export function AnnouncementBanner() {
               {t('message')}
             </span>
             <Link
-              href="/gpu-test?preset=extreme"
+              href="/leaderboard"
               className="font-semibold text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-4 whitespace-nowrap"
             >
               {t('cta')} →

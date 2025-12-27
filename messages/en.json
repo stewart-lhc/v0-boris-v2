@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🔥 New Extreme & Insane GPU presets! Test RTX 5090 performance limits",
-    "cta": "Try Extreme Mode",
+    "message": "⚖️ NEW: GPU Tier-based Fair Competition! Compete with similar GPUs on leaderboard",
+    "cta": "View Leaderboard",
     "dismiss": "Dismiss announcement"
   },
   "common": {
@@ -160,6 +160,18 @@
       {
         "question": "How accurate is the Volume Shader benchmark?",
         "answer": "Volume Shader provides accurate GPU performance metrics for WebGL workloads, measuring real-time frame rates and render times. However, results vary based on browser efficiency, driver versions, and background processes. For consistent benchmarking, use the same preset across devices, close background apps, and run multiple tests. While it accurately reflects GPU shader performance, it's specifically designed for volumetric rendering workloads and may not represent performance in all graphics scenarios like gaming or professional 3D applications."
+      },
+      {
+        "question": "Why are preset parameters different on mobile vs desktop?",
+        "answer": "Volume Shader uses device-specific preset parameters to ensure fair benchmarking. Mobile GPUs (like Adreno, Mali, Apple A-series) have fundamentally different performance characteristics than desktop GPUs (like NVIDIA RTX, AMD RX). The same preset name (e.g., 'Balanced') automatically uses parameters optimized for your device type. Mobile devices get lighter settings (lower kernel iterations, resolution scale) to ensure smooth performance, while desktops get higher quality settings. This allows meaningful comparisons within each device category - mobile scores compare fairly with other mobile devices, desktop with desktop."
+      },
+      {
+        "question": "What does 'Desktop Mode' or 'Mobile Mode' mean?",
+        "answer": "Volume Shader automatically detects whether you're using a desktop/laptop computer or a mobile phone/tablet and adjusts preset parameters accordingly. You'll see a badge showing '💻 Desktop Mode' or '📱 Mobile Mode' near the presets selector. This ensures that the benchmark settings are appropriate for your device's capabilities. The leaderboard also separates results by device type, so you can compare your phone's performance against other phones, or your PC against other PCs."
+      },
+      {
+        "question": "How does fair competition work on the leaderboard?",
+        "answer": "The leaderboard uses GPU tier classification and device type to ensure fair competition. For each preset difficulty level, only GPUs of appropriate tier can appear in the 'Fair Competition' view. For example, on desktop, the 'Extreme' preset only shows results from high-end GPUs (RTX 4080+, M3 Ultra, etc.), preventing a powerful GPU from dominating lower-tier rankings. On mobile, the 'Extreme' preset shows results from flagship phones (Adreno 750+, Apple A17 Pro). You can toggle 'Show All' to see all results regardless of tier matching."
       }
     ]
   },
@@ -494,6 +506,16 @@
       "settingUpContext": "Setting up {api} context...",
       "presets": "Presets",
       "advancedSettings": "Advanced Settings",
+      "deviceMode": {
+        "pc": "Desktop Mode",
+        "phone": "Mobile Mode",
+        "badge": "{mode}",
+        "infoTitle": "Device-Specific Presets",
+        "infoDescription": "Preset parameters are optimized for your device type. Mobile devices use lighter settings to ensure smooth performance, while desktop PCs use higher quality settings.",
+        "comparisonTitle": "Why different parameters?",
+        "comparisonText": "Mobile GPUs have different performance characteristics than desktop GPUs. The same preset name (e.g., 'Balanced') uses parameters suited for each device type, ensuring fair benchmark comparisons within the same category.",
+        "learnMore": "Learn more about fair competition"
+      },
       "renderingApi": "Rendering API",
       "renderingApiDescription": "Choose graphics API for rendering",
       "kernelIterations": "Kernel Iterations: {value}",
@@ -1124,6 +1146,12 @@
       "loadFailed": "Failed to load leaderboard",
       "unknownError": "Unknown error",
       "gpuDetailsFailed": "Failed to fetch GPU details"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Show All",
+      "fairMode": "⚖️ Fair Competition",
+      "showAllDescription": "Include all GPUs (including tier mismatches)",
+      "fairModeDescription": "Show only GPUs matching preset difficulty"
     }
   }
 }

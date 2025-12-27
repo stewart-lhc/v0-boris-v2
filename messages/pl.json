@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Nowa funkcja! Ranking wydajności GPU jest teraz dostępny",
-    "cta": "Zobacz rankingi",
+    "message": "⚖️ NOWOŚĆ: Uczciwa konkurencja według poziomu GPU! Rywalizuj z podobnymi GPU",
+    "cta": "Zobacz Ranking",
     "dismiss": "Zamknij ogłoszenie"
   },
   "common": {
@@ -156,6 +156,18 @@
       {
         "question": "Jak dokładny jest benchmark Volume Shader?",
         "answer": "Volume Shader dostarcza dokładne metryki wydajności GPU dla obciążeń WebGL, mierząc częstotliwość klatek w czasie rzeczywistym i czas renderowania. Jednak wyniki mogą się różnić w zależności od wydajności przeglądarki, wersji sterowników i procesów działających w tle. W celu uzyskania spójnego benchmarku używaj identycznego ustawienia na wszystkich urządzeniach, zamknij aplikacje działające w tle i przeprowadź kilka testów. Chociaż dokładnie odzwierciedla wydajność shaderów GPU, został specjalnie zaprojektowany dla obciążeń renderowania objętościowego i może nie reprezentować wydajności we wszystkich scenariuszach graficznych, takich jak gry lub profesjonalne aplikacje 3D."
+      },
+      {
+        "question": "Dlaczego parametry presetów są różne na urządzeniach mobilnych vs stacjonarnych?",
+        "answer": "Volume Shader używa parametrów presetów specyficznych dla urządzenia, aby zapewnić uczciwy benchmarking. Mobilne GPU (jak Adreno, Mali, Apple seria A) mają zasadniczo różne charakterystyki wydajności od GPU desktopowych (jak NVIDIA RTX, AMD RX). Ta sama nazwa presetu (np. 'Zrównoważony') automatycznie używa parametrów zoptymalizowanych dla Twojego typu urządzenia. Urządzenia mobilne otrzymują lżejsze ustawienia (mniej iteracji jądra, skala rozdzielczości) dla płynnej wydajności, podczas gdy desktopy otrzymują ustawienia wyższej jakości. Pozwala to na znaczące porównania w każdej kategorii urządzeń - wyniki mobilne porównują się uczciwie z innymi urządzeniami mobilnymi, desktop z desktopem."
+      },
+      {
+        "question": "Co oznacza 'Tryb komputerowy' lub 'Tryb mobilny'?",
+        "answer": "Volume Shader automatycznie wykrywa, czy używasz komputera stacjonarnego/laptopa czy telefonu/tableta i odpowiednio dostosowuje parametry presetu. Zobaczysz znaczek pokazujący '💻 Tryb komputerowy' lub '📱 Tryb mobilny' przy selektorze presetów. Zapewnia to, że ustawienia benchmarku są odpowiednie dla możliwości Twojego urządzenia. Ranking również rozdziela wyniki według typu urządzenia, dzięki czemu możesz porównać wydajność swojego telefonu z innymi telefonami lub PC z innymi PC."
+      },
+      {
+        "question": "Jak działa uczciwa rywalizacja w rankingu?",
+        "answer": "Ranking używa klasyfikacji poziomów GPU i typu urządzenia, aby zapewnić uczciwą rywalizację. Dla każdego poziomu trudności presetu, tylko GPU odpowiedniego poziomu mogą pojawić się w widoku 'Uczciwa rywalizacja'. Na przykład na desktopie, preset 'Extreme' pokazuje tylko wyniki z GPU wysokiej klasy (RTX 4080+, M3 Ultra, itp.), zapobiegając dominacji mocnego GPU w rankingach niższych poziomów. Na urządzeniach mobilnych preset 'Extreme' pokazuje wyniki z flagowych telefonów (Adreno 750+, Apple A17 Pro). Możesz przełączyć 'Pokaż wszystko', aby zobaczyć wszystkie wyniki niezależnie od dopasowania poziomu."
       }
     ]
   },
@@ -424,6 +436,16 @@
       "resolutionScaleDescription": "Wyżej = ostrzeżej, ale ciężej",
       "zoom": "Powiększenie: {value}x",
       "dragToRotate": "Przeciągnij, aby obrócić • Przewiń, aby powiększyć",
+      "deviceMode": {
+        "pc": "Tryb komputerowy",
+        "phone": "Tryb mobilny",
+        "badge": "{mode}",
+        "infoTitle": "Presety specyficzne dla urządzenia",
+        "infoDescription": "Parametry presetów są zoptymalizowane pod kątem Twojego typu urządzenia. GPU desktopowe i mobilne mają różne charakterystyki wydajności, dlatego używamy dostosowanych konfiguracji, aby zapewnić uczciwe testy i znaczące wyniki na wszystkich urządzeniach.",
+        "comparisonTitle": "Dlaczego różne parametry?",
+        "comparisonText": "GPU mobilne mają różne architektury i ograniczenia termiczne w porównaniu z GPU desktopowymi. Ta sama nazwa presetu używa lżejszych parametrów na urządzeniach mobilnych, aby uwzględnić te różnice, zapewniając, że 'Zrównoważony' na telefonie reprezentuje porównywalny poziom obciążenia do 'Zrównoważonego' na PC.",
+        "learnMore": "Dowiedz się więcej o uczciwej rywalizacji"
+      },
       "maxRaySteps": "Maks. kroki promieni: {value}",
       "maxRayStepsDescription": "Maksymalna liczba promieni na piksel (wyżej = głębsza objętość)",
       "bisectIterations": "Iteracje bisekcji: {value}",
@@ -1044,6 +1066,12 @@
       "loadFailed": "Błąd ładowania rankingu",
       "unknownError": "Nieznany błąd",
       "gpuDetailsFailed": "Błąd pobierania szczegółów GPU"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Pokaż wszystko",
+      "fairMode": "⚖️ Uczciwa rywalizacja",
+      "showAllDescription": "Pokaż wszystkie GPU (w tym niezgodności poziomów)",
+      "fairModeDescription": "Pokaż tylko GPU pasujące do trudności presetu"
     }
   }
 }

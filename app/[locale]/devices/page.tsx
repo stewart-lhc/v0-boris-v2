@@ -75,38 +75,75 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
   const t = await getTranslations({ locale, namespace: 'devices' })
   const tCommon = await getTranslations({ locale, namespace: 'common' })
 
-  // Desktop GPU Data
+  // Desktop GPU Data - Updated Dec 2024 with RTX 50 series and Extreme/Insane presets
   const desktopGPUs = [
-    { name: "NVIDIA RTX 4090", preset: "Very High", fps: 165, tier: "Ultra", price: "$$$" },
+    // RTX 50 Series (NEW - Jan 2025)
+    { name: "NVIDIA RTX 5090", preset: "Insane", fps: 185, tier: "Ultra", price: "$$$", isNew: true },
+    { name: "NVIDIA RTX 5080", preset: "Extreme", fps: 165, tier: "Ultra", price: "$$$", isNew: true },
+    { name: "NVIDIA RTX 5070 Ti", preset: "Extreme", fps: 142, tier: "Ultra", price: "$$", isNew: true },
+    { name: "NVIDIA RTX 5070", preset: "Very High", fps: 125, tier: "High", price: "$$", isNew: true },
+    // RTX 40 Series
+    { name: "NVIDIA RTX 4090", preset: "Extreme", fps: 165, tier: "Ultra", price: "$$$" },
+    { name: "NVIDIA RTX 4080 Super", preset: "Extreme", fps: 148, tier: "Ultra", price: "$$$" },
     { name: "NVIDIA RTX 4080", preset: "Very High", fps: 142, tier: "Ultra", price: "$$$" },
-    { name: "NVIDIA RTX 4070 Ti", preset: "High", fps: 118, tier: "High", price: "$$" },
+    { name: "NVIDIA RTX 4070 Ti Super", preset: "Very High", fps: 128, tier: "High", price: "$$" },
+    { name: "NVIDIA RTX 4070 Ti", preset: "Very High", fps: 118, tier: "High", price: "$$" },
+    { name: "NVIDIA RTX 4070 Super", preset: "High", fps: 105, tier: "High", price: "$$" },
     { name: "NVIDIA RTX 4070", preset: "High", fps: 95, tier: "High", price: "$$" },
     { name: "NVIDIA RTX 4060 Ti", preset: "Balanced", fps: 72, tier: "High", price: "$$" },
+    // RTX 30 Series
+    { name: "NVIDIA RTX 3090 Ti", preset: "Extreme", fps: 145, tier: "Ultra", price: "$$$" },
     { name: "NVIDIA RTX 3090", preset: "Very High", fps: 138, tier: "Ultra", price: "$$$" },
+    { name: "NVIDIA RTX 3080 Ti", preset: "Very High", fps: 125, tier: "High", price: "$$" },
     { name: "NVIDIA RTX 3080", preset: "High", fps: 112, tier: "High", price: "$$" },
     { name: "NVIDIA RTX 3070", preset: "High", fps: 88, tier: "High", price: "$$" },
     { name: "NVIDIA RTX 3060 Ti", preset: "Balanced", fps: 68, tier: "Medium", price: "$" },
     { name: "NVIDIA GTX 1660 Ti", preset: "Balanced", fps: 42, tier: "Medium", price: "$" },
-    { name: "AMD RX 7900 XTX", preset: "Very High", fps: 148, tier: "Ultra", price: "$$$" },
-    { name: "AMD RX 7900 XT", preset: "High", fps: 125, tier: "High", price: "$$" },
+    // AMD RX 9000 Series (NEW - Jan 2025)
+    { name: "AMD RX 9070 XT", preset: "Very High", fps: 138, tier: "High", price: "$$", isNew: true },
+    { name: "AMD RX 9070", preset: "High", fps: 115, tier: "High", price: "$$", isNew: true },
+    // AMD RX 7000 Series
+    { name: "AMD RX 7900 XTX", preset: "Extreme", fps: 155, tier: "Ultra", price: "$$$" },
+    { name: "AMD RX 7900 XT", preset: "Very High", fps: 125, tier: "High", price: "$$" },
+    { name: "AMD RX 7900 GRE", preset: "High", fps: 108, tier: "High", price: "$$" },
     { name: "AMD RX 7800 XT", preset: "High", fps: 98, tier: "High", price: "$$" },
+    { name: "AMD RX 7700 XT", preset: "High", fps: 85, tier: "High", price: "$" },
     { name: "AMD RX 6800 XT", preset: "High", fps: 105, tier: "High", price: "$$" },
     { name: "AMD RX 6700 XT", preset: "Balanced", fps: 76, tier: "Medium", price: "$" },
+    // Intel Arc
+    { name: "Intel Arc B580", preset: "Balanced", fps: 72, tier: "Medium", price: "$", isNew: true },
     { name: "Intel Arc A770", preset: "Balanced", fps: 64, tier: "Medium", price: "$" },
+    { name: "Intel Arc A750", preset: "Low", fps: 52, tier: "Medium", price: "$" },
+    // Apple Silicon
+    { name: "Apple M3 Ultra", preset: "Extreme", fps: 125, tier: "Ultra", price: "$$$" },
+    { name: "Apple M3 Max", preset: "Very High", fps: 95, tier: "High", price: "$$$" },
+    { name: "Apple M3 Pro", preset: "High", fps: 68, tier: "High", price: "$$" },
+    { name: "Apple M2 Ultra", preset: "Very High", fps: 105, tier: "High", price: "$$$" },
   ]
 
-  // Mobile GPU Data
+  // Mobile GPU Data - Updated Jan 2025 with Snapdragon 8 Elite
   const mobileGPUs = [
+    // Latest Flagship (2024-2025)
+    { name: "Snapdragon 8 Elite (Adreno 830)", preset: "Balanced", fps: 58, tier: "High", isNew: true },
     { name: "Snapdragon 8 Gen 3 (Adreno 750)", preset: "Low", fps: 45, tier: "High" },
     { name: "Snapdragon 8 Gen 2 (Adreno 740)", preset: "Low", fps: 38, tier: "Medium" },
-    { name: "MediaTek Dimensity 9400", preset: "Low", fps: 42, tier: "High" },
-    { name: "MediaTek Dimensity 9300", preset: "Low", fps: 36, tier: "Medium" },
+    { name: "MediaTek Dimensity 9400", preset: "Balanced", fps: 52, tier: "High", isNew: true },
+    { name: "MediaTek Dimensity 9300", preset: "Low", fps: 42, tier: "High" },
+    { name: "MediaTek Dimensity 9200", preset: "Low", fps: 36, tier: "Medium" },
+    // Apple Silicon
+    { name: "Apple A18 Pro", preset: "High", fps: 65, tier: "High", isNew: true },
+    { name: "Apple A18", preset: "Balanced", fps: 55, tier: "High", isNew: true },
     { name: "Apple A17 Pro", preset: "Balanced", fps: 52, tier: "High" },
     { name: "Apple A16 Bionic", preset: "Low", fps: 44, tier: "High" },
+    { name: "Apple M4 (iPad Pro)", preset: "High", fps: 72, tier: "High", isNew: true },
     { name: "Apple M2 (iPad Pro)", preset: "Balanced", fps: 58, tier: "High" },
+    // Samsung Exynos
+    { name: "Exynos 2500", preset: "Balanced", fps: 48, tier: "High", isNew: true },
+    { name: "Exynos 2400", preset: "Low", fps: 35, tier: "Medium" },
+    // Previous Generation
     { name: "Snapdragon 8+ Gen 1", preset: "Ultra Low", fps: 32, tier: "Medium" },
-    { name: "Exynos 2400", preset: "Ultra Low", fps: 28, tier: "Medium" },
-    { name: "Mali-G715 (Dimensity 8000)", preset: "Ultra Low", fps: 24, tier: "Low" },
+    { name: "Mali-G715 (Dimensity 8300)", preset: "Ultra Low", fps: 28, tier: "Medium" },
+    { name: "Mali-G710 (Dimensity 8000)", preset: "Ultra Low", fps: 24, tier: "Low" },
   ]
 
   return (
@@ -194,8 +231,25 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                   <tbody>
                     {desktopGPUs.map((gpu, index) => (
                       <tr key={index} className="border-b hover:bg-muted/30 transition-colors">
-                        <td className="py-3 px-4 font-medium">{gpu.name}</td>
-                        <td className="py-3 px-4 text-muted-foreground">{gpu.preset}</td>
+                        <td className="py-3 px-4 font-medium">
+                          <span className="flex items-center gap-2">
+                            {gpu.name}
+                            {gpu.isNew && (
+                              <Badge className="bg-gradient-to-r from-emerald-400 to-green-500 text-black text-[10px] px-1.5 py-0">
+                                NEW
+                              </Badge>
+                            )}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className={`${
+                            gpu.preset === 'Insane' ? 'text-red-500 font-semibold' :
+                            gpu.preset === 'Extreme' ? 'text-purple-500 font-semibold' :
+                            'text-muted-foreground'
+                          }`}>
+                            {gpu.preset}
+                          </span>
+                        </td>
                         <td className="py-3 px-4 text-center font-mono font-bold">{gpu.fps}</td>
                         <td className="py-3 px-4 text-center">
                           <PerformanceBadge tier={gpu.tier} />
@@ -305,8 +359,25 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                   <tbody>
                     {mobileGPUs.map((gpu, index) => (
                       <tr key={index} className="border-b hover:bg-background/50 transition-colors">
-                        <td className="py-3 px-4 font-medium">{gpu.name}</td>
-                        <td className="py-3 px-4 text-muted-foreground">{gpu.preset}</td>
+                        <td className="py-3 px-4 font-medium">
+                          <span className="flex items-center gap-2">
+                            {gpu.name}
+                            {gpu.isNew && (
+                              <Badge className="bg-gradient-to-r from-emerald-400 to-green-500 text-black text-[10px] px-1.5 py-0">
+                                NEW
+                              </Badge>
+                            )}
+                          </span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <span className={`${
+                            gpu.preset === 'High' ? 'text-green-500 font-semibold' :
+                            gpu.preset === 'Balanced' ? 'text-blue-500 font-semibold' :
+                            'text-muted-foreground'
+                          }`}>
+                            {gpu.preset}
+                          </span>
+                        </td>
                         <td className="py-3 px-4 text-center font-mono font-bold">{gpu.fps}</td>
                         <td className="py-3 px-4 text-center">
                           <PerformanceBadge tier={gpu.tier} />

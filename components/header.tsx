@@ -54,10 +54,13 @@ export function Header() {
           </Link>
           <Link
             href="/devices"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
             title={t('devices')}
           >
             {t('devices')}
+            <span className="absolute -top-2 -right-4 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-emerald-400 to-green-500 text-black leading-none">
+              NEW
+            </span>
           </Link>
           <Link
             href="/leaderboard"
@@ -135,15 +138,20 @@ export function Header() {
               {t('glossary')}
             </Link>
 
-            {/* Devices */}
-            <Link
-              href="/devices"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
-              onClick={() => setMobileMenuOpen(false)}
-              title={t('devices')}
-            >
-              {t('devices')}
-            </Link>
+            {/* Devices with NEW badge */}
+            <div className="relative py-2">
+              <Link
+                href="/devices"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                onClick={() => setMobileMenuOpen(false)}
+                title={t('devices')}
+              >
+                {t('devices')}
+              </Link>
+              <span className="absolute -top-1.5 left-14 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-emerald-400 to-green-500 text-black leading-none">
+                NEW
+              </span>
+            </div>
 
             {/* Leaderboard with NEW badge */}
             <div className="relative py-2">

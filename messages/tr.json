@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Yeni Özellik! GPU Performans Sıralaması artık mevcut",
-    "cta": "Sıralamaları Görüntüle",
+    "message": "⚖️ YENİ: GPU seviyesine göre adil rekabet! Benzer GPU'larla yarışın",
+    "cta": "Sıralamayı Gör",
     "dismiss": "Duyuruyu kapat"
   },
   "common": {
@@ -1044,6 +1044,12 @@
       "loadFailed": "Sıralama yüklenirken hata",
       "unknownError": "Bilinmeyen hata",
       "gpuDetailsFailed": "GPU detayları alınırken hata"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Tümünü Göster",
+      "fairMode": "⚖️ Adil Rekabet",
+      "showAllDescription": "Tüm GPU'ları göster (seviye uyumsuzlukları dahil)",
+      "fairModeDescription": "Yalnızca ön ayar zorluğuyla eşleşen GPU'ları göster"
     }
   }
 }

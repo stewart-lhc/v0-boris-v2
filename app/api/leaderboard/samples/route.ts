@@ -11,6 +11,11 @@ import {
   denormalizePresetName,
   type DeviceType
 } from '@/lib/utils/device-detection'
+import {
+  isPresetRelevantForTier,
+  type GpuTier,
+  type DeviceType as TierDeviceType
+} from '@/lib/config/preset-tier-mapping'
 import type {
   SampleLeaderboardEntry,
   SampleLeaderboardQuery,
@@ -91,13 +96,18 @@ export async function GET(request: NextRequest) {
     // Normalize preset name for database query
     const displayPresetName = denormalizePresetName(query.preset)
 
-    // Build Prisma where clause - simple approach
+    // Build Prisma where clause
+    // NOTE: For phone queries, we DON'T filter by isRelevantForPreset in DB
+    // because it was calculated with PC rules. We'll apply phone-specific rules later.
+    const isPhoneQuery = query.deviceType === 'phone'
     const where: any = {
       // Preset filter only
       presetName: displayPresetName,
 
-      // Fair competition filter: only show relevant samples unless showAll=true
-      ...(showAll ? {} : { isRelevantForPreset: true }),
+      // Fair competition filter:
+      // - For PC: use stored isRelevantForPreset (calculated at submission time)
+      // - For Phone: don't filter here, apply phone-specific rules later
+      ...(showAll || isPhoneQuery ? {} : { isRelevantForPreset: true }),
 
       // Optional API filter
       ...(query.api && query.api.length > 0 && { api: { in: query.api } })
@@ -141,6 +151,20 @@ export async function GET(request: NextRequest) {
         return false
       }
 
+      // Fair competition filter with device-specific rules
+      // Phone uses relaxed rules, PC uses strict rules (already filtered in DB query)
+      if (!showAll && isPhoneQuery) {
+        const gpuTier = (sample.detectedTier || 'Unknown') as GpuTier
+        const isRelevant = isPresetRelevantForTier(
+          sample.presetName,
+          gpuTier,
+          'phone' as TierDeviceType
+        )
+        if (!isRelevant) {
+          return false
+        }
+      }
+
       // Vendor filter
       if (query.vendor && query.vendor.length > 0) {
         const vendor = extractVendor(sample.adapterName || sample.gpu)
@@ -169,6 +193,13 @@ export async function GET(request: NextRequest) {
       const userId = sample.sessionId || `anon_${sample.id.substring(0, 8)}`
       const userIdShort = userId.slice(-10)
 
+      // Calculate isRelevantForPreset based on device type
+      // For phone queries, use phone-specific rules; for PC, use stored value
+      const gpuTier = (sample.detectedTier || 'Unknown') as GpuTier
+      const calculatedIsRelevant = isPhoneQuery
+        ? isPresetRelevantForTier(sample.presetName, gpuTier, 'phone' as TierDeviceType)
+        : (sample.isRelevantForPreset ?? true)
+
       return {
         id: sample.id,
         userId,
@@ -189,9 +220,9 @@ export async function GET(request: NextRequest) {
         deviceType: query.deviceType,
         createdAt: sample.createdAt,
         sampleCount: 1, // Individual sample, not aggregated
-        // Fair competition info
+        // Fair competition info (device-specific)
         detectedTier: sample.detectedTier || undefined,
-        isRelevantForPreset: sample.isRelevantForPreset ?? true
+        isRelevantForPreset: calculatedIsRelevant
       }
     })
 

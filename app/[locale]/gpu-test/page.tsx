@@ -34,6 +34,13 @@ import {
 } from "@/lib/utils/analytics"
 import { getGpuTier } from "@/lib/utils/gpu-utils"
 import { isPresetRelevantForTier, getRecommendedTierDescriptionZh, type GpuTier } from "@/lib/config/preset-tier-mapping"
+import {
+  getPresetsForDevice,
+  detectDeviceType,
+  getPresetDisplayName,
+  type DeviceType as PresetDeviceType,
+  type PresetConfig
+} from "@/lib/config/device-presets"
 
 // New imports for WebGPU/WebGL2 system
 import { useGraphicsApi } from "@/hooks"
@@ -49,42 +56,16 @@ declare global {
   interface GPUAdapter {}
 }
 
-type PresetConfig = {
-  nameKey: 'ultraLow' | 'low' | 'balanced' | 'high' | 'veryHigh' | 'extreme' | 'insane' | 'reset'
-  kernelIterations: number
-  stepSize: number
-  resolutionScale: number
-  maxRaySteps?: number
-  bisectIterations?: number
-}
-
-const PRESETS: PresetConfig[] = [
-  { nameKey: "ultraLow", kernelIterations: 2, stepSize: 0.008, resolutionScale: 0.25 },
-  { nameKey: "low", kernelIterations: 4, stepSize: 0.004, resolutionScale: 0.75 },
-  { nameKey: "balanced", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
-  { nameKey: "high", kernelIterations: 7, stepSize: 0.001, resolutionScale: 1.3 },
-  { nameKey: "veryHigh", kernelIterations: 10, stepSize: 0.0008, resolutionScale: 1.6 },
-  { nameKey: "extreme", kernelIterations: 15, stepSize: 0.0005, resolutionScale: 2.0, maxRaySteps: 1500, bisectIterations: 12 },
-  { nameKey: "insane", kernelIterations: 20, stepSize: 0.0003, resolutionScale: 2.5, maxRaySteps: 2500, bisectIterations: 16 },
-  { nameKey: "reset", kernelIterations: 5, stepSize: 0.002, resolutionScale: 0.95 },
-]
+// PresetConfig type is now imported from device-presets.ts
+// PRESETS are now device-specific, loaded dynamically based on device type
 
 const FRAME_WINDOW = 60
 const STATS_UPDATE_INTERVAL_MS = 250
 
 // Helper function to get English preset name for analytics/export
+// Now uses the centralized getPresetDisplayName from device-presets.ts
 const getPresetEnglishName = (nameKey: PresetConfig['nameKey']): string => {
-  const nameMap = {
-    ultraLow: 'Ultra Low',
-    low: 'Low',
-    balanced: 'Balanced',
-    high: 'High',
-    veryHigh: 'Very High',
-    extreme: 'Extreme',
-    insane: 'Insane',
-    reset: 'Reset'
-  }
-  return nameMap[nameKey]
+  return getPresetDisplayName(nameKey)
 }
 
 export default function GPUBenchmarkPage() {
@@ -107,6 +88,12 @@ export default function GPUBenchmarkPage() {
   const [bisectIterations, setBisectIterations] = useState(8)
   const [zoom, setZoom] = useState(1.6)
   const [selectedPreset, setSelectedPreset] = useState(0)
+
+  // Device type detection for device-specific presets
+  const [deviceType, setDeviceType] = useState<PresetDeviceType>('pc')
+
+  // Get device-specific presets - recomputes when deviceType changes
+  const PRESETS = getPresetsForDevice(deviceType)
 
   // Fair competition warning state
   const [tierWarning, setTierWarning] = useState<{
@@ -177,6 +164,20 @@ export default function GPUBenchmarkPage() {
     }
   }, [graphicsError, t])
 
+  // Detect device type on mount for device-specific presets
+  useEffect(() => {
+    const detected = detectDeviceType()
+    setDeviceType(detected)
+    console.log(`Device type detected: ${detected}`)
+
+    // Apply initial preset values based on device type
+    const presets = getPresetsForDevice(detected)
+    const initialPreset = presets[0] // ultraLow as default
+    setKernelIterations(initialPreset.kernelIterations)
+    setStepSize(initialPreset.stepSize)
+    setResolutionScale(initialPreset.resolutionScale)
+  }, [])
+
   // Apply preset from URL parameter if present
   useEffect(() => {
     const presetParam = searchParams?.get('preset')
@@ -192,7 +193,7 @@ export default function GPUBenchmarkPage() {
         setSelectedPreset(presetIndex)
       }
     }
-  }, [searchParams, selectedPreset])
+  }, [searchParams, selectedPreset, PRESETS])
 
   // Sync isRunning to ref for event handlers
   useEffect(() => {
@@ -1175,12 +1176,33 @@ export default function GPUBenchmarkPage() {
                   <AccordionTrigger className="text-sm py-3">
                     <div className="flex items-center justify-between w-full pr-4">
                       <span>{t('controls.presets')}</span>
-                      <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">
-                        {t(`presets.${PRESETS[selectedPreset].nameKey}`)}
-                      </span>
+                      <div className="flex items-center gap-2">
+                        {/* Device Mode Badge */}
+                        <span className={`text-xs px-2 py-0.5 rounded-full ${
+                          deviceType === 'phone'
+                            ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                            : 'bg-green-500/20 text-green-300 border border-green-500/30'
+                        }`}>
+                          {deviceType === 'phone' ? '📱' : '💻'} {t(`controls.deviceMode.${deviceType}`)}
+                        </span>
+                        <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded">
+                          {t(`presets.${PRESETS[selectedPreset].nameKey}`)}
+                        </span>
+                      </div>
                     </div>
                   </AccordionTrigger>
                   <AccordionContent>
+                    {/* Device-Specific Presets Info */}
+                    <div className="mb-3 p-3 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-200 text-xs">
+                      <div className="flex items-start gap-2">
+                        <span className="text-blue-400 text-sm">ℹ️</span>
+                        <div>
+                          <p className="font-medium text-blue-100">{t('controls.deviceMode.infoTitle')}</p>
+                          <p className="mt-1 text-blue-200/80">{t('controls.deviceMode.infoDescription')}</p>
+                        </div>
+                      </div>
+                    </div>
+
                     <div className="grid grid-cols-3 gap-2 pt-2">
                       {PRESETS.map((preset, index) => {
                         const isReset = preset.nameKey === 'reset'

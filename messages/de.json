@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "🎉 Neue Funktion! GPU-Leistungs-Rangliste ist jetzt verfügbar",
-    "cta": "Rankings Ansehen",
+    "message": "⚖️ NEU: GPU-Tier-basierter fairer Wettbewerb! Konkurrieren Sie mit ähnlichen GPUs",
+    "cta": "Rangliste Ansehen",
     "dismiss": "Ankündigung schließen"
   },
   "common": {
@@ -160,6 +160,18 @@
       {
         "question": "Wie genau ist der Volume Shader Benchmark?",
         "answer": "Volume Shader bietet genaue GPU-Leistungsmetriken für WebGL-Workloads und misst Echtzeit-Bildraten und Render-Zeiten. Die Ergebnisse variieren jedoch je nach Browser-Effizienz, Treiberversionen und Hintergrundprozessen. Für konsistentes Benchmarking verwenden Sie die gleiche Voreinstellung auf allen Geräten, schließen Sie Hintergrund-Apps und führen Sie mehrere Tests durch. Obwohl es GPU-Shader-Leistung genau widerspiegelt, ist es speziell für volumetrische Rendering-Workloads konzipiert und repräsentiert möglicherweise nicht die Leistung in allen Grafik-Szenarien wie Gaming oder professionellen 3D-Anwendungen."
+      },
+      {
+        "question": "Warum sind die Preset-Parameter auf Mobilgeräten anders als auf dem Desktop?",
+        "answer": "Volume Shader verwendet gerätespezifische Preset-Parameter, um faires Benchmarking zu gewährleisten. Mobile GPUs (wie Adreno, Mali, Apple A-Serie) haben grundlegend andere Leistungsmerkmale als Desktop-GPUs (wie NVIDIA RTX, AMD RX). Derselbe Preset-Name (z.B. 'Balanced') verwendet automatisch für Ihren Gerätetyp optimierte Parameter. Mobilgeräte erhalten leichtere Einstellungen (niedrigere Kernel-Iterationen, Auflösungsskala) für flüssige Leistung, während Desktops höhere Qualitätseinstellungen erhalten. Dies ermöglicht aussagekräftige Vergleiche innerhalb jeder Gerätekategorie - mobile Ergebnisse werden fair mit anderen Mobilgeräten verglichen, Desktop mit Desktop."
+      },
+      {
+        "question": "Was bedeutet 'Desktop-Modus' oder 'Mobil-Modus'?",
+        "answer": "Volume Shader erkennt automatisch, ob Sie einen Desktop-/Laptop-Computer oder ein Mobiltelefon/Tablet verwenden, und passt die Preset-Parameter entsprechend an. Sie sehen ein Abzeichen mit '💻 Desktop-Modus' oder '📱 Mobil-Modus' neben dem Preset-Selektor. Dies stellt sicher, dass die Benchmark-Einstellungen für die Fähigkeiten Ihres Geräts geeignet sind. Die Rangliste trennt die Ergebnisse auch nach Gerätetyp, sodass Sie die Leistung Ihres Telefons mit anderen Telefonen oder Ihren PC mit anderen PCs vergleichen können."
+      },
+      {
+        "question": "Wie funktioniert der faire Wettbewerb in der Rangliste?",
+        "answer": "Die Rangliste verwendet GPU-Tier-Klassifizierung und Gerätetyp, um fairen Wettbewerb zu gewährleisten. Für jede Preset-Schwierigkeitsstufe können nur GPUs des entsprechenden Tiers in der 'Fairer Wettbewerb'-Ansicht erscheinen. Zum Beispiel zeigt auf dem Desktop das 'Extreme'-Preset nur Ergebnisse von High-End-GPUs (RTX 4080+, M3 Ultra, etc.) und verhindert, dass eine leistungsstarke GPU niedrigere Tier-Rankings dominiert. Auf Mobilgeräten zeigt das 'Extreme'-Preset Ergebnisse von Flaggschiff-Telefonen (Adreno 750+, Apple A17 Pro). Sie können 'Alle anzeigen' umschalten, um alle Ergebnisse unabhängig von der Tier-Übereinstimmung zu sehen."
       }
     ]
   },
@@ -494,6 +506,16 @@
       "settingUpContext": "{api}-Kontext wird eingerichtet...",
       "presets": "Voreinstellungen",
       "advancedSettings": "Erweiterte Einstellungen",
+      "deviceMode": {
+        "pc": "Desktop-Modus",
+        "phone": "Mobil-Modus",
+        "badge": "{mode}",
+        "infoTitle": "Gerätespezifische Presets",
+        "infoDescription": "Preset-Parameter sind für Ihren Gerätetyp optimiert. Mobile Geräte verwenden leichtere Einstellungen für flüssige Leistung, während Desktop-PCs hochwertigere Einstellungen verwenden.",
+        "comparisonTitle": "Warum unterschiedliche Parameter?",
+        "comparisonText": "Mobile GPUs haben andere Leistungsmerkmale als Desktop-GPUs. Der gleiche Preset-Name verwendet für jeden Gerätetyp angepasste Parameter, um faire Vergleiche innerhalb derselben Kategorie zu gewährleisten.",
+        "learnMore": "Mehr über fairen Wettbewerb"
+      },
       "renderingApi": "Rendering-API",
       "renderingApiDescription": "Grafik-API für das Rendering wählen",
       "kernelIterations": "Kern-Iterationen: {value}",
@@ -1124,6 +1146,12 @@
       "loadFailed": "Fehler beim Laden der Rangliste",
       "unknownError": "Unbekannter Fehler",
       "gpuDetailsFailed": "Fehler beim Abrufen von GPU-Details"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Alle anzeigen",
+      "fairMode": "⚖️ Fairer Wettbewerb",
+      "showAllDescription": "Alle GPUs anzeigen (einschließlich Tier-Abweichungen)",
+      "fairModeDescription": "Nur GPUs anzeigen, die zur Preset-Schwierigkeit passen"
     }
   }
 }
