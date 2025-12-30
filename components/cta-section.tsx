@@ -1,16 +1,15 @@
-"use client"
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import { Play, BookOpen, Smartphone } from "lucide-react"
 import { Section, SectionContainer, SectionHeader } from "@/components/ui/section"
 import { LinkButton } from "@/components/ui/link-button"
 import { spacing, button } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 
-export function CTASection() {
-  const t = useTranslations('cta')
+export async function CTASection() {
+  const t = await getTranslations('cta')
 
   return (
-    <Section background="muted">
+    <Section background="muted" className="content-visibility-auto">
       <SectionContainer>
         <SectionHeader
           title={t('sectionTitle')}

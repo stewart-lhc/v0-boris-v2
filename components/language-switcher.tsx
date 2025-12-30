@@ -26,11 +26,15 @@ const languageNames: Record<Locale, { native: string; english: string; flag: str
   'pt': { native: 'Português', english: 'Portuguese', flag: '🇧🇷', short: 'PT' },
   'pl': { native: 'Polski', english: 'Polish', flag: '🇵🇱', short: 'PL' },
   'ru': { native: 'Русский', english: 'Russian', flag: '🇷🇺', short: 'RU' },
+  'tr': { native: 'Türkçe', english: 'Turkish', flag: '🇹🇷', short: 'TR' },
+  'ar': { native: 'العربية', english: 'Arabic', flag: '🇸🇦', short: 'AR' },
+  'vi': { native: 'Tiếng Việt', english: 'Vietnamese', flag: '🇻🇳', short: 'VI' },
+  'id': { native: 'Bahasa Indonesia', english: 'Indonesian', flag: '🇮🇩', short: 'ID' },
+  'th': { native: 'ไทย', english: 'Thai', flag: '🇹🇭', short: 'TH' },
   'hi': { native: 'हिन्दी', english: 'Hindi', flag: '🇮🇳', short: 'HI' },
   'ko': { native: '한국어', english: 'Korean', flag: '🇰🇷', short: 'KO' },
   'nl': { native: 'Nederlands', english: 'Dutch', flag: '🇳🇱', short: 'NL' },
   'sv': { native: 'Svenska', english: 'Swedish', flag: '🇸🇪', short: 'SE' },
-  'tr': { native: 'Türkçe', english: 'Turkish', flag: '🇹🇷', short: 'TR' },
 }
 
 export function LanguageSwitcher() {

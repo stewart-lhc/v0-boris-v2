@@ -1,5 +1,4 @@
-"use client"
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Section, SectionContainer, SectionHeader } from "@/components/ui/section"
 import { Box, BarChart3, Globe, Monitor, Download, Eye } from "lucide-react"
@@ -7,12 +6,12 @@ import { grid, card } from "@/lib/design-tokens"
 
 const iconMap = [Box, BarChart3, Globe, Monitor, Download, Eye]
 
-export function FeaturesSection() {
-  const t = useTranslations('features')
+export async function FeaturesSection() {
+  const t = await getTranslations('features')
   const items = t.raw('items') as Array<{ title: string; description: string }>
 
   return (
-    <Section id="features">
+    <Section id="features" className="content-visibility-auto">
       <SectionContainer>
         <SectionHeader
           title={t('sectionTitle')}

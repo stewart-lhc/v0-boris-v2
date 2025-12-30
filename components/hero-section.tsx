@@ -1,15 +1,12 @@
-"use client"
-
 import { AlertTriangle, Play } from "lucide-react"
 import { Section, SectionContainer } from "@/components/ui/section"
 import { LinkButton } from "@/components/ui/link-button"
 import { spacing, typography, button } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 
-export function HeroSection() {
-  const t = useTranslations('hero')
-  const tCommon = useTranslations('common')
+export async function HeroSection() {
+  const t = await getTranslations('hero')
 
   const benefits = [
     t('benefits.webgl'),

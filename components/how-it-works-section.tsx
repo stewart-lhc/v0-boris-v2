@@ -1,16 +1,15 @@
-"use client"
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Play, BarChart, Eye } from "lucide-react"
 
 const iconMap = [Play, Eye, BarChart]
 
-export function HowItWorksSection() {
-  const t = useTranslations('howItWorks')
+export async function HowItWorksSection() {
+  const t = await getTranslations('howItWorks')
   const items = t.raw('items') as Array<{ step: string; title: string; description: string }>
 
   return (
-    <section id="how-it-works" className="py-20 md:py-32 bg-muted/20">
+    <section id="how-it-works" className="py-20 md:py-32 bg-muted/20 content-visibility-auto">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-2xl text-center mb-16">
           <h2 className="text-3xl font-bold tracking-tight md:text-4xl mb-4">{t('sectionTitle')}</h2>

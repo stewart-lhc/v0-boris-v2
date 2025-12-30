@@ -30,7 +30,7 @@ export function FAQSection() {
   } as const
 
   return (
-    <section id="faq" className="py-20 md:py-32">
+    <section id="faq" className="py-20 md:py-32 content-visibility-auto">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

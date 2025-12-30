@@ -1,0 +1,1153 @@
+{
+  "banner": {
+    "message": "⚖️ BARU: Kompetisi adil berdasarkan tingkat GPU! Bersaing dengan GPU serupa di papan peringkat",
+    "cta": "Lihat Papan Peringkat",
+    "dismiss": "Tutup pengumuman"
+  },
+  "common": {
+    "brand": "Volume Shader",
+    "tagline": "Uji Kinerja BM dengan Rendering 3D",
+    "learnMore": "Pelajari Lebih Lanjut",
+    "startTest": "Mulai Uji GPU",
+    "yes": "Ya",
+    "no": "Tidak",
+    "close": "Tutup",
+    "menu": "Menu",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu"
+  },
+  "navigation": {
+    "features": "Fitur",
+    "howItWorks": "Cara Kerja",
+    "howToUse": "Cara Menggunakan",
+    "glossary": "Glosarium",
+    "devices": "Perangkat",
+    "leaderboard": "Papan Peringkat",
+    "faq": "FAQ",
+    "startGpuTest": "Mulai Uji GPU"
+  },
+  "hero": {
+    "warning": "Peringatan: Dapat menyebabkan pembekuan pada perangkat kinerja rendah",
+    "title": "Volume Shader BM",
+    "subtitle": "Uji Kinerja dengan Rendering 3D",
+    "description": "Jalankan uji shader volume komprehensif untuk melakukan benchmark kartu grafis Anda secara online. Uji berbasis browser WebGL dengan rendering shader volume 3D real-time - tidak perlu unduhan.",
+    "benefits": {
+      "webgl": "Rendering Volume WebGL",
+      "metrics": "Metrik FPS Real-time",
+      "export": "Ekspor & Bagikan Hasil"
+    },
+    "cta": {
+      "startTest": "Mulai Uji GPU",
+      "startTestTitle": "Mulai Uji Volume Shader",
+      "learnMore": "Pelajari Lebih Lanjut",
+      "learnMoreTitle": "Pelajari Cara Menggunakan Volume Shader"
+    },
+    "footer": "Kompatibel dengan browser yang mendukung WebGL • Tidak perlu instalasi"
+  },
+  "features": {
+    "title": "Fitur",
+    "subtitle": "Semua yang Anda butuhkan untuk pengujian kinerja GPU",
+    "sectionTitle": "Fitur Utama",
+    "sectionDescription": "Fitur penting untuk pengujian kinerja shader volume dengan visualisasi 3D.",
+    "items": [
+      {
+        "title": "Rendering Volume 3D",
+        "description": "Efek shader volume 3D real-time yang menguji kartu grafis Anda sambil memberikan umpan balik visual."
+      },
+      {
+        "title": "Metrik Kinerja",
+        "description": "Data kinerja termasuk FPS, waktu frame, dan metrik utilisasi selama pengujian shader volume."
+      },
+      {
+        "title": "Dukungan WebGL",
+        "description": "Kompatibel dengan browser dan kartu grafis yang mendukung rendering 3D berbasis web."
+      },
+      {
+        "title": "Lintas Platform",
+        "description": "Berjalan pada sistem Windows, macOS, dan Linux dengan browser web yang kompatibel."
+      },
+      {
+        "title": "Tidak Perlu Instalasi",
+        "description": "Berjalan langsung di browser Anda tanpa mengunduh atau menginstal perangkat lunak apa pun."
+      },
+      {
+        "title": "Tampilan Real-time",
+        "description": "Lihat GPU Anda bekerja secara real-time saat merender efek volume 3D."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Cara Kerja",
+    "subtitle": "Proses sederhana dan mudah",
+    "sectionTitle": "Cara Menguji GPU Anda",
+    "sectionDescription": "Memulai pengujian kinerja GPU dalam tiga langkah sederhana.",
+    "items": [
+      {
+        "step": "1",
+        "title": "Mulai Uji",
+        "description": "Klik tombol \"Mulai Uji GPU\" untuk memulai benchmark rendering volume 3D."
+      },
+      {
+        "step": "2",
+        "title": "Tonton Visualisasi",
+        "description": "Nikmati efek shader volume 3D real-time saat GPU Anda diuji."
+      },
+      {
+        "step": "3",
+        "title": "Lihat Hasil",
+        "description": "Dapatkan metrik kinerja termasuk FPS, waktu frame, dan data utilisasi GPU."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Pertanyaan Umum",
+    "subtitle": "Pertanyaan umum tentang pengujian GPU",
+    "sectionTitle": "Pertanyaan Umum",
+    "sectionDescription": "Pertanyaan umum tentang pengujian GPU Volume Shader.",
+    "items": [
+      {
+        "question": "Apa itu Volume Shader?",
+        "answer": "Volume Shader adalah alat pengujian kinerja GPU berbasis web yang menggunakan rendering volume 3D untuk menguji kartu grafis Anda sambil memberikan umpan balik visual dan metrik kinerja."
+      },
+      {
+        "question": "Apa itu Volume Shader BM?",
+        "answer": "Volume Shader BM mengacu pada Volume Shader Benchmark - alat pengujian kinerja GPU yang mengukur kemampuan kartu grafis Anda melalui rendering 3D real-time. BM adalah singkatan dari 'benchmark' yang mengevaluasi kinerja GPU dengan merender fraktal Mandelbulb kompleks menggunakan teknologi WebGL. Benchmark ini menyediakan metrik FPS, waktu frame, dan data utilisasi GPU untuk membantu Anda memahami kemampuan rendering kartu grafis Anda. Berjalan sepenuhnya di browser dan tidak memerlukan instalasi."
+      },
+      {
+        "question": "Apakah Volume Shader berjalan di CPU atau GPU?",
+        "answer": "Volume Shader berjalan secara eksklusif di GPU (Graphics Processing Unit), bukan di CPU. Benchmark menggunakan fragment shader WebGL yang dieksekusi langsung pada inti pemrosesan paralel kartu grafis. Pendekatan rendering berbasis GPU ini memungkinkan alat untuk melakukan perhitungan ray marching volume yang kompleks pada kecepatan real-time. Sementara CPU menangani koordinasi dasar dan input, semua perhitungan rendering intensif terjadi di GPU, menjadikannya uji kinerja GPU yang akurat."
+      },
+      {
+        "question": "Cara membuat Volume Shader BM cepat?",
+        "answer": "Untuk membuat Volume Shader BM berjalan lebih cepat, mulailah dengan preset 'Sangat Rendah' atau 'Rendah' untuk performa yang lebih baik. Kurangi Iterasi Kernel (mengontrol tingkat detail), tingkatkan Ukuran Langkah (langkah sampling), dan turunkan Skala Resolusi untuk meningkatkan FPS. Tutup aplikasi GPU intens lainnya dan tab browser. Pastikan driver GPU Anda diperbarui ke versi terbaru. Untuk laptop, gunakan mode daya kinerja tinggi dan colokkan ke daya AC. Optimasi ini dapat secara signifikan meningkatkan frame rate sambil mempertahankan rendering yang halus."
+      },
+      {
+        "question": "Cara membuat Volume Shader tidak lag?",
+        "answer": "Untuk menghilangkan lag dalam Volume Shader, pilih preset yang lebih rendah (Sangat Rendah atau Rendah) yang sesuai dengan kemampuan GPU Anda. Kurangi Iterasi Kernel menjadi 2-4, tingkatkan Ukuran Langkah menjadi 0.004-0.008, dan turunkan Skala Resolusi menjadi 0.25-0.75. Tutup semua aplikasi latar belakang, terutama pemutar video dan tab browser lain. Perbarui driver grafis Anda dan pastikan akselerasi perangkat keras diaktifkan di pengaturan browser. Pantau penghitung FPS - targetkan 30+ FPS stabil untuk performa mulus tanpa lag atau stuttering."
+      },
+      {
+        "question": "Apakah saya memerlukan GPU yang kuat untuk menggunakannya?",
+        "answer": "Volume Shader bekerja dengan sebagian besar GPU modern yang mendukung WebGL. Alat akan menyesuaikan kompleksitas berdasarkan kemampuan perangkat keras Anda."
+      },
+      {
+        "question": "Data kinerja apa yang disediakannya?",
+        "answer": "Volume Shader mengukur FPS (frame per detik), waktu frame, dan utilisasi GPU dasar selama uji rendering 3D."
+      },
+      {
+        "question": "Apakah aman untuk GPU saya?",
+        "answer": "Ya, Volume Shader menggunakan rendering WebGL standar yang aman untuk kartu grafis Anda. Ini tidak melakukan overclock atau memodifikasi pengaturan perangkat keras Anda."
+      },
+      {
+        "question": "Apa perbedaan antara rendering GPU dan CPU?",
+        "answer": "Rendering GPU menggunakan pemrosesan paralel di ribuan inti untuk menangani beban kerja grafis secara efisien, menjadikannya ideal untuk rendering 3D real-time. Rendering CPU menggunakan inti yang lebih sedikit namun lebih kuat yang lebih cocok untuk tugas berurutan. Volume Shader secara eksklusif menggunakan rendering GPU karena volume ray marching membutuhkan komputasi paralel masif - memproses setiap pixel secara bersamaan. GPU tipikal dapat merender shader kompleks 10-100x lebih cepat daripada rendering berbasis CPU, itulah sebabnya aplikasi grafis 3D modern dan benchmark mengandalkan akselerasi GPU."
+      },
+      {
+        "question": "Mengapa GPU saya panas selama benchmark?",
+        "answer": "Volume Shader BM sengaja menekan GPU Anda dengan merender fraktal 3D kompleks, yang mendorong kartu grafis Anda bekerja pada kapasitas tinggi. Rendering intensif ini menghasilkan panas saat GPU memproses jutaan perhitungan per detik. Ini normal dan aman - GPU modern memiliki perlindungan termal bawaan yang akan menurunkan performa atau mati jika suhu menjadi tidak aman. Pastikan ventilasi yang tepat, bersihkan debu dari kipas pendingin, dan pantau suhu menggunakan perangkat lunak pemantauan GPU. Pertimbangkan untuk mengurangi kualitas preset jika suhu mengkhawatirkan Anda."
+      },
+      {
+        "question": "Bisakah saya membandingkan hasil saya dengan orang lain?",
+        "answer": "Saat ini, Volume Shader menyediakan metrik kinerja individu. Versi masa depan mungkin menyertakan fitur perbandingan."
+      },
+      {
+        "question": "Browser apa yang didukung?",
+        "answer": "Volume Shader bekerja di browser modern yang mendukung WebGL, termasuk Chrome, Firefox, Safari, dan Edge."
+      },
+      {
+        "question": "Seberapa akurat benchmark Volume Shader?",
+        "answer": "Volume Shader menyediakan metrik kinerja GPU yang akurat untuk beban kerja WebGL, mengukur tingkat frame real-time dan waktu render. Namun, hasilnya bervariasi berdasarkan efisiensi browser, versi driver, dan proses latar belakang. Untuk benchmarking yang konsisten, gunakan preset yang sama di seluruh perangkat, tutup aplikasi latar belakang, dan jalankan beberapa tes. Meskipun secara akurat mencerminkan performa shader GPU, ini dirancang khusus untuk beban kerja rendering volume dan mungkin tidak mewakili performa dalam semua skenario grafis seperti gaming atau aplikasi 3D profesional."
+      },
+      {
+        "question": "Mengapa parameter preset berbeda pada seluler vs desktop?",
+        "answer": "Volume Shader menggunakan parameter preset khusus perangkat untuk memastikan benchmarking yang adil. GPU seluler (seperti Adreno, Mali, Apple A-series) memiliki karakteristik performa yang secara fundamental berbeda dengan GPU desktop (seperti NVIDIA RTX, AMD RX). Nama preset yang sama (misalnya 'Seimbang') secara otomatis menggunakan parameter yang dioptimalkan untuk jenis perangkat Anda. Perangkat seluler mendapatkan pengaturan yang lebih ringan (iterasi kernel lebih rendah, skala resolusi) untuk memastikan performa mulus, sedangkan desktop mendapatkan pengaturan kualitas yang lebih tinggi. Ini memungkinkan perbandingan yang bermakna dalam setiap kategori perangkat - skor ponsel dibandingkan secara adil dengan ponsel lain, desktop dengan desktop."
+      },
+      {
+        "question": "Apa artinya 'Mode Desktop' atau 'Mode Seluler'?",
+        "answer": "Volume Shader secara otomatis mendeteksi apakah Anda menggunakan komputer desktop/laptop atau ponsel/tablet dan menyesuaikan parameter preset sesuai dengan itu. Anda akan melihat lencana yang menampilkan 'Mode Desktop 💻' atau 'Mode Seluler 📱' di dekat pemilih preset. Ini memastikan bahwa pengaturan benchmark sesuai dengan kemampuan perangkat Anda. Papan peringkat juga memisahkan hasil berdasarkan jenis perangkat, sehingga Anda dapat membandingkan performa ponsel Anda dengan ponsel lain, atau komputer Anda dengan komputer lain."
+      },
+      {
+        "question": "Bagaimana cara kerja kompetisi adil di papan peringkat?",
+        "answer": "Papan peringkat menggunakan klasifikasi tingkat GPU dan jenis perangkat untuk memastikan kompetisi yang adil. Untuk setiap tingkat kesulitan preset, hanya GPU dari tingkat yang sesuai yang dapat muncul dalam tampilan 'Kompetisi Adil'. Misalnya, di desktop, preset 'Ekstrem' hanya menampilkan hasil dari GPU kelas atas (RTX 4080+, M3 Ultra, dll.), mencegah GPU yang kuat mendominasi peringkat tingkat yang lebih rendah. Di seluler, preset 'Ekstrem' menampilkan hasil dari ponsel andalan (Adreno 750+, Apple A17 Pro). Anda dapat beralih 'Tampilkan Semua' untuk melihat semua hasil terlepas dari kecocokan tingkat."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Siap Menguji GPU Anda?",
+    "subtitle": "Mulai benchmark kinerja kartu grafis sekarang",
+    "sectionTitle": "Uji Kinerja GPU",
+    "sectionDescription": "Coba Volume Shader BM untuk melakukan benchmark kartu grafis dengan rendering volume WebGL.",
+    "startTest": "Mulai Uji GPU",
+    "startTestTitle": "Mulai Uji Volume Shader",
+    "howToUse": "Cara Menggunakan",
+    "howToUseTitle": "Pelajari Cara Menggunakan Volume Shader",
+    "deviceResults": "Hasil Perangkat",
+    "deviceResultsTitle": "Lihat Hasil Kinerja Perangkat"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader BM. Hak cipta dilindungi.",
+    "tagline": "Alat benchmark GPU gratis berbasis browser dengan rendering volume 3D WebGL",
+    "product": "Produk",
+    "resources": "Sumber Daya",
+    "quickLinks": "Tautan Cepat",
+    "gpuTest": "Uji GPU",
+    "gpuTestTitle": "Uji Volume Shader",
+    "howToUse": "Cara Menggunakan",
+    "howToUseTitle": "Cara Menggunakan Volume Shader",
+    "deviceResults": "Hasil Perangkat",
+    "deviceResultsTitle": "Hasil Kinerja Perangkat",
+    "features": "Fitur",
+    "featuresTitle": "Fitur Volume Shader",
+    "howItWorks": "Cara Kerja",
+    "howItWorksTitle": "Cara Volume Shader Bekerja",
+    "faq": "FAQ",
+    "faqTitle": "Pertanyaan Umum",
+    "home": "Beranda",
+    "homeTitle": "Beranda Volume Shader",
+    "privacy": "Kebijakan Privasi",
+    "privacyTitle": "Kebijakan Privasi",
+    "github": "GitHub",
+    "githubTitle": "Repositori GitHub Volume Shader",
+    "tagline2": "Uji Kinerja GPU • Kompatibel WebGL • Benchmark Berbasis Browser"
+  },
+  "glossary": {
+    "pageTitle": "Glosarium Kinerja GPU",
+    "pageDescription": "Glosarium komprehensif untuk benchmark GPU, rendering volume, dan terminologi grafis 3D. Pelajari istilah teknis dan konsep yang terkait dengan Volume Shader BM dan grafis komputer.",
+    "relatedTerms": "Istilah Terkait",
+    "startBenchmark": "Mulai Benchmark",
+    "learnMore": "Pelajari Lebih Lanjut",
+    "keywords": {
+      "volumeShaderTerms": "istilah volume shader",
+      "gpuBenchmarkingGlossary": "glosarium benchmark GPU",
+      "webglTerminology": "terminologi WebGL",
+      "renderingDictionary": "kamus rendering 3D",
+      "graphicsConcepts": "konsep grafis komputer"
+    },
+    "categories": {
+      "coreconcepts": {
+        "title": "Konsep Inti",
+        "description": "Konsep fundamental di balik Volume Shader BM dan teknologi rendering volume"
+      },
+      "performancemetrics": {
+        "title": "Metrik Kinerja",
+        "description": "Pengukuran dan indikator utama yang digunakan untuk mengevaluasi kinerja GPU"
+      },
+      "technicalterms": {
+        "title": "Istilah Teknis",
+        "description": "Terminologi teknis dan konsep pipeline rendering"
+      },
+      "hardwareconcepts": {
+        "title": "Konsep Perangkat Keras",
+        "description": "Komponen perangkat keras dan konsep arsitektur GPU"
+      },
+      "devicetypes": {
+        "title": "Jenis Perangkat",
+        "description": "Jenis perangkat keras grafis yang berbeda dan karakteristiknya"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "Alat benchmark yang menggunakan volume ray marching WebGL untuk mengukur kinerja GPU melalui rendering fraktal 3D real-time.",
+          "related": [
+            "Ray Marching",
+            "WebGL",
+            "Benchmark"
+          ]
+        },
+        "volumeRayMarching": {
+          "term": "Volume Ray Marching",
+          "definition": "Teknik rendering 3D yang melacak sinar melalui ruang matematis untuk merender objek volume, umumnya digunakan untuk pencitraan medis dan generasi fraktal.",
+          "related": [
+            "3D Rendering",
+            "Fractals",
+            "GPU Computing"
+          ]
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulb Fractal",
+          "definition": "Objek matematis 3D kompleks yang dibuat melalui perhitungan iteratif, berfungsi sebagai kasus uji ideal untuk kemampuan pemrosesan paralel GPU.",
+          "related": [
+            "Fractals",
+            "Mathematical Rendering",
+            "GPU Stress Test"
+          ]
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Frame Per Detik)",
+          "definition": "Pengukuran berapa banyak frame yang dapat dirender GPU Anda per detik. FPS lebih tinggi menunjukkan performa yang lebih baik, dengan 60+ FPS dianggap halus untuk rendering real-time.",
+          "related": [
+            "Frame Time",
+            "GPU Utilization",
+            "Performance"
+          ]
+        },
+        "frameTime": {
+          "term": "Frame Time",
+          "definition": "Waktu yang dibutuhkan untuk merender satu frame, diukur dalam milidetik. Waktu frame yang lebih rendah (di bawah 16.6ms) dibutuhkan untuk performa 60 FPS yang halus.",
+          "related": [
+            "FPS",
+            "Render Pipeline",
+            "Performance Bottleneck"
+          ]
+        },
+        "gpuUtilization": {
+          "term": "GPU Utilization",
+          "definition": "Persentase daya pemrosesan GPU yang digunakan selama benchmark. Utilisasi tinggi menunjukkan bahwa tes secara efektif menekankan kartu grafis.",
+          "related": [
+            "Performance Monitoring",
+            "Hardware Efficiency",
+            "Benchmark Accuracy"
+          ]
+        },
+        "stabilityScore": {
+          "term": "Stability Score",
+          "definition": "Metrik yang menunjukkan konsistensi performa di beberapa kali menjalankan tes. Stabilitas yang lebih tinggi berarti performa GPU lebih andal dan dapat diprediksi.",
+          "related": [
+            "Performance Consistency",
+            "Benchmark Reliability",
+            "Thermal Throttling"
+          ]
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "API JavaScript untuk rendering grafis 3D di browser tanpa plugin. Volume Shader BM menggunakan WebGL 2.0 untuk pengujian GPU tingkat lanjut.",
+          "related": [
+            "WebGPU",
+            "Browser Graphics",
+            "Hardware Acceleration"
+          ]
+        },
+        "fragmentShader": {
+          "term": "Fragment Shader",
+          "definition": "Program GPU yang menghitung warna dari piksel individual dalam adegan 3D. Volume Shader BM menekan fragment shader dengan perhitungan kompleks.",
+          "related": [
+            "Vertex Shader",
+            "GPU Pipeline",
+            "Parallel Computing"
+          ]
+        },
+        "kernelIterations": {
+          "term": "Kernel Iterations",
+          "definition": "Jumlah loop perhitungan yang dilakukan per piksel. Iterasi yang lebih tinggi menciptakan fraktal yang lebih detail tetapi membutuhkan lebih banyak daya pemrosesan GPU.",
+          "related": [
+            "Render Quality",
+            "Performance Settings",
+            "GPU Load"
+          ]
+        },
+        "stepSize": {
+          "term": "Step Size",
+          "definition": "Kenaikan jarak yang digunakan dalam perhitungan ray marching. Langkah yang lebih kecil membuat render yang lebih akurat tetapi secara signifikan mempengaruhi performa.",
+          "related": [
+            "Ray Marching",
+            "Render Precision",
+            "Performance Trade-off"
+          ]
+        },
+        "resolutionScale": {
+          "term": "Resolution Scale",
+          "definition": "Pengali untuk resolusi render relatif terhadap ukuran layar. Skala yang lebih rendah meningkatkan performa tetapi mengurangi kualitas visual.",
+          "related": [
+            "Render Resolution",
+            "Performance Optimization",
+            "Visual Quality"
+          ]
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Graphics Processing Unit)",
+          "definition": "Prosesor khusus yang dirancang untuk perhitungan grafis paralel. GPU modern unggul dalam komputasi simultan yang dibutuhkan untuk rendering 3D.",
+          "related": [
+            "Parallel Computing",
+            "Graphics Card",
+            "Hardware Acceleration"
+          ]
+        },
+        "vram": {
+          "term": "VRAM (Video RAM)",
+          "definition": "Memori yang didedikasikan untuk operasi grafis. VRAM yang cukup dibutuhkan untuk rendering volume berresolusi tinggi dan fraktal kompleks.",
+          "related": [
+            "Memory Bandwidth",
+            "Texture Memory",
+            "GPU Architecture"
+          ]
+        },
+        "shaderCores": {
+          "term": "Shader Cores",
+          "definition": "Unit pemrosesan dalam GPU yang menjalankan program shader. Lebih banyak core umumnya berarti performa pemrosesan paralel yang lebih baik.",
+          "related": [
+            "GPU Architecture",
+            "Parallel Processing",
+            "Compute Units"
+          ]
+        },
+        "thermalThrottling": {
+          "term": "Thermal Throttling",
+          "definition": "Pengurangan otomatis performa GPU ketika suhu terlalu tinggi, melindungi perangkat keras tetapi dapat memengaruhi hasil benchmark.",
+          "related": [
+            "Temperature Management",
+            "Performance Degradation",
+            "Cooling Systems"
+          ]
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "Desktop GPU",
+          "definition": "Kartu grafis yang dirancang untuk komputer desktop, biasanya menawarkan performa yang lebih baik dan pendinginan yang lebih baik daripada alternatif seluler.",
+          "related": [
+            "Workstation GPU",
+            "Gaming Graphics",
+            "Professional Rendering"
+          ]
+        },
+        "mobileGpu": {
+          "term": "Mobile GPU",
+          "definition": "Prosesor grafis yang dirancang untuk laptop dan perangkat seluler, dioptimalkan untuk efisiensi daya daripada performa maksimum.",
+          "related": [
+            "Integrated Graphics",
+            "Power Efficiency",
+            "Mobile Computing"
+          ]
+        },
+        "integratedGraphics": {
+          "term": "Integrated Graphics",
+          "definition": "GPU yang dibangun ke dalam prosesor utama (CPU). Umumnya performa lebih rendah tetapi hemat daya, umum di sistem anggaran.",
+          "related": [
+            "APU",
+            "System-on-Chip",
+            "Entry-level Graphics"
+          ]
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Lanjutkan Belajar",
+      "gpuTest": {
+        "title": "Benchmark GPU",
+        "description": "Uji kartu grafis Anda dengan rendering volume real-time",
+        "cta": "Jalankan Tes"
+      },
+      "howToUse": {
+        "title": "Panduan Cara Menggunakan",
+        "description": "Tutorial lengkap untuk memulai dengan Volume Shader BM",
+        "cta": "Lihat Panduan"
+      },
+      "devices": {
+        "title": "Peringkat GPU",
+        "description": "Bandingkan performa di berbagai kartu grafis",
+        "cta": "Lihat Peringkat"
+      }
+    }
+  },
+  "meta": {
+    "title": "Volume Shader BM - Uji Kinerja GPU",
+    "description": "Uji kinerja GPU dengan benchmark shader WebGL gratis. Dapatkan analisis rendering 3D instan + metrik FPS di browser. Evaluasi kartu grafis profesional - tidak perlu unduhan."
+  },
+  "gpuTest": {
+    "pageTitle": "Benchmark GPU Volume Shader",
+    "pageDescription": "Selamat datang di Volume Shader BM (Benchmark) - alat pengujian kinerja GPU berbasis browser yang mengukur kemampuan kartu grafis Anda melalui rendering volume 3D real-time. Uji GPU dengan volume ray marching WebGL, analisis metrik FPS, dan bandingkan hasil dengan ribuan pengguna di seluruh dunia. Tidak perlu instalasi.",
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "Apa itu \"BM\"?",
+        "content": "BM adalah singkatan dari \"benchmark\" - tes standar yang mengevaluasi performa rendering GPU Anda. Benchmark shader volume ini berjalan secara eksklusif di GPU (bukan CPU), menggunakan fragment shader WebGL untuk merender fraktal Mandelbulb kompleks melalui algoritma ray marching."
+      },
+      "howItWorks": {
+        "trigger": "Cara kerja",
+        "content": "Setiap piksel di layar Anda melacak sinar melalui ruang 3D, mengevaluasi fungsi matematika untuk mendeteksi perpotongan permukaan. Proses yang intensif GPU ini menguji kemampuan pemrosesan paralel kartu grafis Anda, menyediakan metrik FPS real-time dan pengukuran waktu frame."
+      },
+      "gpuVsCpu": {
+        "trigger": "Rendering GPU vs CPU",
+        "content": "Tidak seperti rendering CPU yang menggunakan pemrosesan berurutan, rendering GPU memanfaatkan ribuan inti paralel untuk menghitung piksel secara bersamaan. Ini membuat GPU 10-100x lebih cepat untuk beban kerja berbasis shader seperti rendering volume, itulah sebabnya aplikasi grafis modern mengandalkan akselerasi GPU untuk performa real-time."
+      }
+    },
+    "aboutSection": {
+      "title": "Tentang Benchmark Volume Shader BM",
+      "expand": "Klik untuk memperluas",
+      "collapse": "Klik untuk menutup",
+      "description": "Volume Shader BM (Benchmark) adalah alat pengujian kinerja GPU berbasis WebGL tingkat lanjut yang menggunakan volume ray marching 3D real-time untuk mengukur kemampuan kartu grafis. Tidak seperti benchmark sintetis tradisional, tes kami melibatkan perhitungan fraktal Mandelbulv kompleks yang menekan unit pemrosesan shader GPU.",
+      "howItWorks": {
+        "title": "Cara Volume Ray Marching Bekerja",
+        "description": "Volume Ray Marching melacak sinar melalui ruang matematis 3D untuk merender fraktal volume. Setiap piksel di layar Anda mewakili ribuan perhitungan paralel, menguji kemampuan GPU untuk menangani beban kerja shader kompleks yang mirip dengan yang ditemukan dalam game modern dan aplikasi kreatif."
+      },
+      "whyItMatters": {
+        "title": "Mengapa Ini Penting untuk Performa Dunia Nyata",
+        "description": "Performa shader volume berkorelasi langsung dengan frame rate dalam game, kecepatan rendering 3D, dan kemampuan visualisasi ilmiah. Kartu grafis yang unggul dalam volume ray marching biasanya performa lebih baik dalam ray tracing, compute shader, dan beban kerja GPU lanjutan lainnya."
+      },
+      "understandingResults": {
+        "title": "Memahami Hasil Anda",
+        "description": "Benchmark mengukur FPS (frame per detik), waktu frame, dan stabilitas di berbagai preset kualitas. FPS yang lebih tinggi menunjukkan performa yang lebih baik, sementara skor stabilitas menunjukkan konsistensi di beberapa kali menjalankan tes. Gunakan hasil ini untuk membandingkan GPU dan mengoptimalkan pengaturan grafis Anda."
+      }
+    },
+    "presets": {
+      "ultraLow": "Sangat Rendah",
+      "low": "Rendah",
+      "balanced": "Seimbang",
+      "high": "Tinggi",
+      "veryHigh": "Sangat Tinggi",
+      "extreme": "Ekstrem",
+      "insane": "Gila",
+      "reset": "Reset"
+    },
+    "controls": {
+      "startBenchmark": "Mulai Benchmark",
+      "stop": "Berhenti",
+      "initializingGraphics": "Menginisialisasi Grafis...",
+      "settingUpContext": "Menyiapkan konteks {api}...",
+      "presets": "Preset",
+      "advancedSettings": "Pengaturan Lanjutan",
+      "deviceMode": {
+        "pc": "Mode Desktop",
+        "phone": "Mode Seluler",
+        "badge": "{mode}",
+        "infoTitle": "Preset Khusus Perangkat",
+        "infoDescription": "Parameter preset dioptimalkan untuk jenis perangkat Anda. Perangkat seluler menggunakan pengaturan yang lebih ringan untuk memastikan performa mulus, sedangkan komputer desktop menggunakan pengaturan kualitas yang lebih tinggi.",
+        "comparisonTitle": "Mengapa parameter berbeda?",
+        "comparisonText": "GPU seluler memiliki karakteristik performa yang berbeda dengan GPU desktop. Nama preset yang sama (misalnya 'Seimbang') menggunakan parameter yang sesuai untuk setiap jenis perangkat, memastikan perbandingan benchmark yang adil dalam kategori yang sama.",
+        "learnMore": "Pelajari lebih lanjut tentang kompetisi adil"
+      },
+      "renderingApi": "API Rendering",
+      "renderingApiDescription": "Pilih API grafis untuk rendering",
+      "kernelIterations": "Iterasi Kernel: {value}",
+      "kernelIterationsDescription": "Lebih tinggi = lebih detail tetapi FPS lebih rendah",
+      "stepSize": "Ukuran Langkah: {value}",
+      "stepSizeDescription": "Lebih rendah = lebih akurat tetapi lebih lambat",
+      "resolutionScale": "Skala Resolusi: {value}x",
+      "resolutionScaleDescription": "Lebih tinggi = lebih tajam tetapi lebih berat",
+      "maxRaySteps": "Langkah Sinar Maks: {value}",
+      "maxRayStepsDescription": "Jumlah sinar yang dilacak per piksel (lebih tinggi = volume lebih dalam)",
+      "bisectIterations": "Iterasi Bisect: {value}",
+      "bisectIterationsDescription": "Iterasi penghalusan permukaan (lebih tinggi = lebih akurat)",
+      "zoom": "Perbesar: {value}x",
+      "dragToRotate": "Seret untuk memutar • Gulir untuk memperbesar"
+    },
+    "environmentPerformance": {
+      "title": "Lingkungan & Kinerja",
+      "api": "API:",
+      "browser": "Browser:",
+      "gpu": "GPU:",
+      "backend": "Backend:",
+      "os": "OS:",
+      "performanceMetrics": "Metrik Kinerja",
+      "fpsAvg": "FPS (rata-rata):",
+      "frameMs": "Frame (ms):",
+      "fpsMin": "FPS min:",
+      "fpsMax": "FPS maks:"
+    },
+    "exportShare": {
+      "shareOnFacebook": "Bagikan ke Facebook",
+      "shareOnX": "Bagikan ke X",
+      "copyLinkForInstagram": "Salin tautan untuk Instagram",
+      "copyLinkForTikTok": "Salin tautan untuk TikTok",
+      "exportToCSV": "Ekspor data benchmark ke CSV",
+      "csv": "CSV",
+      "exportToJSON": "Ekspor data benchmark ke JSON",
+      "json": "JSON",
+      "submitData": "Kirim Data",
+      "submitDataTooltip": "Kirim data anonim ke database komunitas",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "Mengirim..."
+    },
+    "howToUseSection": {
+      "title": "Cara Menggunakan",
+      "steps": [
+        "Pilih preset (mulai dengan Sangat Rendah pada perangkat yang sederhana)",
+        "Sesuaikan Iterasi, Ukuran Langkah, dan Resolusi untuk menargetkan waktu frame stabil",
+        "Lihat statistik GPU di overlay kanvas atau Panel Kontrol",
+        "Ekspor hasil ke CSV untuk perbandingan",
+        "Tutup aplikasi lain untuk hasil yang akurat"
+      ],
+      "viewFullTutorial": "Lihat Tutorial Lengkap →"
+    },
+    "understandingResults": {
+      "title": "Memahami Hasil Anda",
+      "fpsAvg": {
+        "title": "FPS (Rata-rata)",
+        "description": "Lebih tinggi lebih baik. Frame rata-rata per detik."
+      },
+      "frameTime": {
+        "title": "Waktu Frame (ms)",
+        "description": "Lebih rendah lebih baik. Waktu untuk merender setiap frame."
+      },
+      "fpsMinMax": {
+        "title": "FPS Min/Maks",
+        "description": "Indikator stabilitas. Lebih dekat bersama = performa lebih stabil."
+      },
+      "compareResults": "Bandingkan Hasil GPU →"
+    },
+    "howBenchmarkWorks": {
+      "title": "Cara Benchmark Volume Shader Bekerja",
+      "description": "Benchmark ini ray-marches fraktal Mandelbulb dalam fragment shader WebGL. Setiap piksel melacak sinar melalui ruang 3D dan mengevaluasi kernel fraktal untuk mendeteksi perpotongan permukaan. Kamera terus mengorbit untuk memberikan beban kerja yang konsisten.",
+      "kernelIterations": {
+        "title": "Iterasi Kernel",
+        "description": "Mengontrol detail fraktal. Lebih tinggi = lebih detail tetapi lebih lambat."
+      },
+      "stepSize": {
+        "title": "Ukuran Langkah",
+        "description": "Langkah sampling di sepanjang sinar. Lebih tinggi = lebih cepat tetapi lebih kasar."
+      },
+      "resolutionScale": {
+        "title": "Skala Resolusi",
+        "description": "Merender pada resolusi diskalakan. Lebih tinggi = lebih tajam tetapi lebih berat."
+      }
+    },
+    "dataCollection": {
+      "title": "Pengumpulan Data & Privasi",
+      "intro": "Pengumpulan Data Anonim: Ketika Anda mengirim data benchmark, kami hanya mengumpulkan metrik kinerja dan informasi sistem anonim untuk membantu meningkatkan kompatibilitas GPU dan wawasan kinerja untuk komunitas.",
+      "sustainedBenchmark": "Untuk analisis termal rinci dan metrik profesional, coba benchmark berkelanjutan kami di volumeshader-bm.com",
+      "dataWeCollect": {
+        "title": "Data yang Kami Kumpulkan",
+        "items": [
+          "Nama model GPU dan kemampuan WebGL",
+          "Metrik kinerja (FPS, waktu frame)",
+          "Pengaturan konfigurasi tes",
+          "Resolusi layar dan info browser",
+          "Stempel waktu sesi benchmark"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "Data yang Tidak Kami Kumpulkan",
+        "items": [
+          "Pengenal pribadi atau akun pengguna",
+          "Alamat IP atau data lokasi",
+          "Riwayat browser atau cookie pelacakan",
+          "Nomor seri sistem atau ID unik",
+          "Informasi pengenal pribadi apa pun"
+        ]
+      },
+      "note": "Semua pengiriman data adalah sukarela dan anonim. File CSV/JSON yang Anda ekspor tetap sepenuhnya pribadi di perangkat Anda."
+    },
+    "importantNotes": {
+      "title": "Catatan Penting",
+      "items": [
+        "Tutup aplikasi lain untuk hasil yang akurat",
+        "Pastikan driver GPU Anda mutakhir",
+        "Tes dapat menyebabkan GPU Anda memanas",
+        "Hasil dapat bervariasi berdasarkan konfigurasi sistem",
+        "Gunakan preset yang sama di seluruh perangkat untuk perbandingan yang adil"
+      ]
+    },
+    "toasts": {
+      "graphicsApiError": "Kesalahan API Grafis",
+      "webgpuFallback": "Fallback WebGPU",
+      "noDataToExport": "Tidak ada data untuk diekspor",
+      "runBenchmarkFirst": "Harap jalankan benchmark terlebih dahulu untuk menghasilkan data",
+      "exportSuccess": "ekspor {format} berhasil",
+      "noDataToSubmit": "Tidak ada data untuk dikirim",
+      "dataSubmitSuccess": "Data berhasil dikirim",
+      "dataSubmitSuccessDescription": "Terima kasih atas kontribusi Anda! ID sampel: {sampleId}",
+      "submitFailed": "Pengiriman gagal",
+      "submitFailedDescription": "Silakan coba lagi nanti. Jika masalah berlanjut, silakan hubungi dukungan.",
+      "networkError": "Kesalahan jaringan",
+      "networkErrorDescription": "Silakan periksa koneksi jaringan Anda dan coba lagi",
+      "linkCopied": "Tautan disalin",
+      "linkCopiedDescription": "Anda dapat membagikan hasil benchmark GPU di platform sosial!"
+    },
+    "sustainedBenchmark": {
+      "title": "Ingin Pengujian Lanjutan?",
+      "description": "Coba benchmark berkelanjutan kami untuk analisis termal rinci dan metrik profesional.",
+      "cta": "Coba Benchmark Berkelanjutan →"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Cara Menggunakan Volume Shader BM",
+    "pageDescription": "Panduan komprehensif untuk benchmark GPU dengan rendering volume WebGL. Pelajari cara menguji kinerja kartu grafis, mengoptimalkan pengaturan shader, memahami metrik FPS, dan memecahkan masalah umum. Kuasai Volume Shader BM dengan tutorial langkah demi langkah dan tips ahli untuk performa maksimum.",
+    "quickStart": {
+      "title": "Panduan Memulai Cepat",
+      "step1": {
+        "title": "Akses Benchmark",
+        "description": "Navigasi ke halaman uji GPU. Tidak perlu instalasi - berjalan langsung di browser Anda dengan dukungan WebGL.",
+        "cta": "Pergi ke Tes →"
+      },
+      "step2": {
+        "title": "Pilih Preset Anda",
+        "description": "Pilih dari Sangat Rendah hingga Sangat Tinggi berdasarkan GPU Anda. Mulai dengan Sangat Rendah untuk perangkat keras sederhana, Tinggi untuk kartu grafis enthusiast."
+      },
+      "step3": {
+        "title": "Jalankan & Analisis",
+        "description": "Klik Mulai Benchmark dan tonton metrik FPS. Biarkan berjalan 30-60 detik untuk pembacaan stabil. Ekspor hasil ke CSV."
+      }
+    },
+    "understandingControls": {
+      "title": "Memahami Kontrol",
+      "kernelIterations": {
+        "title": "Iterasi Kernel (1-15)",
+        "description": "Mengontrol tingkat detail fraktal dalam rendering Mandelbulb. Nilai yang lebih tinggi menciptakan detail yang lebih rumit tetapi secara signifikan mempengaruhi performa.",
+        "low": {
+          "title": "Rendah (2-4)",
+          "description": "Pendekatan mulus, FPS terbaik"
+        },
+        "medium": {
+          "title": "Sedang (5-7)",
+          "description": "Detail dan performa seimbang"
+        },
+        "high": {
+          "title": "Tinggi (10-15)",
+          "description": "Detail maksimum, uji tekanan GPU"
+        }
+      },
+      "stepSize": {
+        "title": "Ukuran Langkah (0.0005 - 0.01)",
+        "description": "Langkah sampling ray marching. Mengontrol jarak antara setiap titik sampling di sepanjang sinar.",
+        "smaller": "Lebih kecil (0.0005): Perpotongan lebih akurat, rendering lebih lambat",
+        "larger": "Lebih besar (0.01): Performa lebih cepat, artefak mungkin terjadi"
+      },
+      "resolutionScale": {
+        "title": "Skala Resolusi (0.25x - 2.0x)",
+        "description": "Pengali resolusi render. Resolusi dasar adalah 1024×1024 piksel.",
+        "table": {
+          "scale": "Skala",
+          "resolution": "Resolusi",
+          "useCase": "Kasus Penggunaan",
+          "row1": {
+            "scale": "0.25x",
+            "resolution": "256×256",
+            "useCase": "GPU seluler, grafis terintegrasi"
+          },
+          "row2": {
+            "scale": "1.0x",
+            "resolution": "1024×1024",
+            "useCase": "Garis dasar benchmark standar"
+          },
+          "row3": {
+            "scale": "2.0x",
+            "resolution": "2048×2048",
+            "useCase": "Uji tekanan GPU kelas atas"
+          }
+        }
+      }
+    },
+    "optimization": {
+      "title": "Cara Membuat Volume Shader BM Cepat",
+      "subtitle": "7 Langkah untuk Mengoptimalkan Kinerja",
+      "steps": [
+        {
+          "title": "Mulai dengan Preset Sangat Rendah",
+          "description": "Gunakan 2 iterasi kernel dan 0.25x resolusi untuk GPU sederhana"
+        },
+        {
+          "title": "Tutup Aplikasi Latar Belakang",
+          "description": "Bebaskan sumber daya GPU dengan menutup aplikasi GPU intens lainnya dan tab browser"
+        },
+        {
+          "title": "Turunkan Skala Resolusi",
+          "description": "Turunkan ke 0.5x atau 0.75x untuk peningkatan FPS instan"
+        },
+        {
+          "title": "Kurangi Iterasi Kernel",
+          "description": "Atur ke 2-4 untuk performa mulus di perangkat keras kelas menengah"
+        },
+        {
+          "title": "Perbarui Driver GPU",
+          "description": "Pastikan driver grafis terbaru untuk performa WebGL optimal"
+        },
+        {
+          "title": "Gunakan Browser Chrome atau Edge",
+          "description": "Performa WebGL terbaik dengan backend renderer ANGLE"
+        },
+        {
+          "title": "Aktifkan Akselerasi Perangkat Keras",
+          "description": "Periksa pengaturan browser: chrome://settings → Lanjutan → Sistem"
+        }
+      ],
+      "mobileTips": {
+        "title": "Tips Perangkat Seluler",
+        "items": [
+          "Gunakan gerakan sentuh: satu jari untuk memutar, pencubit untuk memperbesar",
+          "Aktifkan mode performa tinggi di pengaturan perangkat",
+          "Colokkan ke daya AC untuk mencegah termal throttling",
+          "Mulai dengan preset Sangat Rendah di ponsel dan tablet"
+        ]
+      }
+    },
+    "troubleshooting": {
+      "title": "Memecahkan Masalah Umum",
+      "lowFps": {
+        "title": "FPS rendah pada GPU kelas atas?",
+        "description": "Periksa apakah aplikasi lain menggunakan sumber daya GPU. Pastikan driver GPU mutakhir dan akselerasi perangkat keras diaktifkan di pengaturan browser.",
+        "solution": "Solusi: Tutup aplikasi latar belakang, perbarui driver, periksa penggunaan GPU di Task Manager"
+      },
+      "webglNotSupported": {
+        "title": "Kesalahan WebGL tidak didukung?",
+        "description": "Browser Anda mungkin tidak memiliki WebGL yang diaktifkan atau GPU Anda mungkin tidak mendukungnya.",
+        "solution": "Solusi: Perbarui browser ke versi terbaru, aktifkan WebGL di chrome://flags, atau coba browser lain"
+      },
+      "blackScreen": {
+        "title": "Layar hitam atau tidak ada rendering?",
+        "description": "Kompilasi shader mungkin gagal atau masalah driver GPU.",
+        "solution": "Solusi: Muat ulang halaman, hapus cache browser, perbarui driver GPU, coba preset berbeda"
+      },
+      "noLag": {
+        "title": "Cara membuat Volume Shader tidak lag?",
+        "description": "Lag persisten menunjukkan GPU kewalahan oleh pengaturan saat ini.",
+        "solution": "Solusi: Turunkan semua pengaturan (preset Sangat Rendah), turunkan resolusi ke 0.25x, tingkatkan ukuran langkah ke 0.008, kurangi iterasi ke 2"
+      }
+    },
+    "understandingResults": {
+      "title": "Memahami Hasil Anda",
+      "fps": {
+        "title": "FPS (Frame Per Detik)",
+        "description": "Lebih tinggi lebih baik. Menunjukkan berapa banyak frame yang dapat dirender GPU setiap detik.",
+        "excellent": "Unggul",
+        "good": "Baik",
+        "needsOptimization": "Perlu Optimasi"
+      },
+      "frameTime": {
+        "title": "Waktu Frame (ms)",
+        "description": "Lebih rendah lebih baik. Waktu untuk merender setiap frame dalam milidetik.",
+        "capable60fps": "Mampu 60+ FPS",
+        "range30to60": "Kisaran 30-60 FPS"
+      },
+      "fpsMinMax": {
+        "title": "FPS Min/Maks",
+        "description": "Indikator stabilitas performa. Nilai yang lebih dekat berarti performa lebih konsisten. Celah besar menunjukkan pengiriman frame yang tidak konsisten."
+      },
+      "gpuInfo": {
+        "title": "Informasi GPU",
+        "description": "Model kartu grafis yang terdeteksi. Membantu mengidentifikasi perangkat keras Anda untuk perbandingan dengan hasil pengguna lain."
+      }
+    },
+    "exportShare": {
+      "title": "Mengekspor dan Membagikan Hasil",
+      "csv": {
+        "title": "Ekspor ke CSV",
+        "description": "Klik \"Ekspor Hasil\" untuk mengunduh file CSV yang berisi:",
+        "items": [
+          "FPS rata-rata, minimum, maksimum",
+          "Waktu frame dalam milidetik",
+          "Info model dan driver GPU",
+          "Semua pengaturan render yang digunakan"
+        ]
+      },
+      "social": {
+        "title": "Bagikan di Media Sosial",
+        "description": "Bagikan hasil benchmark Anda langsung ke:",
+        "items": [
+          "Facebook - postingan yang dihasilkan otomatis dengan FPS",
+          "X/Twitter - tweet yang diformat dengan statistik",
+          "Salin tautan - bagikan di mana saja"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Siap Menguji GPU Anda?",
+      "description": "Terapkan pengetahuan Anda dan lakukan benchmark kartu grafis sekarang",
+      "startTest": "Mulai Uji GPU →",
+      "viewFaq": "Lihat FAQ"
+    }
+  },
+  "devices": {
+    "pageTitle": "Hasil Kinerja GPU",
+    "pageDescription": "Peringkat kinerja Volume Shader BM komprehensif di lebih dari 30 GPU desktop dan seluler. Bandingkan kartu grafis, temukan preset kualitas optimal, dan buat keputusan pembelian yang informasi berdasarkan data benchmark nyata dari ribuan pengguna di seluruh dunia.",
+    "performanceTiers": {
+      "title": "Penjelasan Tingkat Kinerja",
+      "ultra": {
+        "title": "Performa Ultra",
+        "fps": "60+ FPS pada Sangat Tinggi",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX"
+      },
+      "high": {
+        "title": "Performa Tinggi",
+        "fps": "45+ FPS pada Tinggi",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT"
+      },
+      "medium": {
+        "title": "Performa Sedang",
+        "fps": "30+ FPS pada Seimbang",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT"
+      },
+      "low": {
+        "title": "Performa Entry",
+        "fps": "30+ FPS pada Sangat Rendah",
+        "examples": "Grafis terintegrasi, GPU lama"
+      }
+    },
+    "desktopGPUs": {
+      "title": "Kinerja GPU Desktop",
+      "table": {
+        "gpuModel": "Model GPU",
+        "recommendedPreset": "Preset yang Disarankan",
+        "avgFps": "FPS Rata-rata",
+        "tier": "Tingkat",
+        "price": "Harga"
+      },
+      "note": "Catatan: Semua tes dijalankan pada resolusi standar 1024×1024. Hasil dapat bervariasi berdasarkan browser, driver, dan konfigurasi sistem. Kisaran harga: $ = Anggaran (<$300), $$ = Menengah ($300-$800), $$$ = Kelas Atas ($800+)"
+    },
+    "mobileGPUs": {
+      "title": "Kinerja GPU Seluler",
+      "table": {
+        "mobileGpu": "GPU Seluler",
+        "recommendedPreset": "Preset yang Disarankan",
+        "avgFps": "FPS Rata-rata",
+        "tier": "Tingkat"
+      },
+      "testingNotes": {
+        "title": "Catatan Pengujian Seluler:",
+        "items": [
+          "Tes dilakukan pada perangkat andalan dengan pendinginan optimal",
+          "Performa dapat menurun setelah 2-3 menit karena termal throttling",
+          "Mode baterai vs dicolok dapat menunjukkan perbedaan performa 20-30%",
+          "Gunakan Chrome atau Safari untuk performa WebGL terbaik di seluler"
+        ]
+      }
+    },
+    "recommendedSettings": {
+      "title": "Pengaturan yang Disarankan per GPU",
+      "ultraPerformance": {
+        "title": "GPU Performa Ultra",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX",
+        "preset": "Preset:",
+        "presetValue": "Sangat Tinggi",
+        "kernelIterations": "Iterasi Kernel:",
+        "kernelIterationsValue": "10-15",
+        "stepSize": "Ukuran Langkah:",
+        "stepSizeValue": "0.0008",
+        "resolutionScale": "Skala Resolusi:",
+        "resolutionScaleValue": "1.6x - 2.0x",
+        "expectedFps": "FPS yang Diharapkan:",
+        "expectedFpsValue": "120-165"
+      },
+      "highPerformance": {
+        "title": "GPU Performa Tinggi",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT",
+        "presetValue": "Tinggi",
+        "kernelIterationsValue": "7-10",
+        "stepSizeValue": "0.001",
+        "resolutionScaleValue": "1.0x - 1.3x",
+        "expectedFpsValue": "85-125"
+      },
+      "mediumPerformance": {
+        "title": "GPU Performa Sedang",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT",
+        "presetValue": "Seimbang",
+        "kernelIterationsValue": "5-7",
+        "stepSizeValue": "0.002",
+        "resolutionScaleValue": "0.75x - 0.95x",
+        "expectedFpsValue": "40-75"
+      },
+      "mobile": {
+        "title": "GPU Seluler",
+        "examples": "Snapdragon, Dimensity, Apple Silicon",
+        "presetValue": "Sangat Rendah / Rendah",
+        "kernelIterationsValue": "2-4",
+        "stepSizeValue": "0.004-0.008",
+        "resolutionScaleValue": "0.25x - 0.5x",
+        "expectedFpsValue": "24-52"
+      }
+    },
+    "comparisonGuidelines": {
+      "title": "Panduan Perbandingan Adil",
+      "accurate": {
+        "title": "✅ Untuk Hasil Akurat",
+        "items": [
+          "Gunakan preset yang sama di semua perangkat",
+          "Tutup semua aplikasi latar belakang",
+          "Jalankan tes minimum 60 detik",
+          "Gunakan driver GPU terbaru",
+          "Uji dengan browser yang sama (Chrome disarankan)"
+        ]
+      },
+      "avoid": {
+        "title": "❌ Hindari Kesalahan Ini",
+        "items": [
+          "Membandingkan preset yang berbeda",
+          "Menguji saat baterai (seluler)",
+          "Menjalankan tugas GPU intens lainnya",
+          "Menguji saat GPU throttling",
+          "Menggunakan browser yang berbeda"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Uji GPU Sekarang",
+      "description": "Temukan bagaimana perangkat Anda performa dengan Volume Shader BM",
+      "startBenchmark": "Mulai Benchmark →",
+      "howToUse": "Panduan Cara Menggunakan"
+    }
+  },
+  "leaderboard": {
+    "title": "Papan Peringkat GPU Volume Shader",
+    "description": "Bandingkan kinerja kartu grafis di ribuan tes benchmark. Temukan GPU terbaik untuk kebutuhan Anda.",
+    "presets": {
+      "ultralow": "Sangat Rendah",
+      "low": "Rendah",
+      "balanced": "Seimbang",
+      "high": "Tinggi",
+      "veryhigh": "Sangat Tinggi",
+      "extreme": "Ekstrem",
+      "insane": "Gila",
+      "reset": "Reset"
+    },
+    "presetDescriptions": {
+      "ultralow": "Beban minimal untuk GPU kinerja rendah",
+      "low": "Beban kerja rendering ringan",
+      "balanced": "Kualitas dan performa sedang",
+      "high": "Kualitas visual yang ditingkatkan",
+      "veryhigh": "Showcase GPU kelas atas",
+      "extreme": "Rendering kualitas maksimum",
+      "insane": "Uji tekanan tertinggi",
+      "reset": "Kembali ke pengaturan default"
+    },
+    "deviceTypes": {
+      "phone": "📱 Seluler",
+      "pc": "💻 Desktop"
+    },
+    "qualityPreset": "Preset Kualitas",
+    "deviceType": "Jenis Perangkat",
+    "filterBy": "Filter berdasarkan",
+    "tapToChange": "Ketuk untuk mengubah",
+    "filterOptions": "Opsi Filter",
+    "applyFilters": "Terapkan Filter",
+    "devicePhone": "Seluler",
+    "devicePC": "Desktop",
+    "metaDescription": "Peringkat kinerja GPU untuk preset kualitas {preset} pada perangkat {device}. Bandingkan skor benchmark dan temukan kartu grafis terbaik.",
+    "aboutContent": {
+      "whatMakesValuable": "Tidak seperti benchmark sintetis yang menguji performa teoretis, Volume Shader BM menggunakan volume ray marching WebGL nyata untuk mengukur kemampuan kartu grafis nyata. Preset kualitas {preset} kami secara khusus menguji performa shader dengan rendering fraktal 3D kompleks, memberikan wawasan tentang beban kerja gaming dan kreatif.",
+      "understandingResults": "FPS yang lebih tinggi (frame per detik) menunjukkan performa yang lebih baik dalam beban kerja rendering volume. Peringkat menampilkan performa rata-rata di beberapa kali menjalankan tes, dengan skor stabilitas menunjukkan konsistensi. Gunakan peringkat ini untuk membandingkan GPU dan membuat keputusan pembelian yang informasi berdasarkan kebutuhan spesifik Anda.",
+      "testingMethodology": "Setiap skor mewakili tingkat frame rata-rata dari tes Volume Shader BM standar dengan pengaturan {preset} konsisten. Hasil difilter untuk kualitas dan diperbarui harian dengan pengiriman baru, memastikan Anda mendapatkan data kinerja GPU paling akurat dan terkini."
+    },
+    "loading": "Memuat papan peringkat...",
+    "retry": "Coba Lagi",
+    "showing": "Menampilkan",
+    "of": "dari",
+    "gpus": "GPU",
+    "submissions": "pengiriman",
+    "previous": "Sebelumnya",
+    "next": "Selanjutnya",
+    "filters": {
+      "title": "Filter",
+      "active": "aktif",
+      "reset": "Reset Filter",
+      "searchPlaceholder": "Cari model GPU...",
+      "vendor": "Vendor",
+      "api": "API Grafis",
+      "backend": "Backend",
+      "os": "Sistem Operasi",
+      "tier": "Tingkat Kinerja",
+      "dateRange": "Rentang Tanggal",
+      "minSamples": "Sampel Minimum",
+      "last7Days": "7 Hari Terakhir",
+      "last30Days": "30 Hari Terakhir",
+      "last90Days": "90 Hari Terakhir",
+      "allTime": "Sepanjang Waktu",
+      "performanceLevel": "Tingkat Kinerja",
+      "gpuSeries": "Seri GPU",
+      "architecture": "Arsitektur",
+      "marketSegment": "Segmen Pasar",
+      "minFps": "FPS Minimum",
+      "advancedFilters": "Filter Lanjutan",
+      "show": "Tampilkan",
+      "hide": "Sembunyikan",
+      "allVendors": "Semua Vendor",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Seluler",
+      "other": "Lainnya",
+      "vendorFilter": "Filter Vendor",
+      "searchFilter": "Filter Pencarian"
+    },
+    "stats": {
+      "totalGpus": "Total GPU",
+      "uniqueGpuModels": "Model GPU Unik",
+      "totalTests": "Total Tes",
+      "benchmarkSamples": "sampel benchmark",
+      "avgFps": "FPS Rata-rata",
+      "acrossAllGpus": "Di Semua GPU",
+      "lastUpdate": "Pembaruan Terakhir",
+      "mostRecentTest": "Tes terbaru",
+      "minutesAgo": "menit yang lalu",
+      "hoursAgo": "jam yang lalu",
+      "daysAgo": "hari yang lalu"
+    },
+    "table": {
+      "rank": "Peringkat",
+      "gpuModel": "Model GPU",
+      "vendor": "Vendor",
+      "avgFps": "FPS Rata-rata",
+      "stability": "Stabilitas",
+      "apiSupport": "Dukungan API",
+      "tests": "Tes",
+      "samples": "sampel",
+      "actions": "Tindakan",
+      "noResults": "Tidak ada GPU yang cocok dengan filter Anda. Coba sesuaikan kriteria pencarian.",
+      "range": "Kisaran"
+    },
+    "detail": {
+      "close": "Tutup",
+      "avgFps": "FPS Rata-rata",
+      "maxFps": "FPS Maks",
+      "p95Fps": "Persentil ke-95",
+      "stability": "Stabilitas",
+      "avgStability": "Stabilitas rata-rata",
+      "peak": "Performa puncak",
+      "byApi": "Berdasarkan API Grafis",
+      "byBackend": "Berdasarkan Backend",
+      "byOs": "Berdasarkan Sistem Operasi",
+      "recentTests": "Tes Terbaru",
+      "tests": "tes",
+      "noData": "Tidak ada data yang tersedia untuk konfigurasi ini",
+      "similarGpus": "GPU Kinerja Serupa",
+      "lastTested": "Terakhir diuji",
+      "totalSamples": "Total sampel"
+    },
+    "resources": {
+      "title": "Sumber Daya Benchmark & Perbandingan GPU",
+      "description": "Jelajahi benchmark GPU dan spesifikasi teknis komprehensif dari sumber tepercaya",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "Benchmark GPU"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "Ulasan GPU"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Ulasan Teknis"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Data Komunitas"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "Tentang Peringkat GPU {preset}",
+      "clickToExpand": "Klik untuk memperluas",
+      "clickToCollapse": "Klik untuk menutup",
+      "welcomeText": "Selamat datang di peringkat kinerja GPU komprehensif kami untuk pengaturan kualitas {preset} pada perangkat {device}.",
+      "whatMakesValuable": "Apa yang Membuat Peringkat Ini Berharga",
+      "understandingResults": "Memahami Hasil",
+      "testingMethodology": "Metodologi Pengujian",
+      "qualityPreset": "Preset Kualitas:",
+      "deviceType": "Jenis Perangkat:",
+      "totalSubmissions": "Total Pengiriman",
+      "topFps": "FPS Tertinggi",
+      "averageFps": "FPS Rata-rata",
+      "topGpu": "GPU Teratas",
+      "loadingRankings": "Memuat peringkat...",
+      "showingSubmissions": "Menampilkan {from} - {to} dari {total} pengiriman"
+    },
+    "errors": {
+      "fetchFailed": "Gagal mengambil papan peringkat",
+      "loadFailed": "Gagal memuat papan peringkat",
+      "unknownError": "Kesalahan tidak diketahui",
+      "gpuDetailsFailed": "Gagal mengambil detail GPU"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Tampilkan Semua",
+      "fairMode": "⚖️ Kompetisi Adil",
+      "showAllDescription": "Sertakan semua GPU (termasuk ketidakcocokan tingkat)",
+      "fairModeDescription": "Tampilkan hanya GPU yang cocok dengan kesulitan preset"
+    }
+  }
+}

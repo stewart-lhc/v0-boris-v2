@@ -12,11 +12,11 @@ import { Header } from "@/components/header"
 import { AnnouncementBanner } from "@/components/announcement-banner"
 import { HeaderAdBanner } from "@/components/ads"
 import { AdScripts, getAdProvider } from "@/components/ads"
-import { locales, type Locale } from '@/i18n';
+import { locales, rtlLocales, type Locale } from '@/i18n';
 import { notFound } from 'next/navigation';
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
-import { headers } from 'next/headers';
+import { headers, cookies } from 'next/headers';
 import "@/app/globals.css"
 
 type Props = {
@@ -136,9 +136,13 @@ export default async function LocaleLayout({
     notFound();
   }
 
+  // Check if locale is RTL (Right-to-Left)
+  const isRtl = rtlLocales.includes(locale as Locale);
+
   // 获取消息和翻译
   const messages = await getMessages({ locale });
   const t = await getTranslations({ locale, namespace: 'meta' });
+  const bannerDismissed = cookies().get('leaderboard-announcement-dismissed')?.value === 'true';
 
   // 生成Schema markup数据
   const schemaData = {
@@ -222,7 +226,7 @@ export default async function LocaleLayout({
   }
 
   return (
-    <html lang={locale} className="dark" suppressHydrationWarning>
+    <html lang={locale} dir={isRtl ? 'rtl' : 'ltr'} className="dark" suppressHydrationWarning>
       <head>
         {/* Critical resource preloading for LCP optimization */}
         <link
@@ -291,7 +295,7 @@ export default async function LocaleLayout({
           {/* Global Header and Announcement Banner */}
           <Suspense fallback={null}>
             <Header />
-            <AnnouncementBanner />
+            <AnnouncementBanner defaultVisible={!bannerDismissed} />
             {/* 响应式广告位: 桌面728x90 / 移动320x50 */}
             <HeaderAdBanner />
           </Suspense>

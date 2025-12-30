@@ -1,0 +1,1153 @@
+{
+  "banner": {
+    "message": "⚖️ MỚI: Cạnh tranh công bằng theo cấp GPU! Cạnh tranh với các GPU tương tự trên bảng xếp hạng",
+    "cta": "Xem bảng xếp hạng",
+    "dismiss": "Đóng thông báo"
+  },
+  "common": {
+    "brand": "Volume Shader",
+    "tagline": "Bài kiểm tra hiệu suất BM với kết xuất 3D",
+    "learnMore": "Tìm hiểu thêm",
+    "startTest": "Bắt đầu kiểm tra GPU",
+    "yes": "Có",
+    "no": "Không",
+    "close": "Đóng",
+    "menu": "Menu",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
+  },
+  "navigation": {
+    "features": "Tính năng",
+    "howItWorks": "Cách hoạt động",
+    "howToUse": "Cách sử dụng",
+    "glossary": "Thuật ngữ",
+    "devices": "Thiết bị",
+    "leaderboard": "Bảng xếp hạng",
+    "faq": "Câu hỏi thường gặp",
+    "startGpuTest": "Bắt đầu kiểm tra GPU"
+  },
+  "hero": {
+    "warning": "Cảnh báo: Có thể gây treo trên các thiết bị hiệu suất thấp",
+    "title": "Volume Shader BM",
+    "subtitle": "Bài kiểm tra hiệu suất với kết xuất 3D",
+    "description": "Chạy bài kiểm tra shader thể tích toàn diện để đo điểm chuẩn card đồ họa của bạn trực tuyến. Bài kiểm tra dựa trên trình duyệt WebGL với kết xuất shader thể tích 3D thời gian thực - không cần tải xuống.",
+    "benefits": {
+      "webgl": "Kết xuất thể tích WebGL",
+      "metrics": "Chỉ số FPS thời gian thực",
+      "export": "Xuất và chia sẻ kết quả"
+    },
+    "cta": {
+      "startTest": "Bắt đầu kiểm tra GPU",
+      "startTestTitle": "Bắt đầu kiểm tra Volume Shader",
+      "learnMore": "Tìm hiểu thêm",
+      "learnMoreTitle": "Tìm hiểu cách sử dụng Volume Shader"
+    },
+    "footer": "Tương thích với các trình duyệt hỗ trợ WebGL • Không cần cài đặt"
+  },
+  "features": {
+    "title": "Tính năng",
+    "subtitle": "Mọi thứ bạn cần để kiểm tra hiệu suất GPU",
+    "sectionTitle": "Tính năng chính",
+    "sectionDescription": "Các tính năng thiết yếu để kiểm tra hiệu suất shader thể tích với trực quan hóa 3D.",
+    "items": [
+      {
+        "title": "Kết xuất thể tích 3D",
+        "description": "Hiệu ứng shader thể tích 3D thời gian thực kiểm tra card đồ họa của bạn đồng thời cung cấp phản hồi trực quan."
+      },
+      {
+        "title": "Chỉ số hiệu suất",
+        "description": "Dữ liệu hiệu suất bao gồm FPS, thời gian khung hình và chỉ số sử dụng trong quá trình kiểm tra shader thể tích."
+      },
+      {
+        "title": "Hỗ trợ WebGL",
+        "description": "Tương thích với các trình duyệt và card đồ họa hỗ trợ kết xuất 3D dựa trên web."
+      },
+      {
+        "title": "Đa nền tảng",
+        "description": "Hoạt động trên các hệ điều hành Windows, macOS và Linux với các trình duyệt web tương thích."
+      },
+      {
+        "title": "Không cần cài đặt",
+        "description": "Chạy trực tiếp trong trình duyệt của bạn mà không cần tải xuống hoặc cài đặt bất kỳ phần mềm nào."
+      },
+      {
+        "title": "Hiển thị thời gian thực",
+        "description": "Xem GPU của bạn hoạt động theo thời gian thực khi kết xuất các hiệu ứng thể tích 3D."
+      }
+    ]
+  },
+  "howItWorks": {
+    "title": "Cách hoạt động",
+    "subtitle": "Quy trình đơn giản và thuận tiện",
+    "sectionTitle": "Cách kiểm tra GPU của bạn",
+    "sectionDescription": "Bắt đầu kiểm tra hiệu suất GPU trong ba bước đơn giản.",
+    "items": [
+      {
+        "step": "1",
+        "title": "Bắt đầu kiểm tra",
+        "description": "Nhấp vào nút \"Bắt đầu kiểm tra GPU\" để bắt đầu đo điểm chuẩn kết xuất thể tích 3D."
+      },
+      {
+        "step": "2",
+        "title": "Theo dõi trực quan",
+        "description": "Trải nghiệm hiệu ứng shader thể tích 3D thời gian thực trong khi GPU của bạn đang được kiểm tra."
+      },
+      {
+        "step": "3",
+        "title": "Xem kết quả",
+        "description": "Nhận các chỉ số hiệu suất bao gồm FPS, thời gian khung hình và dữ liệu sử dụng GPU."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Câu hỏi thường gặp",
+    "subtitle": "Các câu hỏi phổ biến về kiểm tra GPU",
+    "sectionTitle": "Câu hỏi thường gặp",
+    "sectionDescription": "Các câu hỏi phổ biến về kiểm tra GPU Volume Shader.",
+    "items": [
+      {
+        "question": "Volume Shader là gì?",
+        "answer": "Volume Shader là công cụ kiểm tra hiệu suất GPU dựa trên web sử dụng kết xuất thể tích 3D để kiểm tra áp lực card đồ họa của bạn đồng thời cung cấp phản hồi trực quan và chỉ số hiệu suất."
+      },
+      {
+        "question": "Volume Shader BM là gì?",
+        "answer": "Volume Shader BM đề cập đến Volume Shader Benchmark - công cụ kiểm tra hiệu suất GPU đo lường khả năng card đồ họa của bạn thông qua kết xuất 3D thời gian thực. BM là viết tắt của 'benchmark' - một bài kiểm tra tiêu chuẩn đánh giá hiệu suất GPU bằng cách kết xuất các fractal Mandelbulb phức tạp sử dụng công nghệ WebGL. Điểm chuẩn cung cấp chỉ số FPS, thời gian khung hình và dữ liệu sử dụng GPU để giúp bạn hiểu khả năng kết xuất của card đồ họa. Hoạt động hoàn toàn trên trình duyệt và không cần cài đặt."
+      },
+      {
+        "question": "Volume Shader chạy trên CPU hay GPU?",
+        "answer": "Volume Shader hoạt động độc quyền trên GPU (Bộ xử lý đồ họa), không phải trên CPU. Điểm chuẩn sử dụng các fragment shader của WebGL thực thi trực tiếp trên các lõi xử lý song song của card đồ họa. Cách tiếp cận kết xuất dựa trên GPU này cho phép công cụ thực hiện các tính toán ray marching thể tích phức tạp với tốc độ thời gian thực. Trong khi CPU xử lý điều phối cơ bản và đầu vào, tất cả các tính toán kết xuất chuyên sâu đều diễn ra trên GPU, giúp nó trở thành bài kiểm tra hiệu suất GPU chính xác."
+      },
+      {
+        "question": "Cách làm Volume Shader BM nhanh hơn?",
+        "answer": "Để Volume Shader BM chạy nhanh hơn, hãy bắt đầu với preset 'Siêu thấp' hoặc 'Thấp' để có hiệu suất tốt hơn. Giảm lượng lần lặp Kernel (kiểm soát mức độ chi tiết), tăng Kích thước bước (bước lấy mẫu), và giảm Tỷ lệ độ phân giải để cải thiện FPS. Đóng các ứng dụng chuyên sâu về GPU khác và các tab trình duyệt. Đảm bảo drivers GPU của bạn được cập nhật lên phiên bản mới nhất. Đối với laptop, hãy sử dụng chế độ nguồn hiệu suất cao và cắm nguồn AC. Các tối ưu hóa này có thể làm tăng tỷ lệ khung hình đáng kể trong khi duy trì kết xuất mượt mà."
+      },
+      {
+        "question": "Cách làm Volume Shader không bị lag?",
+        "answer": "Để loại bỏ lag trong Volume Shader, hãy chọn preset thấp hơn (Siêu thấp hoặc Thấp) phù hợp với khả năng của GPU. Giảm lượng lần lặp Kernel xuống 2-4, tăng Kích thước bước lên 0.004-0.008, và giảm Tỷ lệ độ phân giải xuống 0.25-0.75. Đóng tất cả các ứng dụng nền, đặc biệt là trình phát video và các tab trình duyệt khác. Cập nhật drivers đồ họa của bạn và đảm bảo tăng tốc phần cứng được bật trong cài đặt trình duyệt. Theo dõi bộ đếm FPS - nhắm đến 30+ FPS ổn định để có hiệu suất mượt mà không có lag hoặc giật."
+      },
+      {
+        "question": "Tôi có cần GPU mạnh để sử dụng không?",
+        "answer": "Volume Shader hoạt động với hầu hết các GPU hiện đại hỗ trợ WebGL. Công cụ sẽ điều chỉnh độ phức tạp dựa trên khả năng phần cứng của bạn."
+      },
+      {
+        "question": "Nó cung cấp dữ liệu hiệu suất nào?",
+        "answer": "Volume Shader đo FPS (khung hình mỗi giây), thời gian khung hình và mức sử dụng GPU cơ bản trong quá trình kiểm tra kết xuất 3D."
+      },
+      {
+        "question": "Nó có an toàn cho GPU của tôi không?",
+        "answer": "Có, Volume Shader sử dụng kết xuất WebGL tiêu chuẩn an toàn cho card đồ họa của bạn. Nó không ép xung hoặc sửa đổi cài đặt phần cứng của bạn."
+      },
+      {
+        "question": "Sự khác biệt giữa kết xuất GPU và CPU là gì?",
+        "answer": "Kết xuất GPU sử dụng xử lý song song trên hàng ngàn lõi để xử lý khối lượng công việc đồ họa hiệu quả, làm cho nó lý tưởng cho kết xuất 3D thời gian thực. Kết xuất CPU sử dụng ít lõi hơn nhưng mạnh hơn, phù hợp cho các tác tác tuần tự. Volume Shader sử dụng kết xuất GPU độc quyền vì ray marching thể tích yêu cầu tính toán song song khổng lồ - xử lý từng pixel cùng lúc. Một GPU điển hình có thể kết xuất các shader phức tạp nhanh hơn 10-100 lần so với kết xuất dựa trên CPU, đó là lý do tại sao các ứng dụng 3D hiện đại và các điểm chuẩn tận dụng tăng tốc GPU."
+      },
+      {
+        "question": "Tại sao GPU của tôi nóng lên trong quá trình điểm chuẩn?",
+        "answer": "Volume Shader BM cố ý kiểm tra áp lực GPU của bạn bằng cách kết xuất các fractal 3D phức tạp, thúc đẩy card đồ họa của bạn hoạt động ở công suất cao. Quá trình kết xuất chuyên sâu này tạo ra nhiệt khi GPU xử lý hàng triệu tính toán mỗi giây. Điều này là bình thường và an toàn - các GPU hiện đại có bảo vệ nhiệt tích hợp sẽ giảm hiệu suất hoặc tắt nếu nhiệt độ trở nên không an toàn. Đảm bảo thông gió thích hợp, làm sạch bụi từ quạt làm mát, và theo dõi nhiệt độ sử dụng phần mềm giám sát GPU. Hãy xem xét giảm chất lượng preset nếu nhiệt độ làm bạn lo lắng."
+      },
+      {
+        "question": "Tôi có thể so sánh kết quả của mình với người khác không?",
+        "answer": "Hiện tại, Volume Shader cung cấp các chỉ số hiệu suất cá nhân. Các phiên bản trong tương lai có thể bao gồm các tính năng so sánh."
+      },
+      {
+        "question": "Những trình duyệt nào được hỗ trợ?",
+        "answer": "Volume Shader hoạt động trong các trình duyệt hiện đại hỗ trợ WebGL, bao gồm Chrome, Firefox, Safari và Edge."
+      },
+      {
+        "question": "Độ chính xác của điểm chuẩn Volume Shader như thế nào?",
+        "answer": "Volume Shader cung cấp các chỉ số hiệu suất GPU chính xác cho khối lượng công việc WebGL, đo lường tỷ lệ khung hình thời gian thực và thời gian kết xuất. Tuy nhiên, kết quả khác nhau dựa trên hiệu suất trình duyệt, phiên bản driver và quy trình nền. Để đo điểm chuẩn nhất quán, hãy sử dụng cùng một preset trên các thiết bị, đóng ứng dụng nền và chạy nhiều bài kiểm tra. Mặc dù phản ánh chính xác hiệu suất shader GPU, nó được thiết kế cụ thể cho khối lượng công việc kết xuất thể tích và có thể không đại diện cho hiệu suất trong tất cả các tình huống đồ họa như chơi game hoặc các ứng dụng 3D chuyên nghiệp."
+      },
+      {
+        "question": "Tại sao tham số preset khác nhau trên di động so với máy tính để bàn?",
+        "answer": "Volume Shader sử dụng các tham số preset cụ thể theo thiết bị để đảm bảo đo điểm chuẩn công bằng. GPU di động (như Adreno, Mali, Apple A-series) có đặc điểm hiệu suất khác nhau về cơ bản so với GPU máy tính để bàn (như NVIDIA RTX, AMD RX). Cùng tên preset (ví dụ: 'Cân bằng') tự động sử dụng các tham số được tối ưu hóa cho loại thiết bị của bạn. Các thiết bị di động nhận được cài đặt nhẹ hơn (lượng lần lặp kernel thấp hơn, tỷ lệ độ phân giải) để đảm bảo hiệu suất mượt mà, trong khi máy tính để bàn nhận được cài đặt chất lượng cao hơn. Điều này cho phép so sánh có ý nghĩa trong mỗi danh mục thiết bị - điểm số điện thoại so sánh công bằng với các điện thoại khác, máy tính để bàn với máy tính để bàn."
+      },
+      {
+        "question": "'Chế độ máy tính để bàn' hay 'Chế độ di động' có nghĩa là gì?",
+        "answer": "Volume Shader tự động phát hiện xem bạn đang sử dụng máy tính/máy tính xách tay hay điện thoại/máy tính bảng và điều chỉnh tham số preset tương ứng. Bạn sẽ thấy huy hiệu hiển thị 'Chế độ máy tính để bàn 💻' hoặc 'Chế độ di động 📱' gần bộ chọn presets. Điều này đảm bảo rằng cài đặt điểm chuẩn phù hợp với khả năng của thiết bị của bạn. Bảng xếp hạng cũng tách biệt kết quả theo loại thiết bị, vì vậy bạn có thể so sánh hiệu suất điện thoại của mình với các điện thoại khác, hoặc máy tính của bạn với các máy tính khác."
+      },
+      {
+        "question": "Cạnh tranh công bằng hoạt động như thế nào trên bảng xếp hạng?",
+        "answer": "Bảng xếp hạng sử dụng phân loại cấp GPU và loại thiết bị để đảm bảo cạnh tranh công bằng. Đối với mỗi mức độ khó preset, chỉ GPU của cấp phù hợp mới có thể xuất hiện trong chế độ xem 'Cạnh tranh công bằng'. Ví dụ, trên máy tính để bàn, preset 'Cực đoan' chỉ hiển thị kết quả từ GPU cao cấp (RTX 4080+, M3 Ultra, v.v.), ngăn chặn một GPU mạnh từ việc thống trị bảng xếp hạng cấp thấp hơn. Trên di động, preset 'Cực đoan' hiển thị kết quả từ các điện thoại hàng đầu (Adreno 750+, Apple A17 Pro). Bạn có thể chuyển 'Hiển thị tất cả' để xem tất cả kết quả bất kể sự khớp cấp."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Sẵn sàng kiểm tra GPU của bạn?",
+    "subtitle": "Bắt đầu đo điểm chuẩn hiệu suất card đồ họa ngay bây giờ",
+    "sectionTitle": "Kiểm tra hiệu suất GPU",
+    "sectionDescription": "Thử Volume Shader BM để đo điểm chuẩn card đồ họa với kết xuất thể tích WebGL.",
+    "startTest": "Bắt đầu kiểm tra GPU",
+    "startTestTitle": "Bắt đầu kiểm tra Volume Shader",
+    "howToUse": "Cách sử dụng",
+    "howToUseTitle": "Tìm hiểu cách sử dụng Volume Shader",
+    "deviceResults": "Kết quả thiết bị",
+    "deviceResultsTitle": "Xem kết quả hiệu suất thiết bị"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader BM. Bảo lưu mọi quyền.",
+    "tagline": "Công cụ đo điểm chuẩn GPU miễn phí dựa trên trình duyệt với kết xuất thể tích 3D WebGL",
+    "product": "Sản phẩm",
+    "resources": "Tài nguyên",
+    "quickLinks": "Liên kết nhanh",
+    "gpuTest": "Kiểm tra GPU",
+    "gpuTestTitle": "Kiểm tra Volume Shader",
+    "howToUse": "Cách sử dụng",
+    "howToUseTitle": "Cách sử dụng Volume Shader",
+    "deviceResults": "Kết quả thiết bị",
+    "deviceResultsTitle": "Kết quả hiệu suất thiết bị",
+    "features": "Tính năng",
+    "featuresTitle": "Tính năng Volume Shader",
+    "howItWorks": "Cách hoạt động",
+    "howItWorksTitle": "Cách Volume Shader hoạt động",
+    "faq": "Câu hỏi thường gặp",
+    "faqTitle": "Câu hỏi thường gặp",
+    "home": "Trang chủ",
+    "homeTitle": "Trang chủ Volume Shader",
+    "privacy": "Chính sách bảo mật",
+    "privacyTitle": "Chính sách bảo mật",
+    "github": "GitHub",
+    "githubTitle": "Kho lưu trữ GitHub Volume Shader",
+    "tagline2": "Kiểm tra hiệu suất GPU • Tương thích WebGL • Đo điểm chuẩn dựa trên trình duyệt"
+  },
+  "glossary": {
+    "pageTitle": "Thuật ngữ hiệu suất GPU",
+    "pageDescription": "Bảng thuật ngữ toàn diện về đo điểm chuẩn GPU, kết xuất thể tích và thuật ngữ đồ họa 3D. Tìm hiểu các thuật ngữ kỹ thuật và khái niệm liên quan đến Volume Shader BM và đồ họa máy tính.",
+    "relatedTerms": "Thuật ngữ liên quan",
+    "startBenchmark": "Bắt đầu điểm chuẩn",
+    "learnMore": "Tìm hiểu thêm",
+    "keywords": {
+      "volumeShaderTerms": "thuật ngữ shader thể tích",
+      "gpuBenchmarkingGlossary": "bảng thuật ngữ đo điểm chuẩn GPU",
+      "webglTerminology": "thuật ngữ WebGL",
+      "renderingDictionary": "từ điển kết xuất 3D",
+      "graphicsConcepts": "khái niệm đồ họa máy tính"
+    },
+    "categories": {
+      "coreconcepts": {
+        "title": "Khái niệm cốt lõi",
+        "description": "Các khái niệm cơ bản đằng sau Volume Shader BM và công nghệ kết xuất thể tích"
+      },
+      "performancemetrics": {
+        "title": "Chỉ số hiệu suất",
+        "description": "Các phép đo và chỉ số chính được sử dụng để đánh giá hiệu suất GPU"
+      },
+      "technicalterms": {
+        "title": "Thuật ngữ kỹ thuật",
+        "description": "Thuật ngữ kỹ thuật và khái niệm đường ống kết xuất"
+      },
+      "hardwareconcepts": {
+        "title": "Khái niệm phần cứng",
+        "description": "Các thành phần phần cứng và khái niệm kiến trúc GPU"
+      },
+      "devicetypes": {
+        "title": "Loại thiết bị",
+        "description": "Các loại phần cứng đồ họa khác nhau và đặc điểm của chúng"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "Công cụ đo điểm chuẩn sử dụng volume ray marching WebGL để đo hiệu suất GPU thông qua kết xuất fractal 3D thời gian thực.",
+          "related": [
+            "Ray Marching",
+            "WebGL",
+            "Benchmark"
+          ]
+        },
+        "volumeRayMarching": {
+          "term": "Volume Ray Marching",
+          "definition": "Kỹ thuật kết xuất 3D theo dõi các tia qua không gian toán học để kết xuất các vật thể thể tích, thường được sử dụng cho hình ảnh y tế và tạo fractal.",
+          "related": [
+            "3D Rendering",
+            "Fractals",
+            "GPU Computing"
+          ]
+        },
+        "mandelbulbFractal": {
+          "term": "Mandelbulb Fractal",
+          "definition": "Vật thể toán học 3D phức tạp được tạo ra thông qua các tính toán lặp lại, đóng vai trò như trường hợp kiểm tra lý tưởng cho khả năng xử lý song song của GPU.",
+          "related": [
+            "Fractals",
+            "Mathematical Rendering",
+            "GPU Stress Test"
+          ]
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Khung hình mỗi giây)",
+          "definition": "Đo lường số lượng khung hình GPU của bạn có thể kết xuất mỗi giây. FPS cao hơn chỉ định hiệu suất tốt hơn, với 60+ FPS được coi là mượt mà cho kết xuất thời gian thực.",
+          "related": [
+            "Frame Time",
+            "GPU Utilization",
+            "Performance"
+          ]
+        },
+        "frameTime": {
+          "term": "Frame Time",
+          "definition": "Thời gian cần thiết để kết xuất một khung hình, được đo bằng mili-giây. Cần thời gian khung hình thấp hơn (dưới 16.6ms) để có hiệu suất 60 FPS mượt mà.",
+          "related": [
+            "FPS",
+            "Render Pipeline",
+            "Performance Bottleneck"
+          ]
+        },
+        "gpuUtilization": {
+          "term": "GPU Utilization",
+          "definition": "Phần trăm sức mạnh xử lý GPU được sử dụng trong quá trình đo điểm chuẩn. Mức sử dụng cao chỉ ra rằng bài kiểm tra đang kiểm tra áp lực card đồ họa hiệu quả.",
+          "related": [
+            "Performance Monitoring",
+            "Hardware Efficiency",
+            "Benchmark Accuracy"
+          ]
+        },
+        "stabilityScore": {
+          "term": "Stability Score",
+          "definition": "Chỉ số cho thấy tính nhất quán của hiệu suất trên nhiều lần chạy kiểm tra. Độ ổn định cao hơn nghĩa là hiệu suất GPU đáng tin cậy và có thể dự đoán được hơn.",
+          "related": [
+            "Performance Consistency",
+            "Benchmark Reliability",
+            "Thermal Throttling"
+          ]
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "API JavaScript để kết xuất đồ họa 3D trong các trình duyệt mà không cần plugin. Volume Shader BM sử dụng WebGL 2.0 để kiểm tra GPU nâng cao.",
+          "related": [
+            "WebGPU",
+            "Browser Graphics",
+            "Hardware Acceleration"
+          ]
+        },
+        "fragmentShader": {
+          "term": "Fragment Shader",
+          "definition": "Chương trình GPU tính toán màu của các pixel riêng lẻ trong cảnh 3D. Volume Shader BM kiểm tra các fragment shader với các tính toán phức tạp.",
+          "related": [
+            "Vertex Shader",
+            "GPU Pipeline",
+            "Parallel Computing"
+          ]
+        },
+        "kernelIterations": {
+          "term": "Kernel Iterations",
+          "definition": "Số lượng vòng lặp tính toán được thực hiện cho mỗi pixel. Các lần lặp cao hơn tạo ra các fractal chi tiết hơn nhưng yêu cầu nhiều sức mạnh xử lý GPU hơn.",
+          "related": [
+            "Render Quality",
+            "Performance Settings",
+            "GPU Load"
+          ]
+        },
+        "stepSize": {
+          "term": "Step Size",
+          "definition": "Khoảng tăng dần được sử dụng trong các tính toán ray marching. Các bước nhỏ hơn tạo ra kết xuất chính xác hơn nhưng ảnh hưởng đáng kể đến hiệu suất.",
+          "related": [
+            "Ray Marching",
+            "Render Precision",
+            "Performance Trade-off"
+          ]
+        },
+        "resolutionScale": {
+          "term": "Resolution Scale",
+          "definition": "Hệ số tỷ lệ cho độ phân giải kết xuất tương ứng với kích thước màn hình. Tỷ lệ thấp hơn cải thiện hiệu suất nhưng giảm chất lượng hình ảnh.",
+          "related": [
+            "Render Resolution",
+            "Performance Optimization",
+            "Visual Quality"
+          ]
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Bộ xử lý đồ họa)",
+          "definition": "Bộ xử lý chuyên dụng được thiết kế cho các tính toán đồ họa song song. Các GPU hiện đại vượt trội trong các tính toán đồng thời cần thiết cho kết xuất 3D.",
+          "related": [
+            "Parallel Computing",
+            "Graphics Card",
+            "Hardware Acceleration"
+          ]
+        },
+        "vram": {
+          "term": "VRAM (Video RAM)",
+          "definition": "Bộ nhớ chuyên dụng cho các hoạt động đồ họa. Cần đủ VRAM cho kết xuất thể tích độ phân giải cao và các fractal phức tạp.",
+          "related": [
+            "Memory Bandwidth",
+            "Texture Memory",
+            "GPU Architecture"
+          ]
+        },
+        "shaderCores": {
+          "term": "Shader Cores",
+          "definition": "Đơn vị xử lý trong GPU thực hiện các chương trình shader. Nhiều lõi hơn thường có nghĩa là hiệu suất xử lý song song tốt hơn.",
+          "related": [
+            "GPU Architecture",
+            "Parallel Processing",
+            "Compute Units"
+          ]
+        },
+        "thermalThrottling": {
+          "term": "Thermal Throttling",
+          "definition": "Giảm tự động hiệu suất GPU khi nhiệt độ quá cao, bảo vệ phần cứng nhưng có thể ảnh hưởng đến kết quả đo điểm chuẩn.",
+          "related": [
+            "Temperature Management",
+            "Performance Degradation",
+            "Cooling Systems"
+          ]
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "Desktop GPU",
+          "definition": "Card đồ họa được thiết kế cho máy tính để bàn, thường cung cấp hiệu suất tốt hơn và làm mát tốt hơn các lựa chọn di động.",
+          "related": [
+            "Workstation GPU",
+            "Gaming Graphics",
+            "Professional Rendering"
+          ]
+        },
+        "mobileGpu": {
+          "term": "Mobile GPU",
+          "definition": "Bộ xử lý đồ họa được thiết kế cho laptop và thiết bị di động, được tối ưu hóa cho hiệu suất năng lượng thay vì hiệu suất tối đa.",
+          "related": [
+            "Integrated Graphics",
+            "Power Efficiency",
+            "Mobile Computing"
+          ]
+        },
+        "integratedGraphics": {
+          "term": "Integrated Graphics",
+          "definition": "GPU được xây dựng vào bộ xử lý chính (CPU). Hiệu suất thấp hơn nhưng tiết kiệm năng lượng, phổ biến trong các hệ thống giá rẻ.",
+          "related": [
+            "APU",
+            "System-on-Chip",
+            "Entry-level Graphics"
+          ]
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Tiếp tục học",
+      "gpuTest": {
+        "title": "Điểm chuẩn GPU",
+        "description": "Kiểm tra card đồ họa của bạn với kết xuất thể tích thời gian thực",
+        "cta": "Chạy kiểm tra"
+      },
+      "howToUse": {
+        "title": "Hướng dẫn sử dụng",
+        "description": "Hướng dẫn hoàn chỉnh để bắt đầu với Volume Shader BM",
+        "cta": "Xem hướng dẫn"
+      },
+      "devices": {
+        "title": "Xếp hạng GPU",
+        "description": "So sánh hiệu suất trên các card đồ họa khác nhau",
+        "cta": "Xem xếp hạng"
+      }
+    }
+  },
+  "meta": {
+    "title": "Volume Shader BM - Kiểm tra hiệu suất GPU",
+    "description": "Kiểm tra hiệu suất GPU với điểm chuẩn shader WebGL miễn phí. Nhận phân tích kết xuất 3D tức thì + chỉ số FPS trên trình duyệt. Đánh giá card đồ họa chuyên nghiệp - không cần tải xuống."
+  },
+  "gpuTest": {
+    "pageTitle": "Điểm chuẩn GPU Volume Shader",
+    "pageDescription": "Chào mừng bạn đến với Volume Shader BM (Benchmark) - công cụ kiểm tra hiệu suất GPU dựa trên trình duyệt đo lường khả năng card đồ họa của bạn thông qua kết xuất thể tích 3D thời gian thực. Kiểm tra GPU với volume ray marching WebGL, phân tích chỉ số FPS và so sánh kết quả với hàng ngàn người dùng trên toàn thế giới. Không cần cài đặt.",
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "\"BM\" là gì?",
+        "content": "BM viết tắt của \"benchmark\" - một bài kiểm tra tiêu chuẩn đánh giá hiệu suất kết xuất của GPU. Điểm chuẩn shader thể tích này hoạt động độc quyền trên GPU (không phải CPU), sử dụng các fragment shader của WebGL để kết xuất các fractal Mandelbulb phức tạp thông qua các thuật toán ray marching."
+      },
+      "howItWorks": {
+        "trigger": "Cách hoạt động",
+        "content": "Mỗi pixel trên màn hình của bạn theo dõi một tia qua không gian 3D, đánh giá các hàm toán học để phát hiện các giao diện bề mặt. Quá trình chuyên sâu GPU này kiểm tra các khả năng xử lý song song của card đồ họa, cung cấp các chỉ số FPS thời gian thực và phép đo thời gian khung hình."
+      },
+      "gpuVsCpu": {
+        "trigger": "Kết xuất GPU so với CPU",
+        "content": "Khác với kết xuất CPU sử dụng xử lý tuần tự, kết xuất GPU tận dụng hàng ngàn lõi song song để tính toán pixel đồng thời. Điều này làm cho GPU nhanh hơn 10-100 lần cho khối lượng công việc dựa trên shader như kết xuất thể tích, đó là lý do tại sao các ứng dụng đồ họa hiện đại dựa vào tăng tốc GPU để có hiệu suất thời gian thực."
+      }
+    },
+    "aboutSection": {
+      "title": "Về Điểm chuẩn Volume Shader BM",
+      "expand": "Nhấp để mở rộng",
+      "collapse": "Nhấp để thu gọn",
+      "description": "Volume Shader BM (Benchmark) là công cụ kiểm tra hiệu suất GPU dựa trên WebGL nâng cao sử dụng volume ray marching 3D thời gian thực để đo lường khả năng card đồ họa. Khác với các điểm chuẩn tổng hợp truyền thống, bài kiểm tra của chúng tôi bao gồm các tính toán fractal Mandelbulb phức tạp kiểm tra các đơn vị xử lý shader của GPU.",
+      "howItWorks": {
+        "title": "Cách Volume Ray Marching hoạt động",
+        "description": "Volume Ray Marching theo dõi các tia qua không gian toán học 3D để kết xuất các fractal thể tích. Mỗi pixel trên màn hình của bạn đại diện cho hàng ngàn tính toán song song, kiểm tra khả năng của GPU xử lý khối lượng công việc shader phức tạp tương tự như những được tìm thấy trong các trò chơi hiện đại và ứng dụng sáng tạo."
+      },
+      "whyItMatters": {
+        "title": "Tại sao điều này quan trọng cho Hiệu suất Thực tế",
+        "description": "Hiệu suất shader thể tích liên quan trực tiếp với tốc độ khung hình trong trò chơi, tốc độ kết xuất 3D và khả năng trực quan hóa khoa học. Các card đồ họa xuất sắc trong volume ray marching thường hoạt động tốt hơn trong ray tracing, compute shader và các khối lượng công việc GPU nâng cao khác."
+      },
+      "understandingResults": {
+        "title": "Hiểu kết quả của bạn",
+        "description": "Điểm chuẩn đo FPS (khung hình mỗi giây), thời gian khung hình và độ ổn định trên các preset chất lượng khác nhau. FPS cao hơn chỉ định hiệu suất tốt hơn, trong khi điểm số độ ổn định cho thấy tính nhất quán trên nhiều lần chạy kiểm tra. Sử dụng các kết quả này để so sánh GPU và tối ưu hóa cài đặt đồ họa của bạn."
+      }
+    },
+    "presets": {
+      "ultraLow": "Siêu thấp",
+      "low": "Thấp",
+      "balanced": "Cân bằng",
+      "high": "Cao",
+      "veryHigh": "Rất cao",
+      "extreme": "Cực đoan",
+      "insane": "Điên rồ",
+      "reset": "Đặt lại"
+    },
+    "controls": {
+      "startBenchmark": "Bắt đầu điểm chuẩn",
+      "stop": "Dừng",
+      "initializingGraphics": "Khởi tạo đồ họa...",
+      "settingUpContext": "Thiết lập ngữ cảnh {api}...",
+      "presets": "Presets",
+      "advancedSettings": "Cài đặt nâng cao",
+      "deviceMode": {
+        "pc": "Chế độ máy tính để bàn",
+        "phone": "Chế độ di động",
+        "badge": "{mode}",
+        "infoTitle": "Preset theo thiết bị",
+        "infoDescription": "Các tham số preset được tối ưu hóa cho loại thiết bị của bạn. Các thiết bị di động sử dụng cài đặt nhẹ hơn để đảm bảo hiệu suất mượt mà, trong khi máy tính để bàn sử dụng cài đặt chất lượng cao hơn.",
+        "comparisonTitle": "Tại sao tham số khác nhau?",
+        "comparisonText": "GPU di động có đặc điểm hiệu suất khác nhau so với GPU máy tính để bàn. Cùng tên preset (ví dụ: 'Cân bằng') sử dụng các tham số phù hợp cho từng loại thiết bị, đảm bảo so sánh điểm chuẩn công bằng trong cùng danh mục.",
+        "learnMore": "Tìm hiểu thêm về cạnh tranh công bằng"
+      },
+      "renderingApi": "API kết xuất",
+      "renderingApiDescription": "Chọn API đồ họa để kết xuất",
+      "kernelIterations": "Lần lặp Kernel: {value}",
+      "kernelIterationsDescription": "Cao hơn = chi tiết hơn nhưng FPS thấp hơn",
+      "stepSize": "Kích thước bước: {value}",
+      "stepSizeDescription": "Thấp hơn = chính xác hơn nhưng chậm hơn",
+      "resolutionScale": "Tỷ lệ độ phân giải: {value}x",
+      "resolutionScaleDescription": "Cao hơn = sắc nét hơn nhưng nặng hơn",
+      "maxRaySteps": "Số bước tia tối đa: {value}",
+      "maxRayStepsDescription": "Số lượng tia được theo dõi cho mỗi pixel (cao hơn = thể tích sâu hơn)",
+      "bisectIterations": "Lần lặp Bisect: {value}",
+      "bisectIterationsDescription": "Các lần lặp tinh chỉnh bề mặt (cao hơn = chính xác hơn)",
+      "zoom": "Thu phóng: {value}x",
+      "dragToRotate": "Kéo để xoay • Lăn để thu phóng"
+    },
+    "environmentPerformance": {
+      "title": "Môi trường và Hiệu suất",
+      "api": "API:",
+      "browser": "Trình duyệt:",
+      "gpu": "GPU:",
+      "backend": "Backend:",
+      "os": "Hệ điều hành:",
+      "performanceMetrics": "Chỉ số hiệu suất",
+      "fpsAvg": "FPS (trung bình):",
+      "frameMs": "Khung (ms):",
+      "fpsMin": "FPS tối thiểu:",
+      "fpsMax": "FPS tối đa:"
+    },
+    "exportShare": {
+      "shareOnFacebook": "Chia sẻ lên Facebook",
+      "shareOnX": "Chia sẻ lên X",
+      "copyLinkForInstagram": "Sao chép liên kết cho Instagram",
+      "copyLinkForTikTok": "Sao chép liên kết cho TikTok",
+      "exportToCSV": "Xuất dữ liệu điểm chuẩn sang CSV",
+      "csv": "CSV",
+      "exportToJSON": "Xuất dữ liệu điểm chuẩn sang JSON",
+      "json": "JSON",
+      "submitData": "Gửi dữ liệu",
+      "submitDataTooltip": "Gửi dữ liệu ẩn danh vào cơ sở dữ liệu cộng đồng",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "Đang gửi..."
+    },
+    "howToUseSection": {
+      "title": "Cách sử dụng",
+      "steps": [
+        "Chọn một preset (bắt đầu với Siêu thấp trên các thiết bị khiêm tốn)",
+        "Điều chỉnh Lần lặp, Kích thước bước và Độ phân giải để nhắm đến thời gian khung hình ổn định",
+        "Xem thống kê GPU trong lớp phủ trên canvas hoặc Bảng điều khiển",
+        "Xuất kết quả sang CSV để so sánh",
+        "Đóng các ứng dụng khác để có kết quả chính xác"
+      ],
+      "viewFullTutorial": "Xem hướng dẫn đầy đủ →"
+    },
+    "understandingResults": {
+      "title": "Hiểu kết quả của bạn",
+      "fpsAvg": {
+        "title": "FPS (Trung bình)",
+        "description": "Cao hơn tốt hơn. Khung hình trung bình mỗi giây."
+      },
+      "frameTime": {
+        "title": "Thời gian khung hình (ms)",
+        "description": "Thấp hơn tốt hơn. Thời gian để kết xuất mỗi khung hình."
+      },
+      "fpsMinMax": {
+        "title": "FPS Tối thiểu/Tối đa",
+        "description": "Chỉ số độ ổn định. Gần nhau hơn = hiệu suất ổn định hơn."
+      },
+      "compareResults": "So sánh kết quả GPU →"
+    },
+    "howBenchmarkWorks": {
+      "title": "Cách Điểm chuẩn Volume Shader hoạt động",
+      "description": "Điểm chuẩn này ray-marches một fractal Mandelbulb trong một fragment shader WebGL. Mỗi pixel theo dõi một tia qua không gian 3D và đánh giá kernel fractal để phát hiện các giao diện bề mặt. Máy ảnh liên tục quay để cung cấp khối lượng công việc nhất quán.",
+      "kernelIterations": {
+        "title": "Lần lặp Kernel",
+        "description": "Kiểm soát chi tiết fractal. Cao hơn = chi tiết hơn nhưng chậm hơn."
+      },
+      "stepSize": {
+        "title": "Kích thước bước",
+        "description": "Bước lấy mẫu dọc theo tia. Cao hơn = nhanh hơn nhưng thô hơn."
+      },
+      "resolutionScale": {
+        "title": "Tỷ lệ độ phân giải",
+        "description": "Kết xuất tại độ phân giải tỷ lệ. Cao hơn = sắc nét hơn nhưng nặng hơn."
+      }
+    },
+    "dataCollection": {
+      "title": "Thu thập Dữ liệu và Quyền riêng tư",
+      "intro": "Thu thập dữ liệu ẩn danh: Khi bạn gửi dữ liệu điểm chuẩn, chúng tôi chỉ thu thập các chỉ số hiệu suất và thông tin hệ thống ẩn danh để giúp cải thiện khả năng tương thích GPU và thông tin hiệu suất cho cộng đồng.",
+      "sustainedBenchmark": "Để phân tích nhiệt chi tiết và các chỉ số chuyên nghiệp, hãy thử điểm chuẩn kéo dài của chúng tôi tại volumeshader-bm.com",
+      "dataWeCollect": {
+        "title": "Dữ liệu chúng tôi thu thập",
+        "items": [
+          "Tên mô hình GPU và khả năng WebGL",
+          "Chỉ số hiệu suất (FPS, thời gian khung hình)",
+          "Cài đặt cấu hình kiểm tra",
+          "Độ phân giải màn hình và thông tin trình duyệt",
+          "Dấu thời gian phiên điểm chuẩn"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "Dữ liệu chúng tôi không thu thập",
+        "items": [
+          "Bộ định danh cá nhân hoặc tài khoản người dùng",
+          "Địa chỉ IP hoặc dữ liệu vị trí",
+          "Lịch sử trình duyệt hoặc cookie theo dõi",
+          "Số sê-ri hệ thống hoặc ID duy nhất",
+          "Bất kỳ thông tin nhận dạng cá nhân nào"
+        ]
+      },
+      "note": "Tất cả việc gửi dữ liệu là tự nguyện và ẩn danh. Các tệp CSV/JSON bạn xuất ra hoàn toàn riêng tư trên thiết bị của bạn."
+    },
+    "importantNotes": {
+      "title": "Lưu ý quan trọng",
+      "items": [
+        "Đóng các ứng dụng khác để có kết quả chính xác",
+        "Đảm bảo drivers GPU của bạn được cập nhật",
+        "Bài kiểm tra có thể làm GPU của bạn nóng lên",
+        "Kết quả có thể khác nhau dựa trên cấu hình hệ thống",
+        "Sử dụng cùng một preset trên các thiết bị để so sánh công bằng"
+      ]
+    },
+    "toasts": {
+      "graphicsApiError": "Lỗi API đồ họa",
+      "webgpuFallback": "Dự phòng WebGPU",
+      "noDataToExport": "Không có dữ liệu để xuất",
+      "runBenchmarkFirst": "Vui lòng chạy điểm chuẩn trước để tạo dữ liệu",
+      "exportSuccess": "xuất {format} thành công",
+      "noDataToSubmit": "Không có dữ liệu để gửi",
+      "dataSubmitSuccess": "Đã gửi dữ liệu thành công",
+      "dataSubmitSuccessDescription": "Cảm ơn đóng góp của bạn! ID mẫu: {sampleId}",
+      "submitFailed": "Gửi thất bại",
+      "submitFailedDescription": "Vui lòng thử lại sau. Nếu sự cố vẫn tiếp diễn, vui lòng liên hệ hỗ trợ.",
+      "networkError": "Lỗi mạng",
+      "networkErrorDescription": "Vui lòng kiểm tra kết nối mạng của bạn và thử lại",
+      "linkCopied": "Đã sao chép liên kết",
+      "linkCopiedDescription": "Bạn có thể chia sẻ kết quả điểm chuẩn GPU trên các nền tảng xã hội!"
+    },
+    "sustainedBenchmark": {
+      "title": "Muốn kiểm tra nâng cao?",
+      "description": "Thử điểm chuẩn kéo dài của chúng tôi để phân tích nhiệt chi tiết và các chỉ số chuyên nghiệp.",
+      "cta": "Thử điểm chuẩn kéo dài →"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Cách sử dụng Volume Shader BM",
+    "pageDescription": "Hướng dẫn toàn diện về đo điểm chuẩn GPU với kết xuất thể tích WebGL. Tìm hiểu cách kiểm tra hiệu suất card đồ họa, tối ưu hóa cài đặt shader, hiểu chỉ số FPS và khắc phục sự cố phổ biến. Làm chủ Volume Shader BM với các hướng dẫn từng bước và mẹo chuyên gia để có hiệu suất tối đa.",
+    "quickStart": {
+      "title": "Hướng dẫn bắt đầu nhanh",
+      "step1": {
+        "title": "Truy cập điểm chuẩn",
+        "description": "Điều hướng đến trang kiểm tra GPU. Không cần cài đặt - chạy trực tiếp trong trình duyệt của bạn với hỗ trợ WebGL.",
+        "cta": "Đi đến kiểm tra →"
+      },
+      "step2": {
+        "title": "Chọn preset của bạn",
+        "description": "Chọn từ Siêu thấp đến Rất cao dựa trên GPU. Bắt đầu với Siêu thấp cho phần cứng khiêm tốn, Cao cho các card đồ họa enthusiast."
+      },
+      "step3": {
+        "title": "Chạy và Phân tích",
+        "description": "Nhấp vào Bắt đầu điểm chuẩn và xem chỉ số FPS. Để nó chạy 30-60 giây để có đọc số ổn định. Xuất kết quả sang CSV."
+      }
+    },
+    "understandingControls": {
+      "title": "Hiểu các điều khiển",
+      "kernelIterations": {
+        "title": "Lần lặp Kernel (1-15)",
+        "description": "Kiểm soát mức độ chi tiết fractal trong kết xuất Mandelbulb. Giá trị cao hơn tạo ra chi tiết phức tạp hơn nhưng ảnh hưởng đáng kể đến hiệu suất.",
+        "low": {
+          "title": "Thấp (2-4)",
+          "description": "Xấp xỉ mượt, FPS tốt nhất"
+        },
+        "medium": {
+          "title": "Trung bình (5-7)",
+          "description": "Chi tiết và hiệu suất cân bằng"
+        },
+        "high": {
+          "title": "Cao (10-15)",
+          "description": "Chi tiết tối đa, kiểm tra áp lực GPU"
+        }
+      },
+      "stepSize": {
+        "title": "Kích thước bước (0.0005 - 0.01)",
+        "description": "Bước lấy mẫu ray marching. Kiểm soát khoảng cách giữa mỗi điểm lấy mẫu dọc theo tia.",
+        "smaller": "Nhỏ hơn (0.0005): Giao diện chính xác hơn, kết xuất chậm hơn",
+        "larger": "Lớn hơn (0.01): Hiệu suất nhanh hơn, có thể bị nhiễu"
+      },
+      "resolutionScale": {
+        "title": "Tỷ lệ độ phân giải (0.25x - 2.0x)",
+        "description": "Hệ số tỷ lệ độ phân giải kết xuất. Độ phân giải cơ bản là 1024×1024 pixel.",
+        "table": {
+          "scale": "Tỷ lệ",
+          "resolution": "Độ phân giải",
+          "useCase": "Trường hợp sử dụng",
+          "row1": {
+            "scale": "0.25x",
+            "resolution": "256×256",
+            "useCase": "GPU di động, đồ họa tích hợp"
+          },
+          "row2": {
+            "scale": "1.0x",
+            "resolution": "1024×1024",
+            "useCase": "Đường cơ sở điểm chuẩn tiêu chuẩn"
+          },
+          "row3": {
+            "scale": "2.0x",
+            "resolution": "2048×2048",
+            "useCase": "Kiểm tra áp lực GPU hiệu suất cao"
+          }
+        }
+      }
+    },
+    "optimization": {
+      "title": "Cách làm Volume Shader BM nhanh",
+      "subtitle": "7 Bước để Tối ưu hóa Hiệu suất",
+      "steps": [
+        {
+          "title": "Bắt đầu với Preset Siêu thấp",
+          "description": "Sử dụng 2 lần lặp kernel và 0.25x độ phân giải cho GPU khiêm tốn"
+        },
+        {
+          "title": "Đóng ứng dụng nền",
+          "description": "Giải phóng tài nguyên GPU bằng cách đóng các ứng dụng chuyên sâu GPU khác và các tab trình duyệt"
+        },
+        {
+          "title": "Giảm tỷ lệ độ phân giải",
+          "description": "Giảm xuống 0.5x hoặc 0.75x để cải thiện FPS ngay lập tức"
+        },
+        {
+          "title": "Giảm lần lặp Kernel",
+          "description": "Đặt thành 2-4 để có hiệu suất mượt mà trên phần cứng tầm trung"
+        },
+        {
+          "title": "Cập nhật drivers GPU",
+          "description": "Đảm bảo drivers đồ họa mới nhất cho hiệu suất WebGL tối ưu"
+        },
+        {
+          "title": "Sử dụng trình duyệt Chrome hoặc Edge",
+          "description": "Hiệu suất WebGL tốt nhất với backend trình kết xuất ANGLE"
+        },
+        {
+          "title": "Bật tăng tốc phần cứng",
+          "description": "Kiểm tra cài đặt trình duyệt: chrome://settings → Nâng cao → Hệ thống"
+        }
+      ],
+      "mobileTips": {
+        "title": "Mẹo thiết bị di động",
+        "items": [
+          "Sử dụng cử chỉ chạm: một ngón tay để xoay, pinch để thu phóng",
+          "Bật chế độ hiệu suất cao trong cài đặt thiết bị",
+          "Cắm nguồn AC để ngăn nhiệt tiết",
+          "Bắt đầu với preset Siêu thấp trên điện thoại và máy tính bảng"
+        ]
+      }
+    },
+    "troubleshooting": {
+      "title": "Khắc phục sự cố phổ biến",
+      "lowFps": {
+        "title": "FPS thấp trên GPU hiệu suất cao?",
+        "description": "Kiểm tra xem các ứng dụng khác có đang sử dụng tài nguyên GPU không. Đảm bảo drivers GPU được cập nhật và tăng tốc phần cứng được bật trong cài đặt trình duyệt.",
+        "solution": "Giải pháp: Đóng ứng dụng nền, cập nhật drivers, kiểm tra sử dụng GPU trong Trình quản lý tác vụ"
+      },
+      "webglNotSupported": {
+        "title": "Lỗi WebGL không được hỗ trợ?",
+        "description": "Trình duyệt của bạn có thể không bật WebGL hoặc GPU của bạn có thể không hỗ trợ nó.",
+        "solution": "Giải pháp: Cập nhật trình duyệt lên phiên bản mới nhất, bật WebGL trong chrome://flags, hoặc thử trình duyệt khác"
+      },
+      "blackScreen": {
+        "title": "Màn hình đen hoặc không kết xuất?",
+        "description": "Việc biên dịch shader có thể đã thất bại hoặc sự cố driver GPU.",
+        "solution": "Giải pháp: Làm mới trang, xóa bộ nhớ đệm trình duyệt, cập nhật drivers GPU, thử preset khác"
+      },
+      "noLag": {
+        "title": "Làm thế nào để Volume Shader không bị lag?",
+        "description": "Lag liên tục chỉ ra GPU bị quá tải bởi cài đặt hiện tại.",
+        "solution": "Giải pháp: Giảm tất cả cài đặt (preset Siêu thấp), giảm độ phân giải xuống 0.25x, tăng kích thước bước lên 0.008, giảm lần lặp xuống 2"
+      }
+    },
+    "understandingResults": {
+      "title": "Hiểu kết quả của bạn",
+      "fps": {
+        "title": "FPS (Khung hình mỗi giây)",
+        "description": "Cao hơn tốt hơn. Chỉ ra số lượng khung hình GPU có thể kết xuất mỗi giây.",
+        "excellent": "Xuất sắc",
+        "good": "Tốt",
+        "needsOptimization": "Cần tối ưu hóa"
+      },
+      "frameTime": {
+        "title": "Thời gian khung hình (ms)",
+        "description": "Thấp hơn tốt hơn. Thời gian để kết xuất mỗi khung hình bằng mili-giây.",
+        "capable60fps": "Có khả năng 60+ FPS",
+        "range30to60": "Phạm vi 30-60 FPS"
+      },
+      "fpsMinMax": {
+        "title": "FPS Tối thiểu/Tối đa",
+        "description": "Chỉ số ổn định hiệu suất. Giá trị gần hơn nghĩa là hiệu suất nhất quán hơn. Các khoảng lớn chỉ ra việc chuyển giao khung hình không nhất quán."
+      },
+      "gpuInfo": {
+        "title": "Thông tin GPU",
+        "description": "Mô hình card đồ họa được phát hiện. Giúp xác định phần cứng của bạn để so sánh với kết quả của người dùng khác."
+      }
+    },
+    "exportShare": {
+      "title": "Xuất và Chia sẻ Kết quả",
+      "csv": {
+        "title": "Xuất sang CSV",
+        "description": "Nhấp vào \"Xuất kết quả\" để tải xuống tệp CSV chứa:",
+        "items": [
+          "FPS trung bình, tối thiểu, tối đa",
+          "Thời gian khung hình bằng mili-giây",
+          "Thông tin mô hình và driver GPU",
+          "Tất cả cài đặt kết xuất được sử dụng"
+        ]
+      },
+      "social": {
+        "title": "Chia sẻ trên Mạng xã hội",
+        "description": "Chia sẻ kết quả điểm chuẩn của bạn trực tiếp đến:",
+        "items": [
+          "Facebook - bài đăng tự động với FPS",
+          "X/Twitter - tweet được định dạng với thống kê",
+          "Sao chép liên kết - chia sẻ bất cứ đâu"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Sẵn sàng kiểm tra GPU của bạn?",
+      "description": "Đặt kiến thức của bạn vào thực hành và đo điểm chuẩn card đồ họa ngay bây giờ",
+      "startTest": "Bắt đầu kiểm tra GPU →",
+      "viewFaq": "Xem câu hỏi thường gặp"
+    }
+  },
+  "devices": {
+    "pageTitle": "Kết quả hiệu suất GPU",
+    "pageDescription": "Bảng xếp hạng hiệu suất Volume Shader BM toàn diện trên hơn 30 GPU máy tính để bàn và di động. So sánh các card đồ họa, tìm preset chất lượng tối ưu và đưa ra quyết định mua sắm thông minh dựa trên dữ liệu điểm chuẩn thực tế từ hàng ngàn người dùng trên toàn thế giới.",
+    "performanceTiers": {
+      "title": "Giải thích cấp hiệu suất",
+      "ultra": {
+        "title": "Hiệu suất cực đại",
+        "fps": "60+ FPS trên Rất cao",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX"
+      },
+      "high": {
+        "title": "Hiệu suất cao",
+        "fps": "45+ FPS trên Cao",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT"
+      },
+      "medium": {
+        "title": "Hiệu suất trung bình",
+        "fps": "30+ FPS trên Cân bằng",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT"
+      },
+      "low": {
+        "title": "Hiệu suất入门",
+        "fps": "30+ FPS trên Siêu thấp",
+        "examples": "Đồ họa tích hợp, GPU cũ"
+      }
+    },
+    "desktopGPUs": {
+      "title": "Hiệu suất GPU máy tính để bàn",
+      "table": {
+        "gpuModel": "Mô hình GPU",
+        "recommendedPreset": "Preset được khuyến nghị",
+        "avgFps": "FPS trung bình",
+        "tier": "Cấp",
+        "price": "Giá"
+      },
+      "note": "Lưu ý: Tất cả các bài kiểm tra chạy ở độ phân giải tiêu chuẩn 1024×1024. Kết quả có thể khác nhau dựa trên trình duyệt, driver và cấu hình hệ thống. Phạm vi giá: $ = Ngân sách (<$300), $$ = Tầm trung ($300-$800), $$$ = Cao cấp ($800+)"
+    },
+    "mobileGPUs": {
+      "title": "Hiệu suất GPU di động",
+      "table": {
+        "mobileGpu": "GPU di động",
+        "recommendedPreset": "Preset được khuyến nghị",
+        "avgFps": "FPS trung bình",
+        "tier": "Cấp"
+      },
+      "testingNotes": {
+        "title": "Lưu ý kiểm tra di động:",
+        "items": [
+          "Các bài kiểm tra được thực hiện trên các thiết bị hàng đầu với làm mát tối ưu",
+          "Hiệu suất có thể giảm sau 2-3 phút do nhiệt tiết",
+          "Chế độ pin so với cắm điện có thể thể hiện sự khác biệt hiệu suất 20-30%",
+          "Sử dụng Chrome hoặc Safari để có hiệu suất WebGL tốt nhất trên di động"
+        ]
+      }
+    },
+    "recommendedSettings": {
+      "title": "Cài đặt được khuyến nghị theo GPU",
+      "ultraPerformance": {
+        "title": "GPU hiệu suất cực đại",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX",
+        "preset": "Preset:",
+        "presetValue": "Rất cao",
+        "kernelIterations": "Lần lặp Kernel:",
+        "kernelIterationsValue": "10-15",
+        "stepSize": "Kích thước bước:",
+        "stepSizeValue": "0.0008",
+        "resolutionScale": "Tỷ lệ độ phân giải:",
+        "resolutionScaleValue": "1.6x - 2.0x",
+        "expectedFps": "FPS dự kiến:",
+        "expectedFpsValue": "120-165"
+      },
+      "highPerformance": {
+        "title": "GPU hiệu suất cao",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT",
+        "presetValue": "Cao",
+        "kernelIterationsValue": "7-10",
+        "stepSizeValue": "0.001",
+        "resolutionScaleValue": "1.0x - 1.3x",
+        "expectedFpsValue": "85-125"
+      },
+      "mediumPerformance": {
+        "title": "GPU hiệu suất trung bình",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT",
+        "presetValue": "Cân bằng",
+        "kernelIterationsValue": "5-7",
+        "stepSizeValue": "0.002",
+        "resolutionScaleValue": "0.75x - 0.95x",
+        "expectedFpsValue": "40-75"
+      },
+      "mobile": {
+        "title": "GPU di động",
+        "examples": "Snapdragon, Dimensity, Apple Silicon",
+        "presetValue": "Siêu thấp / Thấp",
+        "kernelIterationsValue": "2-4",
+        "stepSizeValue": "0.004-0.008",
+        "resolutionScaleValue": "0.25x - 0.5x",
+        "expectedFpsValue": "24-52"
+      }
+    },
+    "comparisonGuidelines": {
+      "title": "Hướng dẫn so sánh công bằng",
+      "accurate": {
+        "title": "✅ Để có kết quả chính xác",
+        "items": [
+          "Sử dụng cùng preset trên tất cả các thiết bị",
+          "Đóng tất cả ứng dụng nền",
+          "Chạy kiểm tra tối thiểu 60 giây",
+          "Sử dụng drivers GPU mới nhất",
+          "Kiểm tra với cùng một trình duyệt (Chrome được khuyến nghị)"
+        ]
+      },
+      "avoid": {
+        "title": "❌ Tránh những sai lầm này",
+        "items": [
+          "So sánh các preset khác nhau",
+          "Kiểm tra trên pin (di động)",
+          "Chạy các tác vụ GPU chuyên sâu khác",
+          "Kiểm tra khi GPU đang bị tiết",
+          "Sử dụng các trình duyệt khác nhau"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Kiểm tra GPU ngay bây giờ",
+      "description": "Tìm hiểu cách thiết bị của bạn hoạt động với Volume Shader BM",
+      "startBenchmark": "Bắt đầu điểm chuẩn →",
+      "howToUse": "Hướng dẫn sử dụng"
+    }
+  },
+  "leaderboard": {
+    "title": "Bảng xếp hạng GPU Volume Shader",
+    "description": "So sánh hiệu suất card đồ họa trên hàng ngàn bài kiểm tra điểm chuẩn. Tìm GPU tốt nhất cho nhu cầu của bạn.",
+    "presets": {
+      "ultralow": "Siêu thấp",
+      "low": "Thấp",
+      "balanced": "Cân bằng",
+      "high": "Cao",
+      "veryhigh": "Rất cao",
+      "extreme": "Cực đoan",
+      "insane": "Điên rồ",
+      "reset": "Đặt lại"
+    },
+    "presetDescriptions": {
+      "ultralow": "Tải trọng tối thiểu cho GPU hiệu suất thấp",
+      "low": "Khối lượng công việc kết xuất nhẹ",
+      "balanced": "Chất lượng và hiệu suất vừa phải",
+      "high": "Chất lượng hình ảnh được cải thiện",
+      "veryhigh": "Trình diễn GPU hiệu suất cao",
+      "extreme": "Kết xuất chất lượng tối đa",
+      "insane": "Bài kiểm tra áp lực tối đa",
+      "reset": "Quay lại cài đặt mặc định"
+    },
+    "deviceTypes": {
+      "phone": "📱 Di động",
+      "pc": "💻 Máy tính để bàn"
+    },
+    "qualityPreset": "Preset chất lượng",
+    "deviceType": "Loại thiết bị",
+    "filterBy": "Lọc theo",
+    "tapToChange": "Nhấn để thay đổi",
+    "filterOptions": "Tùy chọn lọc",
+    "applyFilters": "Áp dụng bộ lọc",
+    "devicePhone": "Di động",
+    "devicePC": "Máy tính để bàn",
+    "metaDescription": "Xếp hạng hiệu suất GPU cho preset chất lượng {preset} trên thiết bị {device}. So sánh điểm điểm chuẩn và tìm card đồ họa tốt nhất.",
+    "aboutContent": {
+      "whatMakesValuable": "Khác với các điểm chuẩn tổng hợp kiểm tra hiệu suất lý thuyết, Volume Shader BM sử dụng volume ray marching WebGL thực tế để đo lường khả năng card đồ họa thực. Preset chất lượng {preset} của chúng tôi kiểm tra hiệu suất shader cụ thể với kết xuất fractal 3D phức tạp, cung cấp thông tin về khối lượng công việc chơi game và sáng tạo.",
+      "understandingResults": "FPS cao hơn (khung hình mỗi giây) chỉ định hiệu suất tốt hơn trong khối lượng công việc kết xuất thể tích. Các bảng xếp hạng hiển thị hiệu suất trung bình trên nhiều lần chạy kiểm tra, với điểm số ổn định cho thấy tính nhất quán. Sử dụng các bảng xếp hạng này để so sánh GPU và đưa ra quyết định mua sắm thông minh dựa trên nhu cầu cụ thể của bạn.",
+      "testingMethodology": "Mỗi điểm số đại diện cho tỷ lệ khung hình trung bình từ các bài kiểm tra Volume Shader BM tiêu chuẩn với cài đặt {preset} nhất quán. Kết quả được lọc theo chất lượng và cập nhật hàng ngày với các gửi mới, đảm bảo bạn nhận được dữ liệu hiệu suất GPU chính xác và mới nhất."
+    },
+    "loading": "Đang tải bảng xếp hạng...",
+    "retry": "Thử lại",
+    "showing": "Đang hiển thị",
+    "of": "của",
+    "gpus": "GPU",
+    "submissions": "lượt gửi",
+    "previous": "Trước",
+    "next": "Tiếp",
+    "filters": {
+      "title": "Bộ lọc",
+      "active": "hoạt động",
+      "reset": "Đặt lại bộ lọc",
+      "searchPlaceholder": "Tìm kiếm mô hình GPU...",
+      "vendor": "Nhà sản xuất",
+      "api": "API đồ họa",
+      "backend": "Backend",
+      "os": "Hệ điều hành",
+      "tier": "Cấp hiệu suất",
+      "dateRange": "Phạm vi ngày",
+      "minSamples": "Số mẫu tối thiểu",
+      "last7Days": "7 ngày qua",
+      "last30Days": "30 ngày qua",
+      "last90Days": "90 ngày qua",
+      "allTime": "Tất cả thời gian",
+      "performanceLevel": "Mức hiệu suất",
+      "gpuSeries": "Series GPU",
+      "architecture": "Kiến trúc",
+      "marketSegment": "Phân khúc thị trường",
+      "minFps": "FPS tối thiểu",
+      "advancedFilters": "Bộ lọc nâng cao",
+      "show": "Hiển thị",
+      "hide": "Ẩn",
+      "allVendors": "Tất cả nhà sản xuất",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Di động",
+      "other": "Khác",
+      "vendorFilter": "Bộ lọc nhà sản xuất",
+      "searchFilter": "Bộ lọc tìm kiếm"
+    },
+    "stats": {
+      "totalGpus": "Tổng GPU",
+      "uniqueGpuModels": "Mô hình GPU duy nhất",
+      "totalTests": "Tổng bài kiểm tra",
+      "benchmarkSamples": "mẫu điểm chuẩn",
+      "avgFps": "FPS trung bình",
+      "acrossAllGpus": "Trên tất cả GPU",
+      "lastUpdate": "Cập nhật cuối",
+      "mostRecentTest": "Bài kiểm tra gần nhất",
+      "minutesAgo": "phút trước",
+      "hoursAgo": "giờ trước",
+      "daysAgo": "ngày trước"
+    },
+    "table": {
+      "rank": "Xếp hạng",
+      "gpuModel": "Mô hình GPU",
+      "vendor": "Nhà sản xuất",
+      "avgFps": "FPS trung bình",
+      "stability": "Độ ổn định",
+      "apiSupport": "Hỗ trợ API",
+      "tests": "Kiểm tra",
+      "samples": "mẫu",
+      "actions": "Hành động",
+      "noResults": "Không có GPU nào khớp với bộ lọc của bạn. Thử điều chỉnh tiêu chí tìm kiếm.",
+      "range": "Phạm vi"
+    },
+    "detail": {
+      "close": "Đóng",
+      "avgFps": "FPS trung bình",
+      "maxFps": "FPS tối đa",
+      "p95Fps": "Phân vị 95",
+      "stability": "Độ ổn định",
+      "avgStability": "Độ ổn định trung bình",
+      "peak": "Hiệu suất đỉnh",
+      "byApi": "Theo API đồ họa",
+      "byBackend": "Theo Backend",
+      "byOs": "Theo Hệ điều hành",
+      "recentTests": "Kiểm tra gần đây",
+      "tests": "kiểm tra",
+      "noData": "Không có dữ liệu nào có sẵn cho cấu hình này",
+      "similarGpus": "GPU hiệu suất tương tự",
+      "lastTested": "Kiểm tra lần cuối",
+      "totalSamples": "Tổng mẫu"
+    },
+    "resources": {
+      "title": "Tài nguyên Điểm chuẩn và So sánh GPU",
+      "description": "Khám phá các điểm chuẩn GPU và thông số kỹ thuật toàn diện từ các nguồn đáng tin cậy",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "Điểm chuẩn GPU"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "Đánh giá GPU"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Đánh giá kỹ thuật"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Dữ liệu cộng đồng"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "Về bảng xếp hạng GPU {preset}",
+      "clickToExpand": "Nhấp để mở rộng",
+      "clickToCollapse": "Nhấp để thu gọn",
+      "welcomeText": "Chào mừng bạn đến với bảng xếp hạng hiệu suất GPU toàn diện của chúng tôi cho cài đặt chất lượng {preset} trên thiết bị {device}.",
+      "whatMakesValuable": "Điều gì làm cho các bảng xếp hạng này có giá trị",
+      "understandingResults": "Hiểu kết quả",
+      "testingMethodology": "Phương pháp kiểm tra",
+      "qualityPreset": "Preset chất lượng:",
+      "deviceType": "Loại thiết bị:",
+      "totalSubmissions": "Tổng lượt gửi",
+      "topFps": "FPS cao nhất",
+      "averageFps": "FPS trung bình",
+      "topGpu": "GPU hàng đầu",
+      "loadingRankings": "Đang tải bảng xếp hạng...",
+      "showingSubmissions": "Đang hiển thị {from} - {to} của {total} lượt gửi"
+    },
+    "errors": {
+      "fetchFailed": "Không thể lấy bảng xếp hạng",
+      "loadFailed": "Không thể tải bảng xếp hạng",
+      "unknownError": "Lỗi không xác định",
+      "gpuDetailsFailed": "Không thể lấy chi tiết GPU"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Hiển thị tất cả",
+      "fairMode": "⚖️ Cạnh tranh công bằng",
+      "showAllDescription": "Bao gồm tất cả GPU (bao gồm không khớp cấp)",
+      "fairModeDescription": "Chỉ hiển thị GPU khớp với độ khó preset"
+    }
+  }
+}

@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/hero-section"
 import { FeaturesSection } from "@/components/features-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { CTASection } from "@/components/cta-section"
-import { GoogleAd } from "@/components/google-adsense"
 import dynamic from 'next/dynamic'
 import type { Metadata } from "next"
 import { locales, type Locale } from '@/i18n'
@@ -37,18 +36,21 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
   }
 }
 
-export default function HomePage({ params }: Props) {
-  const { locale } = params
+export default async function HomePage({ params }: Props) {
+  const [hero, features, howItWorks, cta] = await Promise.all([
+    HeroSection(),
+    FeaturesSection(),
+    HowItWorksSection(),
+    CTASection(),
+  ])
 
   return (
     <main className="min-h-screen bg-background">
-      <HeroSection />
-
-      <FeaturesSection />
-      <HowItWorksSection />
+      {hero}
+      {features}
+      {howItWorks}
       <FAQSection />
-      <CTASection />
-
+      {cta}
       <Footer />
     </main>
   )

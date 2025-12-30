@@ -7,18 +7,27 @@ import { useTranslations } from 'next-intl'
 
 const BANNER_STORAGE_KEY = 'leaderboard-announcement-dismissed'
 
-export function AnnouncementBanner() {
-  const [isVisible, setIsVisible] = useState(false)
+interface AnnouncementBannerProps {
+  defaultVisible?: boolean
+}
+
+export function AnnouncementBanner({ defaultVisible = true }: AnnouncementBannerProps) {
+  const [isVisible, setIsVisible] = useState(defaultVisible)
   const t = useTranslations('banner')
 
   useEffect(() => {
-    // Check if banner has been dismissed in this session
+    if (!defaultVisible) return
+
+    // Sync with session storage for same-tab behavior.
     const dismissed = sessionStorage.getItem(BANNER_STORAGE_KEY)
-    setIsVisible(!dismissed)
-  }, [])
+    if (dismissed) {
+      setIsVisible(false)
+    }
+  }, [defaultVisible])
 
   const handleDismiss = () => {
     sessionStorage.setItem(BANNER_STORAGE_KEY, 'true')
+    document.cookie = `${BANNER_STORAGE_KEY}=true; Path=/; SameSite=Lax`
     setIsVisible(false)
   }
 
