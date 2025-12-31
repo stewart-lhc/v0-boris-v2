@@ -84,30 +84,31 @@ export function LanguageSwitcher() {
           <ChevronDown className="h-3 w-3" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-48">
-        {locales.map((loc) => {
-          const lang = languageNames[loc]
-          const isSelected = loc === activeLocale
+      <DropdownMenuContent align="end" className="w-[320px] max-h-[400px] overflow-y-auto">
+        <div className="grid grid-cols-2 gap-1 p-1">
+          {locales.map((loc) => {
+            const lang = languageNames[loc]
+            const isSelected = loc === activeLocale
 
-          return (
-            <DropdownMenuItem
-              key={loc}
-              onClick={() => handleLanguageChange(loc)}
-              className={`flex items-center gap-3 px-3 py-2 text-sm cursor-pointer ${
-                isSelected ? 'bg-accent' : ''
-              }`}
-            >
-              <span className="text-base">{lang.flag}</span>
-              <div className="flex flex-col flex-1">
-                <span className="font-medium">{lang.native}</span>
-                <span className="text-xs text-muted-foreground">{lang.english}</span>
-              </div>
-              {isSelected && (
-                <div className="w-2 h-2 bg-primary rounded-full" />
-              )}
-            </DropdownMenuItem>
-          )
-        })}
+            return (
+              <DropdownMenuItem
+                key={loc}
+                onClick={() => handleLanguageChange(loc)}
+                className={`flex items-center gap-2 px-2 py-1.5 text-sm cursor-pointer rounded ${
+                  isSelected ? 'bg-accent' : ''
+                }`}
+              >
+                <span className="text-sm">{lang.flag}</span>
+                <div className="flex flex-col flex-1 min-w-0">
+                  <span className="font-medium text-xs truncate">{lang.native}</span>
+                </div>
+                {isSelected && (
+                  <div className="w-1.5 h-1.5 bg-primary rounded-full flex-shrink-0" />
+                )}
+              </DropdownMenuItem>
+            )
+          })}
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   )

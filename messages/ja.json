@@ -74,7 +74,13 @@
         "title": "リアルタイム表示",
         "description": "GPUが3Dボリュームエフェクトをレンダリングしている様子をリアルタイムで確認できます。"
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "業界リーダーのGPU技術とドキュメントを探索",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "動作原理",
@@ -97,7 +103,15 @@
         "title": "結果を表示",
         "description": "FPS、フレームタイム、GPU利用率データを含むパフォーマンスメトリクスを取得します。"
       }
-    ]
+    ],
+    "stepPrefix": "ステップ",
+    "externalResources": {
+      "title": "GPU技術についてもっと知る",
+      "webglDocs": "WebGLドキュメント",
+      "khronosGroup": "Khronos Group",
+      "sustainedTest": "持続GPUテスト",
+      "threejsDocs": "Three.jsドキュメント"
+    }
   },
   "faq": {
     "title": "よくある質問",
@@ -211,7 +225,21 @@
     "privacyTitle": "プライバシーポリシー",
     "github": "GitHub",
     "githubTitle": "ボリュームシェーダーGitHubリポジトリ",
-    "tagline2": "GPUパフォーマンステスト • WebGL互換 • ブラウザベースのベンチマーク"
+    "tagline2": "GPUパフォーマンステスト • WebGL互換 • ブラウザベースのベンチマーク",
+    "externalLinks": {
+      "webglDocs": "WebGLドキュメント",
+      "webglTutorials": "WebGLチュートリアル",
+      "professionalBenchmark": "プロフェッショナルベンチマーク",
+      "webglReddit": "WebGL Reddit",
+      "graphicsForum": "3Dグラフィックスフォーラム"
+    },
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL ドキュメント",
+      "webglFundamentals": "WebGL 基礎チュートリアル",
+      "professionalBenchmark": "プロフェッショナルベンチマーク",
+      "webglReddit": "WebGL Reddit コミュニティ",
+      "threejsForum": "Three.js コミュニティフォーラム"
+    }
   },
   "glossary": {
     "pageTitle": "GPUパフォーマンス用語集",
@@ -770,6 +798,16 @@
           "熱スロットリングを防ぐために AC 電源に接続",
           "スマートフォンとタブレットでは超低プリセットから始める"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPUドライバーリソース",
+        "description": "メーカー公式サイトから最新のGPUドライバーをダウンロード",
+        "nvidia": "NVIDIAドライバー",
+        "nvidiaDesc": "NVIDIA GeForce公式ドライバーダウンロード",
+        "amd": "AMDドライバー",
+        "amdDesc": "AMD Radeon公式ドライバーダウンロード",
+        "intel": "Intelドライバー",
+        "intelDesc": "Intelグラフィックス公式ドライバーダウンロード"
       }
     },
     "troubleshooting": {
@@ -793,6 +831,14 @@
         "title": "Volume Shader をラグなしにする方法は？",
         "description": "持続的なラグは、GPU が現在の設定に圧倒されていることを示しています。",
         "solution": "解決策：すべての設定を下げる（超低プリセット）、解像度を 0.25x に下げる、ステップサイズを 0.008 に増やす、反復を 2 に減らす"
+      },
+      "browserCompatibility": {
+        "title": "ブラウザ互換性",
+        "description": "最適なパフォーマンスのためにブラウザがWebGLをサポートしているか確認",
+        "webglCompatibility": "WebGL互換性チェック",
+        "webglCompatibilityDesc": "ブラウザがWebGLを正しくサポートしているかテスト",
+        "webglReport": "WebGLレポート",
+        "webglReportDesc": "詳細なWebGL機能とGPU情報"
       }
     },
     "understandingResults": {
@@ -846,6 +892,11 @@
       "description": "知識を実践に移し、今すぐグラフィックカードをベンチマークしましょう",
       "startTest": "GPU テスト開始 →",
       "viewFaq": "FAQ を見る"
+    },
+    "linkTitles": {
+      "goToTest": "GPUベンチマークテストを開始",
+      "startTest": "GPUベンチマークテストを開始",
+      "viewFaq": "よくある質問を見る"
     }
   },
   "devices": {
@@ -975,6 +1026,50 @@
       "description": "Volume Shader BM でグラフィックカードのパフォーマンスを確認しましょう",
       "startBenchmark": "ベンチマーク開始 →",
       "howToUse": "使用方法ガイド"
+    },
+    "newBadge": "新着",
+    "presets": {
+      "ultraLow": "超低",
+      "low": "低",
+      "balanced": "バランス",
+      "high": "高",
+      "veryHigh": "最高",
+      "extreme": "エクストリーム",
+      "insane": "インセイン"
+    },
+    "tiers": {
+      "ultra": "ウルトラ",
+      "high": "ハイ",
+      "medium": "ミドル",
+      "low": "ロー"
+    },
+    "gpuResources": {
+      "title": "GPUメーカー＆技術リソース",
+      "description": "GPUメーカーからの詳細な仕様、ドライバー、技術ドキュメント",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX & GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RXシリーズ",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arcシリーズ",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPUデータベース"
+    },
+    "mobileGpuResources": {
+      "title": "モバイルGPU & チップセット",
+      "description": "モバイルグラフィックスプロセッサの詳細仕様とパフォーマンスデータ",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "Adreno GPU",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity & Mali",
+      "appleGpus": "Apple GPU",
+      "appleGpusDesc": "Metal機能",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "モバイルベンチマーク"
+    },
+    "linkTitles": {
+      "startTest": "Volume Shader テストを開始",
+      "howToUseGuide": "Volume Shader 使用ガイド"
     }
   },
   "leaderboard": {

@@ -74,7 +74,13 @@
         "title": "Hiển thị thời gian thực",
         "description": "Xem GPU của bạn hoạt động theo thời gian thực khi kết xuất các hiệu ứng thể tích 3D."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Khám phá công nghệ GPU và tài liệu từ các nhà lãnh đạo ngành",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Cách hoạt động",
@@ -97,7 +103,15 @@
         "title": "Xem kết quả",
         "description": "Nhận các chỉ số hiệu suất bao gồm FPS, thời gian khung hình và dữ liệu sử dụng GPU."
       }
-    ]
+    ],
+    "stepPrefix": "Bước",
+    "externalResources": {
+      "title": "Tài nguyên bên ngoài",
+      "webglDocs": "Đặc tả WebGL 2.0",
+      "khronosGroup": "Nhóm Khronos",
+      "sustainedTest": "Kiểm tra hiệu suất liên tục",
+      "threejsDocs": "Tài liệu Three.js"
+    }
   },
   "faq": {
     "title": "Câu hỏi thường gặp",
@@ -207,7 +221,21 @@
     "privacyTitle": "Chính sách bảo mật",
     "github": "GitHub",
     "githubTitle": "Kho lưu trữ GitHub Volume Shader",
-    "tagline2": "Kiểm tra hiệu suất GPU • Tương thích WebGL • Đo điểm chuẩn dựa trên trình duyệt"
+    "tagline2": "Kiểm tra hiệu suất GPU • Tương thích WebGL • Đo điểm chuẩn dựa trên trình duyệt",
+    "externalLinkTitles": {
+      "mdnWebgl": "Tài liệu MDN WebGL",
+      "webglFundamentals": "Hướng dẫn WebGL cơ bản",
+      "professionalBenchmark": "Benchmark chuyên nghiệp",
+      "webglReddit": "Cộng đồng WebGL Reddit",
+      "threejsForum": "Diễn đàn cộng đồng Three.js"
+    },
+    "externalLinks": {
+      "webglDocs": "Tài liệu WebGL",
+      "webglTutorials": "Hướng dẫn WebGL",
+      "professionalBenchmark": "Benchmark chuyên nghiệp",
+      "webglReddit": "Cộng đồng WebGL",
+      "graphicsForum": "Diễn đàn đồ họa"
+    }
   },
   "glossary": {
     "pageTitle": "Thuật ngữ hiệu suất GPU",
@@ -766,6 +794,16 @@
           "Cắm nguồn AC để ngăn nhiệt tiết",
           "Bắt đầu với preset Siêu thấp trên điện thoại và máy tính bảng"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "Trình điều khiển GPU & Tài nguyên hiệu suất",
+        "description": "Cập nhật trình điều khiển đồ họa để có hiệu suất và tương thích tốt nhất",
+        "nvidia": "Trình điều khiển NVIDIA",
+        "nvidiaDesc": "GPU GeForce & RTX",
+        "amd": "Trình điều khiển AMD",
+        "amdDesc": "GPU Radeon & RX",
+        "intel": "Trình điều khiển Intel",
+        "intelDesc": "GPU Arc & tích hợp"
       }
     },
     "troubleshooting": {
@@ -789,6 +827,14 @@
         "title": "Làm thế nào để Volume Shader không bị lag?",
         "description": "Lag liên tục chỉ ra GPU bị quá tải bởi cài đặt hiện tại.",
         "solution": "Giải pháp: Giảm tất cả cài đặt (preset Siêu thấp), giảm độ phân giải xuống 0.25x, tăng kích thước bước lên 0.008, giảm lần lặp xuống 2"
+      },
+      "browserCompatibility": {
+        "title": "Tương thích trình duyệt & Hỗ trợ WebGL",
+        "description": "Đảm bảo trình duyệt hỗ trợ WebGL và đã bật tăng tốc phần cứng",
+        "webglCompatibility": "Tương thích WebGL",
+        "webglCompatibilityDesc": "Bảng hỗ trợ trình duyệt",
+        "webglReport": "Báo cáo WebGL",
+        "webglReportDesc": "Kiểm tra hỗ trợ WebGL của bạn"
       }
     },
     "understandingResults": {
@@ -841,6 +887,11 @@
       "title": "Sẵn sàng kiểm tra GPU của bạn?",
       "description": "Đặt kiến thức của bạn vào thực hành và đo điểm chuẩn card đồ họa ngay bây giờ",
       "startTest": "Bắt đầu kiểm tra GPU →",
+      "viewFaq": "Xem câu hỏi thường gặp"
+    },
+    "linkTitles": {
+      "goToTest": "Đi đến kiểm tra Volume Shader",
+      "startTest": "Bắt đầu kiểm tra Volume Shader",
       "viewFaq": "Xem câu hỏi thường gặp"
     }
   },
@@ -971,6 +1022,50 @@
       "description": "Tìm hiểu cách thiết bị của bạn hoạt động với Volume Shader BM",
       "startBenchmark": "Bắt đầu điểm chuẩn →",
       "howToUse": "Hướng dẫn sử dụng"
+    },
+    "gpuResources": {
+      "title": "Nhà sản xuất GPU & Tài nguyên kỹ thuật",
+      "description": "Khám phá thông số kỹ thuật chi tiết, trình điều khiển và tài liệu kỹ thuật từ các nhà sản xuất GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "Card RTX & GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "Card đồ họa RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Card đồ họa Arc",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "Cơ sở dữ liệu GPU"
+    },
+    "mobileGpuResources": {
+      "title": "GPU di động & Tài nguyên chipset",
+      "description": "Thông số kỹ thuật chi tiết và dữ liệu hiệu suất cho bộ xử lý đồ họa di động",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "GPU Adreno",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity & Mali",
+      "appleGpus": "GPU Apple",
+      "appleGpusDesc": "Tính năng Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Benchmark di động"
+    },
+    "linkTitles": {
+      "startTest": "Bắt đầu kiểm tra Volume Shader",
+      "howToUseGuide": "Hướng dẫn sử dụng Volume Shader"
+    },
+    "newBadge": "MỚI",
+    "presets": {
+      "ultraLow": "Cực thấp",
+      "low": "Thấp",
+      "balanced": "Cân bằng",
+      "high": "Cao",
+      "veryHigh": "Rất cao",
+      "extreme": "Cực đoan",
+      "insane": "Điên cuồng"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Cao",
+      "medium": "Trung bình",
+      "low": "Thấp"
     }
   },
   "leaderboard": {

@@ -74,7 +74,13 @@
         "title": "रीयल-टाइम प्रदर्शन",
         "description": "3D वॉल्यूम प्रभाव प्रस्तुत करते समय अपने GPU को रीयल-टाइम में काम करते देखें।"
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "उद्योग के नेताओं से GPU तकनीकों और दस्तावेज़ों का अन्वेषण करें",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "यह कैसे काम करता है",
@@ -97,7 +103,15 @@
         "title": "परिणाम देखें",
         "description": "FPS, फ्रेम समय और GPU उपयोग डेटा सहित प्रदर्शन मेट्रिक्स प्राप्त करें।"
       }
-    ]
+    ],
+    "stepPrefix": "चरण",
+    "externalResources": {
+      "title": "बाहरी संसाधन",
+      "webglDocs": "WebGL 2.0 विनिर्देश",
+      "khronosGroup": "Khronos समूह",
+      "sustainedTest": "निरंतर प्रदर्शन परीक्षण",
+      "threejsDocs": "Three.js दस्तावेज़"
+    }
   },
   "faq": {
     "title": "बार बार पूछे गए सवाल",
@@ -167,7 +181,21 @@
     "privacyTitle": "गोपनीयता नीति",
     "github": "GitHub",
     "githubTitle": "वॉल्यूम शेडर GitHub रिपॉजिटरी",
-    "tagline2": "GPU प्रदर्शन टेस्ट • WebGL संगत • ब्राउज़र-आधारित बेंचमार्किंग"
+    "tagline2": "GPU प्रदर्शन टेस्ट • WebGL संगत • ब्राउज़र-आधारित बेंचमार्किंग",
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL दस्तावेज़",
+      "webglFundamentals": "WebGL मूल बातें ट्यूटोरियल",
+      "professionalBenchmark": "पेशेवर बेंचमार्क",
+      "webglReddit": "WebGL Reddit समुदाय",
+      "threejsForum": "Three.js समुदाय फ़ोरम"
+    },
+    "externalLinks": {
+      "webglDocs": "WebGL दस्तावेज़",
+      "webglTutorials": "WebGL ट्यूटोरियल",
+      "professionalBenchmark": "पेशेवर बेंचमार्क",
+      "webglReddit": "WebGL समुदाय",
+      "graphicsForum": "ग्राफिक्स फ़ोरम"
+    }
   },
   "meta": {
     "title": "Volume Shader BM - GPU प्रदर्शन टेस्ट",
@@ -238,7 +266,17 @@
       "maxRaySteps": "अधिकतम रे स्टेप्स: {value}",
       "maxRayStepsDescription": "प्रति पिक्सेल अधिकतम ट्रेस्ड किरणें (उच्च = गहरा वॉल्यूम)",
       "bisectIterations": "द्विभाजन पुनरावृत्तियाँ: {value}",
-      "bisectIterationsDescription": "सतह शोधन पुनरावृत्तियाँ (उच्च = अधिक सटीक)"
+      "bisectIterationsDescription": "सतह शोधन पुनरावृत्तियाँ (उच्च = अधिक सटीक)",
+      "deviceMode": {
+        "pc": "PC",
+        "phone": "फ़ोन",
+        "badge": "उचित प्रतिस्पर्धा",
+        "infoTitle": "डिवाइस मोड क्या है?",
+        "infoDescription": "उचित तुलना के लिए PC और फ़ोन के अलग-अलग लीडरबोर्ड हैं। फ़ोन में थर्मल थ्रॉटलिंग और बिजली की बाधाओं जैसी सीमाएं होती हैं।",
+        "comparisonTitle": "PC बनाम फ़ोन प्रदर्शन",
+        "comparisonText": "PC में आमतौर पर बेहतर कूलिंग और पावर होती है, जबकि फ़ोन को बैटरी और थर्मल सीमाओं में संतुलन करना होता है।",
+        "learnMore": "अधिक जानें"
+      }
     },
     "environmentPerformance": {
       "title": "वातावरण और प्रदर्शन",
@@ -479,6 +517,16 @@
           "थर्मल थ्रॉटलिंग से बचने के लिए AC पावर में प्लग करें",
           "फोन और टैबलेट पर अल्ट्रा लो प्रेसेट से शुरू करें"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPU ड्राइवर और प्रदर्शन संसाधन",
+        "description": "सर्वोत्तम प्रदर्शन और संगतता के लिए अपने ग्राफिक्स ड्राइवर अपडेट रखें",
+        "nvidia": "NVIDIA ड्राइवर",
+        "nvidiaDesc": "GeForce और RTX GPU",
+        "amd": "AMD ड्राइवर",
+        "amdDesc": "Radeon और RX GPU",
+        "intel": "Intel ड्राइवर",
+        "intelDesc": "Arc और इंटीग्रेटेड GPU"
       }
     },
     "troubleshooting": {
@@ -502,6 +550,14 @@
         "title": "Volume Shader को बिना लैग कैसे बनाएं?",
         "description": "लगातार रहना इंगित करता है कि GPU वर्तमान सेटिंग्स से अभिभूत है।",
         "solution": "सभी सेटिंग्स कम करें (अल्ट्रा लो प्रेसेट), रिज़ॉल्यूशन को 0.25x तक कम करें, स्टेप साइज़ को 0.008 तक बढ़ाएं, इटरेशन को 2 तक कम करें"
+      },
+      "browserCompatibility": {
+        "title": "ब्राउज़र संगतता और WebGL समर्थन",
+        "description": "सुनिश्चित करें कि आपका ब्राउज़र WebGL का समर्थन करता है और हार्डवेयर त्वरण सक्षम है",
+        "webglCompatibility": "WebGL संगतता",
+        "webglCompatibilityDesc": "ब्राउज़र समर्थन तालिका",
+        "webglReport": "WebGL रिपोर्ट",
+        "webglReportDesc": "अपना WebGL समर्थन जांचें"
       }
     },
     "understandingResults": {
@@ -555,6 +611,11 @@
       "description": "अपने ज्ञान का अभ्यास करें और अपने ग्राफिक्स कार्ड को बेंचमार्क करें",
       "startTest": "GPU टेस्ट शुरू करें →",
       "viewFaq": "FAQ देखें"
+    },
+    "linkTitles": {
+      "goToTest": "Volume Shader टेस्ट पर जाएं",
+      "startTest": "Volume Shader टेस्ट शुरू करें",
+      "viewFaq": "अक्सर पूछे जाने वाले प्रश्न देखें"
     }
   },
   "devices": {
@@ -684,6 +745,50 @@
       "description": "जानें कि आपका ग्राफिक्स कार्ड Volume Shader BM के साथ कैसा प्रदर्शन करता है",
       "startBenchmark": "बेंचमार्क शुरू करें →",
       "howToUse": "उपयोग कैसे करें"
+    },
+    "gpuResources": {
+      "title": "GPU निर्माता और तकनीकी संसाधन",
+      "description": "GPU निर्माताओं से विस्तृत विनिर्देश, ड्राइवर और तकनीकी दस्तावेज़ खोजें",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX और GTX कार्ड",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RX ग्राफिक्स कार्ड",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arc ग्राफिक्स कार्ड",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPU डेटाबेस"
+    },
+    "mobileGpuResources": {
+      "title": "मोबाइल GPU और चिपसेट संसाधन",
+      "description": "मोबाइल ग्राफिक्स प्रोसेसर के लिए विस्तृत विनिर्देश और प्रदर्शन डेटा",
+      "snapdragon": "स्नैपड्रैगन",
+      "snapdragonDesc": "Adreno GPU",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity और Mali",
+      "appleGpus": "Apple GPU",
+      "appleGpusDesc": "Metal सुविधाएँ",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "मोबाइल बेंचमार्क"
+    },
+    "linkTitles": {
+      "startTest": "Volume Shader टेस्ट शुरू करें",
+      "howToUseGuide": "Volume Shader उपयोग गाइड"
+    },
+    "newBadge": "नया",
+    "presets": {
+      "ultraLow": "अल्ट्रा लो",
+      "low": "कम",
+      "balanced": "संतुलित",
+      "high": "उच्च",
+      "veryHigh": "बहुत उच्च",
+      "extreme": "चरम",
+      "insane": "पागल"
+    },
+    "tiers": {
+      "ultra": "अल्ट्रा",
+      "high": "उच्च",
+      "medium": "मध्यम",
+      "low": "कम"
     }
   },
   "leaderboard": {

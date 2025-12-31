@@ -74,7 +74,13 @@
         "title": "实时显示",
         "description": "实时查看GPU工作状态，渲染3D体积效果。"
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "探索行业领先者的 GPU 技术和文档",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel 显卡技术"
+    }
   },
   "howItWorks": {
     "title": "工作原理",
@@ -97,7 +103,15 @@
         "title": "查看结果",
         "description": "获取性能指标，包括FPS、帧时间和GPU利用率数据。"
       }
-    ]
+    ],
+    "stepPrefix": "步骤",
+    "externalResources": {
+      "title": "了解更多 GPU 技术",
+      "webglDocs": "WebGL 文档",
+      "khronosGroup": "Khronos 工作组",
+      "sustainedTest": "持续 GPU 测试",
+      "threejsDocs": "Three.js 文档"
+    }
   },
   "faq": {
     "title": "常见问题",
@@ -211,7 +225,21 @@
     "privacyTitle": "隐私政策",
     "github": "GitHub",
     "githubTitle": "毒蘑菇测试GitHub仓库",
-    "tagline2": "GPU性能测试 • WebGL兼容 • 基于浏览器的基准测试"
+    "tagline2": "GPU性能测试 • WebGL兼容 • 基于浏览器的基准测试",
+    "externalLinks": {
+      "webglDocs": "WebGL 文档",
+      "webglTutorials": "WebGL 教程",
+      "professionalBenchmark": "专业毒蘑菇基准测试",
+      "webglReddit": "WebGL Reddit",
+      "graphicsForum": "3D 图形论坛"
+    },
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL 文档",
+      "webglFundamentals": "WebGL 基础教程",
+      "professionalBenchmark": "专业体积渲染基准测试",
+      "webglReddit": "WebGL Reddit 社区",
+      "threejsForum": "Three.js 社区论坛"
+    }
   },
   "glossary": {
     "pageTitle": "GPU性能术语表",
@@ -770,6 +798,16 @@
           "插入电源以防止热节流",
           "在手机和平板电脑上从超低预设开始"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPU 驱动程序与性能资源",
+        "description": "保持显卡驱动程序更新以获得最佳性能和兼容性",
+        "nvidia": "NVIDIA 驱动",
+        "nvidiaDesc": "GeForce & RTX GPU",
+        "amd": "AMD 驱动",
+        "amdDesc": "Radeon & RX GPU",
+        "intel": "Intel 驱动",
+        "intelDesc": "Arc & 集成显卡"
       }
     },
     "troubleshooting": {
@@ -793,6 +831,14 @@
         "title": "如何让毒蘑菇测试不卡顿？",
         "description": "持续卡顿表明 GPU 被当前设置压倒。",
         "solution": "解决方案：降低所有设置（超低预设），将分辨率降至 0.25x，将步长增加到 0.008，将迭代次数减少到 2"
+      },
+      "browserCompatibility": {
+        "title": "浏览器兼容性与 WebGL 支持",
+        "description": "确保您的浏览器支持 WebGL 并启用了硬件加速",
+        "webglCompatibility": "WebGL 兼容性",
+        "webglCompatibilityDesc": "浏览器支持对照表",
+        "webglReport": "WebGL 报告",
+        "webglReportDesc": "测试您的 WebGL 支持"
       }
     },
     "understandingResults": {
@@ -845,6 +891,11 @@
       "title": "准备测试您的 GPU 了吗？",
       "description": "将您的知识付诸实践，立即对您的显卡进行基准测试",
       "startTest": "开始 GPU 测试 →",
+      "viewFaq": "查看常见问题"
+    },
+    "linkTitles": {
+      "goToTest": "前往毒蘑菇测试",
+      "startTest": "开始毒蘑菇测试",
       "viewFaq": "查看常见问题"
     }
   },
@@ -975,6 +1026,50 @@
       "description": "使用毒蘑菇测试了解您的显卡性能如何",
       "startBenchmark": "开始基准测试 →",
       "howToUse": "使用方法指南"
+    },
+    "newBadge": "新",
+    "presets": {
+      "ultraLow": "超低",
+      "low": "低",
+      "balanced": "平衡",
+      "high": "高",
+      "veryHigh": "超高",
+      "extreme": "极限",
+      "insane": "疯狂"
+    },
+    "tiers": {
+      "ultra": "超强",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "gpuResources": {
+      "title": "GPU 厂商与技术资源",
+      "description": "探索 GPU 厂商的详细规格、驱动程序和技术文档",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX & GTX 显卡",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RX 系列显卡",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arc 系列显卡",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPU 数据库"
+    },
+    "mobileGpuResources": {
+      "title": "移动 GPU 与芯片组资源",
+      "description": "移动图形处理器的详细规格和性能数据",
+      "snapdragon": "骁龙",
+      "snapdragonDesc": "Adreno GPU",
+      "mediatek": "联发科",
+      "mediatekDesc": "天玑 & Mali",
+      "appleGpus": "Apple GPU",
+      "appleGpusDesc": "Metal 功能",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "移动端基准测试"
+    },
+    "linkTitles": {
+      "startTest": "开始毒蘑菇测试",
+      "howToUseGuide": "毒蘑菇使用指南"
     }
   },
   "leaderboard": {

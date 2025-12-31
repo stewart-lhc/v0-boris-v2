@@ -4,9 +4,10 @@ import { LinkButton } from "@/components/ui/link-button"
 import { spacing, typography, button } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
 import { getTranslations } from 'next-intl/server'
+import type { Locale } from '@/i18n'
 
-export async function HeroSection() {
-  const t = await getTranslations('hero')
+export async function HeroSection({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: 'hero' })
 
   const benefits = [
     t('benefits.webgl'),

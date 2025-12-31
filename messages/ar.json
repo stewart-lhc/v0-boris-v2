@@ -74,7 +74,13 @@
         "title": "العرض في الوقت الفعلي",
         "description": "شاهد GPU يعمل في الوقت الفعلي أثناء تقديم تأثيرات الوهم ثلاثية الأبعاد."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "استكشف تقنيات GPU والوثائق من رواد الصناعة",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "كيف يعمل",
@@ -97,7 +103,15 @@
         "title": "عرض النتائج",
         "description": "احصل على مقاييس الأداء بما في ذلك FPS وأوقات الإطارات وبيانات استخدام GPU."
       }
-    ]
+    ],
+    "stepPrefix": "الخطوة",
+    "externalResources": {
+      "title": "موارد خارجية",
+      "webglDocs": "مواصفات WebGL 2.0",
+      "khronosGroup": "مجموعة Khronos",
+      "sustainedTest": "اختبار الأداء المستمر",
+      "threejsDocs": "وثائق Three.js"
+    }
   },
   "faq": {
     "title": "الأسئلة الشائعة",
@@ -207,7 +221,21 @@
     "privacyTitle": "سياسة الخصوصية",
     "github": "GitHub",
     "githubTitle": "مستودع Volume Shader GitHub",
-    "tagline2": "اختبار أداء GPU • متوافق مع WebGL • المقاييس المستندة إلى المتصفح"
+    "tagline2": "اختبار أداء GPU • متوافق مع WebGL • المقاييس المستندة إلى المتصفح",
+    "externalLinkTitles": {
+      "mdnWebgl": "وثائق MDN WebGL",
+      "webglFundamentals": "دليل أساسيات WebGL",
+      "professionalBenchmark": "اختبار أداء احترافي",
+      "webglReddit": "مجتمع WebGL Reddit",
+      "threejsForum": "منتدى مجتمع Three.js"
+    },
+    "externalLinks": {
+      "webglDocs": "وثائق WebGL",
+      "webglTutorials": "دروس WebGL",
+      "professionalBenchmark": "اختبار احترافي",
+      "webglReddit": "مجتمع WebGL",
+      "graphicsForum": "منتدى الرسومات"
+    }
   },
   "glossary": {
     "pageTitle": "مسرد أداء GPU",
@@ -766,6 +794,16 @@
           "قم بالتوصيل بمصدر طاقة التيار المتردد لمنع الخنق الحراري",
           "ابدأ بالإعداد المسبق Ultra Low على الهواتfs والأجهزة اللوحية"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "موارد برامج تشغيل GPU والأداء",
+        "description": "حافظ على تحديث برامج تشغيل الرسومات للحصول على أفضل أداء وتوافق",
+        "nvidia": "برامج تشغيل NVIDIA",
+        "nvidiaDesc": "GeForce و RTX GPUs",
+        "amd": "برامج تشغيل AMD",
+        "amdDesc": "Radeon و RX GPUs",
+        "intel": "برامج تشغيل Intel",
+        "intelDesc": "Arc والرسومات المدمجة"
       }
     },
     "troubleshooting": {
@@ -789,6 +827,14 @@
         "title": "كيف تجعل Volume Shader بدون تأخير؟",
         "description": "يشير التأخير المستمر إلى أن GPU غارق بالإعدادات الحالية.",
         "solution": "الحل: أخفض جميع الإعدادات (الإعداد المسبق Ultra Low)، خفض الدقة إلى 0.25x، زد حجم الخطوة إلى 0.008، قلل التكرارات إلى 2"
+      },
+      "browserCompatibility": {
+        "title": "توافق المتصفح ودعم WebGL",
+        "description": "تأكد من أن متصفحك يدعم WebGL وتم تمكين تسريع الأجهزة",
+        "webglCompatibility": "توافق WebGL",
+        "webglCompatibilityDesc": "جدول دعم المتصفحات",
+        "webglReport": "تقرير WebGL",
+        "webglReportDesc": "اختبر دعم WebGL لديك"
       }
     },
     "understandingResults": {
@@ -841,6 +887,11 @@
       "title": "هل أنت مستعد لاختبار GPU الخاص بك؟",
       "description": "ضع معرفتك موضع التنفيذ وقم بمعايرة بطاقة الرسومات الآن",
       "startTest": "بدء اختبار GPU →",
+      "viewFaq": "عرض الأسئلة الشائعة"
+    },
+    "linkTitles": {
+      "goToTest": "انتقل إلى اختبار Volume Shader",
+      "startTest": "بدء اختبار Volume Shader",
       "viewFaq": "عرض الأسئلة الشائعة"
     }
   },
@@ -971,6 +1022,50 @@
       "description": "اكتشف كيف يؤدي جهازك مع Volume Shader BM",
       "startBenchmark": "بدء المقياس →",
       "howToUse": "دليل كيفية الاستخدام"
+    },
+    "gpuResources": {
+      "title": "موارد مصنعي GPU والموارد التقنية",
+      "description": "استكشف المواصفات التفصيلية وبرامج التشغيل والوثائق التقنية من مصنعي GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "بطاقات RTX و GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "بطاقات الرسومات RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "بطاقات Arc للرسومات",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "قاعدة بيانات GPU"
+    },
+    "mobileGpuResources": {
+      "title": "موارد GPU المحمول ومجموعات الشرائح",
+      "description": "المواصفات التفصيلية وبيانات الأداء لمعالجات الرسومات المحمولة",
+      "snapdragon": "سنابدراجون",
+      "snapdragonDesc": "معالجات Adreno GPU",
+      "mediatek": "ميدياتك",
+      "mediatekDesc": "Dimensity و Mali",
+      "appleGpus": "معالجات Apple GPU",
+      "appleGpusDesc": "ميزات Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "اختبارات الأداء المحمولة"
+    },
+    "linkTitles": {
+      "startTest": "بدء اختبار Volume Shader",
+      "howToUseGuide": "دليل كيفية استخدام Volume Shader"
+    },
+    "newBadge": "جديد",
+    "presets": {
+      "ultraLow": "منخفض جداً",
+      "low": "منخفض",
+      "balanced": "متوازن",
+      "high": "عالي",
+      "veryHigh": "عالي جداً",
+      "extreme": "شديد",
+      "insane": "مجنون"
+    },
+    "tiers": {
+      "ultra": "ألترا",
+      "high": "عالي",
+      "medium": "متوسط",
+      "low": "منخفض"
     }
   },
   "leaderboard": {

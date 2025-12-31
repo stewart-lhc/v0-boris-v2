@@ -74,7 +74,13 @@
         "title": "Gerçek Zamanlı Görüntüleme",
         "description": "GPU'nuzun 3D volume efektlerini render ederken çalışırken gerçek zamanlı olarak nasıl çalıştığını görün."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Sektör liderlerinden GPU teknolojilerini ve belgeleri keşfedin",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Nasıl Çalışır",
@@ -97,7 +103,15 @@
         "title": "Sonuçları Görüntüleyin",
         "description": "FPS, frame süreleri ve GPU kullanım verileri dahil olmak üzere performans metrikleri alın."
       }
-    ]
+    ],
+    "stepPrefix": "Adım",
+    "externalResources": {
+      "title": "Harici Kaynaklar",
+      "webglDocs": "WebGL 2.0 Spesifikasyonu",
+      "khronosGroup": "Khronos Grubu",
+      "sustainedTest": "Sürekli Performans Testi",
+      "threejsDocs": "Three.js Belgeleri"
+    }
   },
   "faq": {
     "title": "Sıkça Sorulan Sorular",
@@ -195,7 +209,21 @@
     "privacyTitle": "Gizlilik Politikası",
     "github": "GitHub",
     "githubTitle": "Volume Shader GitHub Deposu",
-    "tagline2": "GPU Performans Testi • WebGL Uyumlu • Tarayıcı Tabanlı Benchmark"
+    "tagline2": "GPU Performans Testi • WebGL Uyumlu • Tarayıcı Tabanlı Benchmark",
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL Belgeleri",
+      "webglFundamentals": "WebGL Temelleri Eğitimi",
+      "professionalBenchmark": "Profesyonel Benchmark",
+      "webglReddit": "WebGL Reddit Topluluğu",
+      "threejsForum": "Three.js Topluluk Forumu"
+    },
+    "externalLinks": {
+      "webglDocs": "WebGL Belgeleri",
+      "webglTutorials": "WebGL Eğitimleri",
+      "professionalBenchmark": "Profesyonel Benchmark",
+      "webglReddit": "WebGL Topluluğu",
+      "graphicsForum": "Grafik Forumu"
+    }
   },
   "glossary": {
     "pageTitle": "GPU Performans Sözlüğü",
@@ -427,7 +455,17 @@
       "maxRaySteps": "Maks. Işın Adımı: {value}",
       "maxRayStepsDescription": "Piksel başına maksimum izlenen ışın (yüksek = derin hacim)",
       "bisectIterations": "İkiye Bölme İterasyonları: {value}",
-      "bisectIterationsDescription": "Yüzey iyileştirme iterasyonları (yüksek = daha doğru)"
+      "bisectIterationsDescription": "Yüzey iyileştirme iterasyonları (yüksek = daha doğru)",
+      "deviceMode": {
+        "pc": "PC",
+        "phone": "Telefon",
+        "badge": "Adil rekabet",
+        "infoTitle": "Cihaz modu nedir?",
+        "infoDescription": "PC'ler ve telefonlar adil karşılaştırma için ayrı sıralamalara sahiptir. Telefonlar termal kısıtlama ve güç sınırları gibi kısıtlamalara sahiptir.",
+        "comparisonTitle": "PC vs Telefon performansı",
+        "comparisonText": "PC'ler genellikle daha iyi soğutma ve güce sahipken, telefonlar pil ve termal kısıtlamaları dengelemek zorundadır.",
+        "learnMore": "Daha fazla bilgi"
+      }
     },
     "environmentPerformance": {
       "title": "Ortam ve Performans",
@@ -668,6 +706,16 @@
           "Termal kısıtlamayı önlemek için prize takılı çalıştırın",
           "Akıllı telefonlar ve tabletlerde Ultra Düşük ön ayarı ile başlayın"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPU Sürücü ve Performans Kaynakları",
+        "description": "En iyi performans ve uyumluluk için grafik sürücülerinizi güncel tutun",
+        "nvidia": "NVIDIA Sürücüleri",
+        "nvidiaDesc": "GeForce ve RTX GPU'lar",
+        "amd": "AMD Sürücüleri",
+        "amdDesc": "Radeon ve RX GPU'lar",
+        "intel": "Intel Sürücüleri",
+        "intelDesc": "Arc ve Entegre GPU'lar"
       }
     },
     "troubleshooting": {
@@ -691,6 +739,14 @@
         "title": "Volume Shader'ı lag olmadan nasıl yaparım?",
         "description": "Sürekli takılma, GPU'nun mevcut ayarlarla aşırı yüklendiği anlamına gelir.",
         "solution": "Çözüm: Tüm ayarları düşürün (Ultra Düşük ön ayar), çözünürlüğü 0.25x'e düşürün, adım boyutunu 0.008'e artırın, iterasyonları 2'ye düşürün"
+      },
+      "browserCompatibility": {
+        "title": "Tarayıcı Uyumluluğu ve WebGL Desteği",
+        "description": "Tarayıcınızın WebGL'i desteklediğinden ve donanım hızlandırmanın etkin olduğundan emin olun",
+        "webglCompatibility": "WebGL Uyumluluğu",
+        "webglCompatibilityDesc": "Tarayıcı destek tablosu",
+        "webglReport": "WebGL Raporu",
+        "webglReportDesc": "WebGL desteğinizi test edin"
       }
     },
     "understandingResults": {
@@ -744,6 +800,11 @@
       "description": "Bilginizi pratiğe dökün ve grafik kartınızı şimdi benchmark'layın",
       "startTest": "GPU Testi Başlat ?",
       "viewFaq": "SSS'yi Görüntüle"
+    },
+    "linkTitles": {
+      "goToTest": "Volume Shader Testine Git",
+      "startTest": "Volume Shader Testini Başlat",
+      "viewFaq": "Sık Sorulan Soruları Görüntüle"
     }
   },
   "devices": {
@@ -873,6 +934,50 @@
       "description": "Grafik kartınızın Volume Shader BM ile nasıl performans gösterdiğini öğrenin",
       "startBenchmark": "Benchmark Başlat ?",
       "howToUse": "Kılavuzu Görüntüle"
+    },
+    "gpuResources": {
+      "title": "GPU Üreticisi ve Teknik Kaynaklar",
+      "description": "GPU üreticilerinden detaylı özellikler, sürücüler ve teknik dokümantasyonu keşfedin",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX ve GTX Kartları",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RX Grafik Kartları",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arc Grafik Kartları",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPU Veritabanı"
+    },
+    "mobileGpuResources": {
+      "title": "Mobil GPU ve Yonga Seti Kaynakları",
+      "description": "Mobil grafik işlemcileri için detaylı özellikler ve performans verileri",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "Adreno GPU'lar",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity ve Mali",
+      "appleGpus": "Apple GPU'lar",
+      "appleGpusDesc": "Metal Özellikleri",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Mobil Benchmark'lar"
+    },
+    "linkTitles": {
+      "startTest": "Volume Shader Testini Başlat",
+      "howToUseGuide": "Volume Shader Kullanım Kılavuzu"
+    },
+    "newBadge": "YENİ",
+    "presets": {
+      "ultraLow": "Ultra Düşük",
+      "low": "Düşük",
+      "balanced": "Dengeli",
+      "high": "Yüksek",
+      "veryHigh": "Çok Yüksek",
+      "extreme": "Ekstrem",
+      "insane": "Çılgın"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Yüksek",
+      "medium": "Orta",
+      "low": "Düşük"
     }
   },
   "leaderboard": {

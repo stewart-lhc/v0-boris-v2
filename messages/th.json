@@ -74,7 +74,13 @@
         "title": "การแสดงผลแบบเรียลไทม์",
         "description": "ดู GPU ของคุณทำงานแบบเรียลไทม์ขณะที่กำลังเรนเดอร์เอฟเฟ็กต์ volume 3D"
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "สำรวจเทคโนโลยี GPU และเอกสารจากผู้นำอุตสาหกรรม",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "วิธีการทำงาน",
@@ -97,7 +103,15 @@
         "title": "ดูผลลัพธ์",
         "description": "รับเมตริกประสิทธิภาพรวมถึง FPS, เวลาเฟรม และข้อมูลการใช้งาน GPU"
       }
-    ]
+    ],
+    "stepPrefix": "ขั้นตอน",
+    "externalResources": {
+      "title": "แหล่งข้อมูลภายนอก",
+      "webglDocs": "ข้อกำหนด WebGL 2.0",
+      "khronosGroup": "กลุ่ม Khronos",
+      "sustainedTest": "การทดสอบประสิทธิภาพต่อเนื่อง",
+      "threejsDocs": "เอกสาร Three.js"
+    }
   },
   "faq": {
     "title": "คำถามที่พบบ่อย",
@@ -207,7 +221,21 @@
     "privacyTitle": "นโยบายความเป็นส่วนตัว",
     "github": "GitHub",
     "githubTitle": "คลังเก็บ GitHub Volume Shader",
-    "tagline2": "ทดสอบประสิทธิภาพ GPU • เข้ากันได้กับ WebGL • เบนช์มาร์กบนเบราว์เซอร์"
+    "tagline2": "ทดสอบประสิทธิภาพ GPU • เข้ากันได้กับ WebGL • เบนช์มาร์กบนเบราว์เซอร์",
+    "externalLinkTitles": {
+      "mdnWebgl": "เอกสาร MDN WebGL",
+      "webglFundamentals": "บทเรียน WebGL พื้นฐาน",
+      "professionalBenchmark": "เบนช์มาร์กระดับมืออาชีพ",
+      "webglReddit": "ชุมชน WebGL Reddit",
+      "threejsForum": "ฟอรัมชุมชน Three.js"
+    },
+    "externalLinks": {
+      "webglDocs": "เอกสาร WebGL",
+      "webglTutorials": "บทเรียน WebGL",
+      "professionalBenchmark": "เบนช์มาร์คระดับมืออาชีพ",
+      "webglReddit": "ชุมชน WebGL",
+      "graphicsForum": "ฟอรัมกราฟิก"
+    }
   },
   "glossary": {
     "pageTitle": "อภิธานศัพท์ประสิทธิภาพ GPU",
@@ -462,10 +490,190 @@
     "controls": {
       "startBenchmark": "เริ่มเบนช์มาร์ก",
       "stop": "หยุด",
-      "presets": "Preset"
+      "presets": "Preset",
+      "deviceMode": {
+        "pc": "PC",
+        "phone": "โทรศัพท์",
+        "badge": "การแข่งขันที่เป็นธรรม",
+        "infoTitle": "โหมดอุปกรณ์คืออะไร?",
+        "infoDescription": "PC และโทรศัพท์มีลีดเดอร์บอร์ดแยกกันเพื่อการเปรียบเทียบที่เป็นธรรม โทรศัพท์มีข้อจำกัดเช่นการลดความร้อนและข้อจำกัดด้านพลังงาน",
+        "comparisonTitle": "PC เทียบกับโทรศัพท์",
+        "comparisonText": "PC มักมีการระบายความร้อนและพลังงานที่ดีกว่า ในขณะที่โทรศัพท์ต้องสร้างสมดุลระหว่างแบตเตอรี่และข้อจำกัดด้านความร้อน",
+        "learnMore": "เรียนรู้เพิ่มเติม"
+      },
+      "initializingGraphics": "กำลังเริ่มต้นกราฟิก...",
+      "settingUpContext": "กำลังตั้งค่าบริบท...",
+      "advancedSettings": "การตั้งค่าขั้นสูง",
+      "renderingApi": "API การเรนเดอร์",
+      "renderingApiDescription": "เลือกระหว่าง WebGL และ WebGPU สำหรับการเรนเดอร์",
+      "kernelIterations": "การวนซ้ำเคอร์เนล",
+      "kernelIterationsDescription": "จำนวนครั้งที่เคอร์เนลเรนเดอร์ถูกดำเนินการต่อเฟรม",
+      "stepSize": "ขนาดขั้นตอน",
+      "stepSizeDescription": "ระยะทางที่รังสีเคลื่อนที่ในแต่ละขั้นตอน ค่าที่น้อยกว่า = รายละเอียดมากกว่า",
+      "resolutionScale": "มาตราส่วนความละเอียด",
+      "resolutionScaleDescription": "ตัวคูณความละเอียดสำหรับการเรนเดอร์",
+      "maxRaySteps": "ขั้นตอนรังสีสูงสุด",
+      "maxRayStepsDescription": "จำนวนขั้นตอนสูงสุดต่อรังสี ค่ามากกว่า = คุณภาพสูงกว่า",
+      "bisectIterations": "การวนซ้ำแบ่งครึ่ง",
+      "bisectIterationsDescription": "การวนซ้ำสำหรับการปรับแต่งการตัดกันของพื้นผิว",
+      "zoom": "ซูม",
+      "dragToRotate": "ลากเพื่อหมุน"
     },
     "toasts": {
-      "exportSuccess": "ส่งออก {format} สำเร็จ"
+      "exportSuccess": "ส่งออก {format} สำเร็จ",
+      "graphicsApiError": "ข้อผิดพลาด API กราฟิก",
+      "webgpuFallback": "WebGPU ไม่พร้อมใช้งาน กำลังถอยกลับไปใช้ WebGL",
+      "noDataToExport": "ไม่มีข้อมูลสำหรับส่งออก",
+      "runBenchmarkFirst": "โปรดรันเบนช์มาร์คก่อน",
+      "noDataToSubmit": "ไม่มีข้อมูลสำหรับส่ง",
+      "dataSubmitSuccess": "ส่งข้อมูลสำเร็จ",
+      "dataSubmitSuccessDescription": "ผลการทดสอบของคุณถูกส่งไปยังลีดเดอร์บอร์ดแล้ว",
+      "submitFailed": "การส่งล้มเหลว",
+      "submitFailedDescription": "ไม่สามารถส่งข้อมูลได้ โปรดลองอีกครั้งในภายหลัง",
+      "networkError": "ข้อผิดพลาดเครือข่าย",
+      "networkErrorDescription": "โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ",
+      "linkCopied": "คัดลอกลิงก์แล้ว",
+      "linkCopiedDescription": "ลิงก์ถูกคัดลอกไปยังคลิปบอร์ด"
+    },
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "Volume Shader BM คืออะไร?",
+        "content": "Volume Shader BM เป็นเครื่องมือเบนช์มาร์ค GPU โดยใช้ Volume Ray Marching ซึ่งเป็นเทคนิคกราฟิก 3D ขั้นสูงที่ใช้ในการถ่ายภาพทางการแพทย์และเอฟเฟกต์ภาพยนตร์เพื่อประเมินประสิทธิภาพ GPU ของคุณ"
+      },
+      "howItWorks": {
+        "trigger": "การทดสอบทำงานอย่างไร?",
+        "content": "เบนช์มาร์คจะเรนเดอร์ซีนปริมาตร 3D ที่ซับซ้อนโดยใช้ ray marching โหลดการประมวลผลจะเพิ่มขึ้นเรื่อยๆ เพื่อวัดประสิทธิภาพ GPU ของคุณในสภาวะต่างๆ"
+      },
+      "gpuVsCpu": {
+        "trigger": "ทำไมถึงสำคัญที่ต้องทดสอบ GPU?",
+        "content": "GPU มีความสำคัญสำหรับกราฟิก, เกม, การแก้ไขวิดีโอ และงาน AI การเข้าใจประสิทธิภาพ GPU ช่วยในการตัดสินใจเกี่ยวกับการอัปเกรดฮาร์ดแวร์และการตั้งค่าแอปพลิเคชัน"
+      }
+    },
+    "aboutSection": {
+      "title": "เกี่ยวกับการทดสอบนี้",
+      "expand": "ขยาย",
+      "collapse": "ยุบ",
+      "description": "Volume Shader BM เป็นเครื่องมือเบนช์มาร์คที่ออกแบบมาเพื่อวัดประสิทธิภาพ GPU โดยใช้เทคนิคการเรนเดอร์ปริมาตรขั้นสูง",
+      "howItWorks": {
+        "title": "วิธีการทำงาน",
+        "description": "การทดสอบใช้ Volume Ray Marching ซึ่งเป็นเทคนิคการเรนเดอร์ที่จำลองรังสีแสงผ่านข้อมูลปริมาตร 3D สิ่งนี้ใช้งาน GPU อย่างหนักและให้การประเมินประสิทธิภาพที่แม่นยำ"
+      },
+      "whyItMatters": {
+        "title": "ทำไมถึงสำคัญ",
+        "description": "การเข้าใจประสิทธิภาพ GPU ช่วยในการเล่นเกม การตัดสินใจซื้อฮาร์ดแวร์ และการเพิ่มประสิทธิภาพแอปพลิเคชัน"
+      },
+      "understandingResults": {
+        "title": "การทำความเข้าใจผลลัพธ์",
+        "description": "ค่า FPS ที่สูงกว่าบ่งบอกถึงประสิทธิภาพ GPU ที่ดีกว่า เปรียบเทียบผลลัพธ์ของคุณกับอุปกรณ์ที่คล้ายกันในลีดเดอร์บอร์ดของเรา"
+      }
+    },
+    "environmentPerformance": {
+      "title": "สภาพแวดล้อมและประสิทธิภาพ",
+      "api": "API",
+      "browser": "เบราว์เซอร์",
+      "gpu": "GPU",
+      "backend": "แบ็คเอนด์",
+      "os": "ระบบปฏิบัติการ",
+      "performanceMetrics": "ตัวชี้วัดประสิทธิภาพ",
+      "fpsAvg": "FPS เฉลี่ย",
+      "frameMs": "เวลาเฟรม (ms)",
+      "fpsMin": "FPS ต่ำสุด",
+      "fpsMax": "FPS สูงสุด"
+    },
+    "exportShare": {
+      "shareOnFacebook": "แชร์บน Facebook",
+      "shareOnX": "แชร์บน X",
+      "copyLinkForInstagram": "คัดลอกลิงก์สำหรับ Instagram",
+      "copyLinkForTikTok": "คัดลอกลิงก์สำหรับ TikTok",
+      "exportToCSV": "ส่งออกเป็น CSV",
+      "csv": "CSV",
+      "exportToJSON": "ส่งออกเป็น JSON",
+      "json": "JSON",
+      "submitData": "ส่งข้อมูล",
+      "submitDataTooltip": "ส่งผลการทดสอบของคุณไปยังลีดเดอร์บอร์ด",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "กำลังส่ง..."
+    },
+    "howToUseSection": {
+      "title": "วิธีใช้การทดสอบนี้",
+      "steps": [
+        "คลิก 'เริ่มการทดสอบ' เพื่อเริ่มเบนช์มาร์ค",
+        "รอให้การทดสอบเสร็จสมบูรณ์",
+        "ดูผลลัพธ์และเปรียบเทียบกับอุปกรณ์อื่น"
+      ],
+      "viewFullTutorial": "ดูบทเรียนเต็ม"
+    },
+    "understandingResults": {
+      "title": "การทำความเข้าใจผลลัพธ์",
+      "fpsAvg": {
+        "title": "FPS เฉลี่ย",
+        "description": "เฟรมต่อวินาทีเฉลี่ยในระหว่างการทดสอบ ค่าที่สูงกว่าหมายถึงประสิทธิภาพที่ดีกว่า"
+      },
+      "frameTime": {
+        "title": "เวลาเฟรม",
+        "description": "เวลาเฉลี่ยที่ใช้ในการเรนเดอร์แต่ละเฟรมในมิลลิวินาที ค่าที่ต่ำกว่าดีกว่า"
+      },
+      "fpsMinMax": {
+        "title": "FPS ต่ำสุด/สูงสุด",
+        "description": "ช่วง FPS แสดงความเสถียรของประสิทธิภาพ ช่วงที่แคบกว่าดีกว่า"
+      },
+      "compareResults": "เปรียบเทียบผลลัพธ์ของคุณ"
+    },
+    "howBenchmarkWorks": {
+      "title": "เบนช์มาร์คทำงานอย่างไร",
+      "description": "เบนช์มาร์คใช้ Volume Ray Marching เพื่อทดสอบประสิทธิภาพ GPU ผ่านการเรนเดอร์ 3D แบบเรียลไทม์",
+      "kernelIterations": {
+        "title": "การวนซ้ำเคอร์เนล",
+        "description": "ควบคุมจำนวนรอบการคำนวณต่อเฟรม ค่าที่สูงกว่าเพิ่มโหลด GPU"
+      },
+      "stepSize": {
+        "title": "ขนาดขั้นตอน",
+        "description": "กำหนดความละเอียดของ ray marching ค่าที่เล็กกว่าให้รายละเอียดมากกว่า"
+      },
+      "resolutionScale": {
+        "title": "มาตราส่วนความละเอียด",
+        "description": "ตัวคูณความละเอียดการเรนเดอร์ มาตราส่วนที่สูงกว่าต้องการพลังงาน GPU มากขึ้น"
+      }
+    },
+    "dataCollection": {
+      "title": "การเก็บรวบรวมข้อมูล",
+      "intro": "เราเก็บรวบรวมข้อมูลเบนช์มาร์คที่ไม่ระบุตัวตนเพื่อปรับปรุงบริการของเรา",
+      "sustainedBenchmark": "สำหรับเบนช์มาร์คแบบต่อเนื่อง จะมีการเก็บข้อมูลเพิ่มเติม",
+      "dataWeCollect": {
+        "title": "ข้อมูลที่เราเก็บรวบรวม",
+        "items": [
+          "รุ่น GPU และข้อมูลไดรเวอร์",
+          "เวอร์ชันเบราว์เซอร์และระบบปฏิบัติการ",
+          "ผลลัพธ์ประสิทธิภาพ (FPS, เวลาเฟรม)",
+          "การตั้งค่าการเรนเดอร์ที่ใช้"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "ข้อมูลที่เราไม่เก็บรวบรวม",
+        "items": [
+          "ข้อมูลส่วนบุคคล",
+          "ที่อยู่ IP",
+          "ข้อมูลการสืบค้น",
+          "ตัวระบุอุปกรณ์ที่ไม่ซ้ำกัน"
+        ]
+      },
+      "note": "ข้อมูลทั้งหมดจะถูกรวบรวมแบบไม่ระบุตัวตนและใช้เฉพาะเพื่อการวิเคราะห์ทางสถิติ"
+    },
+    "importantNotes": {
+      "title": "หมายเหตุสำคัญ",
+      "items": [
+        "ปิดแอปพลิเคชันอื่นเพื่อผลลัพธ์ที่แม่นยำ",
+        "ผลลัพธ์อาจแตกต่างกันตามอุณหภูมิของอุปกรณ์",
+        "รันการทดสอบหลายครั้งเพื่อผลลัพธ์ที่สม่ำเสมอ",
+        "ตรวจสอบให้แน่ใจว่าไดรเวอร์ GPU เป็นเวอร์ชันล่าสุด"
+      ]
+    },
+    "sustainedBenchmark": {
+      "title": "เบนช์มาร์คแบบต่อเนื่อง",
+      "description": "รันการทดสอบที่ยาวนานขึ้นเพื่อวัดความสามารถในการทำงานต่อเนื่องของ GPU ภายใต้โหลดคงที่",
+      "cta": "เริ่มการทดสอบแบบต่อเนื่อง"
     }
   },
   "howToUse": {
@@ -577,6 +785,16 @@
           "เสียบปลั๊กไฟ AC เพื่อป้องกันการควบคุมอุณหภูมิ",
           "เริ่มต้นด้วยพรีเซ็ต Ultra Low บนโทรศัพท์และแท็บเล็ต"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "ไดรเวอร์ GPU และทรัพยากรประสิทธิภาพ",
+        "description": "อัปเดตไดรเวอร์กราฟิกเพื่อประสิทธิภาพและความเข้ากันได้ที่ดีที่สุด",
+        "nvidia": "ไดรเวอร์ NVIDIA",
+        "nvidiaDesc": "GPU GeForce และ RTX",
+        "amd": "ไดรเวอร์ AMD",
+        "amdDesc": "GPU Radeon และ RX",
+        "intel": "ไดรเวอร์ Intel",
+        "intelDesc": "GPU Arc และในตัว"
       }
     },
     "troubleshooting": {
@@ -600,6 +818,14 @@
         "title": "วิธีทำให้ Volume Shader ไม่กระตุก?",
         "description": "การกระตุกอย่างต่อเนื่องบ่งชี้ว่า GPU ถูกบรรจบด้วยการตั้งค่าปัจจุบัน",
         "solution": "วิธีแก้: ลดการตั้งค่าทั้งหมด (พรีเซ็ต Ultra Low) ลดความละเอียดเป็น 0.25x เพิ่มขนาดก้าวเป็น 0.008 ลดการวนซ้ำเป็น 2"
+      },
+      "browserCompatibility": {
+        "title": "ความเข้ากันได้ของเบราว์เซอร์และการรองรับ WebGL",
+        "description": "ตรวจสอบให้แน่ใจว่าเบราว์เซอร์ของคุณรองรับ WebGL และเปิดใช้งานการเร่งความเร็วฮาร์ดแวร์",
+        "webglCompatibility": "ความเข้ากันได้ WebGL",
+        "webglCompatibilityDesc": "ตารางรองรับเบราว์เซอร์",
+        "webglReport": "รายงาน WebGL",
+        "webglReportDesc": "ทดสอบการรองรับ WebGL ของคุณ"
       }
     },
     "understandingResults": {
@@ -653,6 +879,11 @@
       "description": "นำความรู้ของคุณไปใช้และเบนช์มาร์กการ์ดจอภาพของคุณตอนนี้",
       "startTest": "เริ่มทดสอบ GPU →",
       "viewFaq": "ดู FAQ"
+    },
+    "linkTitles": {
+      "goToTest": "ไปที่การทดสอบ Volume Shader",
+      "startTest": "เริ่มทดสอบ Volume Shader",
+      "viewFaq": "ดูคำถามที่พบบ่อย"
     }
   },
   "devices": {
@@ -782,6 +1013,50 @@
       "description": "ดูว่าการ์ดกราฟิกของคุณมีประสิทธิภาพอย่างไรกับ Volume Shader BM",
       "startBenchmark": "เริ่มเบนช์มาร์ก →",
       "howToUse": "คู่มือวิธีใช้"
+    },
+    "gpuResources": {
+      "title": "ผู้ผลิต GPU และทรัพยากรทางเทคนิค",
+      "description": "สำรวจข้อมูลจำเพาะโดยละเอียด ไดรเวอร์ และเอกสารทางเทคนิคจากผู้ผลิต GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "การ์ด RTX และ GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "กราฟิกการ์ด RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "กราฟิกการ์ด Arc",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "ฐานข้อมูล GPU"
+    },
+    "mobileGpuResources": {
+      "title": "GPU มือถือและทรัพยากรชิปเซ็ต",
+      "description": "ข้อมูลจำเพาะโดยละเอียดและข้อมูลประสิทธิภาพสำหรับโปรเซสเซอร์กราฟิกมือถือ",
+      "snapdragon": "สแนปดรากอน",
+      "snapdragonDesc": "GPU Adreno",
+      "mediatek": "มีเดียเทค",
+      "mediatekDesc": "Dimensity และ Mali",
+      "appleGpus": "GPU Apple",
+      "appleGpusDesc": "คุณสมบัติ Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "เบนช์มาร์กมือถือ"
+    },
+    "linkTitles": {
+      "startTest": "เริ่มทดสอบ Volume Shader",
+      "howToUseGuide": "คู่มือการใช้งาน Volume Shader"
+    },
+    "newBadge": "ใหม่",
+    "presets": {
+      "ultraLow": "ต่ำมาก",
+      "low": "ต่ำ",
+      "balanced": "สมดุล",
+      "high": "สูง",
+      "veryHigh": "สูงมาก",
+      "extreme": "สุดขีด",
+      "insane": "บ้าคลั่ง"
+    },
+    "tiers": {
+      "ultra": "อัลตร้า",
+      "high": "สูง",
+      "medium": "ปานกลาง",
+      "low": "ต่ำ"
     }
   },
   "leaderboard": {

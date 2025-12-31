@@ -74,7 +74,13 @@
         "title": "Real-time Weergave",
         "description": "Zie uw GPU in real-time aan het werk terwijl deze de 3D-volume-effecten rendert."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Ontdek GPU-technologieën en documentatie van industrieleiders",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Hoe het Werkt",
@@ -97,7 +103,15 @@
         "title": "Resultaten Bekijken",
         "description": "Ontvang prestatiemetrieken inclusief FPS, frame-tijden en GPU-gebruiksgegevens."
       }
-    ]
+    ],
+    "stepPrefix": "Stap",
+    "externalResources": {
+      "title": "Externe Bronnen",
+      "webglDocs": "WebGL 2.0 Specificatie",
+      "khronosGroup": "Khronos Groep",
+      "sustainedTest": "Duurzame Prestatietest",
+      "threejsDocs": "Three.js Documentatie"
+    }
   },
   "faq": {
     "title": "Vaak Gestelde Vragen",
@@ -195,7 +209,21 @@
     "privacyTitle": "Privacybeleid",
     "github": "GitHub",
     "githubTitle": "Volume Shader GitHub Repository",
-    "tagline2": "GPU-prestatietest • WebGL-compatibel • Browser-gebaseerd benchmarking"
+    "tagline2": "GPU-prestatietest • WebGL-compatibel • Browser-gebaseerd benchmarking",
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL Documentatie",
+      "webglFundamentals": "WebGL Basis Tutorial",
+      "professionalBenchmark": "Professionele Benchmark",
+      "webglReddit": "WebGL Reddit Community",
+      "threejsForum": "Three.js Community Forum"
+    },
+    "externalLinks": {
+      "webglDocs": "WebGL Documentatie",
+      "webglTutorials": "WebGL Tutorials",
+      "professionalBenchmark": "Professionele Benchmark",
+      "webglReddit": "WebGL Community",
+      "graphicsForum": "Graphics Forum"
+    }
   },
   "glossary": {
     "pageTitle": "GPU-prestatie Woordenlijst",
@@ -427,7 +455,17 @@
       "maxRaySteps": "Max. Straalstappen: {value}",
       "maxRayStepsDescription": "Maximaal getraceerde stralen per pixel (hoger = dieper volume)",
       "bisectIterations": "Bisectie-iteraties: {value}",
-      "bisectIterationsDescription": "Oppervlakteverfijning (hoger = nauwkeuriger)"
+      "bisectIterationsDescription": "Oppervlakteverfijning (hoger = nauwkeuriger)",
+      "deviceMode": {
+        "pc": "PC",
+        "phone": "Telefoon",
+        "badge": "Eerlijke competitie",
+        "infoTitle": "Wat is apparaatmodus?",
+        "infoDescription": "PC's en telefoons hebben aparte ranglijsten voor eerlijke vergelijking. Telefoons hebben beperkingen zoals thermische throttling en stroomlimieten.",
+        "comparisonTitle": "PC vs Telefoon prestaties",
+        "comparisonText": "PC's hebben doorgaans betere koeling en stroomvoorziening, terwijl telefoons moeten balanceren met batterij en thermische beperkingen.",
+        "learnMore": "Meer informatie"
+      }
     },
     "environmentPerformance": {
       "title": "Omgeving en Prestaties",
@@ -668,6 +706,16 @@
           "Verbind met oplader om thermische beperking te vermijden",
           "Begin met Ultra-Low voorinstelling op smartphones en tablets"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPU Driver & Prestatie Bronnen",
+        "description": "Houd je grafische drivers up-to-date voor de beste prestaties en compatibiliteit",
+        "nvidia": "NVIDIA Drivers",
+        "nvidiaDesc": "GeForce & RTX GPU's",
+        "amd": "AMD Drivers",
+        "amdDesc": "Radeon & RX GPU's",
+        "intel": "Intel Drivers",
+        "intelDesc": "Arc & Geïntegreerde GPU's"
       }
     },
     "troubleshooting": {
@@ -691,6 +739,14 @@
         "title": "Hoe maak ik Volume Shader lag-vrij?",
         "description": "Aanhoudend stotteren betekent dat de GPU overbelast is met de huidige instellingen.",
         "solution": "Oplossing: Alle instellingen verlagen (Ultra-Low voorinstelling), resolutie naar 0.25x verlagen, stapgrootte naar 0.008 verhogen, iteraties naar 2 verlagen"
+      },
+      "browserCompatibility": {
+        "title": "Browser Compatibiliteit & WebGL Ondersteuning",
+        "description": "Zorg ervoor dat je browser WebGL ondersteunt en hardwareversnelling is ingeschakeld",
+        "webglCompatibility": "WebGL Compatibiliteit",
+        "webglCompatibilityDesc": "Browser ondersteuning tabel",
+        "webglReport": "WebGL Rapport",
+        "webglReportDesc": "Test je WebGL ondersteuning"
       }
     },
     "understandingResults": {
@@ -744,6 +800,11 @@
       "description": "Zet uw kennis om in praktijk en benchmark nu uw videokaart",
       "startTest": "GPU-test starten ?",
       "viewFaq": "FAQ bekijken"
+    },
+    "linkTitles": {
+      "goToTest": "Ga naar Volume Shader Test",
+      "startTest": "Start Volume Shader Test",
+      "viewFaq": "Bekijk Veelgestelde Vragen"
     }
   },
   "devices": {
@@ -873,6 +934,50 @@
       "description": "Ontdek hoe uw videokaart presteert met Volume Shader BM",
       "startBenchmark": "Benchmark starten ?",
       "howToUse": "Gids bekijken"
+    },
+    "gpuResources": {
+      "title": "GPU Fabrikanten & Technische Bronnen",
+      "description": "Ontdek gedetailleerde specificaties, drivers en technische documentatie van GPU fabrikanten",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX & GTX Kaarten",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RX Grafische Kaarten",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arc Grafische Kaarten",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPU Database"
+    },
+    "mobileGpuResources": {
+      "title": "Mobiele GPU & Chipset Bronnen",
+      "description": "Gedetailleerde specificaties en prestatiegegevens voor mobiele grafische processors",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "Adreno GPU's",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity & Mali",
+      "appleGpus": "Apple GPU's",
+      "appleGpusDesc": "Metal Functies",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Mobiele Benchmarks"
+    },
+    "linkTitles": {
+      "startTest": "Start Volume Shader Test",
+      "howToUseGuide": "Handleiding Volume Shader"
+    },
+    "newBadge": "NIEUW",
+    "presets": {
+      "ultraLow": "Ultra Laag",
+      "low": "Laag",
+      "balanced": "Gebalanceerd",
+      "high": "Hoog",
+      "veryHigh": "Zeer Hoog",
+      "extreme": "Extreem",
+      "insane": "Waanzinnig"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Hoog",
+      "medium": "Gemiddeld",
+      "low": "Laag"
     }
   },
   "leaderboard": {

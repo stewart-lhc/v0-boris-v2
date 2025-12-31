@@ -74,7 +74,13 @@
         "title": "Realtidsvisning",
         "description": "Se din GPU arbeta i realtid medan den renderar 3D-volyms-effekter."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Utforska GPU-teknologier och dokumentation från branschledare",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Hur det Fungerar",
@@ -97,7 +103,15 @@
         "title": "Visa Resultat",
         "description": "Få prestandamått inklusive FPS, ramtider och GPU-användningsdata."
       }
-    ]
+    ],
+    "stepPrefix": "Steg",
+    "externalResources": {
+      "title": "Externa resurser",
+      "webglDocs": "WebGL 2.0-specifikation",
+      "khronosGroup": "Khronos-gruppen",
+      "sustainedTest": "Hållbart prestandatest",
+      "threejsDocs": "Three.js-dokumentation"
+    }
   },
   "faq": {
     "title": "Vanliga Frågor",
@@ -195,7 +209,21 @@
     "privacyTitle": "Integritetspolicy",
     "github": "GitHub",
     "githubTitle": "Volume Shader GitHub Repository",
-    "tagline2": "GPU-prestandatest • WebGL-kompatibel • Webbaserad benchmark"
+    "tagline2": "GPU-prestandatest • WebGL-kompatibel • Webbaserad benchmark",
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL-dokumentation",
+      "webglFundamentals": "WebGL Grundläggande Handledning",
+      "professionalBenchmark": "Professionell Benchmark",
+      "webglReddit": "WebGL Reddit-community",
+      "threejsForum": "Three.js Community Forum"
+    },
+    "externalLinks": {
+      "webglDocs": "WebGL-dokumentation",
+      "webglTutorials": "WebGL-handledningar",
+      "professionalBenchmark": "Professionellt riktmärke",
+      "webglReddit": "WebGL-community",
+      "graphicsForum": "Grafikforum"
+    }
   },
   "glossary": {
     "pageTitle": "GPU-prestanda Gloslista",
@@ -427,7 +455,17 @@
       "maxRaySteps": "Max strålsteg: {value}",
       "maxRayStepsDescription": "Max strålar per pixel (högre = djupare volym)",
       "bisectIterations": "Bisektionsiterationer: {value}",
-      "bisectIterationsDescription": "Ytförfining (högre = mer exakt)"
+      "bisectIterationsDescription": "Ytförfining (högre = mer exakt)",
+      "deviceMode": {
+        "pc": "PC",
+        "phone": "Mobil",
+        "badge": "Rättvis konkurrens",
+        "infoTitle": "Vad är enhetsläge?",
+        "infoDescription": "PC och mobiler har separata topplistor för rättvis jämförelse. Mobiler har begränsningar som termisk strypning och effektbegränsningar.",
+        "comparisonTitle": "PC vs Mobil prestanda",
+        "comparisonText": "PC har vanligtvis bättre kylning och kraft, medan mobiler måste balansera batteri- och värmebegränsningar.",
+        "learnMore": "Läs mer"
+      }
     },
     "environmentPerformance": {
       "title": "Miljö och Prestanda",
@@ -668,6 +706,16 @@
           "Anslut till laddare för att undvika termisk strypning",
           "Börja med Ultra-Låg förinställning på smartphones och surfplattor"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPU-drivrutiner & Prestandaresurser",
+        "description": "Håll dina grafikdrivrutiner uppdaterade för bästa prestanda och kompatibilitet",
+        "nvidia": "NVIDIA-drivrutiner",
+        "nvidiaDesc": "GeForce & RTX GPU:er",
+        "amd": "AMD-drivrutiner",
+        "amdDesc": "Radeon & RX GPU:er",
+        "intel": "Intel-drivrutiner",
+        "intelDesc": "Arc & integrerade GPU:er"
       }
     },
     "troubleshooting": {
@@ -691,6 +739,14 @@
         "title": "Hur gör man Volume Shader lag-fri?",
         "description": " ihållande hackning betyder att GPU:n är överbelastad med nuvarande inställningar.",
         "solution": "Lösning: Sänk alla inställningar (Ultra-Låg förinställning), sänk upplösning till 0.25x, öka stegstorlek till 0.008, minska iterationer till 2"
+      },
+      "browserCompatibility": {
+        "title": "Webbläsarkompatibilitet & WebGL-stöd",
+        "description": "Se till att din webbläsare stöder WebGL och att hårdvaruacceleration är aktiverad",
+        "webglCompatibility": "WebGL-kompatibilitet",
+        "webglCompatibilityDesc": "Webbläsarstödstabell",
+        "webglReport": "WebGL-rapport",
+        "webglReportDesc": "Testa ditt WebGL-stöd"
       }
     },
     "understandingResults": {
@@ -744,6 +800,11 @@
       "description": "Sätt din kunskap i praktiken och benchmarka ditt grafikkort nu",
       "startTest": "Starta GPU-test ?",
       "viewFaq": "Visa FAQ"
+    },
+    "linkTitles": {
+      "goToTest": "Gå till Volume Shader Test",
+      "startTest": "Starta Volume Shader Test",
+      "viewFaq": "Se Vanliga Frågor"
     }
   },
   "devices": {
@@ -873,6 +934,50 @@
       "description": "Upptäck hur ditt grafikkort presterar med Volume Shader BM",
       "startBenchmark": "Starta benchmark ?",
       "howToUse": "Visa guide"
+    },
+    "gpuResources": {
+      "title": "GPU-tillverkare & Tekniska resurser",
+      "description": "Utforska detaljerade specifikationer, drivrutiner och teknisk dokumentation från GPU-tillverkare",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX & GTX-kort",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RX-grafikkort",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arc-grafikkort",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPU-databas"
+    },
+    "mobileGpuResources": {
+      "title": "Mobil GPU & Chipset-resurser",
+      "description": "Detaljerade specifikationer och prestandadata för mobila grafikprocessorer",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "Adreno GPU:er",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity & Mali",
+      "appleGpus": "Apple GPU:er",
+      "appleGpusDesc": "Metal-funktioner",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Mobila benchmarks"
+    },
+    "linkTitles": {
+      "startTest": "Starta Volume Shader Test",
+      "howToUseGuide": "Guide för Volume Shader"
+    },
+    "newBadge": "NY",
+    "presets": {
+      "ultraLow": "Ultra Låg",
+      "low": "Låg",
+      "balanced": "Balanserad",
+      "high": "Hög",
+      "veryHigh": "Mycket Hög",
+      "extreme": "Extrem",
+      "insane": "Galen"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Hög",
+      "medium": "Medium",
+      "low": "Låg"
     }
   },
   "leaderboard": {

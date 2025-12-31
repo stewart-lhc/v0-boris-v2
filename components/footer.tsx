@@ -68,9 +68,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-foreground transition-colors flex items-center gap-1"
-                    title="MDN WebGL Documentation"
+                    title={t('externalLinkTitles.mdnWebgl')}
                   >
-                    <span>WebGL Docs</span>
+                    <span>{t('externalLinks.webglDocs')}</span>
                     <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
                       <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
                     </svg>
@@ -82,9 +82,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-foreground transition-colors flex items-center gap-1"
-                    title="WebGL Fundamentals Tutorial"
+                    title={t('externalLinkTitles.webglFundamentals')}
                   >
-                    <span>WebGL Tutorials</span>
+                    <span>{t('externalLinks.webglTutorials')}</span>
                     <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
                       <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
                     </svg>
@@ -117,9 +117,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-foreground transition-colors flex items-center gap-1"
-                    title="Professional Volume Benchmark"
+                    title={t('externalLinkTitles.professionalBenchmark')}
                   >
-                    <span>Professional Volume Benchmark</span>
+                    <span>{t('externalLinks.professionalBenchmark')}</span>
                     <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
                       <path d="M13 2L3 7v7a1 1 0-1h-1z M13 5l0 11v11a1 1 0 1-1h-1z"/>
                     </svg>
@@ -131,9 +131,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-foreground transition-colors flex items-center gap-1"
-                    title="WebGL Reddit Community"
+                    title={t('externalLinkTitles.webglReddit')}
                   >
-                    <span>WebGL Reddit</span>
+                    <span>{t('externalLinks.webglReddit')}</span>
                     <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
                       <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
                     </svg>
@@ -145,9 +145,9 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-foreground transition-colors flex items-center gap-1"
-                    title="Three.js Community Forum"
+                    title={t('externalLinkTitles.threejsForum')}
                   >
-                    <span>3D Graphics Forum</span>
+                    <span>{t('externalLinks.graphicsForum')}</span>
                     <svg className="w-3 h-3" viewBox="0 0 12 12" fill="currentColor">
                       <path d="M6 1L2 5h3v4h2V5h3L6 1z"/>
                     </svg>

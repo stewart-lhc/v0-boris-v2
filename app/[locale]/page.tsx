@@ -37,11 +37,14 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 }
 
 export default async function HomePage({ params }: Props) {
+  const locale = params.locale as Locale
+
+  // 并行加载所有 Server Components，显式传递 locale
   const [hero, features, howItWorks, cta] = await Promise.all([
-    HeroSection(),
-    FeaturesSection(),
-    HowItWorksSection(),
-    CTASection(),
+    HeroSection({ locale }),
+    FeaturesSection({ locale }),
+    HowItWorksSection({ locale }),
+    CTASection({ locale }),
   ])
 
   return (

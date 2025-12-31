@@ -74,7 +74,13 @@
         "title": "실시간 디스플레이",
         "description": "3D 볼륨 효과를 렌더링하는 동안 GPU의 실시간 작동을 볼 수 있습니다."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "업계 리더들의 GPU 기술과 문서를 탐색하세요",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "작동 방식",
@@ -97,7 +103,15 @@
         "title": "결과 보기",
         "description": "FPS, 프레임 시간 및 GPU 활용도 데이터를 포함한 성능 메트릭을 얻으세요."
       }
-    ]
+    ],
+    "stepPrefix": "단계",
+    "externalResources": {
+      "title": "외부 리소스",
+      "webglDocs": "WebGL 2.0 사양",
+      "khronosGroup": "Khronos 그룹",
+      "sustainedTest": "지속 성능 테스트",
+      "threejsDocs": "Three.js 문서"
+    }
   },
   "faq": {
     "title": "자주 묻는 질문",
@@ -195,7 +209,21 @@
     "privacyTitle": "개인정보 처리방침",
     "github": "GitHub",
     "githubTitle": "Volume Shader GitHub 저장소",
-    "tagline2": "GPU 성능 테스트 • WebGL 호환 • 브라우저 기반 벤치마크"
+    "tagline2": "GPU 성능 테스트 • WebGL 호환 • 브라우저 기반 벤치마크",
+    "externalLinkTitles": {
+      "mdnWebgl": "MDN WebGL 문서",
+      "webglFundamentals": "WebGL 기초 튜토리얼",
+      "professionalBenchmark": "전문 벤치마크",
+      "webglReddit": "WebGL Reddit 커뮤니티",
+      "threejsForum": "Three.js 커뮤니티 포럼"
+    },
+    "externalLinks": {
+      "webglDocs": "WebGL 문서",
+      "webglTutorials": "WebGL 튜토리얼",
+      "professionalBenchmark": "전문 벤치마크",
+      "webglReddit": "WebGL 커뮤니티",
+      "graphicsForum": "그래픽스 포럼"
+    }
   },
   "glossary": {
     "pageTitle": "GPU 성능 용어집",
@@ -427,7 +455,17 @@
       "maxRaySteps": "최대 레이 스텝: {value}",
       "maxRayStepsDescription": "픽셀당 최대 추적 광선 수 (높을수록 더 깊은 볼륨)",
       "bisectIterations": "이분 반복: {value}",
-      "bisectIterationsDescription": "표면 정제 반복 횟수 (높을수록 정확)"
+      "bisectIterationsDescription": "표면 정제 반복 횟수 (높을수록 정확)",
+      "deviceMode": {
+        "pc": "PC",
+        "phone": "폰",
+        "badge": "공정한 경쟁",
+        "infoTitle": "기기 모드란?",
+        "infoDescription": "공정한 비교를 위해 PC와 폰의 리더보드가 분리되어 있습니다. 폰은 열 쓰로틀링과 전력 제한 등의 한계가 있습니다.",
+        "comparisonTitle": "PC vs 폰 성능",
+        "comparisonText": "PC는 일반적으로 더 나은 냉각과 전력을 가지고 있으며, 폰은 배터리와 열 제한의 균형을 맞춰야 합니다.",
+        "learnMore": "더 알아보기"
+      }
     },
     "environmentPerformance": {
       "title": "환경 및 성능",
@@ -668,6 +706,16 @@
           "서멀 스로틀링을 피하기 위해 전원에 연결된 상태로 사용",
           "스마트폰 및 태블릿에서 초저품질 프리셋으로 시작"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "GPU 드라이버 및 성능 리소스",
+        "description": "최상의 성능과 호환성을 위해 그래픽 드라이버를 최신 상태로 유지하세요",
+        "nvidia": "NVIDIA 드라이버",
+        "nvidiaDesc": "GeForce 및 RTX GPU",
+        "amd": "AMD 드라이버",
+        "amdDesc": "Radeon 및 RX GPU",
+        "intel": "Intel 드라이버",
+        "intelDesc": "Arc 및 내장 GPU"
       }
     },
     "troubleshooting": {
@@ -691,6 +739,14 @@
         "title": "Volume Shader를 렉 없이 어떻게 하나요?",
         "description": "지속적인 버벅임은 GPU가 현재 설정으로 과부하되었다는 의미입니다.",
         "solution": "해결책: 모든 설정 줄이기 (초저품질 프리셋), 해상도를 0.25x로 낮추기, 스텝 크기를 0.008로 높이기, 반복을 2로 줄이기"
+      },
+      "browserCompatibility": {
+        "title": "브라우저 호환성 및 WebGL 지원",
+        "description": "브라우저가 WebGL을 지원하고 하드웨어 가속이 활성화되어 있는지 확인하세요",
+        "webglCompatibility": "WebGL 호환성",
+        "webglCompatibilityDesc": "브라우저 지원 표",
+        "webglReport": "WebGL 보고서",
+        "webglReportDesc": "WebGL 지원 테스트"
       }
     },
     "understandingResults": {
@@ -744,6 +800,11 @@
       "description": "지식을 실천에 옮기고 지금 그래픽 카드를 벤치마크하세요",
       "startTest": "GPU 테스트 시작 ?",
       "viewFaq": "FAQ 보기"
+    },
+    "linkTitles": {
+      "goToTest": "Volume Shader 테스트로 이동",
+      "startTest": "Volume Shader 테스트 시작",
+      "viewFaq": "자주 묻는 질문 보기"
     }
   },
   "devices": {
@@ -873,6 +934,50 @@
       "description": "그래픽 카드가 Volume Shader BM에서 어떻게 수행하는지 알아보세요",
       "startBenchmark": "벤치마크 시작 ?",
       "howToUse": "가이드 보기"
+    },
+    "gpuResources": {
+      "title": "GPU 제조사 및 기술 리소스",
+      "description": "GPU 제조사의 상세 사양, 드라이버 및 기술 문서를 탐색하세요",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "RTX 및 GTX 카드",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "RX 그래픽 카드",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Arc 그래픽 카드",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "GPU 데이터베이스"
+    },
+    "mobileGpuResources": {
+      "title": "모바일 GPU 및 칩셋 리소스",
+      "description": "모바일 그래픽 프로세서의 상세 사양 및 성능 데이터",
+      "snapdragon": "스냅드래곤",
+      "snapdragonDesc": "Adreno GPU",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity 및 Mali",
+      "appleGpus": "Apple GPU",
+      "appleGpusDesc": "Metal 기능",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "모바일 벤치마크"
+    },
+    "linkTitles": {
+      "startTest": "Volume Shader 테스트 시작",
+      "howToUseGuide": "Volume Shader 사용 가이드"
+    },
+    "newBadge": "신규",
+    "presets": {
+      "ultraLow": "초저",
+      "low": "낮음",
+      "balanced": "균형",
+      "high": "높음",
+      "veryHigh": "매우 높음",
+      "extreme": "극한",
+      "insane": "미친"
+    },
+    "tiers": {
+      "ultra": "울트라",
+      "high": "높음",
+      "medium": "중간",
+      "low": "낮음"
     }
   },
   "leaderboard": {

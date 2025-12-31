@@ -74,7 +74,13 @@
         "title": "Visualización en Tiempo Real",
         "description": "Ve cómo funciona tu GPU en tiempo real mientras renderiza los efectos de volumen 3D."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Explora tecnologías y documentación de GPU de líderes de la industria",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Cómo Funciona",
@@ -97,7 +103,15 @@
         "title": "Ve los Resultados",
         "description": "Obtén métricas de rendimiento incluyendo FPS, tiempos de fotograma y datos de utilización de la GPU."
       }
-    ]
+    ],
+    "stepPrefix": "Paso",
+    "externalResources": {
+      "title": "Aprende más sobre tecnología GPU",
+      "webglDocs": "Documentación WebGL",
+      "khronosGroup": "Khronos Group",
+      "sustainedTest": "Prueba GPU sostenida",
+      "threejsDocs": "Documentación Three.js"
+    }
   },
   "faq": {
     "title": "Preguntas Frecuentes",
@@ -211,7 +225,21 @@
     "privacyTitle": "Política de Privacidad",
     "github": "GitHub",
     "githubTitle": "Repositorio GitHub de Volume Shader",
-    "tagline2": "Prueba de Rendimiento de GPU • Compatible con WebGL • Benchmarking Basado en Navegador"
+    "tagline2": "Prueba de Rendimiento de GPU • Compatible con WebGL • Benchmarking Basado en Navegador",
+    "externalLinks": {
+      "webglDocs": "Documentación WebGL",
+      "webglTutorials": "Tutoriales WebGL",
+      "professionalBenchmark": "Benchmark profesional",
+      "webglReddit": "WebGL Reddit",
+      "graphicsForum": "Foro de gráficos 3D"
+    },
+    "externalLinkTitles": {
+      "mdnWebgl": "Documentación MDN WebGL",
+      "webglFundamentals": "Tutorial de Fundamentos WebGL",
+      "professionalBenchmark": "Benchmark Profesional",
+      "webglReddit": "Comunidad WebGL Reddit",
+      "threejsForum": "Foro de la Comunidad Three.js"
+    }
   },
   "glossary": {
     "pageTitle": "Glosario de Rendimiento de GPU",
@@ -770,6 +798,16 @@
           "Conecta a corriente AC para prevenir thermal throttling",
           "Comienza con el preset Ultra Bajo en teléfonos y tabletas"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "Recursos de Controladores GPU",
+        "description": "Descarga los últimos controladores GPU desde los sitios oficiales de los fabricantes",
+        "nvidia": "Controladores NVIDIA",
+        "nvidiaDesc": "Descargas oficiales de controladores NVIDIA GeForce",
+        "amd": "Controladores AMD",
+        "amdDesc": "Descargas oficiales de controladores AMD Radeon",
+        "intel": "Controladores Intel",
+        "intelDesc": "Descargas oficiales de controladores gráficos Intel"
       }
     },
     "troubleshooting": {
@@ -793,6 +831,14 @@
         "title": "¿Cómo hacer que Volume Shader no tenga lag?",
         "description": "El lag persistente indica que la GPU está abrumada por la configuración actual.",
         "solution": "Solución: Baja todas las configuraciones (preset Ultra Bajo), reduce la resolución a 0.25x, aumenta el tamaño de paso a 0.008, reduce iteraciones a 2"
+      },
+      "browserCompatibility": {
+        "title": "Compatibilidad del Navegador",
+        "description": "Verifica si tu navegador soporta WebGL para un rendimiento óptimo",
+        "webglCompatibility": "Verificar Compatibilidad WebGL",
+        "webglCompatibilityDesc": "Prueba si tu navegador soporta WebGL correctamente",
+        "webglReport": "Informe WebGL",
+        "webglReportDesc": "Capacidades detalladas de WebGL e información de GPU"
       }
     },
     "understandingResults": {
@@ -846,6 +892,11 @@
       "description": "Pon tu conocimiento en práctica y haz benchmark de tu tarjeta gráfica ahora",
       "startTest": "Iniciar Prueba de GPU →",
       "viewFaq": "Ver Preguntas Frecuentes"
+    },
+    "linkTitles": {
+      "goToTest": "Iniciar prueba de benchmark GPU",
+      "startTest": "Iniciar prueba de benchmark GPU",
+      "viewFaq": "Ver preguntas frecuentes"
     }
   },
   "devices": {
@@ -975,6 +1026,50 @@
       "description": "Descubre cómo rinde tu tarjeta gráfica con Volume Shader BM",
       "startBenchmark": "Iniciar Benchmark →",
       "howToUse": "Guía de Uso"
+    },
+    "newBadge": "NUEVO",
+    "presets": {
+      "ultraLow": "Ultra Bajo",
+      "low": "Bajo",
+      "balanced": "Equilibrado",
+      "high": "Alto",
+      "veryHigh": "Muy Alto",
+      "extreme": "Extremo",
+      "insane": "Insano"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Alto",
+      "medium": "Medio",
+      "low": "Bajo"
+    },
+    "gpuResources": {
+      "title": "Fabricantes de GPU y Recursos Técnicos",
+      "description": "Especificaciones detalladas, controladores y documentación técnica de fabricantes de GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "Tarjetas RTX y GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "Tarjetas RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Tarjetas Arc",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "Base de datos GPU"
+    },
+    "mobileGpuResources": {
+      "title": "GPU Móvil y Recursos de Chipset",
+      "description": "Especificaciones detalladas y datos de rendimiento para procesadores gráficos móviles",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "GPUs Adreno",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity y Mali",
+      "appleGpus": "Apple GPUs",
+      "appleGpusDesc": "Funciones Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Benchmarks Móviles"
+    },
+    "linkTitles": {
+      "startTest": "Iniciar prueba de Volume Shader",
+      "howToUseGuide": "Guía de uso de Volume Shader"
     }
   },
   "leaderboard": {

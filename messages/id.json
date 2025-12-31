@@ -74,7 +74,13 @@
         "title": "Tampilan Real-time",
         "description": "Lihat GPU Anda bekerja secara real-time saat merender efek volume 3D."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Jelajahi teknologi GPU dan dokumentasi dari pemimpin industri",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Cara Kerja",
@@ -97,7 +103,15 @@
         "title": "Lihat Hasil",
         "description": "Dapatkan metrik kinerja termasuk FPS, waktu frame, dan data utilisasi GPU."
       }
-    ]
+    ],
+    "stepPrefix": "Langkah",
+    "externalResources": {
+      "title": "Sumber Daya Eksternal",
+      "webglDocs": "Spesifikasi WebGL 2.0",
+      "khronosGroup": "Khronos Group",
+      "sustainedTest": "Uji Performa Berkelanjutan",
+      "threejsDocs": "Dokumentasi Three.js"
+    }
   },
   "faq": {
     "title": "Pertanyaan Umum",
@@ -207,7 +221,21 @@
     "privacyTitle": "Kebijakan Privasi",
     "github": "GitHub",
     "githubTitle": "Repositori GitHub Volume Shader",
-    "tagline2": "Uji Kinerja GPU • Kompatibel WebGL • Benchmark Berbasis Browser"
+    "tagline2": "Uji Kinerja GPU • Kompatibel WebGL • Benchmark Berbasis Browser",
+    "externalLinkTitles": {
+      "mdnWebgl": "Dokumentasi MDN WebGL",
+      "webglFundamentals": "Tutorial Dasar WebGL",
+      "professionalBenchmark": "Benchmark Profesional",
+      "webglReddit": "Komunitas WebGL Reddit",
+      "threejsForum": "Forum Komunitas Three.js"
+    },
+    "externalLinks": {
+      "webglDocs": "Dokumentasi WebGL",
+      "webglTutorials": "Tutorial WebGL",
+      "professionalBenchmark": "Benchmark profesional",
+      "webglReddit": "Komunitas WebGL",
+      "graphicsForum": "Forum grafis"
+    }
   },
   "glossary": {
     "pageTitle": "Glosarium Kinerja GPU",
@@ -766,6 +794,16 @@
           "Colokkan ke daya AC untuk mencegah termal throttling",
           "Mulai dengan preset Sangat Rendah di ponsel dan tablet"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "Driver GPU & Sumber Daya Performa",
+        "description": "Perbarui driver grafis untuk performa dan kompatibilitas terbaik",
+        "nvidia": "Driver NVIDIA",
+        "nvidiaDesc": "GPU GeForce & RTX",
+        "amd": "Driver AMD",
+        "amdDesc": "GPU Radeon & RX",
+        "intel": "Driver Intel",
+        "intelDesc": "GPU Arc & Terintegrasi"
       }
     },
     "troubleshooting": {
@@ -789,6 +827,14 @@
         "title": "Cara membuat Volume Shader tidak lag?",
         "description": "Lag persisten menunjukkan GPU kewalahan oleh pengaturan saat ini.",
         "solution": "Solusi: Turunkan semua pengaturan (preset Sangat Rendah), turunkan resolusi ke 0.25x, tingkatkan ukuran langkah ke 0.008, kurangi iterasi ke 2"
+      },
+      "browserCompatibility": {
+        "title": "Kompatibilitas Browser & Dukungan WebGL",
+        "description": "Pastikan browser Anda mendukung WebGL dan akselerasi hardware diaktifkan",
+        "webglCompatibility": "Kompatibilitas WebGL",
+        "webglCompatibilityDesc": "Tabel dukungan browser",
+        "webglReport": "Laporan WebGL",
+        "webglReportDesc": "Uji dukungan WebGL Anda"
       }
     },
     "understandingResults": {
@@ -842,6 +888,11 @@
       "description": "Terapkan pengetahuan Anda dan lakukan benchmark kartu grafis sekarang",
       "startTest": "Mulai Uji GPU →",
       "viewFaq": "Lihat FAQ"
+    },
+    "linkTitles": {
+      "goToTest": "Pergi ke Tes Volume Shader",
+      "startTest": "Mulai Tes Volume Shader",
+      "viewFaq": "Lihat Pertanyaan yang Sering Diajukan"
     }
   },
   "devices": {
@@ -971,6 +1022,50 @@
       "description": "Temukan bagaimana perangkat Anda performa dengan Volume Shader BM",
       "startBenchmark": "Mulai Benchmark →",
       "howToUse": "Panduan Cara Menggunakan"
+    },
+    "gpuResources": {
+      "title": "Produsen GPU & Sumber Daya Teknis",
+      "description": "Jelajahi spesifikasi detail, driver, dan dokumentasi teknis dari produsen GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "Kartu RTX & GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "Kartu Grafis RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Kartu Grafis Arc",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "Database GPU"
+    },
+    "mobileGpuResources": {
+      "title": "GPU Mobile & Sumber Daya Chipset",
+      "description": "Spesifikasi detail dan data performa untuk prosesor grafis mobile",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "GPU Adreno",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity & Mali",
+      "appleGpus": "GPU Apple",
+      "appleGpusDesc": "Fitur Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Benchmark Mobile"
+    },
+    "linkTitles": {
+      "startTest": "Mulai Tes Volume Shader",
+      "howToUseGuide": "Panduan Cara Menggunakan Volume Shader"
+    },
+    "newBadge": "BARU",
+    "presets": {
+      "ultraLow": "Ultra Rendah",
+      "low": "Rendah",
+      "balanced": "Seimbang",
+      "high": "Tinggi",
+      "veryHigh": "Sangat Tinggi",
+      "extreme": "Ekstrem",
+      "insane": "Gila"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Tinggi",
+      "medium": "Menengah",
+      "low": "Rendah"
     }
   },
   "leaderboard": {

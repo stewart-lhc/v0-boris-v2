@@ -87,7 +87,7 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                   <p className="text-muted-foreground">
                     {t('quickStart.step1.description')}
                   </p>
-                  <Link href="/gpu-test" className="inline-block mt-4" title="Go to Volume Shader Test">
+                  <Link href="/gpu-test" className="inline-block mt-4" title={t('linkTitles.goToTest')}>
                     <Button variant="outline" size="sm">{t('quickStart.step1.cta')}</Button>
                   </Link>
                 </Card>
@@ -237,9 +237,9 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
 
               {/* External GPU Driver Resources */}
               <Card className="p-6 bg-gradient-to-br from-blue-500/5 to-transparent">
-                <h3 className="text-xl font-semibold mb-4">GPU Driver & Performance Resources</h3>
+                <h3 className="text-xl font-semibold mb-4">{t('optimization.gpuDriverResources.title')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Keep your graphics drivers up to date for the best performance and compatibility
+                  {t('optimization.gpuDriverResources.description')}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <a
@@ -252,8 +252,8 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                       <span className="text-white font-bold text-xs">N</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-green-700">NVIDIA Drivers</p>
-                      <p className="text-xs text-green-600">GeForce & RTX GPUs</p>
+                      <p className="font-semibold text-green-700">{t('optimization.gpuDriverResources.nvidia')}</p>
+                      <p className="text-xs text-green-600">{t('optimization.gpuDriverResources.nvidiaDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -266,8 +266,8 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                       <span className="text-white font-bold text-xs">A</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-red-700">AMD Drivers</p>
-                      <p className="text-xs text-red-600">Radeon & RX GPUs</p>
+                      <p className="font-semibold text-red-700">{t('optimization.gpuDriverResources.amd')}</p>
+                      <p className="text-xs text-red-600">{t('optimization.gpuDriverResources.amdDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -280,8 +280,8 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                       <span className="text-white font-bold text-xs">I</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-blue-700">Intel Drivers</p>
-                      <p className="text-xs text-blue-600">Arc & Integrated GPUs</p>
+                      <p className="font-semibold text-blue-700">{t('optimization.gpuDriverResources.intel')}</p>
+                      <p className="text-xs text-blue-600">{t('optimization.gpuDriverResources.intelDesc')}</p>
                     </div>
                   </a>
                 </div>
@@ -326,9 +326,9 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
 
               {/* Browser Compatibility Resources */}
               <Card className="p-6 mt-8 bg-gradient-to-br from-orange-500/5 to-transparent">
-                <h3 className="text-xl font-semibold mb-4">Browser Compatibility & WebGL Support</h3>
+                <h3 className="text-xl font-semibold mb-4">{t('troubleshooting.browserCompatibility.title')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Ensure your browser supports WebGL and has hardware acceleration enabled
+                  {t('troubleshooting.browserCompatibility.description')}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <a
@@ -341,8 +341,8 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                       <span className="text-white font-bold text-xs">MDN</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-orange-700">WebGL Compatibility</p>
-                      <p className="text-xs text-orange-600">Browser support table</p>
+                      <p className="font-semibold text-orange-700">{t('troubleshooting.browserCompatibility.webglCompatibility')}</p>
+                      <p className="text-xs text-orange-600">{t('troubleshooting.browserCompatibility.webglCompatibilityDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -355,8 +355,8 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                       <span className="text-white font-bold text-xs">W</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-purple-700">WebGL Report</p>
-                      <p className="text-xs text-purple-600">Test your WebGL support</p>
+                      <p className="font-semibold text-purple-700">{t('troubleshooting.browserCompatibility.webglReport')}</p>
+                      <p className="text-xs text-purple-600">{t('troubleshooting.browserCompatibility.webglReportDesc')}</p>
                     </div>
                   </a>
                 </div>
@@ -481,12 +481,12 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                 {t('cta.description')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/gpu-test" title="Start Volume Shader Test">
+                <Link href="/gpu-test" title={t('linkTitles.startTest')}>
                   <Button size="lg" className="text-lg px-8">
                     {t('cta.startTest')}
                   </Button>
                 </Link>
-                <Link href="/#faq" title="View Frequently Asked Questions">
+                <Link href="/#faq" title={t('linkTitles.viewFaq')}>
                   <Button size="lg" variant="outline" className="text-lg px-8">
                     {t('cta.viewFaq')}
                   </Button>

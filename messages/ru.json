@@ -74,7 +74,13 @@
         "title": "Отображение в реальном времени",
         "description": "Смотрите, как работает видеокарта в реальном времени при рендеринге 3D-объемных эффектов."
       }
-    ]
+    ],
+    "externalResources": {
+      "description": "Изучите технологии GPU и документацию от лидеров отрасли",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
   },
   "howItWorks": {
     "title": "Как работает",
@@ -97,7 +103,15 @@
         "title": "Посмотрите результаты",
         "description": "Получите метрики производительности: FPS, время кадра и данные загрузки GPU."
       }
-    ]
+    ],
+    "stepPrefix": "Шаг",
+    "externalResources": {
+      "title": "Узнайте больше о технологии GPU",
+      "webglDocs": "Документация WebGL",
+      "khronosGroup": "Khronos Group",
+      "sustainedTest": "Длительный тест GPU",
+      "threejsDocs": "Документация Three.js"
+    }
   },
   "faq": {
     "title": "Часто задаваемые вопросы",
@@ -207,7 +221,21 @@
     "privacyTitle": "Политика конфиденциальности",
     "github": "GitHub",
     "githubTitle": "Репозиторий Volume Shader на GitHub",
-    "tagline2": "Тест производительности GPU • WebGL-совместимость • Браузерный бенчмаркинг"
+    "tagline2": "Тест производительности GPU • WebGL-совместимость • Браузерный бенчмаркинг",
+    "externalLinks": {
+      "webglDocs": "Документация WebGL",
+      "webglTutorials": "Учебники WebGL",
+      "professionalBenchmark": "Профессиональный бенчмарк",
+      "webglReddit": "WebGL Reddit",
+      "graphicsForum": "Форум 3D графики"
+    },
+    "externalLinkTitles": {
+      "mdnWebgl": "Документация MDN WebGL",
+      "webglFundamentals": "Учебник по основам WebGL",
+      "professionalBenchmark": "Профессиональный бенчмарк",
+      "webglReddit": "Сообщество WebGL Reddit",
+      "threejsForum": "Форум сообщества Three.js"
+    }
   },
   "glossary": {
     "pageTitle": "Словарь терминов производительности GPU",
@@ -766,6 +794,16 @@
           "Подключите к зарядке для предотвращения троттлинга",
           "Начните с Ультра низкого пресета на телефонах и планшетах"
         ]
+      },
+      "gpuDriverResources": {
+        "title": "Ресурсы драйверов GPU",
+        "description": "Загрузите последние драйверы GPU с официальных сайтов производителей",
+        "nvidia": "Драйверы NVIDIA",
+        "nvidiaDesc": "Официальные загрузки драйверов NVIDIA GeForce",
+        "amd": "Драйверы AMD",
+        "amdDesc": "Официальные загрузки драйверов AMD Radeon",
+        "intel": "Драйверы Intel",
+        "intelDesc": "Официальные загрузки драйверов Intel Graphics"
       }
     },
     "troubleshooting": {
@@ -789,6 +827,14 @@
         "title": "Как убрать лаги в Volume Shader?",
         "description": "Постоянные лаги означают, что GPU перегружен текущими настройками.",
         "solution": "Решение: Снизьте все настройки (пресет Ультра низкий), уменьшите разрешение до 0.25x, увеличьте размер шага до 0.008, снизьте итерации до 2"
+      },
+      "browserCompatibility": {
+        "title": "Совместимость браузера",
+        "description": "Проверьте, поддерживает ли ваш браузер WebGL для оптимальной производительности",
+        "webglCompatibility": "Проверка совместимости WebGL",
+        "webglCompatibilityDesc": "Протестируйте, правильно ли ваш браузер поддерживает WebGL",
+        "webglReport": "Отчёт WebGL",
+        "webglReportDesc": "Подробные возможности WebGL и информация о GPU"
       }
     },
     "understandingResults": {
@@ -842,6 +888,11 @@
       "description": "Примените знания на практике и протестируйте видеокарту прямо сейчас",
       "startTest": "Начать тест GPU →",
       "viewFaq": "Посмотреть FAQ"
+    },
+    "linkTitles": {
+      "goToTest": "Запустить тест GPU",
+      "startTest": "Запустить тест GPU",
+      "viewFaq": "Просмотреть часто задаваемые вопросы"
     }
   },
   "devices": {
@@ -971,6 +1022,50 @@
       "description": "Узнайте, как работает ваша видеокарта с Volume Shader BM",
       "startBenchmark": "Начать бенчмарк →",
       "howToUse": "Руководство по использованию"
+    },
+    "newBadge": "НОВОЕ",
+    "presets": {
+      "ultraLow": "Ультра Низкое",
+      "low": "Низкое",
+      "balanced": "Сбалансированное",
+      "high": "Высокое",
+      "veryHigh": "Очень Высокое",
+      "extreme": "Экстремальное",
+      "insane": "Безумное"
+    },
+    "tiers": {
+      "ultra": "Ультра",
+      "high": "Высокий",
+      "medium": "Средний",
+      "low": "Низкий"
+    },
+    "gpuResources": {
+      "title": "Производители GPU и Технические Ресурсы",
+      "description": "Подробные спецификации, драйверы и техническая документация от производителей GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "Карты RTX и GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "Карты RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Карты Arc",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "База данных GPU"
+    },
+    "mobileGpuResources": {
+      "title": "Мобильные GPU и Ресурсы по Чипсетам",
+      "description": "Подробные спецификации и данные производительности мобильных графических процессоров",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "GPU Adreno",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity и Mali",
+      "appleGpus": "Apple GPUs",
+      "appleGpusDesc": "Возможности Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Мобильные бенчмарки"
+    },
+    "linkTitles": {
+      "startTest": "Начать тест Volume Shader",
+      "howToUseGuide": "Руководство по использованию Volume Shader"
     }
   },
   "leaderboard": {

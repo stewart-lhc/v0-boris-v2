@@ -4,9 +4,10 @@ import { Section, SectionContainer, SectionHeader } from "@/components/ui/sectio
 import { LinkButton } from "@/components/ui/link-button"
 import { spacing, button } from "@/lib/design-tokens"
 import { cn } from "@/lib/utils"
+import type { Locale } from '@/i18n'
 
-export async function CTASection() {
-  const t = await getTranslations('cta')
+export async function CTASection({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: 'cta' })
 
   return (
     <Section background="muted" className="content-visibility-auto">

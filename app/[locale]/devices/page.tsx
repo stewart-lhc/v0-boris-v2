@@ -57,7 +57,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 }
 
 // Performance tier badge component
-function PerformanceBadge({ tier }: { tier: string }) {
+function PerformanceBadge({ tier, label }: { tier: string; label: string }) {
   const colors = {
     'Ultra': 'bg-purple-500/10 text-purple-500 border-purple-500/20',
     'High': 'bg-green-500/10 text-green-500 border-green-500/20',
@@ -66,14 +66,44 @@ function PerformanceBadge({ tier }: { tier: string }) {
   }
   return (
     <Badge className={`${colors[tier as keyof typeof colors]} border`}>
-      {tier}
+      {label}
     </Badge>
   )
 }
 
+// Helper function to get preset translation key
+function getPresetKey(preset: string): string {
+  const presetMap: Record<string, string> = {
+    'Ultra Low': 'ultraLow',
+    'Low': 'low',
+    'Balanced': 'balanced',
+    'High': 'high',
+    'Very High': 'veryHigh',
+    'Extreme': 'extreme',
+    'Insane': 'insane'
+  }
+  if (presetMap[preset]) {
+    return presetMap[preset]
+  }
+  const parts = preset.trim().split(/[^a-zA-Z0-9]+/).filter(Boolean)
+  return parts
+    .map((part, index) => {
+      const lower = part.toLowerCase()
+      if (index === 0) {
+        return lower
+      }
+      return lower.charAt(0).toUpperCase() + lower.slice(1)
+    })
+    .join('')
+}
+
+// Helper function to get tier translation key
+function getTierKey(tier: string): string {
+  return tier.toLowerCase()
+}
+
 export default async function DevicesPage({ params: { locale } }: { params: { locale: string } }) {
   const t = await getTranslations({ locale, namespace: 'devices' })
-  const tCommon = await getTranslations({ locale, namespace: 'common' })
 
   // Desktop GPU Data - Updated Dec 2024 with RTX 50 series and Extreme/Insane presets
   const desktopGPUs = [
@@ -169,7 +199,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                 <Card className="p-6 border-purple-500/20 bg-purple-500/5">
                   <div className="flex items-center gap-3 mb-3">
                     <Trophy className="w-6 h-6 text-purple-500" />
-                    <PerformanceBadge tier="Ultra" />
+                    <PerformanceBadge tier="Ultra" label={t('tiers.ultra')} />
                   </div>
                   <h3 className="font-semibold mb-2">{t('performanceTiers.ultra.title')}</h3>
                   <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.ultra.fps')}</p>
@@ -179,7 +209,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                 <Card className="p-6 border-green-500/20 bg-green-500/5">
                   <div className="flex items-center gap-3 mb-3">
                     <Zap className="w-6 h-6 text-green-500" />
-                    <PerformanceBadge tier="High" />
+                    <PerformanceBadge tier="High" label={t('tiers.high')} />
                   </div>
                   <h3 className="font-semibold mb-2">{t('performanceTiers.high.title')}</h3>
                   <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.high.fps')}</p>
@@ -189,7 +219,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                 <Card className="p-6 border-yellow-500/20 bg-yellow-500/5">
                   <div className="flex items-center gap-3 mb-3">
                     <TrendingUp className="w-6 h-6 text-yellow-500" />
-                    <PerformanceBadge tier="Medium" />
+                    <PerformanceBadge tier="Medium" label={t('tiers.medium')} />
                   </div>
                   <h3 className="font-semibold mb-2">{t('performanceTiers.medium.title')}</h3>
                   <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.medium.fps')}</p>
@@ -199,7 +229,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                 <Card className="p-6 border-orange-500/20 bg-orange-500/5">
                   <div className="flex items-center gap-3 mb-3">
                     <Cpu className="w-6 h-6 text-orange-500" />
-                    <PerformanceBadge tier="Low" />
+                    <PerformanceBadge tier="Low" label={t('tiers.low')} />
                   </div>
                   <h3 className="font-semibold mb-2">{t('performanceTiers.low.title')}</h3>
                   <p className="text-sm text-muted-foreground mb-2">{t('performanceTiers.low.fps')}</p>
@@ -236,7 +266,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                             {gpu.name}
                             {gpu.isNew && (
                               <Badge className="bg-gradient-to-r from-emerald-400 to-green-500 text-black text-[10px] px-1.5 py-0">
-                                NEW
+                                {t('newBadge')}
                               </Badge>
                             )}
                           </span>
@@ -247,12 +277,12 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                             gpu.preset === 'Extreme' ? 'text-purple-500 font-semibold' :
                             'text-muted-foreground'
                           }`}>
-                            {gpu.preset}
+                            {t(`presets.${getPresetKey(gpu.preset)}`)}
                           </span>
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-bold">{gpu.fps}</td>
                         <td className="py-3 px-4 text-center">
-                          <PerformanceBadge tier={gpu.tier} />
+                          <PerformanceBadge tier={gpu.tier} label={t(`tiers.${getTierKey(gpu.tier)}`)} />
                         </td>
                         <td className="py-3 px-4 text-center text-muted-foreground">{gpu.price}</td>
                       </tr>
@@ -269,9 +299,9 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
 
               {/* External GPU Resources */}
               <Card className="p-6 mt-6 bg-gradient-to-br from-green-500/5 to-transparent">
-                <h3 className="text-xl font-semibold mb-4">GPU Manufacturer & Technical Resources</h3>
+                <h3 className="text-xl font-semibold mb-4">{t('gpuResources.title')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Explore detailed specifications, drivers, and technical documentation from GPU manufacturers
+                  {t('gpuResources.description')}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <a
@@ -284,8 +314,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">N</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-green-700 text-sm">NVIDIA GeForce</p>
-                      <p className="text-xs text-green-600">RTX & GTX Cards</p>
+                      <p className="font-semibold text-green-700 text-sm">{t('gpuResources.nvidiaGeforce')}</p>
+                      <p className="text-xs text-green-600">{t('gpuResources.nvidiaGeforceDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -298,8 +328,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">A</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-red-700 text-sm">AMD Radeon</p>
-                      <p className="text-xs text-red-600">RX Graphics Cards</p>
+                      <p className="font-semibold text-red-700 text-sm">{t('gpuResources.amdRadeon')}</p>
+                      <p className="text-xs text-red-600">{t('gpuResources.amdRadeonDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -312,8 +342,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">I</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-blue-700 text-sm">Intel Arc</p>
-                      <p className="text-xs text-blue-600">Arc Graphics Cards</p>
+                      <p className="font-semibold text-blue-700 text-sm">{t('gpuResources.intelArc')}</p>
+                      <p className="text-xs text-blue-600">{t('gpuResources.intelArcDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -326,8 +356,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">TP</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-purple-700 text-sm">TechPowerUp</p>
-                      <p className="text-xs text-purple-600">GPU Database</p>
+                      <p className="font-semibold text-purple-700 text-sm">{t('gpuResources.techPowerUp')}</p>
+                      <p className="text-xs text-purple-600">{t('gpuResources.techPowerUpDesc')}</p>
                     </div>
                   </a>
                 </div>
@@ -364,7 +394,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                             {gpu.name}
                             {gpu.isNew && (
                               <Badge className="bg-gradient-to-r from-emerald-400 to-green-500 text-black text-[10px] px-1.5 py-0">
-                                NEW
+                                {t('newBadge')}
                               </Badge>
                             )}
                           </span>
@@ -375,12 +405,12 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                             gpu.preset === 'Balanced' ? 'text-blue-500 font-semibold' :
                             'text-muted-foreground'
                           }`}>
-                            {gpu.preset}
+                            {t(`presets.${getPresetKey(gpu.preset)}`)}
                           </span>
                         </td>
                         <td className="py-3 px-4 text-center font-mono font-bold">{gpu.fps}</td>
                         <td className="py-3 px-4 text-center">
-                          <PerformanceBadge tier={gpu.tier} />
+                          <PerformanceBadge tier={gpu.tier} label={t(`tiers.${getTierKey(gpu.tier)}`)} />
                         </td>
                       </tr>
                     ))}
@@ -401,9 +431,9 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
 
               {/* External Mobile GPU Resources */}
               <Card className="p-6 mt-6 bg-gradient-to-br from-orange-500/5 to-transparent">
-                <h3 className="text-xl font-semibold mb-4">Mobile GPU & Chipset Resources</h3>
+                <h3 className="text-xl font-semibold mb-4">{t('mobileGpuResources.title')}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
-                  Detailed specifications and performance data for mobile graphics processors
+                  {t('mobileGpuResources.description')}
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                   <a
@@ -416,8 +446,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">Q</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-red-700 text-sm">Snapdragon</p>
-                      <p className="text-xs text-red-600">Adreno GPUs</p>
+                      <p className="font-semibold text-red-700 text-sm">{t('mobileGpuResources.snapdragon')}</p>
+                      <p className="text-xs text-red-600">{t('mobileGpuResources.snapdragonDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -430,8 +460,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">M</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-yellow-700 text-sm">MediaTek</p>
-                      <p className="text-xs text-yellow-600">Dimensity & Mali</p>
+                      <p className="font-semibold text-yellow-700 text-sm">{t('mobileGpuResources.mediatek')}</p>
+                      <p className="text-xs text-yellow-600">{t('mobileGpuResources.mediatekDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -444,8 +474,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">A</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-blue-700 text-sm">Apple GPUs</p>
-                      <p className="text-xs text-blue-600">Metal Features</p>
+                      <p className="font-semibold text-blue-700 text-sm">{t('mobileGpuResources.appleGpus')}</p>
+                      <p className="text-xs text-blue-600">{t('mobileGpuResources.appleGpusDesc')}</p>
                     </div>
                   </a>
                   <a
@@ -458,8 +488,8 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                       <span className="text-white font-bold text-xs">NB</span>
                     </div>
                     <div>
-                      <p className="font-semibold text-green-700 text-sm">NotebookCheck</p>
-                      <p className="text-xs text-green-600">Mobile Benchmarks</p>
+                      <p className="font-semibold text-green-700 text-sm">{t('mobileGpuResources.notebookCheck')}</p>
+                      <p className="text-xs text-green-600">{t('mobileGpuResources.notebookCheckDesc')}</p>
                     </div>
                   </a>
                 </div>
@@ -634,12 +664,12 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
                 {t('cta.description')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/gpu-test" title="Start Volume Shader Test">
+                <Link href="/gpu-test" title={t('linkTitles.startTest')}>
                   <Button size="lg" className="text-lg px-8">
                     {t('cta.startBenchmark')}
                   </Button>
                 </Link>
-                <Link href="/how-to-use" title="How to Use Volume Shader Guide">
+                <Link href="/how-to-use" title={t('linkTitles.howToUseGuide')}>
                   <Button size="lg" variant="outline" className="text-lg px-8">
                     {t('cta.howToUse')}
                   </Button>

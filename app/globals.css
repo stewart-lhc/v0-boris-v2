@@ -198,3 +198,89 @@
   content-visibility: auto;
   contain-intrinsic-size: 1px 1000px;
 }
+
+/* RTL (Right-to-Left) Language Support */
+[dir="rtl"] {
+  /* Mirror horizontal directions for RTL languages */
+  --direction: rtl;
+}
+
+/* RTL-specific adjustments */
+[dir="rtl"] .gradient-text {
+  background: linear-gradient(-135deg, oklch(0.7 0.15 270), oklch(0.65 0.2 200));
+}
+
+/* Flip icons and directional elements in RTL */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+/* Space adjustments for RTL - use logical properties */
+[dir="rtl"] .space-x-2 > * + * {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-3 > * + * {
+  --tw-space-x-reverse: 1;
+}
+
+[dir="rtl"] .space-x-4 > * + * {
+  --tw-space-x-reverse: 1;
+}
+
+/* Text alignment for RTL */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Flex direction reversal for RTL */
+[dir="rtl"] .flex-row {
+  flex-direction: row-reverse;
+}
+
+/* Grid adjustments for RTL */
+[dir="rtl"] .grid {
+  direction: rtl;
+}
+
+/* Dropdown menu alignment for RTL */
+[dir="rtl"] [data-radix-popper-content-wrapper] {
+  direction: rtl;
+}
+
+/* Form elements RTL support */
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: right;
+}
+
+/* Badge and tag positioning for RTL */
+[dir="rtl"] .absolute.right-0 {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .absolute.left-0 {
+  left: auto;
+  right: 0;
+}
+
+/* Scroll margin for RTL */
+[dir="rtl"] .scroll-ml-4 {
+  scroll-margin-left: 0;
+  scroll-margin-right: 1rem;
+}
+
+/* Border radius adjustments for RTL */
+[dir="rtl"] .rounded-l-md {
+  border-radius: 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0;
+}
+
+[dir="rtl"] .rounded-r-md {
+  border-radius: calc(var(--radius) - 2px) 0 0 calc(var(--radius) - 2px);
+}

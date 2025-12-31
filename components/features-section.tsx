@@ -3,11 +3,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Section, SectionContainer, SectionHeader } from "@/components/ui/section"
 import { Box, BarChart3, Globe, Monitor, Download, Eye } from "lucide-react"
 import { grid, card } from "@/lib/design-tokens"
+import type { Locale } from '@/i18n'
 
 const iconMap = [Box, BarChart3, Globe, Monitor, Download, Eye]
 
-export async function FeaturesSection() {
-  const t = await getTranslations('features')
+export async function FeaturesSection({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale, namespace: 'features' })
   const items = t.raw('items') as Array<{ title: string; description: string }>
 
   return (
@@ -42,7 +43,7 @@ export async function FeaturesSection() {
         {/* External GPU Technology Resources */}
         <div className="mt-12 text-center">
           <p className="text-sm text-muted-foreground mb-4">
-            Explore GPU technologies and documentation from industry leaders
+            {t('externalResources.description')}
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-xs">
             <a
@@ -51,7 +52,7 @@ export async function FeaturesSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center px-3 py-1.5 bg-green-500/10 hover:bg-green-500/20 rounded-md transition-colors text-green-600 hover:text-green-700 border border-green-500/20"
             >
-              NVIDIA CUDA
+              {t('externalResources.nvidiaCuda')}
             </a>
             <a
               href="https://gpuopen.com/learn/"
@@ -59,7 +60,7 @@ export async function FeaturesSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 rounded-md transition-colors text-red-600 hover:text-red-700 border border-red-500/20"
             >
-              AMD GPUOpen
+              {t('externalResources.amdGpuOpen')}
             </a>
             <a
               href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-graphics-technologies.html"
@@ -67,7 +68,7 @@ export async function FeaturesSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 rounded-md transition-colors text-blue-600 hover:text-blue-700 border border-blue-500/20"
             >
-              Intel Graphics
+              {t('externalResources.intelGraphics')}
             </a>
           </div>
         </div>
