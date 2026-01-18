@@ -13,9 +13,30 @@ interface AdsterraAdProps {
  * which only works during initial page load (not with client-side hydration).
  *
  * IMPORTANT: This component must remain a Server Component (no "use client" directive)
+ *
+ * ★ Insight ─────────────────────────────────────
+ * React Server Components handle script tags specially:
+ * - Scripts with dangerouslySetInnerHTML render inline
+ * - Scripts with src attribute get moved to HEAD automatically
+ * - To keep both scripts in the container, we use inline HTML only
+ * ──────────────────────────────────────────────────
  */
 export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
   const config = ADSTERRA_CONFIG[slot]
+
+  // Combine both scripts in a single HTML block to ensure they render inline
+  const adHtml = `
+    <script type="text/javascript">
+      atOptions = {
+        'key': '${config.key}',
+        'format': 'iframe',
+        'height': ${config.size.height},
+        'width': ${config.size.width},
+        'params': {}
+      };
+    </script>
+    <script type="text/javascript" src="//contemplatepushed.com/${config.key}/invoke.js" async></script>
+  `
 
   return (
     <div
@@ -28,27 +49,7 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
         minHeight: config.size.height,
       }}
       data-ad-slot={slot}
-    >
-      {/* Adsterra script tags - rendered directly in HTML for proper document.write() support */}
-      <script
-        type="text/javascript"
-        dangerouslySetInnerHTML={{
-          __html: `
-            atOptions = {
-              'key': '${config.key}',
-              'format': 'iframe',
-              'height': ${config.size.height},
-              'width': ${config.size.width},
-              'params': {}
-            };
-          `
-        }}
-      />
-      <script
-        type="text/javascript"
-        src={`//contemplatepushed.com/${config.key}/invoke.js`}
-        async
-      />
-    </div>
+      dangerouslySetInnerHTML={{ __html: adHtml }}
+    />
   )
 }
