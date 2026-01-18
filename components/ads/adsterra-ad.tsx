@@ -27,7 +27,7 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
   // Combine both scripts in a single HTML block to ensure they render inline
   const adHtml = `
     <script type="text/javascript">
-      atOptions = {
+      window.atOptions = {
         'key': '${config.key}',
         'format': 'iframe',
         'height': ${config.size.height},
@@ -35,7 +35,7 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
         'params': {}
       };
     </script>
-    <script type="text/javascript" src="//contemplatepushed.com/${config.key}/invoke.js" async></script>
+    <script type="text/javascript" src="//contemplatepushed.com/${config.key}/invoke.js"></script>
   `
 
   return (
