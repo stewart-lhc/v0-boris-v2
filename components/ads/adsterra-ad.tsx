@@ -63,7 +63,7 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
       if (optsToRemove) optsToRemove.remove()
       if (invokeToRemove) invokeToRemove.remove()
     }
-  }, [slot, config.key, config.size.height, config.size.width, containerId])
+  }, [slot, uniqueId, config.key, config.size.height, config.size.width])
 
   return (
     <div
