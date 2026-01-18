@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useId } from "react"
+import { useId } from "react"
+import Script from "next/script"
 import { type AdSlot, ADSTERRA_CONFIG } from "./types"
 
 interface AdsterraAdProps {
@@ -8,66 +9,22 @@ interface AdsterraAdProps {
   className?: string
 }
 
+/**
+ * AdsterraAd Component
+ *
+ * Uses Next.js Script component for proper third-party script loading.
+ * The script strategy ensures scripts load in the correct order:
+ * 1. beforeInteractive - atOptions runs first
+ * 2. afterInteractive - invoke.js runs after page is interactive
+ */
 export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
   const uniqueId = useId().replace(/:/g, '-')
   const config = ADSTERRA_CONFIG[slot]
-
-  useEffect(() => {
-    if (!containerRef.current) return
-
-    const container = containerRef.current
-    const containerId = `adsterra-${slot}-${uniqueId}`
-    container.id = containerId
-
-    // 创建内联脚本设置 atOptions（添加到 head 中）
-    const optionsScript = document.createElement("script")
-    optionsScript.type = "text/javascript"
-    optionsScript.id = `atOptions-${containerId}`
-    optionsScript.text = `
-      (function() {
-        window.atOptions = {
-          'key': '${config.key}',
-          'format': 'iframe',
-          'height': ${config.size.height},
-          'width': ${config.size.width},
-          'params': {}
-        };
-      })();
-    `
-
-    // 创建 invoke.js 脚本（添加到 head 中，确保加载）
-    const invokeScript = document.createElement("script")
-    invokeScript.type = "text/javascript"
-    invokeScript.src = `//contemplatepushed.com/${config.key}/invoke.js`
-    invokeScript.async = true
-    invokeScript.id = `invoke-${containerId}`
-
-    // 将脚本添加到 head 而不是容器，确保浏览器加载
-    document.head.appendChild(optionsScript)
-
-    // 延迟添加 invoke.js，确保 atOptions 已设置
-    const loadInvokeScript = () => {
-      document.head.appendChild(invokeScript)
-    }
-
-    // 使用 setTimeout 确保 DOM 已渲染
-    setTimeout(() => {
-      loadInvokeScript()
-    }, 0)
-
-    // 清理函数 - 移除脚本标签
-    return () => {
-      const optsToRemove = document.getElementById(`atOptions-${containerId}`)
-      const invokeToRemove = document.getElementById(`invoke-${containerId}`)
-      if (optsToRemove) optsToRemove.remove()
-      if (invokeToRemove) invokeToRemove.remove()
-    }
-  }, [slot, uniqueId, config.key, config.size.height, config.size.width])
+  const containerId = `adsterra-${slot}-${uniqueId}`
 
   return (
     <div
-      ref={containerRef}
+      id={containerId}
       className={`adsterra-container ${className}`}
       style={{
         display: 'flex',
@@ -77,6 +34,30 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
         minHeight: config.size.height,
       }}
       data-ad-slot={slot}
-    />
+    >
+      {/* Adsterra atOptions script - must run before invoke.js */}
+      <Script
+        id={`atOptions-${containerId}`}
+        strategy="beforeInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            (function() {
+              window.atOptions = {
+                'key': '${config.key}',
+                'format': 'iframe',
+                'height': ${config.size.height},
+                'width': ${config.size.width},
+                'params': {}
+              };
+            })();
+          `
+        }}
+      />
+      {/* Adsterra invoke.js - loads after atOptions is set */}
+      <Script
+        src={`//contemplatepushed.com/${config.key}/invoke.js`}
+        strategy="afterInteractive"
+      />
+    </div>
   )
 }
