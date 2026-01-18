@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Cpu, Smartphone, Trophy, Zap, TrendingUp } from "lucide-react"
 import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
-import { ContentAdBanner } from "@/components/ads"
+import { ContentAdBanner, ContentAdBannerAlt } from "@/components/ads"
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'devices' })
@@ -498,7 +498,7 @@ export default async function DevicesPage({ params: { locale } }: { params: { lo
           </section>
 
           {/* 广告位 2 - Mobile GPUs 后 */}
-          <ContentAdBanner />
+          <ContentAdBannerAlt />
 
           {/* Recommended Settings */}
           <section className="mb-20">

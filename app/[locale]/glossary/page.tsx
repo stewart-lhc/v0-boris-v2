@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { BookOpen, Cpu, Zap, Monitor, Settings, AlertCircle } from "lucide-react"
 import { Link } from "@/navigation"
 import { Button } from "@/components/ui/button"
-import { ContentAdBanner } from "@/components/ads"
+import { ContentAdBanner, ContentAdBannerAlt } from "@/components/ads"
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   if (!locales.includes(locale as Locale)) {
@@ -186,7 +186,7 @@ export default async function GlossaryPage({ params: { locale } }: { params: { l
                 {categoryIndex === 1 && <ContentAdBanner />}
 
                 {/* Ad placement 2 - after Hardware Concepts */}
-                {categoryIndex === 3 && <ContentAdBanner />}
+                {categoryIndex === 3 && <ContentAdBannerAlt />}
                 </div>
               )
             })}

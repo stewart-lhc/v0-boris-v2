@@ -7,6 +7,7 @@ export type AdSlot =
   | 'header-mobile'
   | 'faq-sidebar'
   | 'content-mid'
+  | 'content-mid-alt'
   | 'leaderboard-top'
   | 'leaderboard-mid'
   | 'gpu-test-result'
@@ -39,36 +40,40 @@ export interface AdSlotConfig {
 // Adsterra 配置
 export const ADSTERRA_CONFIG = {
   'header-desktop': {
-    key: '239c05be326e9aad97211cad78d43bac',
-    size: { width: 728, height: 90 }
+    key: '2a87eed32f33b1deb537c738e3b0fbf4',
+    size: { width: 468, height: 60 }
   },
   'header-mobile': {
     key: '2de58ba8105db20cff888499a723bd95',
     size: { width: 320, height: 50 }
   },
   'faq-sidebar': {
+    key: '3f45b2c01b21f9a9420b214b3110a6ec',
+    size: { width: 160, height: 300 }
+  },
+  'content-mid': {
     key: '810b84ab27dab2198ff88dccc6e17037',
     size: { width: 300, height: 250 }
   },
-  'content-mid': {
-    key: '810b84ab27dab2198ff88dccc6e17037', // 复用同一个300x250 key
-    size: { width: 300, height: 250 }
+  'content-mid-alt': {
+    key: '3f45b2c01b21f9a9420b214b3110a6ec',
+    size: { width: 160, height: 300 }
   },
   'leaderboard-top': {
-    key: '239c05be326e9aad97211cad78d43bac', // 复用 728x90
-    size: { width: 728, height: 90 }
-  },
-  'leaderboard-mid': {
-    key: '810b84ab27dab2198ff88dccc6e17037', // 复用 300x250
+    key: '810b84ab27dab2198ff88dccc6e17037',
     size: { width: 300, height: 250 }
   },
+  'leaderboard-mid': {
+    key: '3f45b2c01b21f9a9420b214b3110a6ec',
+    size: { width: 160, height: 300 }
+  },
   'gpu-test-result': {
-    key: '810b84ab27dab2198ff88dccc6e17037', // 复用 300x250
+    key: '810b84ab27dab2198ff88dccc6e17037',
     size: { width: 300, height: 250 }
   },
   'footer-banner': {
-    key: '239c05be326e9aad97211cad78d43bac', // 复用 728x90
-    size: { width: 728, height: 90 }
+    key: '8f84e5c85751e393b127df11732d95bb',
+    size: { width: 160, height: 600 }
   }
 } as const
 
@@ -84,6 +89,7 @@ export const ADSENSE_CONFIG = {
     'header-mobile': { slot: 'header-mobile-slot', format: 'horizontal' },
     'faq-sidebar': { slot: 'faq-sidebar-slot', format: 'rectangle' },
     'content-mid': { slot: 'content-mid-slot', format: 'rectangle' },
+    'content-mid-alt': { slot: 'content-mid-alt-slot', format: 'rectangle' },
     'leaderboard-top': { slot: 'leaderboard-top-slot', format: 'horizontal' },
     'leaderboard-mid': { slot: 'leaderboard-mid-slot', format: 'rectangle' },
     'gpu-test-result': { slot: 'gpu-test-result-slot', format: 'rectangle' },

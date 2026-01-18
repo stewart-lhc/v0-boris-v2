@@ -7,7 +7,7 @@ import { SimpleFilters } from '@/components/leaderboard/SimpleFilters'
 import { StatsCards } from '@/components/leaderboard/StatsCards'
 import { SimpleLeaderboardTable } from '@/components/leaderboard/SimpleLeaderboardTable'
 import { GpuDetailModal } from '@/components/leaderboard/GpuDetailModal'
-import { ContentAdBanner } from '@/components/ads'
+import { ContentAdBanner, ContentAdBannerAlt } from '@/components/ads'
 import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react'
 import type {
@@ -294,7 +294,7 @@ export default function SimpleLeaderboardPage() {
               </div>
             )}
 
-            <ContentAdBanner />
+            <ContentAdBannerAlt />
           </>
         )}
       </main>

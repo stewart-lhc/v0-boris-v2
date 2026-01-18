@@ -3,7 +3,7 @@ import { locales, type Locale } from '@/i18n'
 import { buildCanonicalUrl, buildHreflangMap } from '@/lib/seo/hreflang'
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
-import { ContentAdBanner } from "@/components/ads"
+import { ContentAdBanner, ContentAdBannerAlt } from "@/components/ads"
 import { EmailStrong } from "@/components/obfuscated-email"
 
 type Props = {
@@ -173,7 +173,7 @@ export default function PrivacyPage() {
                 </section>
 
                 {/* 广告位 1 - Section 6 后 */}
-                <ContentAdBanner />
+                <ContentAdBannerAlt />
 
                 <section>
                   <h2 className="text-2xl font-bold mb-4">7. Your Rights</h2>

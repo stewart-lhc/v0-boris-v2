@@ -8,6 +8,7 @@ export {
   HeaderAdBanner,
   FaqAdBanner,
   ContentAdBanner,
+  ContentAdBannerAlt,
   LeaderboardTopAdBanner,
   LeaderboardMidAdBanner,
   GpuTestResultAdBanner,

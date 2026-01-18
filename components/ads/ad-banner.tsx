@@ -14,13 +14,13 @@ interface AdBannerProps {
  * 根据环境变量 NEXT_PUBLIC_AD_PROVIDER 自动选择广告提供商
  *
  * @example
- * // 桌面端 Header 广告 (728x90)
+ * // 桌面端 Header 广告 (468x60)
  * <AdBanner slot="header-desktop" className="hidden md:flex" />
  *
  * // 移动端 Header 广告 (320x50)
  * <AdBanner slot="header-mobile" className="flex md:hidden" />
  *
- * // FAQ 侧边栏广告 (300x250)
+ * // FAQ 侧边栏广告 (160x300)
  * <AdBanner slot="faq-sidebar" />
  */
 export function AdBanner({ slot, className = "" }: AdBannerProps) {
@@ -56,7 +56,7 @@ export function HeaderAdBanner({ className = "" }: { className?: string }) {
 
   return (
     <div className={`w-full flex justify-center py-2 bg-background/50 ${className}`}>
-      {/* 桌面端: 728x90 */}
+      {/* 桌面端: 468x60 */}
       <AdBanner slot="header-desktop" className="hidden md:flex" />
       {/* 移动端: 320x50 */}
       <AdBanner slot="header-mobile" className="flex md:hidden" />
@@ -66,7 +66,7 @@ export function HeaderAdBanner({ className = "" }: { className?: string }) {
 
 /**
  * FAQ 区域广告组件
- * 300x250 中等矩形广告
+ * 160x300 矩形广告
  */
 export function FaqAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
@@ -102,8 +102,26 @@ export function ContentAdBanner({ className = "" }: { className?: string }) {
 }
 
 /**
+ * 内容中插广告组件（替代尺寸）
+ * 160x300 广告，用于同页第二个位置避免尺寸重复
+ */
+export function ContentAdBannerAlt({ className = "" }: { className?: string }) {
+  const provider = getAdProvider()
+
+  if (provider === 'none') {
+    return null
+  }
+
+  return (
+    <div className={`flex justify-center py-8 my-8 ${className}`}>
+      <AdBanner slot="content-mid-alt" />
+    </div>
+  )
+}
+
+/**
  * Leaderboard 页面顶部广告组件
- * 响应式：桌面端 728x90，移动端 300x250
+ * 300x250 矩形广告
  */
 export function LeaderboardTopAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
@@ -114,17 +132,14 @@ export function LeaderboardTopAdBanner({ className = "" }: { className?: string 
 
   return (
     <div className={`flex justify-center py-4 ${className}`}>
-      {/* 桌面端: 728x90 */}
-      <AdBanner slot="leaderboard-top" className="hidden md:flex" />
-      {/* 移动端: 复用 300x250 */}
-      <AdBanner slot="leaderboard-mid" className="flex md:hidden" />
+      <AdBanner slot="leaderboard-top" />
     </div>
   )
 }
 
 /**
  * Leaderboard 页面中部广告组件
- * 300x250 矩形广告，用于排行榜中间插入
+ * 160x300 矩形广告，用于排行榜中间插入
  */
 export function LeaderboardMidAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
@@ -160,7 +175,7 @@ export function GpuTestResultAdBanner({ className = "" }: { className?: string }
 
 /**
  * Footer 全站横幅广告组件
- * 响应式：桌面端 728x90，移动端复用 300x250
+ * 160x600 纵向广告，避免与页面其他尺寸重复
  */
 export function FooterAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
@@ -171,10 +186,7 @@ export function FooterAdBanner({ className = "" }: { className?: string }) {
 
   return (
     <div className={`flex justify-center py-3 border-t border-border/50 ${className}`}>
-      {/* 桌面端: 728x90 */}
-      <AdBanner slot="footer-banner" className="hidden md:flex" />
-      {/* 移动端: 复用 300x250 */}
-      <AdBanner slot="content-mid" className="flex md:hidden" />
+      <AdBanner slot="footer-banner" />
     </div>
   )
 }
