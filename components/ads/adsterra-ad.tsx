@@ -17,31 +17,40 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
     if (!containerRef.current) return
 
     const container = containerRef.current
-    const containerId = `adsterra-${slot}-${uniqueId}`
-    container.id = containerId
 
-    // 创建 atOptions 脚本
+    // 创建内联脚本设置 atOptions（确保在 invoke.js 之前执行）
     const optionsScript = document.createElement("script")
     optionsScript.type = "text/javascript"
     optionsScript.text = `
-      atOptions = {
-        'key': '${config.key}',
-        'format': 'iframe',
-        'height': ${config.size.height},
-        'width': ${config.size.width},
-        'params': {}
-      };
+      (function() {
+        window.atOptions = {
+          'key': '${config.key}',
+          'format': 'iframe',
+          'height': ${config.size.height},
+          'width': ${config.size.width},
+          'params': {}
+        };
+      })();
     `
 
-    // 创建 invoke 脚本
+    // 创建 invoke.js 脚本（协议相对 URL，自动匹配 http/https）
     const invokeScript = document.createElement("script")
     invokeScript.type = "text/javascript"
-    invokeScript.src = `https://contemplatepushed.com/${config.key}/invoke.js`
+    invokeScript.src = `//contemplatepushed.com/${config.key}/invoke.js`
     invokeScript.async = true
 
-    // 添加脚本到容器
+    // 先添加内联脚本，再添加外部脚本
     container.appendChild(optionsScript)
-    container.appendChild(invokeScript)
+
+    // 延迟添加 invoke.js，确保 atOptions 已设置
+    const loadInvokeScript = () => {
+      container.appendChild(invokeScript)
+    }
+
+    // 使用 requestAnimationFrame 确保内联脚本已执行
+    requestAnimationFrame(() => {
+      requestAnimationFrame(loadInvokeScript)
+    })
 
     // 清理函数
     return () => {
