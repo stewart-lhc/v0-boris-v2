@@ -65,7 +65,8 @@ export function AdsenseAd({ slot, className = "" }: AdsenseAdProps) {
   }, [])
 
   return (
-    <div className={`adsense-container flex items-center justify-center ${className}`}>
+    <div className={`adsense-container ${className}`}
+      style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <ins
         className="adsbygoogle"
         style={config.style}

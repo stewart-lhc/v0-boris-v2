@@ -54,8 +54,11 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
   return (
     <div
       ref={containerRef}
-      className={`adsterra-container flex items-center justify-center ${className}`}
+      className={`adsterra-container ${className}`}
       style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
         minWidth: config.size.width,
         minHeight: config.size.height,
       }}

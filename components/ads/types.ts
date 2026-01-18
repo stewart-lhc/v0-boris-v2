@@ -93,11 +93,8 @@ export const ADSENSE_CONFIG = {
 
 // 获取当前广告提供商
 export function getAdProvider(): AdProvider {
-  // 暂时禁用所有广告，排查跳转问题
-  return 'none'
-
   const provider = process.env.NEXT_PUBLIC_AD_PROVIDER as AdProvider
-  if (provider === 'adsense' || 'adsterra' || provider === 'none') {
+  if (provider === 'adsense' || provider === 'adsterra' || provider === 'none') {
     return provider
   }
   // 默认使用 adsterra（因为 adsense 被停了）

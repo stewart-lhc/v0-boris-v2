@@ -160,7 +160,7 @@ export function GpuTestResultAdBanner({ className = "" }: { className?: string }
 
 /**
  * Footer 全站横幅广告组件
- * 728x90 横幅，显示在页脚上方
+ * 响应式：桌面端 728x90，移动端复用 300x250
  */
 export function FooterAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
@@ -171,7 +171,10 @@ export function FooterAdBanner({ className = "" }: { className?: string }) {
 
   return (
     <div className={`flex justify-center py-3 border-t border-border/50 ${className}`}>
-      <AdBanner slot="footer-banner" />
+      {/* 桌面端: 728x90 */}
+      <AdBanner slot="footer-banner" className="hidden md:flex" />
+      {/* 移动端: 复用 300x250 */}
+      <AdBanner slot="content-mid" className="flex md:hidden" />
     </div>
   )
 }
