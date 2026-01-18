@@ -1,7 +1,3 @@
-"use client"
-
-import { useId } from "react"
-import Script from "next/script"
 import { type AdSlot, ADSTERRA_CONFIG } from "./types"
 
 interface AdsterraAdProps {
@@ -10,21 +6,19 @@ interface AdsterraAdProps {
 }
 
 /**
- * AdsterraAd Component
+ * AdsterraAd Component - Server Component
  *
- * Uses Next.js Script component for proper third-party script loading.
- * The script strategy ensures scripts load in the correct order:
- * 1. beforeInteractive - atOptions runs first
- * 2. afterInteractive - invoke.js runs after page is interactive
+ * This is a Server Component that renders Adsterra scripts directly in the HTML.
+ * The scripts must be server-rendered because Adsterra uses document.write()
+ * which only works during initial page load (not with client-side hydration).
+ *
+ * IMPORTANT: This component must remain a Server Component (no "use client" directive)
  */
 export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
-  const uniqueId = useId().replace(/:/g, '-')
   const config = ADSTERRA_CONFIG[slot]
-  const containerId = `adsterra-${slot}-${uniqueId}`
 
   return (
     <div
-      id={containerId}
       className={`adsterra-container ${className}`}
       style={{
         display: 'flex',
@@ -35,28 +29,25 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
       }}
       data-ad-slot={slot}
     >
-      {/* Adsterra atOptions script - must run before invoke.js */}
-      <Script
-        id={`atOptions-${containerId}`}
-        strategy="beforeInteractive"
+      {/* Adsterra script tags - rendered directly in HTML for proper document.write() support */}
+      <script
+        type="text/javascript"
         dangerouslySetInnerHTML={{
           __html: `
-            (function() {
-              window.atOptions = {
-                'key': '${config.key}',
-                'format': 'iframe',
-                'height': ${config.size.height},
-                'width': ${config.size.width},
-                'params': {}
-              };
-            })();
+            atOptions = {
+              'key': '${config.key}',
+              'format': 'iframe',
+              'height': ${config.size.height},
+              'width': ${config.size.width},
+              'params': {}
+            };
           `
         }}
       />
-      {/* Adsterra invoke.js - loads after atOptions is set */}
-      <Script
+      <script
+        type="text/javascript"
         src={`//contemplatepushed.com/${config.key}/invoke.js`}
-        strategy="afterInteractive"
+        async
       />
     </div>
   )
