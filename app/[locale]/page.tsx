@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero-section"
 import { FeaturesSection } from "@/components/features-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { CTASection } from "@/components/cta-section"
+import { ContentAdBanner } from "@/components/ads"
 import dynamic from 'next/dynamic'
 import type { Metadata } from "next"
 import { locales, type Locale } from '@/i18n'
@@ -51,6 +52,7 @@ export default async function HomePage({ params }: Props) {
     <main className="min-h-screen bg-background">
       {hero}
       {features}
+      <ContentAdBanner />
       {howItWorks}
       <FAQSection />
       {cta}
