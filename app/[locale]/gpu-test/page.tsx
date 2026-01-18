@@ -47,6 +47,7 @@ import { useGraphicsApi } from "@/hooks"
 import { ApiSelector } from "@/components/ApiSelector"
 import { ResultHeader } from "@/components/ResultHeader"
 import { showToast } from "@/components/ui/use-toast"
+import { GpuTestResultAdBanner } from "@/components/ads"
 import { useTranslations } from 'next-intl'
 
 // WebGPU type declarations for missing types
@@ -1566,6 +1567,9 @@ export default function GPUBenchmarkPage() {
             </div>
           </Card>
         </div>
+
+        {/* Ad Banner after Results section */}
+        <GpuTestResultAdBanner />
 
         <Card className="w-full p-6 mb-8 mx-auto max-w-6xl">
           <h2 className="text-2xl font-semibold mb-4">{t('dataCollection.title')}</h2>

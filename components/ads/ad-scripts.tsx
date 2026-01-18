@@ -31,8 +31,8 @@ export function AdScripts() {
     return (
       <>
         {/* DNS 预获取和预连接 Adsterra 域名 */}
-        <link rel="dns-prefetch" href="//unwindjokerago.com" />
-        <link rel="preconnect" href="//unwindjokerago.com" />
+        <link rel="dns-prefetch" href="//contemplatepushed.com" />
+        <link rel="preconnect" href="//contemplatepushed.com" />
       </>
     )
   }
@@ -55,7 +55,7 @@ export function getAdDnsPrefetchDomains(): string[] {
       ]
     case 'adsterra':
       return [
-        'https://unwindjokerago.com'
+        'https://contemplatepushed.com'
       ]
     default:
       return []

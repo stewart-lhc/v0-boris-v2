@@ -1,9 +1,10 @@
 "use client"
 
-import { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { useParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { Footer } from '@/components/footer'
+import { LeaderboardTopAdBanner, LeaderboardMidAdBanner } from '@/components/ads'
 import { Button } from '@/components/ui/button'
 import { ChevronLeft, ChevronRight, RefreshCw, Trophy, Medal } from 'lucide-react'
 import { Link, useRouter } from '@/navigation'
@@ -133,6 +134,9 @@ export default function SampleLeaderboardPage() {
             {t('description')}
           </p>
         </div>
+
+        {/* Top Ad Banner */}
+        <LeaderboardTopAdBanner />
 
         {/* Static SEO Content - Collapsible for Better UX */}
         <div className="mb-6">
@@ -345,54 +349,63 @@ export default function SampleLeaderboardPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {data.entries.map((entry) => (
-                      <tr
-                        key={entry.id}
-                        className={`border-b hover:bg-muted/30 transition-all ${
-                          entry.rank === 1
-                            ? 'bg-gradient-to-r from-yellow-50/10 to-transparent border-l-4 border-yellow-400 shadow-sm'
-                            : entry.rank === 2
-                            ? 'bg-gradient-to-r from-gray-50/10 to-transparent border-l-4 border-gray-300'
-                            : entry.rank === 3
-                            ? 'bg-gradient-to-r from-orange-50/10 to-transparent border-l-4 border-orange-400'
-                            : ''
-                        }`}
-                      >
-                        <td className="px-4 py-3">
-                          <div className="flex items-center">
-                            {getRankDisplay(entry.rank)}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3">
-                          <div>
-                            <p className="font-medium text-sm">{entry.gpuName}</p>
-                            {/* Only show vendor if it's not already included in gpuName */}
-                            {!entry.gpuName.toLowerCase().startsWith(entry.vendor.toLowerCase()) && (
-                              <p className="text-xs text-muted-foreground">{entry.vendor}</p>
-                            )}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3">
-                          <span className="text-xs font-mono text-muted-foreground bg-muted/50 px-2 py-1 rounded">
-                            {entry.userIdShort}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          <span className="font-bold text-primary">
-                            {entry.fps.toFixed(1)}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 text-right">
-                          <span className="text-sm">
-                            {entry.stability.toFixed(1)}%
-                          </span>
-                        </td>
-                        <td className="px-4 py-3">
-                          <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded">
-                            {entry.api.toUpperCase()}
-                          </span>
-                        </td>
-                      </tr>
+                    {data.entries.map((entry, index) => (
+                      <React.Fragment key={entry.id}>
+                        <tr
+                          className={`border-b hover:bg-muted/30 transition-all ${
+                            entry.rank === 1
+                              ? 'bg-gradient-to-r from-yellow-50/10 to-transparent border-l-4 border-yellow-400 shadow-sm'
+                              : entry.rank === 2
+                              ? 'bg-gradient-to-r from-gray-50/10 to-transparent border-l-4 border-gray-300'
+                              : entry.rank === 3
+                              ? 'bg-gradient-to-r from-orange-50/10 to-transparent border-l-4 border-orange-400'
+                              : ''
+                          }`}
+                        >
+                          <td className="px-4 py-3">
+                            <div className="flex items-center">
+                              {getRankDisplay(entry.rank)}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div>
+                              <p className="font-medium text-sm">{entry.gpuName}</p>
+                              {/* Only show vendor if it's not already included in gpuName */}
+                              {!entry.gpuName.toLowerCase().startsWith(entry.vendor.toLowerCase()) && (
+                                <p className="text-xs text-muted-foreground">{entry.vendor}</p>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className="text-xs font-mono text-muted-foreground bg-muted/50 px-2 py-1 rounded">
+                              {entry.userIdShort}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <span className="font-bold text-primary">
+                              {entry.fps.toFixed(1)}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <span className="text-sm">
+                              {entry.stability.toFixed(1)}%
+                            </span>
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded">
+                              {entry.api.toUpperCase()}
+                            </span>
+                          </td>
+                        </tr>
+                        {/* Insert ad after every 5 entries */}
+                        {(index + 1) % 5 === 0 && index + 1 < data.entries.length && (
+                          <tr key={`ad-${index}`}>
+                            <td colSpan={6} className="p-0">
+                              <LeaderboardMidAdBanner />
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
                     ))}
                   </tbody>
                 </table>

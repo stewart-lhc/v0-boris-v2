@@ -10,7 +10,7 @@ import { WebVitals } from "@/components/web-vitals"
 import { ServiceWorkerRegister } from "@/components/service-worker-register"
 import { Header } from "@/components/header"
 import { AnnouncementBanner } from "@/components/announcement-banner"
-import { HeaderAdBanner } from "@/components/ads"
+import { HeaderAdBanner, SocialBar } from "@/components/ads"
 import { AdScripts, getAdProvider } from "@/components/ads"
 import { locales, rtlLocales, type Locale } from '@/i18n';
 import { notFound } from 'next/navigation';
@@ -330,6 +330,8 @@ export default async function LocaleLayout({
         />
         {/* 广告SDK - 根据 NEXT_PUBLIC_AD_PROVIDER 动态加载 */}
         <AdScripts />
+        {/* Social Bar 固定底部横条广告 */}
+        <SocialBar />
       </body>
     </html>
   )

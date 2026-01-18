@@ -36,7 +36,7 @@ export function AdsterraAd({ slot, className = "" }: AdsterraAdProps) {
     // 创建 invoke 脚本
     const invokeScript = document.createElement("script")
     invokeScript.type = "text/javascript"
-    invokeScript.src = `//unwindjokerago.com/${config.key}/invoke.js`
+    invokeScript.src = `https://contemplatepushed.com/${config.key}/invoke.js`
     invokeScript.async = true
 
     // 添加脚本到容器

@@ -100,3 +100,78 @@ export function ContentAdBanner({ className = "" }: { className?: string }) {
     </div>
   )
 }
+
+/**
+ * Leaderboard 页面顶部广告组件
+ * 响应式：桌面端 728x90，移动端 300x250
+ */
+export function LeaderboardTopAdBanner({ className = "" }: { className?: string }) {
+  const provider = getAdProvider()
+
+  if (provider === 'none') {
+    return null
+  }
+
+  return (
+    <div className={`flex justify-center py-4 ${className}`}>
+      {/* 桌面端: 728x90 */}
+      <AdBanner slot="leaderboard-top" className="hidden md:flex" />
+      {/* 移动端: 复用 300x250 */}
+      <AdBanner slot="leaderboard-mid" className="flex md:hidden" />
+    </div>
+  )
+}
+
+/**
+ * Leaderboard 页面中部广告组件
+ * 300x250 矩形广告，用于排行榜中间插入
+ */
+export function LeaderboardMidAdBanner({ className = "" }: { className?: string }) {
+  const provider = getAdProvider()
+
+  if (provider === 'none') {
+    return null
+  }
+
+  return (
+    <div className={`flex justify-center py-6 my-4 ${className}`}>
+      <AdBanner slot="leaderboard-mid" />
+    </div>
+  )
+}
+
+/**
+ * GPU 测试结果页广告组件
+ * 300x250 矩形广告，显示在测试结果下方
+ */
+export function GpuTestResultAdBanner({ className = "" }: { className?: string }) {
+  const provider = getAdProvider()
+
+  if (provider === 'none') {
+    return null
+  }
+
+  return (
+    <div className={`flex justify-center py-6 mt-8 ${className}`}>
+      <AdBanner slot="gpu-test-result" />
+    </div>
+  )
+}
+
+/**
+ * Footer 全站横幅广告组件
+ * 728x90 横幅，显示在页脚上方
+ */
+export function FooterAdBanner({ className = "" }: { className?: string }) {
+  const provider = getAdProvider()
+
+  if (provider === 'none') {
+    return null
+  }
+
+  return (
+    <div className={`flex justify-center py-3 border-t border-border/50 ${className}`}>
+      <AdBanner slot="footer-banner" />
+    </div>
+  )
+}

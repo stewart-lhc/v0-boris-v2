@@ -2,7 +2,15 @@
 export type AdProvider = 'adsense' | 'adsterra' | 'none'
 
 // 广告位置类型
-export type AdSlot = 'header-desktop' | 'header-mobile' | 'faq-sidebar' | 'content-mid'
+export type AdSlot =
+  | 'header-desktop'
+  | 'header-mobile'
+  | 'faq-sidebar'
+  | 'content-mid'
+  | 'leaderboard-top'
+  | 'leaderboard-mid'
+  | 'gpu-test-result'
+  | 'footer-banner'
 
 // 广告尺寸配置
 export interface AdSize {
@@ -45,8 +53,28 @@ export const ADSTERRA_CONFIG = {
   'content-mid': {
     key: '810b84ab27dab2198ff88dccc6e17037', // 复用同一个300x250 key
     size: { width: 300, height: 250 }
+  },
+  'leaderboard-top': {
+    key: '239c05be326e9aad97211cad78d43bac', // 复用 728x90
+    size: { width: 728, height: 90 }
+  },
+  'leaderboard-mid': {
+    key: '810b84ab27dab2198ff88dccc6e17037', // 复用 300x250
+    size: { width: 300, height: 250 }
+  },
+  'gpu-test-result': {
+    key: '810b84ab27dab2198ff88dccc6e17037', // 复用 300x250
+    size: { width: 300, height: 250 }
+  },
+  'footer-banner': {
+    key: '239c05be326e9aad97211cad78d43bac', // 复用 728x90
+    size: { width: 728, height: 90 }
   }
 } as const
+
+// Adsterra Social Bar 配置 (暂不启用，需要单独创建 Social Bar 类型的 zone)
+// 如需启用，请在 Adsterra 后台创建 Social Bar zone 并填入 key
+export const ADSTERRA_SOCIAL_BAR_KEY = '' // 空值表示禁用
 
 // AdSense 配置 (保留原有配置，方便切换回来)
 export const ADSENSE_CONFIG = {
@@ -55,7 +83,11 @@ export const ADSENSE_CONFIG = {
     'header-desktop': { slot: 'header-desktop-slot', format: 'horizontal' },
     'header-mobile': { slot: 'header-mobile-slot', format: 'horizontal' },
     'faq-sidebar': { slot: 'faq-sidebar-slot', format: 'rectangle' },
-    'content-mid': { slot: 'content-mid-slot', format: 'rectangle' }
+    'content-mid': { slot: 'content-mid-slot', format: 'rectangle' },
+    'leaderboard-top': { slot: 'leaderboard-top-slot', format: 'horizontal' },
+    'leaderboard-mid': { slot: 'leaderboard-mid-slot', format: 'rectangle' },
+    'gpu-test-result': { slot: 'gpu-test-result-slot', format: 'rectangle' },
+    'footer-banner': { slot: 'footer-banner-slot', format: 'horizontal' }
   }
 } as const
 

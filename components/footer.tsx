@@ -3,13 +3,18 @@
 import { useTranslations } from 'next-intl'
 import { Link } from "@/navigation"
 import { OptimizedLogo } from "@/components/optimized-logo"
+import { FooterAdBanner } from "@/components/ads"
 
 export function Footer() {
   const t = useTranslations('footer')
   const common = useTranslations('common')
 
   return (
-    <footer className="border-t border-border/40 py-12 content-visibility-auto">
+    <>
+      {/* Footer Ad Banner */}
+      <FooterAdBanner />
+
+      <footer className="border-t border-border/40 py-12 content-visibility-auto">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row md:justify-start gap-8 mb-8">
           <div className="flex flex-col gap-4 md:w-1/3">
@@ -168,5 +173,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   )
 }
