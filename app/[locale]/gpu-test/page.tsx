@@ -5,7 +5,6 @@ import { useSearchParams } from 'next/navigation'
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Footer } from "@/components/footer"
-import { GoogleAd } from "@/components/google-adsense"
 import { Facebook, Twitter, Instagram, Share2, Download, Upload, FileJson } from "lucide-react"
 import { Link } from "@/navigation"
 import {

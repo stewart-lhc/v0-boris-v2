@@ -31,6 +31,11 @@ export function AdBanner({ slot, className = "" }: AdBannerProps) {
     return null
   }
 
+  // AdSense 使用自动广告时不渲染手动广告位
+  if (provider === 'adsense') {
+    return null
+  }
+
   // 根据提供商渲染对应的广告组件
   if (provider === 'adsterra') {
     return <AdsterraAd slot={slot} className={className} />
@@ -50,7 +55,7 @@ export function AdBanner({ slot, className = "" }: AdBannerProps) {
 export function HeaderAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -71,7 +76,7 @@ export function HeaderAdBanner({ className = "" }: { className?: string }) {
 export function FaqAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -90,7 +95,7 @@ export function FaqAdBanner({ className = "" }: { className?: string }) {
 export function ContentAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -108,7 +113,7 @@ export function ContentAdBanner({ className = "" }: { className?: string }) {
 export function ContentAdBannerAlt({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -126,7 +131,7 @@ export function ContentAdBannerAlt({ className = "" }: { className?: string }) {
 export function LeaderboardTopAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -144,7 +149,7 @@ export function LeaderboardTopAdBanner({ className = "" }: { className?: string 
 export function LeaderboardMidAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -162,7 +167,7 @@ export function LeaderboardMidAdBanner({ className = "" }: { className?: string 
 export function GpuTestResultAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
@@ -180,7 +185,7 @@ export function GpuTestResultAdBanner({ className = "" }: { className?: string }
 export function FooterAdBanner({ className = "" }: { className?: string }) {
   const provider = getAdProvider()
 
-  if (provider === 'none') {
+  if (provider !== 'adsterra') {
     return null
   }
 
