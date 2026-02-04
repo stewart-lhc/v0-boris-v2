@@ -140,6 +140,16 @@ const nextConfig = {
   // Cache headers for static assets - Edge optimization
   async headers() {
     return [
+      // Security headers
+      {
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'none';",
+          },
+        ],
+      },
       // Static assets - long-term immutable cache (1 year)
       {
         source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico|woff|woff2|ttf|eot)',
