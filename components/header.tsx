@@ -72,7 +72,7 @@ export function Header() {
               NEW
             </span>
           </Link>
-          <Link href="/#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
+          <Link href="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
             {t('faq')}
           </Link>
         </nav>
@@ -169,7 +169,7 @@ export function Header() {
             </div>
 
             <Link
-              href="/#faq"
+              href="/faq"
               className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
               onClick={() => setMobileMenuOpen(false)}
               title={t('faq')}

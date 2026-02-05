@@ -63,7 +63,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#faq" className="hover:text-foreground transition-colors" title={t('faqTitle')}>
+                  <Link href="/faq" className="hover:text-foreground transition-colors" title={t('faqTitle')}>
                     {t('faq')}
                   </Link>
                 </li>

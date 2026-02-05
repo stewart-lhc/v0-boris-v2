@@ -486,7 +486,7 @@ export default async function HowToUsePage({ params: { locale } }: { params: { l
                     {t('cta.startTest')}
                   </Button>
                 </Link>
-                <Link href="/#faq" title={t('linkTitles.viewFaq')}>
+                <Link href="/faq" title={t('linkTitles.viewFaq')}>
                   <Button size="lg" variant="outline" className="text-lg px-8">
                     {t('cta.viewFaq')}
                   </Button>
