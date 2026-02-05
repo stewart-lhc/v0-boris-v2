@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next'
 import { locales } from '@/i18n'
+import { deviceEntries } from '@/lib/data/devices-data'
+import { toGpuSlug } from '@/lib/utils/gpu-slug'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.volumeshader.dev'
@@ -14,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy': '2025-09-01T00:00:00Z',   // 隐私政策 - 很少变化
     '/leaderboard-gpus': '2025-11-27T00:00:00Z', // GPU排行榜 - 今日新增
     '/glossary': '2025-11-27T00:00:00Z',   // 术语表 - 今日新增
+    '/faq': '2025-12-05T00:00:00Z',        // FAQ 独立页面
+    '/methodology': '2025-12-05T00:00:00Z', // 方法学页面
   }
 
   // Add leaderboard last modified dates (all set to implementation date)
@@ -35,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/privacy', priority: 0.5, changeFreq: 'yearly' as const },   // 法律内容很少变化
     { path: '/leaderboard-gpus', priority: 0.7, changeFreq: 'hourly' as const }, // GPU排行榜实时更新
     { path: '/glossary', priority: 0.6, changeFreq: 'monthly' as const },   // 术语表每月更新
+    { path: '/faq', priority: 0.7, changeFreq: 'monthly' as const },       // FAQ 内容
+    { path: '/methodology', priority: 0.7, changeFreq: 'monthly' as const }, // 方法学说明
   ]
 
   // Leaderboard pages - 10 preset × deviceType combinations
@@ -54,6 +60,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 合并所有页面
   const allPages = [...pages, ...leaderboardPages]
+
+  const gpuPages = Array.from(new Set(deviceEntries.map(item => `/gpu/${toGpuSlug(item.name)}`)))
 
   // Generate sitemap entries for ALL locales
   // Each localized page is its own canonical URL (not a duplicate)
@@ -79,6 +87,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: PAGE_LAST_MODIFIED[page.path] || new Date().toISOString(),
         changeFrequency: page.changeFreq,
         priority: page.priority,
+        alternates: {
+          languages: languageAlternates,
+        },
+      })
+    })
+
+    gpuPages.forEach(path => {
+      const url = `${baseUrl}/${locale}${path}`
+      const languageAlternates: Record<string, string> = {
+        'x-default': `${baseUrl}/en${path}`,
+      }
+
+      locales.forEach(loc => {
+        languageAlternates[loc] = `${baseUrl}/${loc}${path}`
+      })
+
+      sitemapEntries.push({
+        url,
+        lastModified: '2025-12-05T00:00:00Z',
+        changeFrequency: 'weekly',
+        priority: 0.6,
         alternates: {
           languages: languageAlternates,
         },

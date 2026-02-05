@@ -149,7 +149,7 @@ export function InternalLinking({
       {
         title: 'Benchmark Methodology',
         description: 'Learn how we measure and compare GPU performance',
-        href: '/how-to-use#methodology',
+        href: '/methodology',
         type: 'guide',
         priority: 'medium'
       },
@@ -247,7 +247,7 @@ export function InternalLinking({
       links: [
         { label: 'GPU Glossary', href: '/glossary', description: 'Technical terms explained' },
         { label: 'Performance Guide', href: '/blog/webgl-performance-optimization', description: 'Optimization tips' },
-        { label: 'Methodology', href: '/how-to-use#methodology', description: 'How we benchmark' },
+        { label: 'Methodology', href: '/methodology', description: 'How we benchmark' },
         { label: 'WebGL vs WebGPU', href: '/blog/webgpu-vs-webgl-comparison', description: 'Graphics API comparison' }
       ]
     },
@@ -266,7 +266,7 @@ export function InternalLinking({
         { label: 'Privacy Policy', href: '/privacy', description: 'Data protection' },
         { label: 'Terms of Service', href: '/terms', description: 'Usage terms' },
         { label: 'Contact', href: '/privacy#contact-us', description: 'Get help' },
-        { label: 'FAQ', href: '/#faq', description: 'Frequently asked questions' }
+        { label: 'FAQ', href: '/faq', description: 'Frequently asked questions' }
       ]
     }
   ]

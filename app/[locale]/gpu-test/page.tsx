@@ -108,6 +108,7 @@ export default function GPUBenchmarkPage() {
   const [currentSnapshot, setCurrentSnapshot] = useState<BenchmarkSnapshot | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isTechExpanded, setIsTechExpanded] = useState(false)
+  const [hasMounted, setHasMounted] = useState(false)
   const [sessionId] = useState<string>(() => {
     // Generate a unique session ID on mount
     const timestamp = Date.now().toString(36)
@@ -154,6 +155,10 @@ export default function GPUBenchmarkPage() {
   } | null>(null)
 
   // Show Toast notification for graphics errors or fallbacks
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
+
   useEffect(() => {
     if (graphicsError) {
       if (graphicsError.includes('已回退至')) {
@@ -1113,14 +1118,14 @@ export default function GPUBenchmarkPage() {
                     className="w-full cursor-pointer hover:!bg-primary/90 transition-all duration-200"
                     disabled={isLoading || !env}
                   >
-                    {isLoading ? t('controls.initializingGraphics') : t('controls.startBenchmark')}
+                    {hasMounted && isLoading ? t('controls.initializingGraphics') : t('controls.startBenchmark')}
                   </Button>
                 ) : (
                   <Button onClick={stopBenchmark} variant="destructive" className="w-full cursor-pointer hover:!bg-destructive/90 transition-all duration-200">{t('controls.stop')}</Button>
                 )}
 
                 {/* Loading indicator */}
-                {isLoading && (
+                {hasMounted && isLoading && (
                   <div className="text-center text-sm text-muted-foreground">
                     {t('controls.settingUpContext', { api: api.toUpperCase() })}
                   </div>
