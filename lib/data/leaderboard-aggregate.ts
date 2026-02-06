@@ -1,6 +1,6 @@
 import prisma from '@/lib/db/prisma'
 import {
-  denormalizePresetName,
+  getPresetNameQueryVariants,
   getDeviceTypeFromSample,
   type DeviceType
 } from '@/lib/utils/device-detection'
@@ -46,11 +46,11 @@ export const getAggregatedLeaderboard = async (
     }
   }
 
-  const presetName = denormalizePresetName(preset)
+  const presetNameVariants = getPresetNameQueryVariants(preset)
 
   const samples = await prisma.sample.findMany({
     where: {
-      presetName
+      presetName: { in: presetNameVariants }
     },
     select: {
       sessionId: true,

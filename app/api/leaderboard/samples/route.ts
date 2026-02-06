@@ -7,8 +7,8 @@ import {
 } from '@/lib/utils/gpu-utils'
 import {
   getDeviceTypeFromSample,
-  normalizePresetName,
   denormalizePresetName,
+  getPresetNameQueryVariants,
   type DeviceType
 } from '@/lib/utils/device-detection'
 import {
@@ -95,6 +95,7 @@ export async function GET(request: NextRequest) {
 
     // Normalize preset name for database query
     const displayPresetName = denormalizePresetName(query.preset)
+    const presetNameVariants = getPresetNameQueryVariants(query.preset)
 
     // Build Prisma where clause
     // NOTE: For phone queries, we DON'T filter by isRelevantForPreset in DB
@@ -102,7 +103,7 @@ export async function GET(request: NextRequest) {
     const isPhoneQuery = query.deviceType === 'phone'
     const where: any = {
       // Preset filter only
-      presetName: displayPresetName,
+      presetName: { in: presetNameVariants },
 
       // Fair competition filter:
       // - For PC: use stored isRelevantForPreset (calculated at submission time)
