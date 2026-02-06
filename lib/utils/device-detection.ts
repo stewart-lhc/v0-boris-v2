@@ -232,6 +232,24 @@ export function denormalizePresetName(urlPreset: string): string {
 }
 
 /**
+ * Build tolerant preset name variants for database queries.
+ * Handles legacy rows that may store presets as:
+ * - Display name: "Ultra Low"
+ * - Compact slug: "ultralow"
+ * - Hyphenated slug: "ultra-low"
+ */
+export function getPresetNameQueryVariants(preset: string): string[] {
+  const raw = (preset || '').trim()
+  if (!raw) return []
+
+  const displayName = denormalizePresetName(raw)
+  const compact = normalizePresetName(displayName)
+  const hyphenated = displayName.toLowerCase().replace(/\s+/g, '-')
+
+  return Array.from(new Set([raw, displayName, compact, hyphenated]))
+}
+
+/**
  * Get all valid preset names (URL format)
  */
 export function getValidPresets(): string[] {
