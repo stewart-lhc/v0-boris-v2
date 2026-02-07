@@ -4,6 +4,15 @@ const withNextIntl = createNextIntlPlugin('./i18n.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    return [
+      {
+        source: '/:locale/leaderboard/:preset/:deviceType.md',
+        destination: '/:locale/leaderboard/:preset/:deviceType/markdown',
+      },
+    ];
+  },
+
   // Unified Webpack optimization configuration
   webpack: (config, { isServer, dev }) => {
     // Only apply optimizations in production client build

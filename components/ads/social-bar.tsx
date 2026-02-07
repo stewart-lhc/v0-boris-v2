@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import { getAdProvider, ADSTERRA_SOCIAL_BAR_KEY } from "./types"
+import { useEffect, useRef, useState } from "react"
+import { getAdProvider, ADSTERRA_SOCIAL_BAR_KEY, type AdProvider } from "./types"
 
 /**
  * Adsterra Social Bar 广告组件
@@ -13,7 +13,14 @@ import { getAdProvider, ADSTERRA_SOCIAL_BAR_KEY } from "./types"
 export function SocialBar() {
   const containerRef = useRef<HTMLDivElement>(null)
   const isLoadedRef = useRef(false)
-  const provider = getAdProvider()
+  const [isMounted, setIsMounted] = useState(false)
+  const [provider, setProvider] = useState<AdProvider>('none')
+
+  // 确保只在客户端挂载后才渲染，避免 hydration 不匹配
+  useEffect(() => {
+    setIsMounted(true)
+    setProvider(getAdProvider())
+  }, [])
 
   useEffect(() => {
     // 只在 Adsterra 模式下加载
@@ -58,7 +65,7 @@ export function SocialBar() {
   }, [provider])
 
   // 非 adsterra 模式或不支持时不渲染
-  if (provider !== 'adsterra') {
+  if (typeof window === 'undefined' || !isMounted || provider !== 'adsterra' || !ADSTERRA_SOCIAL_BAR_KEY) {
     return null
   }
 
