@@ -75,6 +75,16 @@ export function Header() {
           <Link href="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
             {t('faq')}
           </Link>
+          <Link
+            href="/blog"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
+            title="Blog"
+          >
+            Blog
+            <span className="absolute -top-2 -right-4 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-purple-400 to-pink-500 text-white leading-none">
+              NEW
+            </span>
+          </Link>
         </nav>
 
         {/* Right - Language and CTA button */}
@@ -176,6 +186,21 @@ export function Header() {
             >
               {t('faq')}
             </Link>
+
+            {/* Blog with NEW badge */}
+            <div className="relative py-2">
+              <Link
+                href="/blog"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                onClick={() => setMobileMenuOpen(false)}
+                title="Blog"
+              >
+                Blog
+              </Link>
+              <span className="absolute -top-1.5 left-10 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-purple-400 to-pink-500 text-white leading-none">
+                NEW
+              </span>
+            </div>
 
             {/* CTA Button */}
             <div className="pt-3 border-t border-border/40">
