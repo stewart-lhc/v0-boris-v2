@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ NYHET: Rättvis tävling baserad på GPU-nivå! Tävla med liknande GPU:er",
-    "cta": "Visa Rankning",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "Stäng tillkännagivande"
   },
   "common": {

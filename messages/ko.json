@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ 신규: GPU 등급별 공정 경쟁! 비슷한 GPU와 순위표에서 경쟁하세요",
-    "cta": "순위표 보기",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "공지 닫기"
   },
   "common": {

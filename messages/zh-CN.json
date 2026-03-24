@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ 新功能：GPU分级公平竞技！与同级别GPU在排行榜上公平对决",
-    "cta": "查看排行榜",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "关闭公告"
   },
   "common": {

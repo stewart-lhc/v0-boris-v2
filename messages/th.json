@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ ใหม่่: การแข่งขันที่เป็นธรรมตามระดับ GPU! แข่งขันกับ GPU ที่คล้ายกันบนกระดานผู้นำ",
-    "cta": "ดูกระดานผู้นำ",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "ปิดประกาศ"
   },
   "common": {

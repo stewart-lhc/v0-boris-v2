@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ NUEVO: ¡Competición justa por nivel de GPU! Compite con GPUs similares en el ranking",
-    "cta": "Ver Ranking",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "Cerrar anuncio"
   },
   "common": {

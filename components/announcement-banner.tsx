@@ -34,19 +34,19 @@ export function AnnouncementBanner({ defaultVisible = true }: AnnouncementBanner
   if (!isVisible) return null
 
   return (
-    <div className="relative bg-gradient-to-r from-amber-500/10 via-yellow-500/10 to-amber-500/10 border-b border-amber-500/20">
+    <div className="relative bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-purple-500/10 border-b border-purple-500/20">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between gap-4 py-3">
   
           {/* Center content */}
           <div className="flex-1 flex items-center justify-center gap-2 text-sm">
-            <Sparkles className="h-4 w-4 text-amber-400 sm:hidden flex-shrink-0" />
+            <Sparkles className="h-4 w-4 text-purple-400 sm:hidden flex-shrink-0" />
             <span className="text-foreground/90">
               {t('message')}
             </span>
             <Link
-              href="/leaderboard"
-              className="font-semibold text-amber-400 hover:text-amber-300 transition-colors underline underline-offset-4 whitespace-nowrap"
+              href="/blog"
+              className="font-semibold text-purple-400 hover:text-purple-300 transition-colors underline underline-offset-4 whitespace-nowrap"
             >
               {t('cta')} →
             </Link>

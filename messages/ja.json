@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ 新機能：GPU階層別フェア競争！同クラスGPUとランキングで公平に競争",
-    "cta": "ランキングを見る",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "お知らせを閉じる"
   },
   "common": {

@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ NEW: GPU Tier-based Fair Competition! Compete with similar GPUs on leaderboard",
-    "cta": "View Leaderboard",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "Dismiss announcement"
   },
   "common": {

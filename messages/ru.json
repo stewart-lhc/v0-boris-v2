@@ -1,7 +1,7 @@
 {
   "banner": {
-    "message": "⚖️ НОВОЕ: Честное соревнование по уровню GPU! Соревнуйтесь с аналогичными GPU",
-    "cta": "Смотреть Рейтинг",
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
     "dismiss": "Закрыть объявление"
   },
   "common": {
