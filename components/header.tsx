@@ -54,23 +54,17 @@ export function Header() {
           </Link>
           <Link
             href="/devices"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title={t('devices')}
           >
             {t('devices')}
-            <span className="absolute -top-2 -right-4 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-emerald-400 to-green-500 text-black leading-none">
-              NEW
-            </span>
           </Link>
           <Link
             href="/leaderboard"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer relative"
+            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
             title={t('leaderboard')}
           >
             {t('leaderboard')}
-            <span className="absolute -top-2 -right-4 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black leading-none">
-              NEW
-            </span>
           </Link>
           <Link href="/faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer" title={t('faq')}>
             {t('faq')}
@@ -148,35 +142,25 @@ export function Header() {
               {t('glossary')}
             </Link>
 
-            {/* Devices with NEW badge */}
-            <div className="relative py-2">
-              <Link
-                href="/devices"
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-                title={t('devices')}
-              >
-                {t('devices')}
-              </Link>
-              <span className="absolute -top-1.5 left-14 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-emerald-400 to-green-500 text-black leading-none">
-                NEW
-              </span>
-            </div>
+            {/* Devices */}
+            <Link
+              href="/devices"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
+              onClick={() => setMobileMenuOpen(false)}
+              title={t('devices')}
+            >
+              {t('devices')}
+            </Link>
 
-            {/* Leaderboard with NEW badge */}
-            <div className="relative py-2">
-              <Link
-                href="/leaderboard"
-                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                onClick={() => setMobileMenuOpen(false)}
-                title={t('leaderboard')}
-              >
-                {t('leaderboard')}
-              </Link>
-              <span className="absolute -top-1.5 -right-3.5 inline-flex items-center justify-center px-1 py-0.5 rounded-xs text-[8px] font-bold bg-gradient-to-r from-amber-400 to-yellow-500 text-black leading-none">
-                NEW
-              </span>
-            </div>
+            {/* Leaderboard */}
+            <Link
+              href="/leaderboard"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-2"
+              onClick={() => setMobileMenuOpen(false)}
+              title={t('leaderboard')}
+            >
+              {t('leaderboard')}
+            </Link>
 
             <Link
               href="/faq"
