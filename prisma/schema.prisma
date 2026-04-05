@@ -1,0 +1,235 @@
+// This is your Prisma schema file for Volume Shader GPU Benchmark
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Benchmark sample data with comprehensive environment information
+/// Implements MVP1 PRD schema requirements (lines 260-272)
+model Sample {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // === Graphics API & Environment (PRD-aligned) ===
+
+  /// Graphics API type: 'webgl2' | 'webgpu'
+  api           String?  @db.Text
+
+  /// Human-readable adapter/GPU name (e.g., "Apple M2 Max", "NVIDIA RTX 4090")
+  adapterName   String?  @db.Text
+
+  /// Graphics backend (e.g., "Metal", "D3D12", "Vulkan", "ANGLE-D3D11")
+  backend       String?  @db.Text
+
+  /// Browser name and version (e.g., "Chrome 128")
+  browserName    String?  @db.Text
+  browserVersion String?  @db.Text
+
+  /// Operating system and version (e.g., "macOS 14.5", "Windows 11")
+  os            String?  @db.Text
+
+  // === WebGPU-specific fields ===
+
+  /// WebGPU features array (e.g., ["timestamp-query", "shader-f16"])
+  wgpuFeatures  Json?    @db.JsonB
+
+  /// WebGPU limits object (e.g., {"maxStorageBufferBindingSize": 2147483647})
+  wgpuLimits    Json?    @db.JsonB
+
+  // === WebGL-specific fields ===
+
+  /// WebGL extensions array (e.g., ["EXT_color_buffer_float", "EXT_float_blend"])
+  glExtensions  Json?    @db.JsonB
+
+  // === WebGPU Adapter Info Details (from env.wgpu.adapterInfo) ===
+
+  /// WebGPU adapter vendor name (e.g., "apple", "nvidia", "amd")
+  wgpuAdapterVendor       String?  @db.Text
+
+  /// WebGPU adapter architecture (e.g., "common-3", "ampere")
+  wgpuAdapterArchitecture String?  @db.Text
+
+  /// WebGPU adapter device identifier or model name
+  wgpuAdapterDevice       String?  @db.Text
+
+  /// WebGPU adapter full description (e.g., "Apple M2 Max", "NVIDIA GeForce RTX 4090")
+  wgpuAdapterDescription  String?  @db.Text
+
+  // === WebGL Detailed Info (from env.gl) ===
+
+  /// WebGL unmasked vendor string from WEBGL_debug_renderer_info extension
+  glUnmaskedVendor        String?  @db.Text
+
+  /// WebGL unmasked renderer string from WEBGL_debug_renderer_info extension
+  glUnmaskedRenderer      String?  @db.Text
+
+  /// WebGL masked vendor string (privacy-safe fallback)
+  glVendor                String?  @db.Text
+
+  /// WebGL masked renderer string (privacy-safe fallback)
+  glRenderer              String?  @db.Text
+
+  // === Benchmark Metrics ===
+
+  fps          Float
+  frameTime    Float
+  fpsMin       Float
+  fpsMax       Float
+  duration     Float
+  stability    Float
+
+  // === Render Configuration ===
+
+  kernelIterations  Int
+  stepSize          Float
+  resolutionScale   Float
+  zoom              Float
+  presetName        String?  @db.Text
+
+  // === Legacy System Info (for backward compatibility) ===
+
+  gpu               String   @db.Text
+  userAgent         String   @db.Text
+  screenWidth       Int
+  screenHeight      Int
+  pixelRatio        Float
+  webglVersion      String?  @db.Text
+  webglVendor       String?  @db.Text
+  webglRenderer     String?  @db.Text
+  maxTextureSize    Int?
+
+  // === Privacy & Analytics ===
+
+  /// Hashed IP address for rate limiting (not stored as plain text)
+  ipHash            String?  @db.Text
+
+  /// Session identifier for grouping related samples
+  sessionId         String?  @db.Text
+
+  // === GPU Tier & Fair Competition (排行榜公平竞争) ===
+
+  /// Detected GPU tier: 'Entry' | 'Mid-Range' | 'High-End' | 'Enthusiast' | 'Unknown'
+  detectedTier          String?  @db.Text
+
+  /// Whether GPU tier matches the preset difficulty (for fair leaderboard filtering)
+  isRelevantForPreset   Boolean  @default(true)
+
+  // === Indexes for performance ===
+
+  @@index([api])
+  @@index([adapterName])
+  @@index([backend])
+  @@index([browserName])
+  @@index([gpu])
+  @@index([createdAt])
+  @@index([ipHash])
+
+  // === NEW: Composite indexes for advanced queries ===
+  @@index([api, adapterName, backend], name: "api_adapter_backend")
+  @@index([adapterName, os], name: "adapter_os")
+  @@index([wgpuAdapterVendor], name: "wgpu_vendor")
+  @@index([glUnmaskedRenderer], name: "gl_renderer")
+
+  // === NEW: Fair competition indexes ===
+  @@index([detectedTier], name: "detected_tier")
+  @@index([isRelevantForPreset], name: "is_relevant")
+  @@index([presetName, isRelevantForPreset], name: "preset_relevant")
+
+  @@map("samples")
+}
+
+/// Analytics events for tracking user interactions
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  eventType String   @db.Text
+  eventData Json?    @db.JsonB
+  sessionId String?  @db.Text
+  userAgent String?  @db.Text
+  ipHash    String?  @db.Text
+
+  @@index([eventType])
+  @@index([sessionId])
+  @@index([createdAt])
+  @@map("analytics_events")
+}
+
+
+/// Volume rendering scene metadata
+model Scene {
+  id             String             @id @db.VarChar(64)
+  name           String             @db.VarChar(255)
+  type           String             @db.VarChar(20)
+  voxelDim       Json?
+  voxelSpacing   Json?
+  bitDepth       Int?
+  license        String?            @db.VarChar(255)
+  licenseUrl     String?            @db.VarChar(512)
+  npzUrl         String             @db.VarChar(512)
+  createdAt      DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime           @updatedAt @db.Timestamptz(6)
+
+  transferFunctions TransferFunction[]
+  references        SceneReference[]
+
+  @@map("scenes")
+}
+
+/// Transfer function definitions for scenes
+model TransferFunction {
+  id        String           @id @db.VarChar(64)
+  sceneId   String           @db.VarChar(64)
+  name      String           @db.VarChar(255)
+  stops     Json
+  createdAt DateTime         @default(now()) @db.Timestamptz(6)
+
+  scene      Scene           @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  references SceneReference[]
+
+  @@map("transfer_functions")
+  @@index([sceneId])
+}
+
+/// Predefined camera poses for scenes
+model CameraPose {
+  id        String           @id @db.VarChar(64)
+  name      String           @db.VarChar(255)
+  eye       Json
+  target    Json
+  up        Json
+  fovDeg    Float
+  createdAt DateTime         @default(now()) @db.Timestamptz(6)
+
+  references SceneReference[]
+
+  @@map("camera_poses")
+}
+
+/// Reference renders for SSIM comparison
+model SceneReference {
+  id         Int              @id @default(autoincrement())
+  sceneId    String           @db.VarChar(64)
+  cameraId   String           @db.VarChar(64)
+  tfId       String           @db.VarChar(64)
+  imageUrl   String           @db.VarChar(512)
+  resolution String           @db.VarChar(32)
+  createdAt  DateTime         @default(now()) @db.Timestamptz(6)
+
+  scene  Scene            @relation(fields: [sceneId], references: [id], onDelete: Cascade)
+  camera CameraPose       @relation(fields: [cameraId], references: [id], onDelete: Cascade)
+  tf     TransferFunction @relation(fields: [tfId], references: [id], onDelete: Cascade)
+
+  @@map("references")
+  @@unique([sceneId, cameraId, tfId, resolution], name: "scene_camera_tf_resolution")
+  @@index([sceneId])
+  @@index([cameraId])
+  @@index([tfId])
+}

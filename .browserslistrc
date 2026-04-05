@@ -1,0 +1,30 @@
+# Modern browsers that support ES2020+ features
+# This eliminates unnecessary polyfills for Array.prototype.at, flat, flatMap, etc.
+
+# Chrome/Edge (ES2020+ support since Chrome 85)
+chrome >= 85
+edge >= 85
+
+# Firefox (ES2020+ support since Firefox 79)
+firefox >= 79
+
+# Safari (ES2020+ support since Safari 14)
+safari >= 14
+
+# iOS Safari (ES2020+ support since iOS 14)
+ios_saf >= 14
+
+# Opera (ES2020+ support since Opera 71)
+opera >= 71
+
+# Samsung Internet (ES2020+ support since v14)
+samsung >= 14
+
+# Not dead browsers
+not dead
+
+# Browsers with > 0.2% market share
+> 0.2%
+
+# Explicitly exclude IE 11
+not IE 11

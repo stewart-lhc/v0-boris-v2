@@ -1,0 +1,6 @@
+{
+    "chatgpt.openOnStartup": true,
+    "i18n-ally.localesPaths": [
+        "messages"
+    ]
+}

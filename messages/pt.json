@@ -1,0 +1,1252 @@
+{
+  "banner": {
+    "message": "📝 NEW: GPU Blog! Expert insights on benchmarking, WebGL vs WebGPU, and more",
+    "cta": "Read the Blog",
+    "dismiss": "Dispensar anúncio"
+  },
+  "common": {
+    "brand": "Volume Shader",
+    "tagline": "Teste de Desempenho BM com Renderização 3D",
+    "learnMore": "Saiba Mais",
+    "startTest": "Iniciar Teste GPU",
+    "yes": "Sim",
+    "no": "Não",
+    "close": "Fechar",
+    "menu": "Menu",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "navigation": {
+    "features": "Recursos",
+    "howItWorks": "Como Funciona",
+    "howToUse": "Como Usar",
+    "glossary": "Glossário",
+    "devices": "Dispositivos",
+    "leaderboard": "Ranking",
+    "faq": "Perguntas Frequentes",
+    "startGpuTest": "Iniciar Teste GPU"
+  },
+  "hero": {
+    "warning": "Atenção: Pode causar travamentos em dispositivos de baixo desempenho",
+    "title": "Teste GPU Volume Shader",
+    "subtitle": "Benchmark de Placa de Vídeo com Renderização 3D",
+    "description": "Execute um teste completo de volume shader para fazer benchmark da sua placa de vídeo online. Teste WebGL direto no navegador com renderização 3D volumétrica em tempo real - sem downloads necessários.",
+    "benefits": {
+      "webgl": "Renderização Volumétrica WebGL",
+      "metrics": "Métricas FPS em Tempo Real",
+      "export": "Exportar e Compartilhar Resultados"
+    },
+    "cta": {
+      "startTest": "Iniciar Teste GPU",
+      "startTestTitle": "Começar Teste Volume Shader",
+      "learnMore": "Saiba Mais",
+      "learnMoreTitle": "Aprenda Como Usar Volume Shader"
+    },
+    "footer": "Compatível com navegadores que suportam WebGL • Sem instalação necessária"
+  },
+  "features": {
+    "title": "Recursos",
+    "subtitle": "Tudo o que você precisa para testar desempenho de GPU",
+    "sectionTitle": "Principais Recursos",
+    "sectionDescription": "Recursos essenciais para teste de desempenho de volume shader com visualização 3D.",
+    "items": [
+      {
+        "title": "Renderização Volumétrica 3D",
+        "description": "Efeitos de volume shader 3D em tempo real que testam sua placa de vídeo enquanto fornecem feedback visual."
+      },
+      {
+        "title": "Métricas de Desempenho",
+        "description": "Dados de desempenho incluindo FPS, tempos de frame e métricas de utilização durante o teste de volume shader."
+      },
+      {
+        "title": "Suporte WebGL",
+        "description": "Compatível com navegadores habilitados para WebGL e placas de vídeo que suportam renderização 3D web."
+      },
+      {
+        "title": "Multiplataforma",
+        "description": "Funciona em sistemas Windows, macOS e Linux com navegadores compatíveis."
+      },
+      {
+        "title": "Sem Instalação",
+        "description": "Execute diretamente no navegador sem baixar ou instalar nenhum software."
+      },
+      {
+        "title": "Exibição em Tempo Real",
+        "description": "Veja sua GPU trabalhando em tempo real enquanto renderiza os efeitos volumétricos 3D."
+      }
+    ],
+    "externalResources": {
+      "description": "Explore tecnologias GPU e documentação de líderes da indústria",
+      "nvidiaCuda": "NVIDIA CUDA",
+      "amdGpuOpen": "AMD GPUOpen",
+      "intelGraphics": "Intel Graphics"
+    }
+  },
+  "howItWorks": {
+    "title": "Como Funciona",
+    "subtitle": "Processo simples e direto",
+    "sectionTitle": "Como Testar Sua GPU",
+    "sectionDescription": "Comece a testar o desempenho da GPU em três passos simples.",
+    "items": [
+      {
+        "step": "1",
+        "title": "Iniciar o Teste",
+        "description": "Clique no botão \"Iniciar Teste GPU\" para começar o benchmark de renderização volumétrica 3D."
+      },
+      {
+        "step": "2",
+        "title": "Acompanhe a Visualização",
+        "description": "Experimente efeitos de volume shader 3D em tempo real enquanto sua GPU está sendo testada."
+      },
+      {
+        "step": "3",
+        "title": "Veja os Resultados",
+        "description": "Obtenha métricas de desempenho incluindo FPS, tempos de frame e dados de utilização da GPU."
+      }
+    ],
+    "stepPrefix": "Passo",
+    "externalResources": {
+      "title": "Saiba mais sobre tecnologia GPU",
+      "webglDocs": "Documentação WebGL",
+      "khronosGroup": "Khronos Group",
+      "sustainedTest": "Teste GPU sustentado",
+      "threejsDocs": "Documentação Three.js"
+    }
+  },
+  "faq": {
+    "title": "Perguntas Frequentes",
+    "subtitle": "Dúvidas comuns sobre teste de GPU",
+    "sectionTitle": "Perguntas Frequentes",
+    "sectionDescription": "Questões comuns sobre o teste de GPU Volume Shader.",
+    "items": [
+      {
+        "question": "O que é Volume Shader?",
+        "answer": "Volume Shader é uma ferramenta de teste de desempenho de GPU baseada na web que usa renderização volumétrica 3D para fazer stress test da sua placa de vídeo enquanto fornece feedback visual e métricas de desempenho."
+      },
+      {
+        "question": "O que é Volume Shader BM?",
+        "answer": "Volume Shader BM refere-se ao Volume Shader Benchmark - uma ferramenta de teste de desempenho de GPU que mede as capacidades da sua placa de vídeo através de renderização 3D em tempo real. BM significa 'benchmark', que avalia o desempenho da GPU renderizando fractais volumétricos complexos usando tecnologia WebGL. O benchmark fornece métricas de FPS, tempos de frame e dados de utilização da GPU para ajudá-lo a entender as capacidades de renderização da sua placa de vídeo. É completamente baseado em navegador e não requer instalação."
+      },
+      {
+        "question": "O que é Volume Shader BM?",
+        "answer": "Volume Shader BM é uma ferramenta de teste de desempenho de GPU que mede as capacidades da sua placa de vídeo. BM significa 'benchmark', que testa o desempenho da GPU através de renderização volumétrica 3D. Esta ferramenta usa tecnologia WebGL para renderizar fractais complexos e fornece dados de FPS, tempo de frame e utilização da GPU. Você pode usar esta ferramenta diretamente no navegador, sem necessidade de instalação."
+      },
+      {
+        "question": "Volume Shader roda na CPU ou GPU?",
+        "answer": "Volume Shader roda exclusivamente na sua GPU (Unidade de Processamento Gráfico), não na CPU. O benchmark usa fragment shaders WebGL que executam diretamente nos núcleos de processamento paralelo da placa de vídeo. Esta abordagem de renderização baseada em GPU permite que a ferramenta execute cálculos complexos de ray marching para renderização volumétrica em velocidades de tempo real. Enquanto a CPU lida com coordenação básica e entrada, todos os cálculos intensivos de renderização acontecem na GPU, tornando-o um teste preciso de desempenho de GPU."
+      },
+      {
+        "question": "Como fazer o Volume Shader BM rodar mais rápido?",
+        "answer": "Para fazer o Volume Shader BM rodar mais rápido, comece com o preset 'Ultra Baixo' ou 'Baixo' para melhor desempenho. Reduza as Iterações do Kernel (controla nível de detalhe), aumente o Tamanho do Passo (intervalo de amostragem) e diminua a Escala de Resolução para melhorar o FPS. Feche outros aplicativos que usam GPU intensivamente e abas do navegador. Certifique-se de que os drivers da GPU estão atualizados para a versão mais recente. Para notebooks, use modo de alto desempenho e conecte na tomada. Estas otimizações podem aumentar significativamente as taxas de frame mantendo renderização suave."
+      },
+      {
+        "question": "Como fazer o Volume Shader não travar?",
+        "answer": "Para eliminar travamentos no Volume Shader, selecione um preset mais baixo (Ultra Baixo ou Baixo) que combine com as capacidades da sua GPU. Reduza as Iterações do Kernel para 2-4, aumente o Tamanho do Passo para 0.004-0.008 e diminua a Escala de Resolução para 0.25-0.75. Feche todos os aplicativos em segundo plano, especialmente players de vídeo e outras abas do navegador. Atualize seus drivers gráficos e garanta que a aceleração de hardware está habilitada nas configurações do navegador. Monitore o contador de FPS - mire em 30+ FPS estáveis para desempenho suave sem travamentos ou engasgos."
+      },
+      {
+        "question": "Preciso de uma GPU potente para usar?",
+        "answer": "Volume Shader funciona com a maioria das GPUs modernas que suportam WebGL. A ferramenta ajustará a complexidade baseada nas capacidades do seu hardware."
+      },
+      {
+        "question": "Quais dados de desempenho ele fornece?",
+        "answer": "Volume Shader mede FPS (quadros por segundo), tempos de frame e utilização básica da GPU durante o teste de renderização 3D."
+      },
+      {
+        "question": "É seguro para minha GPU?",
+        "answer": "Sim, Volume Shader usa renderização WebGL padrão que é segura para sua placa de vídeo. Não faz overclock nem modifica as configurações do seu hardware."
+      },
+      {
+        "question": "Qual a diferença entre renderização GPU e CPU?",
+        "answer": "Renderização GPU usa processamento paralelo através de milhares de núcleos para lidar eficientemente com cargas de trabalho gráficas, sendo ideal para renderização 3D em tempo real. Renderização CPU usa menos núcleos mais poderosos, mais adequados para tarefas sequenciais. Volume Shader usa exclusivamente renderização GPU porque ray marching volumétrico requer computação massivamente paralela - processando cada pixel simultaneamente. Uma GPU típica pode renderizar shaders complexos 10-100x mais rápido que renderização baseada em CPU, por isso aplicativos 3D modernos e benchmarks aproveitam a aceleração GPU."
+      },
+      {
+        "question": "Por que minha GPU esquenta durante o benchmark?",
+        "answer": "Volume Shader BM intencionalmente faz stress test da sua GPU renderizando fractais 3D complexos, o que leva sua placa de vídeo a trabalhar em alta capacidade. Esta renderização intensiva gera calor enquanto a GPU processa milhões de cálculos por segundo. Isto é normal e seguro - GPUs modernas têm proteção térmica integrada que reduz o desempenho ou desliga se as temperaturas ficarem inseguras. Garanta ventilação adequada, limpe a poeira dos ventiladores de refrigeração e monitore temperaturas usando software de monitoramento de GPU. Considere reduzir a qualidade do preset se as temperaturas preocuparem você."
+      },
+      {
+        "question": "Posso comparar meus resultados com outros?",
+        "answer": "Atualmente, Volume Shader fornece métricas de desempenho individuais. Versões futuras podem incluir recursos de comparação."
+      },
+      {
+        "question": "Quais navegadores são suportados?",
+        "answer": "Volume Shader funciona em navegadores modernos que suportam WebGL, incluindo Chrome, Firefox, Safari e Edge."
+      },
+      {
+        "question": "Quão preciso é o benchmark Volume Shader?",
+        "answer": "Volume Shader fornece métricas precisas de desempenho de GPU para cargas de trabalho WebGL, medindo taxas de frame em tempo real e tempos de renderização. No entanto, os resultados variam baseados na eficiência do navegador, versões de drivers e processos em segundo plano. Para benchmarking consistente, use o mesmo preset entre dispositivos, feche apps em segundo plano e execute múltiplos testes. Embora reflita com precisão o desempenho de shader da GPU, é especificamente projetado para cargas de trabalho de renderização volumétrica e pode não representar desempenho em todos os cenários gráficos como jogos ou aplicativos 3D profissionais."
+      },
+      {
+        "question": "Por que os parâmetros de preset são diferentes no mobile vs desktop?",
+        "answer": "Volume Shader usa parâmetros de preset específicos para cada dispositivo para garantir benchmarking justo. GPUs móveis (como Adreno, Mali, Apple série A) têm características de desempenho fundamentalmente diferentes das GPUs desktop (como NVIDIA RTX, AMD RX). O mesmo nome de preset (ex: 'Equilibrado') usa automaticamente parâmetros otimizados para seu tipo de dispositivo. Dispositivos móveis obtêm configurações mais leves (menos iterações de kernel, escala de resolução) para garantir desempenho fluido, enquanto desktops obtêm configurações de maior qualidade. Isso permite comparações significativas dentro de cada categoria de dispositivo - pontuações móveis se comparam justamente com outros dispositivos móveis, desktop com desktop."
+      },
+      {
+        "question": "O que significa 'Modo Desktop' ou 'Modo Mobile'?",
+        "answer": "Volume Shader detecta automaticamente se você está usando um computador desktop/laptop ou um celular/tablet e ajusta os parâmetros de preset de acordo. Você verá um badge mostrando '💻 Modo Desktop' ou '📱 Modo Mobile' perto do seletor de presets. Isso garante que as configurações de benchmark sejam apropriadas para as capacidades do seu dispositivo. O ranking também separa resultados por tipo de dispositivo, para que você possa comparar o desempenho do seu celular com outros celulares, ou seu PC com outros PCs."
+      },
+      {
+        "question": "Como funciona a competição justa no ranking?",
+        "answer": "O ranking usa classificação de tier de GPU e tipo de dispositivo para garantir competição justa. Para cada nível de dificuldade de preset, apenas GPUs do tier apropriado podem aparecer na visualização 'Competição Justa'. Por exemplo, no desktop, o preset 'Extreme' mostra apenas resultados de GPUs high-end (RTX 4080+, M3 Ultra, etc.), impedindo que uma GPU poderosa domine rankings de tiers inferiores. No mobile, o preset 'Extreme' mostra resultados de celulares flagship (Adreno 750+, Apple A17 Pro). Você pode alternar 'Mostrar Tudo' para ver todos os resultados independentemente da correspondência de tier."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Pronto para Testar Sua GPU?",
+    "subtitle": "Comece a fazer benchmark do desempenho da sua placa de vídeo agora",
+    "sectionTitle": "Teste o Desempenho da Sua GPU",
+    "sectionDescription": "Experimente Volume Shader BM para fazer benchmark da sua placa de vídeo com renderização volumétrica WebGL.",
+    "startTest": "Iniciar Teste GPU",
+    "startTestTitle": "Iniciar Teste Volume Shader",
+    "howToUse": "Como Usar",
+    "howToUseTitle": "Aprenda Como Usar Volume Shader",
+    "deviceResults": "Resultados de Dispositivos",
+    "deviceResultsTitle": "Ver Resultados de Desempenho de Dispositivos"
+  },
+  "footer": {
+    "copyright": "© 2025 Volume Shader BM. Todos os direitos reservados.",
+    "tagline": "Ferramenta gratuita de benchmark de GPU baseada em navegador com renderização volumétrica WebGL 3D",
+    "product": "Produto",
+    "resources": "Recursos",
+    "quickLinks": "Links Rápidos",
+    "gpuTest": "Teste GPU",
+    "gpuTestTitle": "Teste Volume Shader",
+    "howToUse": "Como Usar",
+    "howToUseTitle": "Como Usar Volume Shader",
+    "deviceResults": "Resultados de Dispositivos",
+    "deviceResultsTitle": "Resultados de Desempenho de Dispositivos",
+    "features": "Recursos",
+    "featuresTitle": "Recursos Volume Shader",
+    "howItWorks": "Como Funciona",
+    "howItWorksTitle": "Como Volume Shader Funciona",
+    "faq": "Perguntas Frequentes",
+    "faqTitle": "Perguntas Frequentes",
+    "home": "Início",
+    "homeTitle": "Página Inicial Volume Shader",
+    "privacy": "Política de Privacidade",
+    "privacyTitle": "Política de Privacidade",
+    "github": "GitHub",
+    "githubTitle": "Repositório GitHub Volume Shader",
+    "tagline2": "Teste de Desempenho GPU • Compatível com WebGL • Benchmarking Baseado em Navegador",
+    "externalLinks": {
+      "webglDocs": "Documentação WebGL",
+      "webglTutorials": "Tutoriais WebGL",
+      "professionalBenchmark": "Benchmark profissional",
+      "webglReddit": "WebGL Reddit",
+      "graphicsForum": "Fórum de gráficos 3D"
+    },
+    "externalLinkTitles": {
+      "mdnWebgl": "Documentação MDN WebGL",
+      "webglFundamentals": "Tutorial Fundamentos WebGL",
+      "professionalBenchmark": "Benchmark Profissional",
+      "webglReddit": "Comunidade WebGL Reddit",
+      "threejsForum": "Fórum da Comunidade Three.js"
+    }
+  },
+  "glossary": {
+    "pageTitle": "Glossário de Desempenho de GPU",
+    "pageDescription": "Glossário abrangente de benchmarking de GPU, renderização volumétrica e terminologia de gráficos 3D. Aprenda termos técnicos e conceitos relacionados ao Volume Shader BM e computação gráfica.",
+    "relatedTerms": "Termos Relacionados",
+    "startBenchmark": "Iniciar Benchmark",
+    "learnMore": "Saiba Mais",
+    "keywords": {
+      "volumeShaderTerms": "termos de volume shader",
+      "gpuBenchmarkingGlossary": "glossário de benchmarking GPU",
+      "webglTerminology": "terminologia WebGL",
+      "renderingDictionary": "dicionário de renderização 3D",
+      "graphicsConcepts": "conceitos de computação gráfica"
+    },
+    "categories": {
+      "coreconcepts": {
+        "title": "Conceitos Fundamentais",
+        "description": "Conceitos fundamentais por trás do Volume Shader BM e tecnologia de renderização volumétrica"
+      },
+      "performancemetrics": {
+        "title": "Métricas de Desempenho",
+        "description": "Medidas-chave e indicadores usados para avaliar o desempenho da GPU"
+      },
+      "technicalterms": {
+        "title": "Termos Técnicos",
+        "description": "Terminologia técnica e conceitos do pipeline de renderização"
+      },
+      "hardwareconcepts": {
+        "title": "Conceitos de Hardware",
+        "description": "Componentes de hardware e conceitos de arquitetura GPU"
+      },
+      "devicetypes": {
+        "title": "Tipos de Dispositivos",
+        "description": "Diferentes tipos de hardware gráfico e suas características"
+      }
+    },
+    "terms": {
+      "coreconcepts": {
+        "volumeShaderBM": {
+          "term": "Volume Shader BM",
+          "definition": "Ferramenta de benchmark que usa ray marching volumétrico WebGL para medir desempenho de GPU através de renderização 3D de fractais em tempo real.",
+          "related": [
+            "Ray Marching",
+            "WebGL",
+            "Benchmark"
+          ]
+        },
+        "volumeRayMarching": {
+          "term": "Ray Marching Volumétrico",
+          "definition": "Técnica de renderização 3D que traça raios através do espaço matemático para renderizar objetos volumétricos, comumente usada para imagens médicas e geração de fractais.",
+          "related": [
+            "Renderização 3D",
+            "Fractais",
+            "Computação GPU"
+          ]
+        },
+        "mandelbulbFractal": {
+          "term": "Fractal Mandelbulb",
+          "definition": "Objeto matemático 3D complexo criado através de cálculos iterativos, servindo como caso de teste ideal para capacidades de processamento paralelo da GPU.",
+          "related": [
+            "Fractais",
+            "Renderização Matemática",
+            "Stress Test GPU"
+          ]
+        }
+      },
+      "performancemetrics": {
+        "fps": {
+          "term": "FPS (Quadros Por Segundo)",
+          "definition": "Medição de quantos quadros sua GPU pode renderizar por segundo. FPS mais altos indicam melhor desempenho, com 60+ FPS considerado suave para renderização em tempo real.",
+          "related": [
+            "Tempo de Quadro",
+            "Utilização GPU",
+            "Desempenho"
+          ]
+        },
+        "frameTime": {
+          "term": "Tempo de Quadro",
+          "definition": "Tempo para renderizar um único quadro, medido em milissegundos. Tempos de quadro mais baixos (abaixo de 16.6ms) são necessários para desempenho suave de 60 FPS.",
+          "related": [
+            "FPS",
+            "Pipeline de Renderização",
+            "Gargalo de Desempenho"
+          ]
+        },
+        "gpuUtilization": {
+          "term": "Utilização de GPU",
+          "definition": "Porcentagem do poder de processamento GPU sendo usado durante o benchmark. Alta utilização indica que o teste está efetivamente exercitando a placa gráfica.",
+          "related": [
+            "Monitoramento de Desempenho",
+            "Eficiência de Hardware",
+            "Precisão do Benchmark"
+          ]
+        },
+        "stabilityScore": {
+          "term": "Pontuação de Estabilidade",
+          "definition": "Métrica indicando consistência de desempenho através de múltiplas execuções de teste. Maior estabilidade significa desempenho de GPU mais confiável e previsível.",
+          "related": [
+            "Consistência de Desempenho",
+            "Confiabilidade do Benchmark",
+            "Thermal Throttling"
+          ]
+        }
+      },
+      "technicalterms": {
+        "webgl": {
+          "term": "WebGL (Web Graphics Library)",
+          "definition": "API JavaScript para renderizar gráficos 3D em navegadores sem plugins. Volume Shader BM usa WebGL 2.0 para testes avançados de GPU.",
+          "related": [
+            "WebGPU",
+            "Gráficos de Navegador",
+            "Aceleração de Hardware"
+          ]
+        },
+        "fragmentShader": {
+          "term": "Fragment Shader",
+          "definition": "Programa GPU que calcula a cor de pixels individuais em uma cena 3D. Volume Shader BM exercita os fragment shaders com cálculos complexos.",
+          "related": [
+            "Vertex Shader",
+            "Pipeline GPU",
+            "Computação Paralela"
+          ]
+        },
+        "kernelIterations": {
+          "term": "Iterações do Kernel",
+          "definition": "Número de loops de cálculo realizados por pixel. Iterações mais altas criam fractais mais detalhados mas requerem mais poder de processamento GPU.",
+          "related": [
+            "Qualidade de Renderização",
+            "Configurações de Desempenho",
+            "Carga GPU"
+          ]
+        },
+        "stepSize": {
+          "term": "Tamanho do Passo",
+          "definition": "Incremento de distância usado em cálculos de ray marching. Passos menores criam renderizações mais precisas mas impactam significativamente o desempenho.",
+          "related": [
+            "Ray Marching",
+            "Precisão de Renderização",
+            "Compromisso de Desempenho"
+          ]
+        },
+        "resolutionScale": {
+          "term": "Escala de Resolução",
+          "definition": "Multiplicador para resolução de renderização relativa ao tamanho da tela. Escalas mais baixas melhoram o desempenho mas reduzem a qualidade visual.",
+          "related": [
+            "Resolução de Renderização",
+            "Otimização de Desempenho",
+            "Qualidade Visual"
+          ]
+        }
+      },
+      "hardwareconcepts": {
+        "gpu": {
+          "term": "GPU (Unidade de Processamento Gráfico)",
+          "definition": "Processador especializado projetado para cálculos gráficos paralelos. GPUs modernas se destacam nos cálculos simultâneos necessários para renderização 3D.",
+          "related": [
+            "Computação Paralela",
+            "Placa Gráfica",
+            "Aceleração de Hardware"
+          ]
+        },
+        "vram": {
+          "term": "VRAM (Memória de Vídeo)",
+          "definition": "Memória dedicada a operações gráficas. VRAM suficiente é necessária para renderização volumétrica de alta resolução e fractais complexos.",
+          "related": [
+            "Largura de Banda de Memória",
+            "Memória de Texturas",
+            "Arquitetura GPU"
+          ]
+        },
+        "shaderCores": {
+          "term": "Shader Cores",
+          "definition": "Unidades de processamento dentro da GPU que executam programas de shader. Mais núcleos geralmente significam melhor desempenho de processamento paralelo.",
+          "related": [
+            "Arquitetura GPU",
+            "Processamento Paralelo",
+            "Unidades de Computação"
+          ]
+        },
+        "thermalThrottling": {
+          "term": "Thermal Throttling",
+          "definition": "Redução automática do desempenho da GPU quando as temperaturas ficam muito altas, protegendo o hardware mas potencialmente afetando resultados do benchmark.",
+          "related": [
+            "Gerenciamento de Temperatura",
+            "Degradação de Desempenho",
+            "Sistemas de Resfriamento"
+          ]
+        }
+      },
+      "devicetypes": {
+        "desktopGpu": {
+          "term": "GPU Desktop",
+          "definition": "Placa gráfica projetada para computadores desktop, tipicamente oferecendo melhor desempenho e melhor resfriamento que alternativas móveis.",
+          "related": [
+            "GPU Workstation",
+            "Gráficos de Gaming",
+            "Renderização Profissional"
+          ]
+        },
+        "mobileGpu": {
+          "term": "GPU Móvel",
+          "definition": "Processador gráfico projetado para laptops e dispositivos móveis, otimizado para eficiência energética em vez de desempenho máximo.",
+          "related": [
+            "Gráficos Integrados",
+            "Eficiência Energética",
+            "Computação Móvel"
+          ]
+        },
+        "integratedGraphics": {
+          "term": "Gráficos Integrados",
+          "definition": "GPU incorporada no processador principal (CPU). Geralmente desempenho inferior mas eficiente em energia, comum em sistemas de baixo custo.",
+          "related": [
+            "APU",
+            "System-on-Chip",
+            "Gráficos de Nível Básico"
+          ]
+        }
+      }
+    },
+    "additionalResources": {
+      "title": "Continue Aprendendo",
+      "gpuTest": {
+        "title": "Teste Benchmark GPU",
+        "description": "Teste sua placa de vídeo com renderização volumétrica em tempo real",
+        "cta": "Executar Teste"
+      },
+      "howToUse": {
+        "title": "Guia Como Usar",
+        "description": "Tutorial completo para começar com Volume Shader BM",
+        "cta": "Ver Guia"
+      },
+      "devices": {
+        "title": "Rankings de GPU",
+        "description": "Compare desempenho entre diferentes placas de vídeo",
+        "cta": "Ver Rankings"
+      }
+    }
+  },
+  "meta": {
+    "title": "Teste GPU Volume Shader - Benchmark Placa de Vídeo WebGL Grátis",
+    "description": "Teste GPU grátis com benchmark WebGL volume shader. Análise 3D + métricas FPS no navegador. Avaliação de placa de vídeo - sem download."
+  },
+  "gpuTest": {
+    "pageTitle": "Benchmark GPU Volume Shader",
+    "pageDescription": "Bem-vindo ao Volume Shader BM (Benchmark) - uma ferramenta de teste de desempenho de GPU baseada em navegador que mede as capacidades da sua placa de vídeo através de renderização volumétrica 3D em tempo real. Teste sua GPU com ray marching volumétrico WebGL, analise métricas de FPS e compare resultados com milhares de usuários no mundo todo. Sem instalação necessária.",
+    "accordionItems": {
+      "whatIsBM": {
+        "trigger": "O que é \"BM\"?",
+        "content": "BM significa \"benchmark\" - um teste padronizado que avalia o desempenho de renderização da sua GPU. Este benchmark de volume shader roda exclusivamente na sua GPU (não CPU), usando fragment shaders WebGL para renderizar fractais Mandelbulb complexos através de algoritmos de ray marching."
+      },
+      "howItWorks": {
+        "trigger": "Como funciona",
+        "content": "Cada pixel na sua tela traça um raio através do espaço 3D, avaliando funções matemáticas para detectar interseções de superfície. Este processo intensivo em GPU faz stress test das capacidades de processamento paralelo da sua placa de vídeo, fornecendo métricas de FPS em tempo real e medições de tempo de frame."
+      },
+      "gpuVsCpu": {
+        "trigger": "Renderização GPU vs CPU",
+        "content": "Diferente da renderização CPU que usa processamento sequencial, a renderização GPU aproveita milhares de núcleos paralelos para computar pixels simultaneamente. Isto torna GPUs 10-100x mais rápidas para cargas de trabalho baseadas em shader como renderização volumétrica, razão pela qual aplicações gráficas modernas dependem de aceleração GPU para desempenho em tempo real."
+      }
+    },
+    "aboutSection": {
+      "title": "Sobre o Benchmark Volume Shader BM",
+      "expand": "Clique para expandir",
+      "collapse": "Clique para recolher",
+      "description": "Volume Shader BM (Benchmark) é uma ferramenta avançada de teste de desempenho de GPU baseada em WebGL que usa ray marching volumétrico 3D em tempo real para medir capacidades de placa de vídeo. Diferente de benchmarks sintéticos tradicionais, nosso teste envolve cálculos complexos de fractais Mandelbulb que fazem stress test das unidades de processamento de shader da sua GPU.",
+      "howItWorks": {
+        "title": "Como Funciona Ray Marching Volumétrico",
+        "description": "Ray marching volumétrico traça raios através do espaço matemático 3D para renderizar fractais volumétricos. Cada pixel na sua tela representa milhares de cálculos paralelos, testando a capacidade da sua GPU de lidar com cargas de trabalho complexas de shader similares àquelas encontradas em jogos modernos e aplicações criativas."
+      },
+      "whyItMatters": {
+        "title": "Por Que Isso Importa para Desempenho Real",
+        "description": "Desempenho de volume shader correlaciona diretamente com taxas de frame em jogos, velocidade de renderização 3D e capacidades de visualização científica. Placas de vídeo que se destacam em ray marching volumétrico tipicamente performam melhor em ray tracing, compute shaders e outras cargas de trabalho avançadas de GPU."
+      },
+      "understandingResults": {
+        "title": "Entendendo Seus Resultados",
+        "description": "O benchmark mede FPS (quadros por segundo), tempos de frame e estabilidade através de diferentes presets de qualidade. FPS mais alto indica melhor desempenho, enquanto pontuações de estabilidade mostram consistência através de múltiplas execuções de teste. Use estes resultados para comparar GPUs e otimizar suas configurações gráficas."
+      }
+    },
+    "presets": {
+      "ultraLow": "Ultra Baixo",
+      "low": "Baixo",
+      "balanced": "Equilibrado",
+      "high": "Alto",
+      "veryHigh": "Muito Alto",
+      "extreme": "Extremo",
+      "insane": "Insano",
+      "reset": "Redefinir"
+    },
+    "controls": {
+      "startBenchmark": "Iniciar Benchmark",
+      "stop": "Parar",
+      "initializingGraphics": "Inicializando Gráficos...",
+      "settingUpContext": "Configurando contexto {api}...",
+      "presets": "Presets",
+      "advancedSettings": "Configurações Avançadas",
+      "renderingApi": "API de Renderização",
+      "renderingApiDescription": "Escolha API gráfica para renderização",
+      "kernelIterations": "Iterações do Kernel: {value}",
+      "kernelIterationsDescription": "Maior = mais detalhe mas menor FPS",
+      "stepSize": "Tamanho do Passo: {value}",
+      "stepSizeDescription": "Menor = mais preciso mas mais lento",
+      "resolutionScale": "Escala de Resolução: {value}x",
+      "resolutionScaleDescription": "Maior = mais nítido mas mais pesado",
+      "maxRaySteps": "Passos Máximos de Raio: {value}",
+      "maxRayStepsDescription": "Raios máximos traçados por pixel (maior = volume mais profundo)",
+      "bisectIterations": "Iterações de Bissecção: {value}",
+      "bisectIterationsDescription": "Iterações de refinamento de superfície (maior = mais preciso)",
+      "zoom": "Zoom: {value}x",
+      "dragToRotate": "Arraste para rotacionar • Role para dar zoom",
+      "deviceMode": {
+        "pc": "Modo Desktop",
+        "phone": "Modo Mobile",
+        "badge": "{mode}",
+        "infoTitle": "Presets específicos por dispositivo",
+        "infoDescription": "Os parâmetros dos presets são otimizados para o seu tipo de dispositivo. GPUs de desktop e mobile têm características de desempenho diferentes, então usamos configurações personalizadas para garantir testes justos e resultados significativos em todos os dispositivos.",
+        "comparisonTitle": "Por que parâmetros diferentes?",
+        "comparisonText": "GPUs mobile têm arquiteturas diferentes e limitações térmicas comparadas às GPUs desktop. O mesmo nome de preset usa parâmetros mais leves em dispositivos móveis para considerar essas diferenças, garantindo que 'Equilibrado' em um celular represente uma carga de trabalho comparável a 'Equilibrado' em um PC.",
+        "learnMore": "Saiba mais sobre competição justa"
+      }
+    },
+    "environmentPerformance": {
+      "title": "Ambiente e Desempenho",
+      "api": "API:",
+      "browser": "Navegador:",
+      "gpu": "GPU:",
+      "backend": "Backend:",
+      "os": "SO:",
+      "performanceMetrics": "Métricas de Desempenho",
+      "fpsAvg": "FPS (média):",
+      "frameMs": "Frame (ms):",
+      "fpsMin": "FPS mín:",
+      "fpsMax": "FPS máx:"
+    },
+    "exportShare": {
+      "shareOnFacebook": "Compartilhar no Facebook",
+      "shareOnX": "Compartilhar no X",
+      "copyLinkForInstagram": "Copiar link para Instagram",
+      "copyLinkForTikTok": "Copiar link para TikTok",
+      "exportToCSV": "Exportar dados de benchmark para CSV",
+      "csv": "CSV",
+      "exportToJSON": "Exportar dados de benchmark para JSON",
+      "json": "JSON",
+      "submitData": "Enviar Dados",
+      "submitDataTooltip": "Enviar dados anônimos para banco de dados da comunidade",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "submitting": "Enviando..."
+    },
+    "howToUseSection": {
+      "title": "Como Usar",
+      "steps": [
+        "Selecione um preset (comece com Ultra Baixo em dispositivos modestos)",
+        "Ajuste Iterações, Tamanho do Passo e Resolução para atingir tempo de frame estável",
+        "Veja estatísticas da GPU na sobreposição do canvas ou no painel de Controles",
+        "Exporte resultados para CSV para comparação",
+        "Feche outros aplicativos para resultados precisos"
+      ],
+      "viewFullTutorial": "Ver Tutorial Completo →"
+    },
+    "understandingResults": {
+      "title": "Entendendo Seus Resultados",
+      "fpsAvg": {
+        "title": "FPS (Média)",
+        "description": "Maior é melhor. Quadros médios por segundo."
+      },
+      "frameTime": {
+        "title": "Tempo de Frame (ms)",
+        "description": "Menor é melhor. Tempo para renderizar cada frame."
+      },
+      "fpsMinMax": {
+        "title": "FPS Mín/Máx",
+        "description": "Indicador de estabilidade. Mais próximos = desempenho mais estável."
+      },
+      "compareResults": "Comparar Resultados de GPU →"
+    },
+    "howBenchmarkWorks": {
+      "title": "Como Funciona o Benchmark Volume Shader",
+      "description": "Este benchmark faz ray-march de um fractal Mandelbulb em um fragment shader WebGL. Cada pixel traça um raio através do espaço 3D e avalia o kernel do fractal para detectar interseções de superfície. A câmera orbita continuamente para fornecer uma carga de trabalho consistente.",
+      "kernelIterations": {
+        "title": "Iterações do Kernel",
+        "description": "Controla detalhe do fractal. Maior = mais detalhe mas mais lento."
+      },
+      "stepSize": {
+        "title": "Tamanho do Passo",
+        "description": "Intervalo de amostragem ao longo do raio. Maior = mais rápido mas mais grosseiro."
+      },
+      "resolutionScale": {
+        "title": "Escala de Resolução",
+        "description": "Renderiza em resolução escalada. Maior = mais nítido mas mais pesado."
+      }
+    },
+    "dataCollection": {
+      "title": "Coleta de Dados e Privacidade",
+      "intro": "Coleta de Dados Anônimos: Quando você envia dados de benchmark, coletamos apenas métricas de desempenho anônimas e informações de sistema para ajudar a melhorar compatibilidade de GPU e insights de desempenho para a comunidade.",
+      "sustainedBenchmark": "Para análise térmica detalhada e métricas profissionais, experimente nosso benchmark sustentado em volumeshader-bm.com",
+      "dataWeCollect": {
+        "title": "Dados Que Coletamos",
+        "items": [
+          "Nome do modelo da GPU e capacidades WebGL",
+          "Métricas de desempenho (FPS, tempo de frame)",
+          "Configurações de teste",
+          "Resolução de tela e informações do navegador",
+          "Timestamp da sessão de benchmark"
+        ]
+      },
+      "dataWeDontCollect": {
+        "title": "Dados Que Não Coletamos",
+        "items": [
+          "Identificadores pessoais ou contas de usuário",
+          "Endereços IP ou dados de localização",
+          "Histórico de navegação ou cookies de rastreamento",
+          "Números de série do sistema ou IDs únicos",
+          "Qualquer informação pessoalmente identificável"
+        ]
+      },
+      "note": "Todo envio de dados é voluntário e anônimo. Seus arquivos CSV/JSON exportados permanecem completamente privados no seu dispositivo."
+    },
+    "importantNotes": {
+      "title": "Notas Importantes",
+      "items": [
+        "Feche outros aplicativos para resultados precisos",
+        "Certifique-se de que seus drivers de GPU estão atualizados",
+        "O teste pode fazer sua GPU esquentar",
+        "Resultados podem variar baseados na configuração do sistema",
+        "Use o mesmo preset entre dispositivos para comparação justa"
+      ]
+    },
+    "toasts": {
+      "graphicsApiError": "Erro de API Gráfica",
+      "webgpuFallback": "Fallback WebGPU",
+      "noDataToExport": "Sem dados para exportar",
+      "runBenchmarkFirst": "Por favor execute o benchmark primeiro para gerar dados",
+      "exportSuccess": "Exportação {format} bem-sucedida",
+      "noDataToSubmit": "Sem dados para enviar",
+      "dataSubmitSuccess": "Dados enviados com sucesso",
+      "dataSubmitSuccessDescription": "Obrigado pela sua contribuição! ID da amostra: {sampleId}",
+      "submitFailed": "Envio falhou",
+      "submitFailedDescription": "Por favor tente novamente mais tarde. Se o problema persistir, entre em contato com o suporte.",
+      "networkError": "Erro de rede",
+      "networkErrorDescription": "Por favor verifique sua conexão de rede e tente novamente",
+      "linkCopied": "Link copiado",
+      "linkCopiedDescription": "Você pode compartilhar seus resultados de benchmark de GPU em plataformas sociais!"
+    },
+    "sustainedBenchmark": {
+      "title": "Quer Testes Avançados?",
+      "description": "Experimente nosso benchmark sustentado para análise térmica detalhada e métricas profissionais.",
+      "cta": "Experimentar Benchmark Sustentado →"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Como Usar Volume Shader BM - Guia Completo de Teste GPU",
+    "pageDescription": "Guia completo para benchmark de GPU com renderização volumétrica WebGL. Aprenda como testar o desempenho da sua placa de vídeo, otimizar configurações de shader, entender métricas FPS e solucionar problemas comuns. Domine Volume Shader BM com tutoriais passo a passo e dicas de especialistas para máximo desempenho.",
+    "quickStart": {
+      "title": "Guia de Início Rápido",
+      "step1": {
+        "title": "Acesse o Benchmark",
+        "description": "Navegue para a página de teste GPU. Sem instalação necessária - roda diretamente no seu navegador com suporte WebGL.",
+        "cta": "Ir para Teste →"
+      },
+      "step2": {
+        "title": "Escolha Seu Preset",
+        "description": "Selecione de Ultra Baixo a Muito Alto baseado na sua GPU. Comece com Ultra Baixo para hardware modesto, Alto para placas enthusiast."
+      },
+      "step3": {
+        "title": "Execute e Analise",
+        "description": "Clique em Iniciar Benchmark e acompanhe métricas de FPS. Deixe rodar 30-60 segundos para leituras estáveis. Exporte resultados para CSV."
+      }
+    },
+    "understandingControls": {
+      "title": "Entendendo os Controles",
+      "kernelIterations": {
+        "title": "Iterações do Kernel (1-15)",
+        "description": "Controla o nível de detalhe do fractal na renderização Mandelbulb. Valores mais altos criam detalhes mais intrincados mas impactam significativamente o desempenho.",
+        "low": {
+          "title": "Baixo (2-4)",
+          "description": "Aproximação suave, melhor FPS"
+        },
+        "medium": {
+          "title": "Médio (5-7)",
+          "description": "Detalhe e desempenho balanceados"
+        },
+        "high": {
+          "title": "Alto (10-15)",
+          "description": "Detalhe máximo, stress test GPU"
+        }
+      },
+      "stepSize": {
+        "title": "Tamanho do Passo (0.0005 - 0.01)",
+        "description": "Intervalo de amostragem de ray marching. Controla a distância entre cada ponto de amostra ao longo do raio.",
+        "smaller": "Menor (0.0005): Interseções mais precisas, renderização mais lenta",
+        "larger": "Maior (0.01): Desempenho mais rápido, possíveis artefatos"
+      },
+      "resolutionScale": {
+        "title": "Escala de Resolução (0.25x - 2.0x)",
+        "description": "Multiplicador de resolução de renderização. Resolução base é 1024×1024 pixels.",
+        "table": {
+          "scale": "Escala",
+          "resolution": "Resolução",
+          "useCase": "Caso de Uso",
+          "row1": {
+            "scale": "0.25x",
+            "resolution": "256×256",
+            "useCase": "GPUs móveis, gráficos integrados"
+          },
+          "row2": {
+            "scale": "1.0x",
+            "resolution": "1024×1024",
+            "useCase": "Linha de base padrão de benchmark"
+          },
+          "row3": {
+            "scale": "2.0x",
+            "resolution": "2048×2048",
+            "useCase": "Stress test de GPUs high-end"
+          }
+        }
+      }
+    },
+    "optimization": {
+      "title": "Como Fazer Volume Shader BM Rodar Rápido",
+      "subtitle": "7 Passos para Otimizar Desempenho",
+      "steps": [
+        {
+          "title": "Comece com Preset Ultra Baixo",
+          "description": "Use 2 iterações de kernel e resolução 0.25x para GPUs modestas"
+        },
+        {
+          "title": "Feche Aplicativos em Segundo Plano",
+          "description": "Libere recursos GPU fechando outros apps intensivos em GPU e abas do navegador"
+        },
+        {
+          "title": "Diminua Escala de Resolução",
+          "description": "Reduza para 0.5x ou 0.75x para aumento imediato de FPS"
+        },
+        {
+          "title": "Diminua Iterações do Kernel",
+          "description": "Configure para 2-4 para desempenho suave em hardware mid-range"
+        },
+        {
+          "title": "Atualize Drivers de GPU",
+          "description": "Garanta drivers gráficos mais recentes para desempenho WebGL ótimo"
+        },
+        {
+          "title": "Use Navegador Chrome ou Edge",
+          "description": "Melhor desempenho WebGL com backend de renderização ANGLE"
+        },
+        {
+          "title": "Habilite Aceleração de Hardware",
+          "description": "Verifique configurações do navegador: chrome://settings → Avançado → Sistema"
+        }
+      ],
+      "mobileTips": {
+        "title": "Dicas para Dispositivos Móveis",
+        "items": [
+          "Use gestos de toque: um dedo para rotacionar, pinçar para zoom",
+          "Habilite modo de alto desempenho nas configurações do dispositivo",
+          "Conecte na tomada para prevenir thermal throttling",
+          "Comece com preset Ultra Baixo em telefones e tablets"
+        ]
+      },
+      "gpuDriverResources": {
+        "title": "Recursos de Drivers GPU",
+        "description": "Baixe os drivers GPU mais recentes dos sites oficiais dos fabricantes",
+        "nvidia": "Drivers NVIDIA",
+        "nvidiaDesc": "Downloads oficiais de drivers NVIDIA GeForce",
+        "amd": "Drivers AMD",
+        "amdDesc": "Downloads oficiais de drivers AMD Radeon",
+        "intel": "Drivers Intel",
+        "intelDesc": "Downloads oficiais de drivers gráficos Intel"
+      }
+    },
+    "troubleshooting": {
+      "title": "Solucionando Problemas Comuns",
+      "lowFps": {
+        "title": "FPS baixo em GPU high-end?",
+        "description": "Verifique se outros aplicativos estão usando recursos da GPU. Garanta que drivers de GPU estão atualizados e aceleração de hardware está habilitada nas configurações do navegador.",
+        "solution": "Solução: Feche apps em segundo plano, atualize drivers, verifique uso de GPU no Gerenciador de Tarefas"
+      },
+      "webglNotSupported": {
+        "title": "Erro WebGL não suportado?",
+        "description": "Seu navegador pode não ter WebGL habilitado ou sua GPU pode não suportá-lo.",
+        "solution": "Solução: Atualize navegador para versão mais recente, habilite WebGL em chrome://flags, ou tente navegador diferente"
+      },
+      "blackScreen": {
+        "title": "Tela preta ou sem renderização?",
+        "description": "Compilação de shader pode ter falhado ou problema de driver de GPU.",
+        "solution": "Solução: Recarregue a página, limpe cache do navegador, atualize drivers de GPU, tente preset diferente"
+      },
+      "noLag": {
+        "title": "Como fazer Volume Shader não travar?",
+        "description": "Travamento persistente indica que GPU está sobrecarregada pelas configurações atuais.",
+        "solution": "Solução: Abaixe todas configurações (preset Ultra Baixo), reduza resolução para 0.25x, aumente tamanho do passo para 0.008, reduza iterações para 2"
+      },
+      "browserCompatibility": {
+        "title": "Compatibilidade do Navegador",
+        "description": "Verifique se seu navegador suporta WebGL para desempenho ideal",
+        "webglCompatibility": "Verificar Compatibilidade WebGL",
+        "webglCompatibilityDesc": "Teste se seu navegador suporta WebGL corretamente",
+        "webglReport": "Relatório WebGL",
+        "webglReportDesc": "Capacidades detalhadas do WebGL e informações da GPU"
+      }
+    },
+    "understandingResults": {
+      "title": "Entendendo Seus Resultados",
+      "fps": {
+        "title": "FPS (Quadros Por Segundo)",
+        "description": "Maior é melhor. Indica quantos frames sua GPU pode renderizar a cada segundo.",
+        "excellent": "Excelente",
+        "good": "Bom",
+        "needsOptimization": "Precisa Otimização"
+      },
+      "frameTime": {
+        "title": "Tempo de Frame (ms)",
+        "description": "Menor é melhor. Tempo para renderizar cada frame em milissegundos.",
+        "capable60fps": "Capaz de 60+ FPS",
+        "range30to60": "Faixa 30-60 FPS"
+      },
+      "fpsMinMax": {
+        "title": "FPS Mín/Máx",
+        "description": "Indicador de estabilidade de desempenho. Valores mais próximos significam desempenho mais estável. Grandes lacunas indicam entrega inconsistente de frames."
+      },
+      "gpuInfo": {
+        "title": "Informação da GPU",
+        "description": "Modelo de placa de vídeo detectado. Ajuda a identificar seu hardware para comparação com resultados de outros usuários."
+      }
+    },
+    "exportShare": {
+      "title": "Exportando e Compartilhando Resultados",
+      "csv": {
+        "title": "Exportar para CSV",
+        "description": "Clique em \"Exportar Resultados\" para baixar um arquivo CSV contendo:",
+        "items": [
+          "FPS média, mín, máx",
+          "Tempo de frame em milissegundos",
+          "Modelo de GPU e informações de driver",
+          "Todas configurações de renderização usadas"
+        ]
+      },
+      "social": {
+        "title": "Compartilhar em Redes Sociais",
+        "description": "Compartilhe seus resultados de benchmark diretamente para:",
+        "items": [
+          "Facebook - post gerado automaticamente com FPS",
+          "X/Twitter - tweet formatado com estatísticas",
+          "Copiar link - compartilhar em qualquer lugar"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Pronto para Testar Sua GPU?",
+      "description": "Coloque seu conhecimento em prática e faça benchmark da sua placa de vídeo agora",
+      "startTest": "Iniciar Teste GPU →",
+      "viewFaq": "Ver Perguntas Frequentes"
+    },
+    "linkTitles": {
+      "goToTest": "Iniciar teste de benchmark GPU",
+      "startTest": "Iniciar teste de benchmark GPU",
+      "viewFaq": "Ver perguntas frequentes"
+    }
+  },
+  "devices": {
+    "pageTitle": "Resultados de Desempenho de GPU",
+    "pageDescription": "Rankings abrangentes de desempenho Volume Shader BM em 30+ GPUs desktop e móveis. Compare placas de vídeo, encontre presets de qualidade ótimos e tome decisões de compra informadas baseadas em dados reais de benchmark de milhares de usuários no mundo todo.",
+    "performanceTiers": {
+      "title": "Níveis de Desempenho Explicados",
+      "ultra": {
+        "title": "Desempenho Ultra",
+        "fps": "60+ FPS em Muito Alto",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX"
+      },
+      "high": {
+        "title": "Alto Desempenho",
+        "fps": "45+ FPS em Alto",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT"
+      },
+      "medium": {
+        "title": "Desempenho Médio",
+        "fps": "30+ FPS em Equilibrado",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT"
+      },
+      "low": {
+        "title": "Desempenho Básico",
+        "fps": "30+ FPS em Ultra Baixo",
+        "examples": "Gráficos integrados, GPUs antigas"
+      }
+    },
+    "desktopGPUs": {
+      "title": "Desempenho de GPU Desktop",
+      "table": {
+        "gpuModel": "Modelo de GPU",
+        "recommendedPreset": "Preset Recomendado",
+        "avgFps": "FPS Médio",
+        "tier": "Nível",
+        "price": "Preço"
+      },
+      "note": "Nota: Todos testes rodaram em resolução padrão 1024×1024. Resultados podem variar baseados em navegador, drivers e configuração do sistema. Faixas de preço: $ = Econômico (<$300), $$ = Intermediário ($300-$800), $$$ = High-end ($800+)"
+    },
+    "mobileGPUs": {
+      "title": "Desempenho de GPU Móvel",
+      "table": {
+        "mobileGpu": "GPU Móvel",
+        "recommendedPreset": "Preset Recomendado",
+        "avgFps": "FPS Médio",
+        "tier": "Nível"
+      },
+      "testingNotes": {
+        "title": "Notas de Teste Móvel:",
+        "items": [
+          "Testes conduzidos em dispositivos flagship com resfriamento ótimo",
+          "Desempenho pode degradar após 2-3 minutos devido a thermal throttling",
+          "Modo bateria vs. conectado pode mostrar 20-30% diferença de desempenho",
+          "Use Chrome ou Safari para melhor desempenho WebGL em móvel"
+        ]
+      }
+    },
+    "recommendedSettings": {
+      "title": "Configurações Recomendadas por GPU",
+      "ultraPerformance": {
+        "title": "GPUs de Ultra Desempenho",
+        "examples": "RTX 4090, RTX 4080, RX 7900 XTX",
+        "preset": "Preset:",
+        "presetValue": "Muito Alto",
+        "kernelIterations": "Iterações do Kernel:",
+        "kernelIterationsValue": "10-15",
+        "stepSize": "Tamanho do Passo:",
+        "stepSizeValue": "0.0008",
+        "resolutionScale": "Escala de Resolução:",
+        "resolutionScaleValue": "1.6x - 2.0x",
+        "expectedFps": "FPS Esperado:",
+        "expectedFpsValue": "120-165"
+      },
+      "highPerformance": {
+        "title": "GPUs de Alto Desempenho",
+        "examples": "RTX 4070, RTX 3080, RX 7800 XT",
+        "presetValue": "Alto",
+        "kernelIterationsValue": "7-10",
+        "stepSizeValue": "0.001",
+        "resolutionScaleValue": "1.0x - 1.3x",
+        "expectedFpsValue": "85-125"
+      },
+      "mediumPerformance": {
+        "title": "GPUs de Desempenho Médio",
+        "examples": "RTX 3060 Ti, GTX 1660 Ti, RX 6700 XT",
+        "presetValue": "Equilibrado",
+        "kernelIterationsValue": "5-7",
+        "stepSizeValue": "0.002",
+        "resolutionScaleValue": "0.75x - 0.95x",
+        "expectedFpsValue": "40-75"
+      },
+      "mobile": {
+        "title": "GPUs Móveis",
+        "examples": "Snapdragon, Dimensity, Apple Silicon",
+        "presetValue": "Ultra Baixo / Baixo",
+        "kernelIterationsValue": "2-4",
+        "stepSizeValue": "0.004-0.008",
+        "resolutionScaleValue": "0.25x - 0.5x",
+        "expectedFpsValue": "24-52"
+      }
+    },
+    "comparisonGuidelines": {
+      "title": "Diretrizes de Comparação Justa",
+      "accurate": {
+        "title": "✅ Para Resultados Precisos",
+        "items": [
+          "Use o mesmo preset em todos dispositivos",
+          "Feche todos aplicativos em segundo plano",
+          "Execute teste por no mínimo 60 segundos",
+          "Use drivers de GPU mais recentes",
+          "Teste com mesmo navegador (Chrome recomendado)"
+        ]
+      },
+      "avoid": {
+        "title": "❌ Evite Estes Erros",
+        "items": [
+          "Comparar presets diferentes",
+          "Testar em energia de bateria (móvel)",
+          "Executar outras tarefas intensivas em GPU",
+          "Testar quando GPU está com throttling",
+          "Usar navegadores diferentes"
+        ]
+      }
+    },
+    "cta": {
+      "title": "Teste Sua GPU Agora",
+      "description": "Descubra como sua placa de vídeo performa com Volume Shader BM",
+      "startBenchmark": "Iniciar Benchmark →",
+      "howToUse": "Guia Como Usar"
+    },
+    "newBadge": "NOVO",
+    "presets": {
+      "ultraLow": "Ultra Baixo",
+      "low": "Baixo",
+      "balanced": "Equilibrado",
+      "high": "Alto",
+      "veryHigh": "Muito Alto",
+      "extreme": "Extremo",
+      "insane": "Insano"
+    },
+    "tiers": {
+      "ultra": "Ultra",
+      "high": "Alto",
+      "medium": "Médio",
+      "low": "Baixo"
+    },
+    "gpuResources": {
+      "title": "Fabricantes de GPU e Recursos Técnicos",
+      "description": "Especificações detalhadas, drivers e documentação técnica dos fabricantes de GPU",
+      "nvidiaGeforce": "NVIDIA GeForce",
+      "nvidiaGeforceDesc": "Placas RTX e GTX",
+      "amdRadeon": "AMD Radeon",
+      "amdRadeonDesc": "Placas RX",
+      "intelArc": "Intel Arc",
+      "intelArcDesc": "Placas Arc",
+      "techPowerUp": "TechPowerUp",
+      "techPowerUpDesc": "Banco de dados GPU"
+    },
+    "mobileGpuResources": {
+      "title": "GPU Mobile e Recursos de Chipset",
+      "description": "Especificações detalhadas e dados de desempenho para processadores gráficos móveis",
+      "snapdragon": "Snapdragon",
+      "snapdragonDesc": "GPUs Adreno",
+      "mediatek": "MediaTek",
+      "mediatekDesc": "Dimensity e Mali",
+      "appleGpus": "Apple GPUs",
+      "appleGpusDesc": "Recursos Metal",
+      "notebookCheck": "NotebookCheck",
+      "notebookCheckDesc": "Benchmarks Mobile"
+    },
+    "linkTitles": {
+      "startTest": "Iniciar teste Volume Shader",
+      "howToUseGuide": "Guia de uso do Volume Shader"
+    }
+  },
+  "leaderboard": {
+    "title": "Ranking GPU Volume Shader",
+    "description": "Compare desempenho de placas de vídeo através de milhares de testes de benchmark. Encontre a melhor GPU para suas necessidades.",
+    "presets": {
+      "ultralow": "Ultra Baixo",
+      "low": "Baixo",
+      "balanced": "Equilibrado",
+      "high": "Alto",
+      "veryhigh": "Muito Alto",
+      "extreme": "Extremo",
+      "insane": "Insano",
+      "reset": "Redefinir"
+    },
+    "presetDescriptions": {
+      "ultralow": "Carga mínima para GPUs de baixo desempenho",
+      "low": "Carga de renderização leve",
+      "balanced": "Qualidade e desempenho moderados",
+      "high": "Qualidade visual aprimorada",
+      "veryhigh": "Showcase de GPUs de alta performance",
+      "extreme": "Renderização de qualidade máxima",
+      "insane": "Teste de estresse definitivo",
+      "reset": "Retornar às configurações padrão"
+    },
+    "deviceTypes": {
+      "phone": "📱 Móvel",
+      "pc": "💻 Desktop"
+    },
+    "qualityPreset": "Preset de Qualidade",
+    "deviceType": "Tipo de Dispositivo",
+    "filterBy": "Filtrar por",
+    "tapToChange": "Toque para alterar",
+    "filterOptions": "Opções de Filtro",
+    "applyFilters": "Aplicar Filtros",
+    "devicePhone": "Móvel",
+    "devicePC": "Desktop",
+    "metaDescription": "Rankings de desempenho GPU para qualidade {preset} em dispositivos {device}. Compare pontuações de benchmark e encontre a melhor placa de vídeo.",
+    "aboutContent": {
+      "whatMakesValuable": "Diferente de benchmarks sintéticos que testam desempenho teórico, Volume Shader BM usa ray marching volumétrico WebGL real para medir capacidades reais de placa de vídeo. Nosso preset de qualidade {preset} especificamente testa desempenho de shader com renderização complexa de fractais 3D, fornecendo insights sobre cargas de trabalho de jogos e criativas.",
+      "understandingResults": "FPS mais alto (quadros por segundo) indica melhor desempenho em cargas de trabalho de renderização volumétrica. Os rankings mostram desempenho médio através de múltiplas execuções de teste, com pontuações de estabilidade indicando consistência. Use estes rankings para comparar GPUs e tomar decisões de compra informadas baseadas em suas necessidades específicas.",
+      "testingMethodology": "Cada pontuação representa taxas de frame médias de testes Volume Shader BM padronizados com configurações {preset} consistentes. Resultados são filtrados por qualidade e atualizados diariamente com novos envios, garantindo que você obtenha os dados de desempenho GPU mais atuais e precisos disponíveis."
+    },
+    "loading": "Carregando ranking...",
+    "retry": "Tentar Novamente",
+    "showing": "Mostrando",
+    "of": "de",
+    "gpus": "GPUs",
+    "submissions": "envios",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "filters": {
+      "allVendors": "Todos Fabricantes",
+      "nvidia": "NVIDIA",
+      "amd": "AMD",
+      "intel": "Intel",
+      "apple": "Apple",
+      "armMobile": "ARM/Móvel",
+      "other": "Outros",
+      "searchPlaceholder": "Buscar modelo de GPU...",
+      "vendorFilter": "Filtro de Fabricante",
+      "searchFilter": "Filtro de Busca",
+      "title": "Filtros",
+      "active": "ativo",
+      "reset": "Redefinir filtros",
+      "vendor": "Fabricante",
+      "api": "API Gráfica",
+      "backend": "Backend",
+      "os": "Sistema Operacional",
+      "tier": "Nível de desempenho",
+      "dateRange": "Período",
+      "minSamples": "Amostras mínimas",
+      "last7Days": "Últimos 7 dias",
+      "last30Days": "Últimos 30 dias",
+      "last90Days": "Últimos 90 dias",
+      "allTime": "Todo o tempo",
+      "performanceLevel": "Nível de desempenho",
+      "gpuSeries": "Série GPU",
+      "architecture": "Arquitetura",
+      "marketSegment": "Segmento de mercado",
+      "minFps": "FPS mín",
+      "advancedFilters": "Filtros avançados",
+      "show": "Mostrar",
+      "hide": "Ocultar"
+    },
+    "stats": {
+      "totalGpus": "Total de GPUs",
+      "uniqueGpuModels": "Modelos únicos de GPU",
+      "totalTests": "Total de Testes",
+      "benchmarkSamples": "Amostras de benchmark",
+      "avgFps": "FPS Médio",
+      "acrossAllGpus": "Entre todas GPUs",
+      "lastUpdate": "Última Atualização",
+      "mostRecentTest": "Teste mais recente",
+      "minutesAgo": "minutos atrás",
+      "hoursAgo": "horas atrás",
+      "daysAgo": "dias atrás"
+    },
+    "table": {
+      "rank": "Rank",
+      "gpuModel": "Modelo GPU",
+      "vendor": "Fabricante",
+      "avgFps": "FPS Médio",
+      "stability": "Estabilidade",
+      "apiSupport": "Suporte API",
+      "tests": "Testes",
+      "samples": "amostras",
+      "actions": "Ações",
+      "noResults": "Nenhuma GPU corresponde aos seus filtros. Tente ajustar seus critérios de busca.",
+      "range": "Faixa"
+    },
+    "detail": {
+      "close": "Fechar",
+      "avgFps": "FPS Médio",
+      "maxFps": "FPS Máximo",
+      "p95Fps": "95º Percentil",
+      "stability": "Estabilidade",
+      "avgStability": "Estabilidade média",
+      "peak": "Desempenho de pico",
+      "byApi": "Por API Gráfica",
+      "byBackend": "Por Backend",
+      "byOs": "Por Sistema Operacional",
+      "recentTests": "Testes Recentes",
+      "tests": "testes",
+      "noData": "Nenhum dado disponível para esta configuração",
+      "similarGpus": "GPUs de Desempenho Similar",
+      "lastTested": "Último teste",
+      "totalSamples": "Total de amostras"
+    },
+    "resources": {
+      "title": "Recursos de Benchmark e Comparação de GPU",
+      "description": "Explore benchmarks abrangentes de GPU e especificações técnicas de fontes confiáveis",
+      "3dmark": {
+        "name": "3DMark",
+        "description": "Benchmarks de GPU"
+      },
+      "tomsHardware": {
+        "name": "Tom's Hardware",
+        "description": "Reviews de GPU"
+      },
+      "gamersNexus": {
+        "name": "Gamers Nexus",
+        "description": "Reviews Técnicos"
+      },
+      "userBenchmark": {
+        "name": "UserBenchmark",
+        "description": "Dados da Comunidade"
+      }
+    },
+    "seoContent": {
+      "aboutRankings": "Sobre Rankings GPU {preset}",
+      "clickToExpand": "Clique para expandir",
+      "clickToCollapse": "Clique para recolher",
+      "welcomeText": "Bem-vindo aos nossos rankings abrangentes de desempenho GPU para configurações de qualidade {preset} em dispositivos {device}.",
+      "whatMakesValuable": "O Que Torna Estes Rankings Valiosos",
+      "understandingResults": "Entendendo os Resultados",
+      "testingMethodology": "Metodologia de Teste",
+      "qualityPreset": "Preset de Qualidade:",
+      "deviceType": "Tipo de Dispositivo:",
+      "totalSubmissions": "Total de Envios",
+      "topFps": "FPS Máximo",
+      "averageFps": "FPS Médio",
+      "topGpu": "GPU Top",
+      "loadingRankings": "Carregando rankings...",
+      "showingSubmissions": "Mostrando {from} - {to} de {total} envios"
+    },
+    "errors": {
+      "fetchFailed": "Falha ao buscar ranking",
+      "loadFailed": "Falha ao carregar ranking",
+      "unknownError": "Erro desconhecido",
+      "gpuDetailsFailed": "Falha ao buscar detalhes da GPU"
+    },
+    "fairCompetition": {
+      "showAll": "📊 Mostrar tudo",
+      "fairMode": "⚖️ Competição justa",
+      "showAllDescription": "Incluir todas as GPUs (incluindo discrepâncias de nível)",
+      "fairModeDescription": "Mostrar apenas GPUs correspondentes à dificuldade do preset"
+    }
+  }
+}

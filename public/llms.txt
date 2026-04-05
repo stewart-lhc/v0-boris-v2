@@ -1,0 +1,115 @@
+# Volume Shader BM
+> Browser-based GPU performance testing tool using WebGL volume rendering. This file provides a curated guide for LLMs to access key resources with internationalization support.
+
+## Core Tool (English)
+- [GPU Benchmark Test](https://www.volumeshader.dev/en/gpu-test?utm_source=llms-txt) - Interactive WebGL volume shader benchmark
+- [Homepage](https://www.volumeshader.dev/en?utm_source=llms-txt) - Overview and features
+- [GPU Test (Markdown)](https://www.volumeshader.dev/en/gpu-test.md?utm_source=llms-txt) - Technical details in Markdown
+
+## Guides (English)
+- [How to Use](https://www.volumeshader.dev/en/how-to-use?utm_source=llms-txt) - Complete tutorial and optimization guide
+- [Methodology](https://www.volumeshader.dev/en/methodology?utm_source=llms-txt) - Benchmark methodology and data quality rules
+- [Device Performance](https://www.volumeshader.dev/en/devices?utm_source=llms-txt) - GPU benchmark results for 30+ devices
+- [How to Use (Markdown)](https://www.volumeshader.dev/en/how-to-use.md?utm_source=llms-txt) - Markdown version
+- [Methodology (Markdown)](https://www.volumeshader.dev/en/methodology.md?utm_source=llms-txt) - Markdown methodology mirror
+
+## GPU Performance Rankings (English)
+- [Rankings - Balanced (Desktop)](https://www.volumeshader.dev/en/leaderboard/balanced/pc?utm_source=llms-txt) - Individual GPU benchmark leaderboard
+- [Rankings - Balanced (Desktop, Markdown)](https://www.volumeshader.dev/en/leaderboard/balanced/pc.md?utm_source=llms-txt) - Markdown mirror of Top 50
+- [Rankings - High (Desktop)](https://www.volumeshader.dev/en/leaderboard/high/pc?utm_source=llms-txt) - High quality preset rankings
+- [Rankings - Balanced (Mobile)](https://www.volumeshader.dev/en/leaderboard/balanced/phone?utm_source=llms-txt) - Mobile device rankings
+- [Rankings - Very High (Desktop)](https://www.volumeshader.dev/en/leaderboard/veryhigh/pc?utm_source=llms-txt) - Maximum quality rankings
+- Available for all quality presets: ultralow, low, balanced, high, veryhigh
+- Separate rankings for desktop (pc) and mobile (phone) devices
+
+## FAQs (English)
+- [FAQ Page](https://www.volumeshader.dev/en/faq?utm_source=llms-txt) - Full FAQ page (HTML)
+- [Frequently Asked Questions](https://www.volumeshader.dev/en/faq.md?utm_source=llms-txt) - Common questions about GPU testing (Markdown)
+  - What is Volume Shader BM?
+  - Does it run on CPU or GPU?
+  - How to make it faster and eliminate lag?
+  - Why does GPU get hot during benchmark?
+  - Browser compatibility and accuracy
+
+## International Versions (Major Markets)
+Based on traffic analytics, we support these major language markets:
+
+### Chinese Simplified (20.99% of traffic)
+- [中文首页](https://www.volumeshader.dev/zh-CN?utm_source=llms-txt) - 中文简体版主页
+- [GPU测试工具](https://www.volumeshader.dev/zh-CN/gpu-test?utm_source=llms-txt) - 显卡性能测试
+- [使用指南](https://www.volumeshader.dev/zh-CN/how-to-use?utm_source=llms-txt) - 完整使用教程
+- [设备兼容性](https://www.volumeshader.dev/zh-CN/devices?utm_source=llms-txt) - GPU基准测试结果
+- [GPU性能排行榜](https://www.volumeshader.dev/zh-CN/leaderboard/balanced/pc?utm_source=llms-txt) - 显卡性能排名
+
+### Japanese (3.58% of traffic)
+- [日本語ホーム](https://www.volumeshader.dev/ja?utm_source=llms-txt) - 日本語版ホームページ
+- [GPUテスト](https://www.volumeshader.dev/ja/gpu-test?utm_source=llms-txt) - グラフィックス性能テスト
+- [使用方法](https://www.volumeshader.dev/ja/how-to-use?utm_source=llms-txt) - 詳細ガイド
+- [デバイス対応](https://www.volumeshader.dev/ja/devices?utm_source=llms-txt) - GPU性能結果
+- [GPU性能ランキング](https://www.volumeshader.dev/ja/leaderboard/balanced/pc?utm_source=llms-txt) - 性能ランキング
+
+### Spanish (Mexico/Colombia/Spain markets)
+- [Página Principal](https://www.volumeshader.dev/es?utm_source=llms-txt) - Página principal en español
+- [Prueba GPU](https://www.volumeshader.dev/es/gpu-test?utm_source=llms-txt) - Prueba de rendimiento gráfico
+- [Guía de Uso](https://www.volumeshader.dev/es/how-to-use?utm_source=llms-txt) - Tutorial completo
+- [Compatibilidad](https://www.volumeshader.dev/es/devices?utm_source=llms-txt) - Resultados de benchmark
+- [Clasificación de Rendimiento](https://www.volumeshader.dev/es/leaderboard/balanced/pc?utm_source=llms-txt) - Rankings de GPU
+
+### Other Languages
+- [Italiano](https://www.volumeshader.dev/it?utm_source=llms-txt) - Pagina principale italiana (2.98% traffic)
+- [Deutsch](https://www.volumeshader.dev/de?utm_source=llms-txt) - Deutsche Homepage (1.59% traffic)
+- [Français](https://www.volumeshader.dev/fr?utm_source=llms-txt) - Page d'accueil française (1.59% traffic)
+- [Português](https://www.volumeshader.dev/pt?utm_source=llms-txt) - Página inicial em português (Brazil 1.46% traffic)
+- [Polski](https://www.volumeshader.dev/pl?utm_source=llms-txt) - Strona główna po polsku (1.46% traffic)
+- [Русский](https://www.volumeshader.dev/ru?utm_source=llms-txt) - Русская домашняя страница (1.92% traffic)
+- [हिन्दी](https://www.volumeshader.dev/hi?utm_source=llms-txt) - हिन्दी होमपेज (Hindi homepage)
+
+## Additional Features (English)
+- [GPU Performance Rankings](https://www.volumeshader.dev/en/leaderboard-gpus?utm_source=llms-txt) - Detailed GPU rankings with filters and specifications
+- [Glossary](https://www.volumeshader.dev/en/glossary?utm_source=llms-txt) - Technical terms, definitions, and GPU performance concepts
+- [FAQ in Markdown](https://www.volumeshader.dev/en/faq.md?utm_source=llms-txt) - Comprehensive frequently asked questions
+- [Leaderboard Samples (CSV)](https://www.volumeshader.dev/data/leaderboard_balanced_pc.csv?utm_source=llms-txt) - Dataset export (balanced desktop)
+- [Device List (JSON)](https://www.volumeshader.dev/data/devices.json?utm_source=llms-txt) - Curated device dataset
+- [GPU Profile: NVIDIA RTX 4090](https://www.volumeshader.dev/en/gpu/nvidia-rtx-4090?utm_source=llms-txt) - Model landing page with p50/p10/p90 and sample size
+- [GPU Profile: Apple M3 Max](https://www.volumeshader.dev/en/gpu/apple-m3-max?utm_source=llms-txt) - Model benchmark profile
+
+## Technical Information
+- **Technology**: WebGL 1.0, Next.js 14, TypeScript, next-intl (11 languages)
+- **Rendering**: Ray marching Mandelbulb fractals
+- **Metrics**: FPS, frame time, GPU detection
+- **Platforms**: Desktop and mobile browsers
+- **Privacy**: All tests run locally, no server-side GPU data storage
+- **i18n**: Full internationalization with language-specific SEO and hreflang (11 languages including Hindi)
+
+## Key Features
+- Real-time 3D volume rendering with interactive controls
+- Configurable performance presets (Ultra Low to Very High)
+- Individual sample leaderboards (10 preset/device combinations)
+- Separate rankings for desktop and mobile devices
+- CSV export and social media sharing
+- No installation required - runs in browser
+- Language switcher with automatic detection
+- Localized metadata and hreflang support
+- Multi-language sitemap with alternates
+
+## Performance Optimization
+- Start with Ultra Low preset for modest GPUs
+- Reduce Kernel Iterations (2-4) for better FPS
+- Lower Resolution Scale (0.25-0.75x) to reduce lag
+- Close background applications
+- Update GPU drivers
+- Use Chrome/Edge for best performance
+
+## SEO & Discovery
+- **Sitemap**: Includes all 11 language versions with hreflang
+- **Robots.txt**: AI-crawler friendly policy (allows retrieval, blocks training)
+- **Schema.org**: Localized structured data for each language
+- **Canonical URLs**: Proper cross-language canonical linking
+- **Meta Tags**: Language-specific titles, descriptions, OpenGraph
+
+## Optional
+- [GitHub Repository](https://github.com/volumeshader/volume-shader-clone?utm_source=llms-txt) - Source code
+- [Technical Docs](https://www.volumeshader.dev/en/how-to-use#technical?utm_source=llms-txt) - WebGL implementation details
+
+---
+Last updated: 2025-12-05 (Added GPU model landing pages and citation-ready links)
