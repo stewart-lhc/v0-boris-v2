@@ -1,30 +1,34 @@
-# Volume shader clone
+# Boris v2.0 — AI Agent 工具站
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+**B2C SaaS，面向电商独立站卖家**
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/stewarts-projects-4af347b0/v0-volume-shader-clone)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/X8pTJmeDk5s)
+> Sprint 1 MVP：工具发现 → Bundle 展示 → 执行申请 → 状态查询
 
-## Overview
+## 当前 Sprint 范围
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+- ✅ Bundle 列表页（3 个 Bundle）
+- ✅ Bundle 详情页（关联 Tools + Templates）
+- ✅ 执行申请表单（单模板提交）
+- ✅ 执行状态页（PENDING / COMPLETED / FAILED）
+- ❌ QA Copilot（Phase 2）
+- ❌ 真实浏览器托管执行（Phase 2）
+- ❌ 用户认证（Phase 2）
 
-## Deployment
+## 快速启动
 
-Your project is live at:
+```bash
+npm install
+npm run dev
+# 访问 http://localhost:3000/en/bundles
+```
 
-**[https://vercel.com/stewarts-projects-4af347b0/v0-volume-shader-clone](https://vercel.com/stewarts-projects-4af347b0/v0-volume-shader-clone)**
+## 技术栈
 
-## Build your app
+- Next.js 14 + TypeScript
+- Tailwind CSS + Radix UI
+- next-intl（国际化）
+- 内存数据存储（Sprint 1 MVP）
 
-Continue building your app on:
+## 仓库地址
 
-**[https://v0.app/chat/projects/X8pTJmeDk5s](https://v0.app/chat/projects/X8pTJmeDk5s)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+https://github.com/stewart-lhc/v0-boris-v2
