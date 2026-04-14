@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { ExecutionRequest } from '@/data/boris-v2/mock-data';
+import type { ExecutionRequest } from '@/data/boris-v2/schema';
 
 type Props = { params: Promise<{ locale: string; executionId: string }> };
 
